@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ClientFileProvider } from "@/components/admin/ClientFileContext";
 import { toast } from "sonner";
-import { Plus, Trash2, Copy, Send, Eye, ChevronDown, ChevronUp, X, Sparkles, Loader2, ArrowLeft, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { Plus, Trash2, Copy, Send, Eye, ChevronDown, ChevronUp, X, Sparkles, Loader2, ArrowLeft, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Check, Search } from "lucide-react";
+import { filterProposals } from "@/lib/proposalListSearch";
 import { ProposalView, DEFAULT_PROPOSAL, type ProposalData, type Tier, type TimelineItem, type FaqItem } from "./ProposalTemplate";
 import { additionalTermsBlock } from "../../supabase/functions/_shared/agreement-terms";
 import { BRAND_PHOTOS, DEFAULT_GALLERY_KEYS, GALLERY_UPLOAD_PHOTOS, PROPOSAL_TEMPLATES, standardLinesForEventType, tierLinesForProposal, photoKeyToSrc, reviewsForEventType, ALL_PROPOSAL_REVIEWS, type ProposalReview } from "@/data/proposalAssets";
@@ -96,6 +97,8 @@ const AdminProposals = () => {
   const [editing, setEditing] = useState<FullProposal | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [activeTab, setActiveTab] = useState<"client" | "residency" | "signed" | "payments">("client");
+  const [searchQuery, setSearchQuery] = useState("");
+  const filteredList = filterProposals(list, searchQuery);
 
   useEffect(() => { if (authed) loadList(); }, [authed]);
 
@@ -424,8 +427,36 @@ const AdminProposals = () => {
             No proposals yet. Click "New Proposal" to start.
           </div>
         ) : (
+          <>
+          <div className="relative mb-4">
+            <Search className="w-4 h-4 text-forest-dark/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search proposals by name, email, event, date, or venue"
+              aria-label="Search proposals"
+              className="w-full min-h-[44px] bg-white border border-forest-dark/20 pl-10 pr-11 text-forest-dark placeholder:text-forest-dark/40 focus:outline-none focus:border-forest-dark/50 [&::-webkit-search-cancel-button]:hidden"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-0 top-0 h-full min-w-[44px] flex items-center justify-center hover:bg-cream"
+              >
+                <X className="w-4 h-4 text-forest-dark" />
+              </button>
+            )}
+          </div>
+          {filteredList.length === 0 ? (
+            <div className="bg-white border border-forest-dark/10 p-10 text-center text-forest-dark/60">
+              <div>No proposals match "{searchQuery}"</div>
+              <button type="button" onClick={() => setSearchQuery("")} className="mt-4 px-4 min-h-[44px] text-sm border border-forest-dark/20 text-forest-dark hover:bg-cream">Clear search</button>
+            </div>
+          ) : (
           <div className="bg-white border border-forest-dark/10 divide-y divide-forest-dark/10">
-            {list.map((p) => (
+            {filteredList.map((p) => (
               <div key={p.id} className="p-5 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="font-serif text-lg text-forest-dark">{p.first_name} {p.last_name}</div>
@@ -507,6 +538,8 @@ const AdminProposals = () => {
               </div>
             ))}
           </div>
+          )}
+          </>
         )}
           </>
         )}
