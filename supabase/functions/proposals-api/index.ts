@@ -790,10 +790,38 @@ White Rabbit LA`,
           if (!s.last) s.last = v.viewed_at;
         }
       }
-      const enriched = (data || []).map((p: any) => ({
+      // Status enrichment for list badges (batched, no per-row queries).
+      const rows = data || [];
+      const slugs = rows.map((p: any) => p.slug).filter(Boolean);
+      const dealIds = [...new Set(rows.map((p: any) => p.deal_id).filter(Boolean))];
+      const signedById: Record<string, string> = {};
+      const signedBySlug: Record<string, string> = {};
+      const invoiceByDeal: Record<string, "paid" | "deposit_paid"> = {};
+      const stageByDeal: Record<string, string | null> = {};
+      const keepLatest = (map: Record<string, string>, key: string | null, at: string | null) => {
+        if (!key || !at) return;
+        if (!map[key] || at > map[key]) map[key] = at;
+      };
+      const [agById, agBySlug, invoices, deals] = await Promise.all([
+        ids.length ? supabase.from("signed_agreements").select("proposal_id, signed_at").in("proposal_id", ids) : Promise.resolve({ data: [] }),
+        slugs.length ? supabase.from("signed_agreements").select("proposal_slug, signed_at").in("proposal_slug", slugs) : Promise.resolve({ data: [] }),
+        dealIds.length ? supabase.from("event_invoices").select("deal_id, status").in("deal_id", dealIds).in("status", ["paid", "deposit_paid"]) : Promise.resolve({ data: [] }),
+        dealIds.length ? supabase.from("deals").select("id, stage").in("id", dealIds) : Promise.resolve({ data: [] }),
+      ]);
+      for (const a of (agById as any).data || []) keepLatest(signedById, a.proposal_id, a.signed_at);
+      for (const a of (agBySlug as any).data || []) keepLatest(signedBySlug, a.proposal_slug, a.signed_at);
+      for (const inv of (invoices as any).data || []) {
+        if (inv.status === "paid" || !invoiceByDeal[inv.deal_id]) invoiceByDeal[inv.deal_id] = inv.status;
+      }
+      for (const d of (deals as any).data || []) stageByDeal[d.id] = d.stage ?? null;
+
+      const enriched = rows.map((p: any) => ({
         ...p,
         view_count: stats[p.id]?.count || 0,
         last_viewed_at: stats[p.id]?.last || null,
+        signed_at: signedById[p.id] || signedBySlug[p.slug] || null,
+        invoice_status: (p.deal_id && invoiceByDeal[p.deal_id]) || null,
+        deal_stage: (p.deal_id && stageByDeal[p.deal_id]) || null,
       }));
       return json({ proposals: enriched });
     }

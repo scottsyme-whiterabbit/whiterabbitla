@@ -30,3 +30,17 @@ describe("proposal list search", () => {
   });
   it("non-match returns nothing", () => expect(filterProposals(list, "zzzz")).toEqual([]));
 });
+
+describe("proposal list search by status", () => {
+  const draft = { first_name: "Jane", last_name: "Testcase", slug: "j" };
+  const paid = { first_name: "Ann", last_name: "Fake", slug: "a", sent_at: "2026-01-01", signed_at: "2026-01-02", invoice_status: "paid" };
+  const dep = { first_name: "Cal", last_name: "Fake", slug: "c", sent_at: "2026-01-01", invoice_status: "deposit_paid" };
+  const lost = { first_name: "Dee", last_name: "Fake", slug: "d", sent_at: "2026-01-01", deal_stage: "lost" };
+  const rows = [draft, paid, dep, lost];
+  it("matches status labels case-insensitively", () => {
+    expect(filterProposals(rows, "DRAFT")).toEqual([draft]);
+    expect(filterProposals(rows, "deposit paid")).toEqual([dep]);
+    expect(filterProposals(rows, "paid")).toEqual([paid, dep]);
+    expect(filterProposals(rows, "lost")).toEqual([lost]);
+  });
+});

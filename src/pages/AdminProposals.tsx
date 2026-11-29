@@ -3,6 +3,7 @@ import { ClientFileProvider } from "@/components/admin/ClientFileContext";
 import { toast } from "sonner";
 import { Plus, Trash2, Copy, Send, Eye, ChevronDown, ChevronUp, X, Sparkles, Loader2, ArrowLeft, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Check, Search } from "lucide-react";
 import { filterProposals } from "@/lib/proposalListSearch";
+import { proposalListStatus, formatListEventDate, type ProposalListStatus } from "@/lib/proposalListStatus";
 import { ProposalView, DEFAULT_PROPOSAL, type ProposalData, type Tier, type TimelineItem, type FaqItem } from "./ProposalTemplate";
 import { additionalTermsBlock } from "../../supabase/functions/_shared/agreement-terms";
 import { BRAND_PHOTOS, DEFAULT_GALLERY_KEYS, GALLERY_UPLOAD_PHOTOS, PROPOSAL_TEMPLATES, standardLinesForEventType, tierLinesForProposal, photoKeyToSrc, reviewsForEventType, ALL_PROPOSAL_REVIEWS, type ProposalReview } from "@/data/proposalAssets";
@@ -39,6 +40,28 @@ interface ProposalRow {
   followup_paused?: boolean;
   last_followup_at?: string | null;
   hold_until?: string | null;
+  signed_at?: string | null;
+  invoice_status?: string | null;
+  deal_stage?: string | null;
+}
+
+const STATUS_BADGE: Record<ProposalListStatus, string> = {
+  Draft: "border-forest-dark/20 text-forest-dark/50 bg-white",
+  Sent: "border-forest-dark/25 text-forest-dark/70 bg-cream",
+  Viewed: "border-gold/50 text-gold bg-cream",
+  Signed: "border-emerald-700/40 text-emerald-800 bg-emerald-50",
+  "Deposit paid": "border-emerald-700/40 text-emerald-800 bg-emerald-50",
+  Paid: "border-emerald-800 text-cream bg-emerald-800",
+  "Hold expired": "border-red-500/30 text-red-500/80 bg-white",
+  Lost: "border-red-500/30 text-red-500/80 bg-white",
+};
+
+function StatusBadge({ status }: { status: ProposalListStatus }) {
+  return (
+    <span className={`shrink-0 inline-flex items-center border px-2 py-0.5 text-[10px] uppercase tracking-widest font-medium ${STATUS_BADGE[status]}`}>
+      {status}
+    </span>
+  );
 }
 
 interface FullProposal extends ProposalData {
@@ -457,11 +480,18 @@ const AdminProposals = () => {
           ) : (
           <div className="bg-white border border-forest-dark/10 divide-y divide-forest-dark/10">
             {filteredList.map((p) => (
-              <div key={p.id} className="p-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex-1 min-w-0">
-                  <div className="font-serif text-lg text-forest-dark">{p.first_name} {p.last_name}</div>
+              <div key={p.id} className="p-5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-4 md:gap-y-0">
+                <div className="min-w-0 md:col-start-1 md:row-start-1">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="font-serif text-lg text-forest-dark truncate">{p.first_name} {p.last_name}</div>
+                    <StatusBadge status={proposalListStatus(p)} />
+                  </div>
                   <div className="text-sm text-forest-dark/60">
-                    {p.event_type} {p.event_date && `· ${p.event_date}`} {p.venue && `· ${p.venue}`}
+                    {p.event_type && <span className="block md:inline">{p.event_type}</span>}
+                    {formatListEventDate(p.event_date) && (
+                      <span className="block md:inline"><span className="hidden md:inline"> · </span>{formatListEventDate(p.event_date)}</span>
+                    )}
+                    {p.venue && <span className="block md:inline"><span className="hidden md:inline"> · </span>{p.venue}</span>}
                   </div>
                   <div className="text-xs text-forest-dark/40 mt-1 flex flex-wrap gap-x-3 gap-y-1">
                     <span>/proposal/{p.slug}</span>
@@ -490,8 +520,9 @@ const AdminProposals = () => {
                        </span>
                      )}
                    </div>
+                 </div>
                    {p.sent_at && (
-                     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+                     <div className="md:col-start-1 md:row-start-2 md:mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 order-last md:order-none">
                        <label className="inline-flex items-center gap-2 text-xs text-forest-dark/60 cursor-pointer">
                          <input
                            type="checkbox"
@@ -527,13 +558,12 @@ const AdminProposals = () => {
                        </div>
                      </div>
                    )}
-                 </div>
-                <div className="flex items-center gap-2">
-                  <button onClick={() => copyLink(p.slug)} title="Copy link" className="p-2 hover:bg-cream rounded"><Copy className="w-4 h-4 text-forest-dark" /></button>
-                  <a href={`/proposal/${p.slug}`} target="_blank" rel="noopener noreferrer" title="View" className="p-2 hover:bg-cream rounded"><Eye className="w-4 h-4 text-forest-dark" /></a>
+                <div className="flex flex-wrap items-center gap-2 md:col-start-2 md:row-start-1 md:row-span-2 md:self-center">
+                  <button onClick={() => copyLink(p.slug)} title="Copy link" className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 p-2 hover:bg-cream rounded"><Copy className="w-4 h-4 text-forest-dark" /></button>
+                  <a href={`/proposal/${p.slug}`} target="_blank" rel="noopener noreferrer" title="View" className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 inline-flex items-center justify-center p-2 hover:bg-cream rounded"><Eye className="w-4 h-4 text-forest-dark" /></a>
                   <button onClick={() => sendEmail(p)} disabled={sending} title="Email" className="min-h-[44px] min-w-[44px] p-2 hover:bg-cream rounded disabled:opacity-40">{sending ? <Loader2 className="w-4 h-4 animate-spin text-forest-dark" /> : <Send className="w-4 h-4 text-forest-dark" />}</button>
-                  <button onClick={() => startEdit(p.slug)} className="px-3 py-2 text-sm border border-forest-dark/20 hover:bg-cream">Edit</button>
-                  <button onClick={() => remove(p.id)} title="Delete" className="p-2 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4 text-red-600" /></button>
+                  <button onClick={() => startEdit(p.slug)} className="min-h-[44px] md:min-h-0 px-3 py-2 text-sm border border-forest-dark/20 hover:bg-cream">Edit</button>
+                  <button onClick={() => remove(p.id)} title="Delete" className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 p-2 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4 text-red-600" /></button>
                 </div>
               </div>
             ))}

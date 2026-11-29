@@ -1,4 +1,6 @@
-export interface SearchableProposal {
+import { proposalListStatus, type StatusInput } from "./proposalListStatus";
+
+export interface SearchableProposal extends StatusInput {
   first_name?: string | null;
   last_name?: string | null;
   recipient_email?: string | null;
@@ -41,6 +43,7 @@ export function proposalMatchesQuery(p: SearchableProposal, query: string): bool
     first, last, `${first} ${last}`.trim(),
     p.recipient_email ?? "", p.event_type ?? "", p.venue ?? "", p.slug ?? "",
     ...eventDateSearchForms(p.event_date),
+    proposalListStatus(p),
   ];
   return fields.some((f) => f.toLowerCase().includes(q));
 }
