@@ -129,8 +129,8 @@ const Index = () => {
     return () => clearInterval(interval);
   }, [reduceMotion]);
 
-  const seoTitle = "White Rabbit LA, Los Angeles Magician by Appointment";
-  const seoDescription = "Close-up magic and mentalism for private events in Los Angeles and select destinations. Magic Castle member trusted by Netflix, Disney, and Morgan Stanley.";
+  const seoTitle = "Scott Syme, Los Angeles Magician | White Rabbit LA";
+  const seoDescription = "Scott Syme is a Los Angeles magician and Magic Castle member who performs close-up and parlor magic for private parties, corporate evenings, and weddings. By appointment.";
 
   useJsonLd("homepage-breadcrumb-schema", {
     "@type": "BreadcrumbList",
@@ -244,8 +244,14 @@ const Index = () => {
             <span className="block text-accent">Of course.</span>
           </motion.h1>
           <motion.p
+            {...enter(0.5)}
+            className="relative mx-auto mt-3 max-md:[@media(max-height:700px)]:mt-2 md:mt-4 font-sans text-[13px] max-md:[@media(max-height:700px)]:text-[12px] md:text-sm tracking-[0.14em] text-accent [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+          >
+            Scott Syme, Los Angeles magician
+          </motion.p>
+          <motion.p
             {...enter(0.6)}
-            className="relative mx-auto mt-5 max-md:[@media(max-height:700px)]:mt-3 md:mt-6 max-w-xl font-sans text-[15px] max-md:[@media(max-height:700px)]:text-[13px] max-md:[@media(max-height:700px)]:leading-snug md:text-lg leading-relaxed tracking-[0.04em] md:tracking-[0.06em] text-cream/85 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mx-auto mt-3 max-md:[@media(max-height:700px)]:mt-2 md:mt-4 max-w-xl font-sans text-[15px] max-md:[@media(max-height:700px)]:text-[13px] max-md:[@media(max-height:700px)]:leading-snug md:text-lg leading-relaxed tracking-[0.04em] md:tracking-[0.06em] text-cream/85 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
             For the finest private parties, corporate events and weddings in Los Angeles and beyond.
           </motion.p>
