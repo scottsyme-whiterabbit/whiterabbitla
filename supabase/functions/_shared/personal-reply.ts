@@ -88,7 +88,7 @@ export function freeMessage(message: string | null | undefined): string {
   const kept = lines.filter((l) => {
     const t = l.trim();
     if (!t) return true;
-    if (/^(client type|guest count|budget|how they found us|recommended|event date \(raw\)|referral source|source)\s*:/i.test(t)) return false;
+    if (/^(client type|guest count|budget|how they found us|recommended|event date \(raw\)|date note|referral source|source)\s*:/i.test(t)) return false;
     if (/^no additional message/i.test(t)) return false;
     return true;
   });

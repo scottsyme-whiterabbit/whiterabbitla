@@ -60,3 +60,5 @@
 - [x] Sign form start time, package-aware booked calendar timing, reserved state on the client proposal page (migration 0015 adds signed_agreements.event_start_time)
 - [x] Proposal send: in-page preview with full rendered email replaces the three prompt boxes (frontend only)
 - [x] Proposal email: Scott's new body (event, date, hold), Hi greeting, whiterabbitla.com link, comma signature; old default auto-upgraded on the server
+- [x] Booking quiz rebuilt date first (6 steps) with the public read-only check-date-availability function; Which best describes you is the second question
+- [x] Reserved dates offer the nearest open dates instead of asking for a time; real scarcity month line; entertainment prices removed from blog copy

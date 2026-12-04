@@ -135,3 +135,6 @@ verify_jwt = false
 
 [functions.posthog-config]
 verify_jwt = false
+
+[functions.check-date-availability]
+verify_jwt = false
