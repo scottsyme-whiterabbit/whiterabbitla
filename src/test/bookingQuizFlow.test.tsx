@@ -198,7 +198,7 @@ describe("BookingQuiz date first flow", () => {
     mockBackend({ data: { status: "open", earlyShow: true }, error: null });
     render(<BookingQuiz />);
     await chooseDateAndCheck("2026-12-15");
-    expect(await waitFor(() => getText("December 15 appears open for an evening show."))).toBeInTheDocument();
+    expect(await waitFor(() => getText("There is already a show earlier that day. An evening performance may still work."))).toBeInTheDocument();
     expect(getTestId("quiz-confirm-line")).toHaveTextContent(CONFIRM_LINE);
     expect(queryText(/already has a reservation/)).toBeNull();
     expect(queryTestId("quiz-alternates")).toBeNull();
@@ -218,7 +218,7 @@ describe("BookingQuiz date first flow", () => {
     render(<BookingQuiz />);
     await chooseDateAndCheck();
     expect(await waitFor(() => getText("December 12 appears open."))).toBeInTheDocument();
-    expect(queryText(/for an evening show/)).toBeNull();
+    expect(queryText(/show earlier that day/)).toBeNull();
   });
 
   it("an early show flag is ignored on a reserved date", async () => {
@@ -226,14 +226,14 @@ describe("BookingQuiz date first flow", () => {
     render(<BookingQuiz />);
     await chooseDateAndCheck("2026-12-05");
     expect(await waitFor(() => getText("December 5 already has a reservation."))).toBeInTheDocument();
-    expect(queryText(/for an evening show/)).toBeNull();
+    expect(queryText(/show earlier that day/)).toBeNull();
   });
 
   it("changing the date clears an early show answer", async () => {
     mockBackend({ data: { status: "open", earlyShow: true }, error: null });
     render(<BookingQuiz />);
     await chooseDateAndCheck("2026-12-15");
-    await waitFor(() => getText(/for an evening show/));
+    await waitFor(() => getText(/show earlier that day/));
     setValue(getLabel("Event date"), "2026-12-16");
     expect(queryText(/appears open/)).toBeNull();
   });

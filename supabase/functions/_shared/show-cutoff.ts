@@ -19,6 +19,10 @@
  *   3. Unknown, which is treated as reserved.
  * A booked show whose arrival time is later than its worked out end is
  * contradictory data, so it is treated as unknown (reserved).
+ *
+ * Out of town: a show whose location is not recognised as the Los Angeles area
+ * (or has no location at all) never lets a date read open, however early it
+ * ends. See isLosAngelesArea.
  */
 
 export const CUTOFF_MINUTES = 17 * 60;
@@ -27,6 +31,9 @@ export const DEFAULT_SHOW_BLOCK_MINUTES = 120;
 export type ShowTimes = {
   eventTime?: unknown;
   arrivalTime?: unknown;
+  /** deals.location and deals.venue_address, free text. */
+  location?: unknown;
+  venueAddress?: unknown;
   /** One entry per signed agreement on the deal. */
   agreements?: { performanceTime?: unknown; eventStartTime?: unknown }[];
 };
@@ -64,13 +71,57 @@ export function parsePerformanceEndMinutes(text: unknown): number | null {
   return hour * 60 + end.minute;
 }
 
+const LA_PLACES = [
+  "los angeles", "hollywood", "beverly hills", "santa monica", "malibu", "point dume", "pasadena", "burbank",
+  "glendale", "culver city", "long beach", "torrance", "calabasas", "woodland hills", "sherman oaks", "encino",
+  "studio city", "van nuys", "northridge", "winnetka", "westlake village", "santa clarita", "bel air", "brentwood",
+  "venice beach", "marina del rey", "el segundo", "manhattan beach", "hermosa beach", "redondo beach",
+  "palos verdes", "terranea", "inglewood", "downey", "rosemead", "west covina", "whittier", "arcadia",
+  "san marino", "monrovia", "altadena", "sherman oaks", "silver lake", "echo park", "los feliz", "westwood",
+  "century city", "playa vista", "topanga", "agoura hills", "thousand oaks", "la canada", "la crescenta",
+  "south pasadena", "san pedro", "wilmington", "carson", "compton", "lakewood", "norwalk", "alhambra",
+];
+const LA_PLACES_RE = new RegExp(`\\b(${LA_PLACES.join("|")})\\b`, "i");
+// "West LA" or "LA" on its own, in capitals and not after a comma (", LA" is Louisiana).
+const LA_ABBREV_RE = /(^|[^,A-Za-z])\s*LA\b(?!\s*Quinta)/;
+// Los Angeles County ZIP codes: 900xx to 918xx.
+const LA_ZIP_RE = /\b(90\d{3}|91[0-8]\d{2})\b/;
+// ", OR", ", NY", ", WA": a state other than California after a comma.
+const OTHER_STATE_RE = /,\s*(?!CA\b)[A-Z]{2}\b/;
+
+/**
+ * True only when the free text names a Los Angeles area place or ZIP, with no
+ * other state in it. Anything unrecognised, such as Seattle, Napa, La Quinta,
+ * Coronado, Irvine or Portland, OR, is treated as out of town. This is a
+ * conservative allow list: an unrecognised venue only means the date keeps
+ * reading reserved, which is the earlier behaviour.
+ */
+export function isLosAngelesArea(text: unknown): boolean {
+  if (typeof text !== "string") return false;
+  const t = text.replace(/\s+/g, " ").trim();
+  if (!t) return false;
+  if (OTHER_STATE_RE.test(t)) return false;
+  return LA_PLACES_RE.test(t) || LA_ABBREV_RE.test(t) || LA_ZIP_RE.test(t);
+}
+
+/**
+ * A show is local when it has a location and every location text on it
+ * (location, venue_address) is in the Los Angeles area. No location is unknown,
+ * so not local.
+ */
+export function isLocalShow(show: ShowTimes): boolean {
+  const texts = [show.location, show.venueAddress].filter((v): v is string => typeof v === "string" && v.trim() !== "");
+  return texts.length > 0 && texts.every(isLosAngelesArea);
+}
+
 /** When one booked show ends, in minutes from midnight, or null when it cannot be told. */
 export function showEndMinutes(show: ShowTimes): number | null {
   const agreements = Array.isArray(show.agreements) ? show.agreements : [];
-  const startCandidates = [show.eventTime, ...agreements.map((a) => a.eventStartTime)]
-    .map(clockMinutes)
-    .filter((n): n is number => n !== null);
-  const start = startCandidates.length ? Math.min(...startCandidates) : null;
+  // The deal's own start time wins: it is the one kept up to date. An agreement's
+  // start time is only a fallback, because it can be older than a later change.
+  const dealStart = clockMinutes(show.eventTime);
+  const agreementStarts = agreements.map((a) => clockMinutes(a.eventStartTime)).filter((n): n is number => n !== null);
+  const start = dealStart !== null ? dealStart : agreementStarts.length ? Math.min(...agreementStarts) : null;
 
   const ends: number[] = [];
   for (const a of agreements) {
@@ -87,10 +138,15 @@ export function showEndMinutes(show: ShowTimes): number | null {
   return end;
 }
 
-/** True when this show is known to end by 5:00 PM (inclusive). */
+/** True when this show is known to end by 5:00 PM (inclusive). Location is not looked at. */
 export function endsByCutoff(show: ShowTimes): boolean {
   const end = showEndMinutes(show);
   return end !== null && end <= CUTOFF_MINUTES;
+}
+
+/** True when this show leaves the evening open: it is local and ends by 5:00 PM. */
+export function leavesEveningOpen(show: ShowTimes): boolean {
+  return isLocalShow(show) && endsByCutoff(show);
 }
 
 export type DateReservation = {
@@ -103,7 +159,7 @@ export type DateReservation = {
 /** The decision for one date from every booked or completed show on it. */
 export function dateReservation(shows: readonly ShowTimes[]): DateReservation {
   if (shows.length === 0) return { reserved: false, earlyShowOnly: false };
-  const early = shows.every(endsByCutoff);
+  const early = shows.every(leavesEveningOpen);
   return { reserved: !early, earlyShowOnly: early };
 }
 
@@ -112,6 +168,8 @@ export type ShowRow = {
   event_date?: unknown;
   event_time?: unknown;
   arrival_time?: unknown;
+  location?: unknown;
+  venue_address?: unknown;
 };
 export type AgreementRow = {
   deal_id?: unknown;
@@ -136,6 +194,8 @@ export function showsByDate(deals: readonly ShowRow[], agreements: readonly Agre
     list.push({
       eventTime: d.event_time,
       arrivalTime: d.arrival_time,
+      location: d.location,
+      venueAddress: d.venue_address,
       agreements: typeof d.id === "string" ? byDeal.get(d.id) ?? [] : [],
     });
     out.set(iso, list);

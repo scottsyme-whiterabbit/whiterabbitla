@@ -1,6 +1,6 @@
 // Public, read-only "Check your date" answer for the booking quiz.
 // POST { date: "YYYY-MM-DD" } returns { status } and, only when the date is open
-// because every show on it ends by 5:00 PM, { earlyShow: true }. It reads booked
+// because every show on it is in the Los Angeles area and ends by 5:00 PM, { earlyShow: true }. It reads booked
 // deals on that date and their show times, and never returns any client data.
 // When the date is reserved it also returns { alternatives }: up to 3 nearby
 // ISO dates that read open, and nothing else about any booking.
@@ -50,7 +50,7 @@ type Db = ReturnType<typeof createClient>;
 async function loadShows(db: Db, range: { from: string; to: string }): Promise<{ deals: ShowRow[]; agreements: AgreementRow[] }> {
   const { data, error } = await db
     .from("deals")
-    .select("id, event_date, event_time, arrival_time")
+    .select("id, event_date, event_time, arrival_time, location, venue_address")
     .in("stage", [...BOOKED_STAGES])
     .gte("event_date", range.from)
     .lte("event_date", range.to);

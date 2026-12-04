@@ -523,7 +523,9 @@ const BookingQuiz = () => {
                       {availability === "open" && (
                         <div className="mt-5" role="status">
                           <p className="font-sans text-sm text-foreground">
-                            {dateLabel} appears open{earlyShow ? " for an evening show" : ""}.
+                            {earlyShow
+                              ? "There is already a show earlier that day. An evening performance may still work."
+                              : `${dateLabel} appears open.`}
                           </p>
                           {confirmLine}
                         </div>
