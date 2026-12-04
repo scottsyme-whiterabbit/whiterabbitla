@@ -1,7 +1,9 @@
+
 // Instant Telegram alert to Scott for each new website inquiry.
 // Pure formatting plus a send helper that never throws, so the inquiry,
 // the owner email and the client email are never blocked by Telegram.
 import { eventDateForAlert, parseEventDate } from "./event-date.ts";
+import { freeMessage } from "./personal-reply.ts";
 
 export const TELEGRAM_LIMIT = 4096;
 export const TELEGRAM_TIMEOUT_MS = 3000;
@@ -98,6 +100,7 @@ export function buildInquiryAlert(input: InquiryAlertInput): string {
     ["Client type", field(input.clientType)],
     ["Event", field(input.eventType)],
     ["Date", alertDate(input.date)],
+    ["Date note", field(messageField(input.message, "Date Note"))],
     ["Guests", field(input.guestCount)],
     ["Budget", field(input.budget)],
     ["Location", field(input.location)],
@@ -108,7 +111,9 @@ export function buildInquiryAlert(input: InquiryAlertInput): string {
   const link = crmLink(input.dealId, input.email);
   const footer = link ? `\n\n<a href="${e(link)}">Open in CRM</a>` : "";
   const header = lines.join("\n\n");
-  const message = typeof input.message === "string" ? input.message.replace(/\r\n?/g, "\n").trim() : "";
+  // Quiz detail lines are already on labelled rows (Date Note included).
+  // Strip them the same way personal-reply does, so Message is only the client's own words.
+  const message = freeMessage(typeof input.message === "string" ? input.message : "");
   if (!message) return header + footer;
 
   const prefix = `${header}\n\nMessage:\n\n`;

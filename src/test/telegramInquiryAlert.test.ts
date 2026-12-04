@@ -1,3 +1,5 @@
+
+
 import { describe, it, expect, vi } from "vitest";
 import {
   buildInquiryAlert, notifyInquiryTelegram, visibleLength, telegramPhone, alertDate, messageField,
@@ -102,6 +104,87 @@ describe("Telegram inquiry alert format", () => {
     expect(messageField(m, "How They Found Us")).toBe("Instagram");
     expect(messageField(m, "Client Type")).toBe("Wedding Couple");
     expect(messageField("Hello", "How They Found Us")).toBe("");
+    expect(messageField(
+      "Date Note: Date requested 2026-12-12 has a reservation. Visitor kept this date.\nClient Type: Individual",
+      "Date Note",
+    )).toBe("Date requested 2026-12-12 has a reservation. Visitor kept this date.");
+  });
+
+  const quizMessage = [
+    "Date Note: Date requested 2026-12-12 has a reservation. Visitor chose 2026-12-18 from the nearest open dates.",
+    "Client Type: Individual",
+    "Guest Count: Under 30",
+    "Budget: Not specified",
+    "How They Found Us: Website",
+    "Recommended: The White Rabbit Private Magic Show",
+    "",
+    "No additional message.",
+  ].join("\n");
+
+  it("lifts the quiz Date Note onto its own line after Date, keeps email phone and budget, and omits Message when only quiz lines remain", () => {
+    const t = buildInquiryAlert({
+      ...full,
+      date: "2026-12-18",
+      clientType: "Individual",
+      guestCount: "Under 30",
+      budget: "$2,000 to $3,000",
+      foundUs: "Website",
+      message: quizMessage,
+    });
+    expect(t).toContain("📞 +1-310-555-0123  ✉️ jane@example.com");
+    expect(t).toContain("Client type: Individual");
+    expect(t).toContain("Date: Friday, December 18\n\nDate note: Date requested 2026-12-12 has a reservation. Visitor chose 2026-12-18 from the nearest open dates.\n\nGuests: Under 30");
+    expect(t).toContain("Budget: $2,000 to $3,000");
+    expect(t).toContain("Found us: Website");
+    expect(t).not.toMatch(/Message:/);
+    expect(t).not.toContain("No additional message");
+    expect(t).not.toContain("Guest Count:");
+    expect(t).not.toContain("Budget: Not specified");
+    expect(t).not.toContain("How They Found Us");
+    expect(t).not.toContain("Recommended:");
+    expect(t).toContain("Open in CRM");
+  });
+
+  it("keeps the client's own words in the Message after stripping quiz detail lines", () => {
+    const t = buildInquiryAlert({
+      ...full,
+      clientType: "Event Planner",
+      message: [
+        "Date Note: Date requested 2026-12-12 has a reservation. Visitor kept this date.",
+        "Client Type: Event Planner",
+        "Guest Count: 30 to 75",
+        "Budget: Not specified",
+        "How They Found Us: Instagram",
+        "Recommended: Corporate & Grand Event Experience",
+        "",
+        "We would love a late show if two can work.",
+        "",
+        "No additional message.",
+      ].join("\n"),
+    });
+    expect(t).toContain("Date note: Date requested 2026-12-12 has a reservation. Visitor kept this date.");
+    expect(t).toContain("Client type: Event Planner");
+    expect(t).toContain("Message:\n\nWe would love a late show if two can work.");
+    expect(t).not.toContain("No additional message");
+    expect(t).not.toContain("Client Type: Event Planner");
+    expect(t).toContain("✉️ jane@example.com");
+    expect(t).toContain("Budget: $2,000 to $3,000");
+  });
+
+  it("leaves a contact-form message unchanged when it has no quiz detail lines, and has no Date note", () => {
+    const t = buildInquiryAlert({
+      name: "Sam",
+      email: "sam@example.com",
+      phone: "310 555 0199",
+      eventType: "Private Party",
+      date: "2027-03-06",
+      location: "Santa Monica",
+      message: "Cocktail hour at a gallery downtown.",
+    });
+    expect(t).not.toMatch(/Date note/);
+    expect(t).toContain("Message:\n\nCocktail hour at a gallery downtown.");
+    expect(t).toContain("✉️ sam@example.com");
+    expect(t).toContain("📞 +1-310-555-0199");
   });
 });
 
