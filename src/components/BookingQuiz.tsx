@@ -1,16 +1,28 @@
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ArrowRight, ArrowLeft, Check, Sparkles } from "lucide-react";
+import { X, ArrowRight, ArrowLeft, Check } from "lucide-react";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { trackQuizStart, trackQuizComplete, trackFormSubmit } from "@/lib/analytics";
+import { trackQuizComplete, trackFormSubmit } from "@/lib/analytics";
 import { track, guestCountRange, quizEventType } from "@/lib/posthog";
+import { eventDateIso, todayPacific } from "../../supabase/functions/_shared/event-date";
+import { dateLabelFromIso, dateLabelWithWeekday, parseIsoDate } from "../../supabase/functions/_shared/date-availability";
 import threeStars from "@/assets/three-stars-gold.png";
 
+// ids are relied on by getRecommendation and quizEventType; keep them stable.
+const EVENT_TYPES = [
+  { id: "corporate", label: "Corporate Event" },
+  { id: "wedding", label: "Wedding" },
+  { id: "private", label: "Private Party" },
+  { id: "parlor", label: "Private Magic Show" },
+  { id: "other", label: "Something Else" },
+];
+
+// Original wording and ids from the previous quiz. The id is what send-inquiry
+// reads to tag planners, so keep the ids stable.
 const CLIENT_TYPES = [
   { id: "corporate", label: "Corporate / Brand", description: "Planning on behalf of a company or brand" },
   { id: "event_planner", label: "Event Planner", description: "Professional planner booking for a client" },
@@ -18,48 +30,41 @@ const CLIENT_TYPES = [
   { id: "individual", label: "Individual", description: "Planning my own private event" },
 ];
 
-const EVENT_TYPES = [
-  { id: "corporate", label: "Corporate Event", description: "Galas, product launches, golf tournaments, conferences" },
-  { id: "wedding", label: "Wedding", description: "Ceremonies, receptions, rehearsal dinners" },
-  { id: "private", label: "Private Party", description: "Birthdays, red carpet events, anniversaries, holidays" },
-  { id: "parlor", label: "Private Magic Show", description: "Intimate seated show for your home or venue" },
-  { id: "other", label: "Something Else", description: "Award ceremonies, charity galas, brand activations" },
-];
-
 const GUEST_COUNTS = [
-  { id: "intimate", label: "Under 30", description: "Intimate dinner or VIP reception" },
-  { id: "medium", label: "30 to 75", description: "Private party or cocktail hour" },
-  { id: "large", label: "75 to 150", description: "Corporate event or gala" },
-  { id: "xlarge", label: "150+", description: "Grand affair, tournament, or festival" },
+  { id: "intimate", label: "Under 30" },
+  { id: "medium", label: "30 to 75" },
+  { id: "large", label: "75 to 150" },
+  { id: "xlarge", label: "150+" },
 ];
 
-const BUDGETS = [
-  { id: "exploring", label: "Just Exploring", description: "Curious about what's possible for my event" },
-  { id: "intimate", label: "Intimate & Intentional", description: "Close-up magic for a dinner or cocktail hour" },
-  { id: "elevated", label: "Elevated Experience", description: "A curated show that transforms the room" },
-  { id: "showstopper", label: "Go All Out", description: "The full White Rabbit experience, no limits" },
-];
+type Step = "check_date" | "event_type" | "client_type" | "guest_count" | "location" | "contact_details";
 
-type Step = "clientType" | "event" | "location" | "guests" | "date" | "budget" | "contact" | "recommendation";
+/** Answer from check-date-availability, or "unknown" when it could not be reached. */
+export type DateAvailability = "open" | "booked" | "past" | "invalid" | "unknown";
 
 interface QuizData {
-  clientType: string;
-  clientTypeLabel: string;
   eventType: string;
   eventLabel: string;
+  clientType: string;
+  clientTypeLabel: string;
   location: string;
   guestCount: string;
   guestLabel: string;
-  exactGuestCount: string;
+  /** ISO YYYY-MM-DD from the date field, the date the visitor first asked about. */
   date: string;
-  budget: string;
-  budgetLabel: string;
+  /** ISO date the visitor picked from the nearest open dates, or "" to keep `date`. */
+  altDate: string;
   name: string;
   email: string;
   phone: string;
-  referralSource: string;
-  message: string;
 }
+
+const EMPTY_DATA: QuizData = {
+  eventType: "", eventLabel: "", clientType: "", clientTypeLabel: "", location: "", guestCount: "", guestLabel: "",
+  date: "", altDate: "", name: "", email: "", phone: "",
+};
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const getRecommendation = (data: QuizData) => {
   const { eventType, guestCount } = data;
@@ -99,70 +104,111 @@ const getRecommendation = (data: QuizData) => {
   };
 };
 
-const STEPS: Step[] = ["clientType", "event", "location", "guests", "date", "budget", "contact", "recommendation"];
+/** Steps in order; PostHog step_number is the 1 based index, step_name the id. */
+const STEPS: Step[] = ["check_date", "event_type", "client_type", "guest_count", "location", "contact_details"];
 
-/** Step names sent to PostHog (step numbers are 1 to 8, in STEPS order). */
-const QUIZ_STEP_NAMES: Record<Step, string> = {
-  clientType: "client_type",
-  event: "event_type",
-  location: "location",
-  guests: "guest_count",
-  date: "date",
-  budget: "budget",
-  contact: "contact_details",
-  recommendation: "recommendation",
+const AUTO_ADVANCE_MS = 200;
+
+/** Nearby open dates as the date check returned them: strict ISO dates only, at most 3. */
+const cleanAlternatives = (raw: unknown, requested: string): string[] => {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const v of raw) {
+    if (typeof v === "string" && parseIsoDate(v) && v !== requested && !out.includes(v)) out.push(v);
+  }
+  return out.slice(0, 3);
+};
+
+/** The message sent to send-inquiry, one detail per line. */
+const buildQuizMessage = (input: {
+  availability: DateAvailability | null;
+  /** The date field's value, and the date picked from the nearest open dates ("" when kept). */
+  requestedDate: string;
+  chosenDate: string;
+  clientTypeLabel: string;
+  guestLabel: string;
+  howFound: string;
+  recommendation: string;
+  queenCode: string;
+}) => {
+  const lines: string[] = [];
+  if (input.availability === "booked") {
+    lines.push(input.chosenDate
+      ? `Date Note: Date requested ${input.requestedDate} has a reservation. Visitor chose ${input.chosenDate} from the nearest open dates.`
+      : `Date Note: Date requested ${input.requestedDate} has a reservation. Visitor kept this date.`);
+  }
+  lines.push(
+    `Client Type: ${input.clientTypeLabel}`,
+    `Guest Count: ${input.guestLabel}`,
+    "Budget: Not specified",
+    `How They Found Us: ${input.howFound || "Not specified"}`,
+    `Recommended: ${input.recommendation}`,
+  );
+  if (input.queenCode) lines.push(`Find the Queen code: ${input.queenCode}`);
+  return `${lines.join("\n")}\n\nNo additional message.`;
+};
+
+/** Today and about three years out in Los Angeles, for the date field. */
+const dateBounds = () => {
+  const t = todayPacific();
+  const day = t.month === 2 && t.day === 29 ? 28 : t.day;
+  return { min: eventDateIso(t), max: eventDateIso({ year: t.year + 3, month: t.month, day }) };
 };
 
 const BookingQuiz = () => {
   const { isOpen, closeQuiz, defaultSource, prefill } = useBookingQuiz();
   const [queenCode, setQueenCode] = useState("");
   const { toast } = useToast();
-  const [step, setStep] = useState<Step>("clientType");
+  const [step, setStep] = useState<Step>("check_date");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [data, setData] = useState<QuizData>({
-    clientType: "",
-    clientTypeLabel: "",
-    eventType: "",
-    eventLabel: "",
-    location: "",
-    guestCount: "",
-    guestLabel: "",
-    exactGuestCount: "",
-    date: "",
-    budget: "",
-    budgetLabel: "",
-    name: "",
-    email: "",
-    phone: "",
-    referralSource: defaultSource || "",
-    message: "",
-  });
+  const [data, setData] = useState<QuizData>(EMPTY_DATA);
+  const [availability, setAvailability] = useState<DateAvailability | null>(null);
+  const [alternatives, setAlternatives] = useState<string[]>([]);
+  const [checking, setChecking] = useState(false);
+  const [scarcityMonthName, setScarcityMonthName] = useState<string | null>(null);
+  const checkIdRef = useRef(0);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    if (defaultSource) {
-      setData(prev => ({ ...prev, referralSource: defaultSource }));
-    }
-  }, [defaultSource]);
-
-  // Opened from the Find the Queen pop-up: occasion and timing filled in, code attached.
+  // Opened from the Find the Queen pop-up: occasion filled in, code attached.
+  // Its timing answer is a season word, so the date is still chosen on step 1.
   useEffect(() => {
     if (!isOpen || !prefill) return;
-    setData(prev => ({ ...prev, eventType: prefill.eventType, eventLabel: prefill.eventLabel, date: prefill.date }));
+    setData(prev => ({ ...prev, eventType: prefill.eventType, eventLabel: prefill.eventLabel }));
     setQueenCode(prefill.queenCode);
   }, [isOpen, prefill]);
+
+  useEffect(() => () => { if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current); }, []);
+
+  // Once per open: ask whether a month is nearly full. Only a month name comes
+  // back; on null or any failure the line is simply not shown.
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    setScarcityMonthName(null);
+    (async () => {
+      try {
+        const res = await supabase.functions.invoke("check-date-availability", { body: { action: "scarcity" } });
+        const month = (res?.data as { month?: unknown } | null)?.month;
+        if (!cancelled && !res?.error && typeof month === "string" && month.trim()) setScarcityMonthName(month.trim());
+      } catch {
+        // show nothing
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [isOpen]);
 
   const stepIndex = STEPS.indexOf(step);
   const progress = ((stepIndex + 1) / STEPS.length) * 100;
 
   // PostHog: one quiz_step_viewed per step shown, quiz_abandoned if the visitor
   // closes the quiz or leaves the page before sending it.
-  const stepInfo = { step_number: stepIndex + 1, step_name: QUIZ_STEP_NAMES[step] };
+  const stepInfo = { step_number: stepIndex + 1, step_name: step };
   const openUnsentRef = useRef<typeof stepInfo | null>(null);
   openUnsentRef.current = isOpen && !submitted ? stepInfo : null;
 
   useEffect(() => {
-    if (isOpen && !submitted) track("quiz_step_viewed", { step_number: stepIndex + 1, step_name: QUIZ_STEP_NAMES[step] });
+    if (isOpen && !submitted) track("quiz_step_viewed", { step_number: stepIndex + 1, step_name: step });
   }, [isOpen, submitted, step, stepIndex]);
 
   useEffect(() => {
@@ -173,51 +219,96 @@ const BookingQuiz = () => {
     return () => window.removeEventListener("pagehide", onPageHide);
   }, []);
 
-  const canAdvance = () => {
-    switch (step) {
-      case "clientType": return !!data.clientType;
-      case "event": return !!data.eventType;
-      case "location": return !!data.location;
-      case "guests": return !!data.guestCount;
-      case "date": return !!data.date;
-      case "budget": return !!data.budget;
-      case "contact": return !!data.name && !!data.email && !!data.phone && !!data.referralSource;
-      default: return true;
-    }
+  const contactValid = !!data.name.trim() && EMAIL_RE.test(data.email.trim()) && !!data.phone.trim();
+
+  const goTo = (s: Step) => {
+    if (advanceTimerRef.current) { clearTimeout(advanceTimerRef.current); advanceTimerRef.current = null; }
+    setStep(s);
+  };
+  const next = () => { if (stepIndex < STEPS.length - 1) goTo(STEPS[stepIndex + 1]); };
+  const prev = () => { if (stepIndex > 0) goTo(STEPS[stepIndex - 1]); };
+
+  const autoAdvance = (from: Step) => {
+    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    advanceTimerRef.current = setTimeout(() => {
+      advanceTimerRef.current = null;
+      setStep(current => (current === from ? STEPS[STEPS.indexOf(from) + 1] : current));
+    }, AUTO_ADVANCE_MS);
   };
 
-  const next = () => {
-    if (stepIndex < STEPS.length - 1 && canAdvance()) {
-      setStep(STEPS[stepIndex + 1]);
-    }
+  const changeDate = (value: string) => {
+    checkIdRef.current += 1; // any answer still on its way is for the old date
+    setChecking(false);
+    setAvailability(null);
+    setAlternatives([]);
+    setData(prev => ({ ...prev, date: value, altDate: "" }));
   };
 
-  const prev = () => {
-    if (stepIndex > 0) setStep(STEPS[stepIndex - 1]);
+  const checkDate = async () => {
+    if (!data.date || checking) return;
+    const id = ++checkIdRef.current;
+    setChecking(true);
+    let status: DateAvailability = "unknown";
+    let nearby: string[] = [];
+    try {
+      const { data: res, error } = await supabase.functions.invoke("check-date-availability", { body: { date: data.date } });
+      const s = (res as { status?: unknown } | null)?.status;
+      if (!error && (s === "open" || s === "booked" || s === "past" || s === "invalid")) status = s;
+      if (status === "booked") nearby = cleanAlternatives((res as { alternatives?: unknown } | null)?.alternatives, data.date);
+    } catch {
+      status = "unknown";
+    }
+    if (id !== checkIdRef.current) return;
+    setAlternatives(nearby);
+    setAvailability(status);
+    setChecking(false);
+  };
+
+  const dateLabel = dateLabelFromIso(data.date);
+  // On the later screens: the date picked from the nearest open dates, or the requested one.
+  const chosenLabel = dateLabelFromIso(data.altDate);
+  const dateLine = !dateLabel
+    ? ""
+    : availability === "booked"
+      ? chosenLabel
+        ? chosenLabel
+        : `${dateLabel}. I'll check the timing and confirm.`
+      : dateLabel;
+
+  // From the reserved result: pick a nearby open date ("" keeps the requested one) and go on.
+  const chooseAlternate = (iso: string) => {
+    setData(prev => ({ ...prev, altDate: iso }));
+    autoAdvance("check_date");
   };
 
   const handleSubmit = async () => {
+    if (!contactValid || isSubmitting) return;
     const quizData = data;
     setIsSubmitting(true);
     const rec = getRecommendation(quizData);
     try {
       // Send email + save inquiry + create deal (all handled by edge function)
-
-      // Send email notification
       const result = await supabase.functions.invoke("send-inquiry", {
         body: {
           name: quizData.name,
           email: quizData.email,
           phone: quizData.phone,
           eventType: `${quizData.eventLabel} (${rec.format})`,
-          date: quizData.date,
-          location: quizData.location || "TBD",
-          message: `Client Type: ${quizData.clientTypeLabel}\nGuest Count: ${quizData.guestLabel}\nBudget: ${quizData.budgetLabel}\nHow They Found Us: ${quizData.referralSource}\nRecommended: ${rec.title}${queenCode ? `\nFind the Queen code: ${queenCode}` : ""}\n\n${quizData.message || "No additional message."}`,
+          date: quizData.altDate && availability === "booked" ? quizData.altDate : quizData.date,
+          location: quizData.location,
+          message: buildQuizMessage({
+            availability,
+            requestedDate: quizData.date,
+            chosenDate: quizData.altDate,
+            clientTypeLabel: quizData.clientTypeLabel,
+            guestLabel: quizData.guestLabel,
+            howFound: defaultSource,
+            recommendation: rec.title,
+            queenCode,
+          }),
           clientType: quizData.clientType || null,
-          guestCount: (quizData.guestCount === "intimate" && quizData.exactGuestCount.trim()
-            ? `Under 30 (${quizData.exactGuestCount.trim()} guests)`
-            : quizData.guestLabel) || null,
-          budget: quizData.budgetLabel || null,
+          guestCount: quizData.guestLabel || null,
+          budget: null,
           recommendation: rec.title,
           source: "booking_quiz",
           ...(queenCode ? { queenCode } : {}),
@@ -234,7 +325,7 @@ const BookingQuiz = () => {
       // GA4: track booking quiz completion
       trackQuizComplete("booking", quizData.eventLabel);
       trackFormSubmit("Booking Quiz", quizData.eventLabel);
-      // PostHog: fixed buckets only, never the exact typed guest count.
+      // PostHog: fixed buckets only.
       track("inquiry_submitted", { event_type: quizEventType(quizData.eventType), guest_count_range: guestCountRange(quizData.guestCount) });
       setSubmitted(true);
     } catch {
@@ -251,10 +342,15 @@ const BookingQuiz = () => {
   const handleClose = () => {
     if (!submitted) track("quiz_abandoned", stepInfo);
     closeQuiz();
+    if (advanceTimerRef.current) { clearTimeout(advanceTimerRef.current); advanceTimerRef.current = null; }
+    checkIdRef.current += 1;
     setTimeout(() => {
-      setStep("clientType");
+      setStep("check_date");
       setSubmitted(false);
-      setData({ clientType: "", clientTypeLabel: "", eventType: "", eventLabel: "", location: "", guestCount: "", guestLabel: "", exactGuestCount: "", date: "", budget: "", budgetLabel: "", name: "", email: "", phone: "", referralSource: "", message: "" });
+      setData(EMPTY_DATA);
+      setAvailability(null);
+      setAlternatives([]);
+      setChecking(false);
       setQueenCode("");
     }, 300);
   };
@@ -267,12 +363,14 @@ const BookingQuiz = () => {
   }: {
     selected: boolean;
     label: string;
-    description: string;
+    description?: string;
     onClick: () => void;
   }) => (
     <button
+      type="button"
       onClick={onClick}
-      className={`w-full text-left p-5 border transition-all duration-200 ${
+      aria-pressed={selected}
+      className={`w-full text-left px-5 py-4 border transition-all duration-200 ${
         selected
           ? "border-accent bg-accent/10 shadow-sm"
           : "border-border hover:border-accent/50 bg-background"
@@ -281,12 +379,48 @@ const BookingQuiz = () => {
       <div className="flex items-center justify-between">
         <div>
           <p className="font-sans text-sm font-medium text-foreground">{label}</p>
-          <p className="font-sans text-xs text-muted-foreground mt-1">{description}</p>
+          {description && <p className="font-sans text-xs text-muted-foreground mt-1">{description}</p>}
         </div>
         {selected && <Check size={18} className="text-accent flex-shrink-0" />}
       </div>
     </button>
   );
+
+  const stepLabel = (n: number) => (
+    <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step {n} of {STEPS.length}</p>
+  );
+
+  const confirmLine = (
+    <p className="font-sans text-xs text-muted-foreground mt-2" data-testid="quiz-confirm-line">
+      Scott will confirm personally, as soon as possible, always within a day.
+    </p>
+  );
+
+  const fieldLabel = "font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2 block";
+  const bounds = dateBounds();
+
+  // Footer action on step 1 depends on the answer.
+  const dateFooter = () => {
+    if (availability === "open" || availability === "unknown") {
+      return { label: "Continue", onClick: next, disabled: false };
+    }
+    if (availability === "booked") {
+      // With nearby dates the visitor picks one of them or keeps the requested date; with none, Continue.
+      return alternatives.length > 0 ? null : { label: "Continue", onClick: next, disabled: false };
+    }
+    return { label: checking ? "Checking..." : "Check availability", onClick: checkDate, disabled: !data.date || checking };
+  };
+
+  const footer = (() => {
+    switch (step) {
+      case "check_date": return dateFooter();
+      case "event_type": return data.eventType ? { label: "Continue", onClick: next, disabled: false } : null;
+      case "client_type": return data.clientType ? { label: "Continue", onClick: next, disabled: false } : null;
+      case "guest_count": return data.guestCount ? { label: "Continue", onClick: next, disabled: false } : null;
+      case "location": return { label: "Continue", onClick: next, disabled: !data.location.trim() };
+      case "contact_details": return { label: isSubmitting ? "Sending..." : "Send Inquiry", onClick: handleSubmit, disabled: !contactValid || isSubmitting };
+    }
+  })();
 
   return (
     <AnimatePresence>
@@ -333,6 +467,9 @@ const BookingQuiz = () => {
                   Your code <span className="font-medium text-foreground tracking-wider">{queenCode}</span> is attached.
                 </p>
               )}
+              {!submitted && step !== "check_date" && dateLine && (
+                <p className="font-sans text-xs text-muted-foreground mb-4 pr-8" data-testid="quiz-date-line">{dateLine}</p>
+              )}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={step + (submitted ? "-done" : "")}
@@ -345,11 +482,8 @@ const BookingQuiz = () => {
                     <div className="text-center py-8">
                       <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={200} height={80} className="h-12 w-auto opacity-50 mx-auto mb-6" />
                       <h3 className="font-serif text-3xl text-foreground mb-4">You're All Set!</h3>
-                      <p className="font-sans text-sm text-muted-foreground mb-4 max-w-sm mx-auto">
+                      <p className="font-sans text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
                         Scott will review your inquiry and usually get back to you within a few hours with a personalized plan for your event.
-                      </p>
-                      <p className="font-sans text-xs text-muted-foreground/60 italic mb-6 max-w-xs mx-auto">
-                        Want to lock in your date? You can also check availability below.
                       </p>
                       <div className="flex flex-col gap-3 items-center">
                         <Button onClick={handleClose} className="font-sans text-sm tracking-[0.2em] uppercase px-8 py-5">
@@ -357,261 +491,177 @@ const BookingQuiz = () => {
                         </Button>
                       </div>
                     </div>
-                  ) : step === "clientType" ? (
+                  ) : step === "check_date" ? (
                     <div>
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step 1 of 7</p>
-                      <h3 className="font-serif text-2xl text-foreground mb-2">Which Best Describes You?</h3>
+                      <h3 className="font-serif text-2xl text-foreground mb-6 pr-8">Check your date</h3>
+                      <Input
+                        type="date"
+                        aria-label="Event date"
+                        value={data.date}
+                        min={bounds.min}
+                        max={bounds.max}
+                        onChange={(e) => changeDate(e.target.value)}
+                        className="bg-background border-border text-base"
+                      />
+                      {scarcityMonthName && (
+                        <p className="font-sans text-xs text-muted-foreground mt-3" data-testid="quiz-scarcity-line">
+                          Limited dates left in {scarcityMonthName}.
+                        </p>
+                      )}
+                      {availability === "open" && (
+                        <div className="mt-5" role="status">
+                          <p className="font-sans text-sm text-foreground">{dateLabel} appears open.</p>
+                          {confirmLine}
+                        </div>
+                      )}
+                      {availability === "booked" && (
+                        <div className="mt-5" role="status">
+                          <p className="font-sans text-sm text-foreground">
+                            {dateLabel} already has a reservation.
+                            {alternatives.length === 0 && " Share a few details and Scott will see whether two shows can work."}
+                          </p>
+                          <div className={alternatives.length > 0 ? "mb-5" : ""}>{confirmLine}</div>
+                          {alternatives.length > 0 && (
+                            <div data-testid="quiz-alternates">
+                              <p className="font-sans text-sm text-foreground mb-3">These nearby dates appear open.</p>
+                              <div className="space-y-2">
+                                {alternatives.map((iso) => (
+                                  <OptionCard
+                                    key={iso}
+                                    selected={data.altDate === iso}
+                                    label={dateLabelWithWeekday(iso)}
+                                    onClick={() => chooseAlternate(iso)}
+                                  />
+                                ))}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => chooseAlternate("")}
+                                className="mt-4 font-sans text-xs text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
+                              >
+                                Continue with {dateLabel} anyway
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                      {(availability === "past" || availability === "invalid") && (
+                        <p className="font-sans text-sm text-muted-foreground mt-5" role="alert">
+                          Please choose a date from today onward.
+                        </p>
+                      )}
+                      {availability === "unknown" && (
+                        <p className="font-sans text-sm text-foreground mt-5" role="status">
+                          Thank you. Let's start with a few details, and Scott will confirm your date personally.
+                        </p>
+                      )}
+                    </div>
+                  ) : step === "event_type" ? (
+                    <div>
+                      {stepLabel(2)}
+                      <h3 className="font-serif text-2xl text-foreground mb-6">What's the occasion?</h3>
+                      <div className="space-y-2">
+                        {EVENT_TYPES.map((t) => (
+                          <OptionCard
+                            key={t.id}
+                            selected={data.eventType === t.id}
+                            label={t.label}
+                            onClick={() => { setData(prev => ({ ...prev, eventType: t.id, eventLabel: t.label })); autoAdvance("event_type"); }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ) : step === "client_type" ? (
+                    <div>
+                      {stepLabel(3)}
+                      <h3 className="font-serif text-2xl text-foreground mb-2">Which best describes you?</h3>
                       <p className="font-sans text-sm text-muted-foreground mb-6">This helps us tailor the experience.</p>
-                      <div className="space-y-3">
+                      <div className="space-y-2">
                         {CLIENT_TYPES.map((c) => (
                           <OptionCard
                             key={c.id}
                             selected={data.clientType === c.id}
                             label={c.label}
                             description={c.description}
-                            onClick={() => setData({ ...data, clientType: c.id, clientTypeLabel: c.label })}
+                            onClick={() => { setData(prev => ({ ...prev, clientType: c.id, clientTypeLabel: c.label })); autoAdvance("client_type"); }}
                           />
                         ))}
                       </div>
                     </div>
-                  ) : step === "event" ? (
+                  ) : step === "guest_count" ? (
                     <div>
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step 2 of 7</p>
-                      <h3 className="font-serif text-2xl text-foreground mb-2">What's the Occasion?</h3>
-                      <p className="font-sans text-sm text-muted-foreground mb-6">Select the type of event you're planning.</p>
-                      <div className="space-y-3">
-                        {EVENT_TYPES.map((t) => (
+                      {stepLabel(4)}
+                      <h3 className="font-serif text-2xl text-foreground mb-6">How many guests?</h3>
+                      <div className="space-y-2">
+                        {GUEST_COUNTS.map((g) => (
                           <OptionCard
-                            key={t.id}
-                            selected={data.eventType === t.id}
-                            label={t.label}
-                            description={t.description}
-                            onClick={() => setData({ ...data, eventType: t.id, eventLabel: t.label })}
+                            key={g.id}
+                            selected={data.guestCount === g.id}
+                            label={g.label}
+                            onClick={() => { setData(prev => ({ ...prev, guestCount: g.id, guestLabel: g.label })); autoAdvance("guest_count"); }}
                           />
                         ))}
                       </div>
                     </div>
                   ) : step === "location" ? (
                     <div>
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step 3 of 7</p>
+                      {stepLabel(5)}
                       <h3 className="font-serif text-2xl text-foreground mb-2">Where's the Event?</h3>
                       <p className="font-sans text-sm text-muted-foreground mb-6">City or general area. Helps us plan logistics.</p>
                       <Input
+                        aria-label="Event location"
                         value={data.location}
-                        onChange={(e) => setData({ ...data, location: e.target.value })}
+                        onChange={(e) => setData(prev => ({ ...prev, location: e.target.value }))}
                         placeholder="e.g. Los Angeles, Miami, New York..."
                         className="bg-background border-border"
                       />
                     </div>
-                  ) : step === "guests" ? (
+                  ) : step === "contact_details" ? (
                     <div>
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step 4 of 7</p>
-                      <h3 className="font-serif text-2xl text-foreground mb-2">How Many Guests?</h3>
-                      <p className="font-sans text-sm text-muted-foreground mb-6">This helps us recommend the right format.</p>
-                      <div className="space-y-3">
-                        {GUEST_COUNTS.map((g) => (
-                          <div key={g.id}>
-                            <OptionCard
-                              selected={data.guestCount === g.id}
-                              label={g.label}
-                              description={g.description}
-                              onClick={() => setData({ ...data, guestCount: g.id, guestLabel: g.label, exactGuestCount: g.id === "intimate" ? data.exactGuestCount : "" })}
-                            />
-                            {g.id === "intimate" && (
-                              <div className={`mt-3 ml-1 transition-all duration-300 overflow-hidden ${data.guestCount === "intimate" ? "max-h-40 opacity-100" : "max-h-0 opacity-0"}`}>
-                                <label className="font-sans text-xs tracking-[0.15em] uppercase text-muted-foreground mb-2 block">
-                                  Optional · exact guest count
-                                </label>
-                                <Input
-                                  type="number"
-                                  min={1}
-                                  max={29}
-                                  value={data.exactGuestCount}
-                                  onChange={(e) => {
-                                    const val = e.target.value;
-                                    setData(prev => ({
-                                      ...prev,
-                                      exactGuestCount: val,
-                                      guestLabel: val.trim() ? `Under 30 (${val.trim()} guests)` : "Under 30",
-                                    }));
-                                  }}
-                                  placeholder="e.g. 12"
-                                  className="bg-background border-border w-48"
-                                />
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : step === "date" ? (
-                    <div>
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step 5 of 7</p>
-                      <h3 className="font-serif text-2xl text-foreground mb-2">When Is Your Event?</h3>
-                      <p className="font-sans text-sm text-muted-foreground mb-6">An approximate date is fine. We can finalize later.</p>
-                      <Input
-                        value={data.date}
-                        onChange={(e) => setData({ ...data, date: e.target.value })}
-                        placeholder="MM/DD/YYYY or 'Spring 2026'"
-                        className="bg-background border-border"
-                      />
-                    </div>
-                  ) : step === "budget" ? (
-                    <div>
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step 6 of 7</p>
-                      <h3 className="font-serif text-2xl text-foreground mb-2">Investment Range</h3>
-                      <p className="font-sans text-sm text-muted-foreground mb-6">This helps us tailor the experience to your vision.</p>
-                      <div className="space-y-3">
-                        {BUDGETS.map((b) => (
-                          <OptionCard
-                            key={b.id}
-                            selected={data.budget === b.id}
-                            label={b.label}
-                            description={b.description}
-                            onClick={() => setData({ ...data, budget: b.id, budgetLabel: b.label })}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  ) : step === "contact" ? (
-                    <div>
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Step 7 of 7</p>
-                      <h3 className="font-serif text-2xl text-foreground mb-2">Almost There!</h3>
-                      <p className="font-sans text-sm text-muted-foreground mb-6">How can Scott reach you?</p>
+                      {stepLabel(6)}
+                      <h3 className="font-serif text-2xl text-foreground mb-2">Where should I send your proposal?</h3>
+                      <p className="font-sans text-sm text-muted-foreground mb-6">Name, email and phone.</p>
                       <div className="space-y-4">
                         <div>
-                          <label htmlFor="quiz-name" className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2 block">Name</label>
+                          <label htmlFor="quiz-name" className={fieldLabel}>Name</label>
                           <Input
                             id="quiz-name"
                             required
+                            autoComplete="name"
                             value={data.name}
-                            onChange={(e) => setData({ ...data, name: e.target.value })}
+                            onChange={(e) => setData(prev => ({ ...prev, name: e.target.value }))}
                             className="bg-background border-border"
                             placeholder="Your full name"
                           />
                         </div>
                         <div>
-                          <label htmlFor="quiz-email" className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2 block">Email</label>
+                          <label htmlFor="quiz-email" className={fieldLabel}>Email</label>
                           <Input
                             id="quiz-email"
                             required
                             type="email"
+                            autoComplete="email"
                             value={data.email}
-                            onChange={(e) => setData({ ...data, email: e.target.value })}
+                            onChange={(e) => setData(prev => ({ ...prev, email: e.target.value }))}
                             className="bg-background border-border"
                             placeholder="your@email.com"
                           />
                         </div>
                         <div>
-                          <label htmlFor="quiz-phone" className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2 block">Phone</label>
+                          <label htmlFor="quiz-phone" className={fieldLabel}>Phone</label>
                           <Input
                             id="quiz-phone"
                             required
                             type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
                             value={data.phone}
-                            onChange={(e) => setData({ ...data, phone: e.target.value })}
+                            onChange={(e) => setData(prev => ({ ...prev, phone: e.target.value }))}
                             className="bg-background border-border"
                             placeholder="(555) 123-4567"
                           />
                         </div>
-                        <div>
-                          <label htmlFor="quiz-source" className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2 block">How Did You Find Us?</label>
-                          <select
-                            id="quiz-source"
-                            required
-                            value={data.referralSource}
-                            onChange={(e) => setData({ ...data, referralSource: e.target.value })}
-                            className="flex h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-                          >
-                            <option value="" disabled>Select one...</option>
-                            <option value="Google Search">Google Search</option>
-                            <option value="Instagram">Instagram</option>
-                            <option value="Facebook / Meta Ad">Facebook / Meta Ad</option>
-                            <option value="TikTok">TikTok</option>
-                            <option value="Referral from a Friend">Referral from a Friend</option>
-                            <option value="Event Planner Recommendation">Event Planner Recommendation</option>
-                            <option value="The Magic Castle">The Magic Castle</option>
-                            <option value="Wedding Venue / Planner">Wedding Venue / Planner</option>
-                            <option value="Blog or Article">Blog or Article</option>
-                            <option value="Other">Other</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label htmlFor="quiz-message" className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mb-2 block">
-                            Anything else? <span className="normal-case tracking-normal text-muted-foreground/60">(optional)</span>
-                          </label>
-                          <Textarea
-                            id="quiz-message"
-                            value={data.message}
-                            onChange={(e) => setData({ ...data, message: e.target.value })}
-                            className="bg-background border-border min-h-[80px]"
-                            placeholder="Venue, special requests, vision for the event..."
-                          />
-                        </div>
                       </div>
-                    </div>
-                    ) : step === "recommendation" ? (
-                    <div>
-                      {(() => {
-                        const rec = getRecommendation(data);
-                        return (
-                          <>
-                            <div className="text-center mb-6">
-                              <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-2">Your Recommendation</p>
-                              <h3 className="font-serif text-2xl text-foreground">{rec.title}</h3>
-                            </div>
-                            <div className="p-5 bg-accent/5 border border-accent/20 mb-6">
-                              <p className="font-sans text-sm text-muted-foreground leading-relaxed">{rec.description}</p>
-                            </div>
-
-                            {/* Value Stack */}
-                            <div className="mb-6">
-                              <p className="font-sans text-xs tracking-[0.2em] uppercase text-accent/70 mb-3">What's Included</p>
-                              <div className="space-y-2">
-                                {[
-                                  "World-class magic tailored to your event",
-                                  "Pre-event consultation and planning",
-                                  "Seamless coordination with your venue and team",
-                                  "A host who makes every guest feel alive",
-                                  "An experience they'll talk about for years",
-                                ].map((item, i) => (
-                                  <div key={i} className="flex items-center gap-2">
-                                    <Check size={14} className="text-accent flex-shrink-0" />
-                                    <p className="font-sans text-xs text-foreground">{item}</p>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-
-                            <div className="space-y-2 text-sm font-sans text-muted-foreground mb-4">
-                              <div className="flex justify-between border-b border-border pb-2">
-                                <span>Event</span>
-                                <span className="text-foreground">{data.eventLabel}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-border pb-2">
-                                <span>Location</span>
-                                <span className="text-foreground">{data.location}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-border pb-2">
-                                <span>Guests</span>
-                                <span className="text-foreground">{data.guestLabel}</span>
-                              </div>
-                              <div className="flex justify-between border-b border-border pb-2">
-                                <span>Date</span>
-                                <span className="text-foreground">{data.date}</span>
-                              </div>
-                              <div className="flex justify-between pb-2">
-                                <span>Budget</span>
-                                <span className="text-foreground">{data.budgetLabel}</span>
-                              </div>
-                            </div>
-
-                            <p className="font-sans text-[11px] text-muted-foreground/50 text-center">
-                              Limited dates available. Scott personally performs at every event.
-                            </p>
-                          </>
-                        );
-                      })()}
                     </div>
                   ) : null}
                 </motion.div>
@@ -632,22 +682,14 @@ const BookingQuiz = () => {
                   <div />
                 )}
 
-                {step === "recommendation" ? (
+                {footer && (
                   <Button
-                    onClick={handleSubmit}
-                    disabled={isSubmitting}
+                    onClick={footer.onClick}
+                    disabled={footer.disabled}
                     className="font-sans text-sm tracking-[0.15em] uppercase px-8 py-5"
                   >
-                    {isSubmitting ? "Sending..." : "Send Inquiry"}
-                    {!isSubmitting && <ArrowRight size={16} className="ml-1" />}
-                  </Button>
-                ) : (
-                  <Button
-                    onClick={next}
-                    disabled={!canAdvance()}
-                    className="font-sans text-sm tracking-[0.15em] uppercase px-8 py-5"
-                  >
-                    Continue <ArrowRight size={16} className="ml-1" />
+                    {footer.label}
+                    {!checking && !isSubmitting && <ArrowRight size={16} className="ml-1" />}
                   </Button>
                 )}
               </div>
