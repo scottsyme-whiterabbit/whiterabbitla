@@ -4,6 +4,7 @@ import { eventDateForAlert, eventDateIso, parseEventDate } from "../_shared/even
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { CALENDAR_URL, inquiryFirstName } from "../_shared/inquiry-email.ts";
 import { messageField, notifyInquiryTelegram, type AlertResult, type AlertStore } from "../_shared/telegram-inquiry.ts";
+import { mapDealEventType } from "../_shared/deal-event-type.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -129,7 +130,7 @@ serve(async (req) => {
       });
     }
 
-    const { name, email, phone, eventType, date, location, message, clientType, guestCount, budget, recommendation, source: formSource } = body;
+    const { name, email, phone, eventType, eventTypeId, date, location, message, clientType, guestCount, budget, recommendation, source: formSource } = body;
 
     // Basic validation
     if (!name || !email || !eventType || !date || !location || !message) {
@@ -291,13 +292,6 @@ serve(async (req) => {
         if (inquiryError) console.error("Inquiry insert failed:", inquiryError);
         inquiryId = inquiry?.id || null;
 
-        const eventTypeMap: Record<string, string> = {
-          "Corporate Event": "corporate",
-          "Wedding": "wedding",
-          "Private Party": "private_party",
-          "Parlor Show": "parlor_show",
-        };
-
         // Safely parse event_date — accept ISO/parseable strings only, else null
         let parsedEventDate: string | null = null;
         if (date) {
@@ -312,7 +306,8 @@ serve(async (req) => {
           contact_email: contactEmail,
           contact_name: name,
           phone: phone || null,
-          event_type: eventTypeMap[eventType] || "other",
+          event_type: mapDealEventType(eventType, eventTypeId),
+          guest_count: guestCount || null,
           event_date: parsedEventDate,
           location: location || null,
           stage: "new",

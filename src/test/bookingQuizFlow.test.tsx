@@ -255,13 +255,15 @@ describe("BookingQuiz date first flow", () => {
     await finishQuiz("Corporate Event", "30 to 75", "Corporate / Brand");
     const body = sendInquiryBody();
     expect(body.date).toBe("2026-12-12");
+    expect(body.eventType).toBe("Corporate Event");
+    expect(body.eventTypeId).toBe("corporate");
+    expect(body.guestCount).toBe("30 to 75");
     expect(body.clientType).toBe("corporate");
     expect((body.message as string).split("\n")).toEqual([
       "Date Note: Date requested 2026-12-12 has a reservation. Visitor kept this date.",
       "Client Type: Corporate / Brand",
       "Guest Count: 30 to 75",
       "Budget: Not specified",
-      "How They Found Us: Not specified",
       "Recommended: Corporate & Grand Event Experience",
       "",
       "No additional message.",
@@ -441,13 +443,18 @@ describe("BookingQuiz date first flow", () => {
     await finishQuiz("Wedding", "75 to 150");
     const body = sendInquiryBody();
     expect(body.date).toBe("2026-12-12");
+    expect(body.eventType).toBe("Wedding");
+    expect(body.eventTypeId).toBe("wedding");
+    expect(body.guestCount).toBe("75 to 150");
     expect(body.clientType).toBe("individual");
     expect(body.budget).toBeNull();
     const message = body.message as string;
     expect(message.trim().length).toBeGreaterThan(0);
     expect(message).not.toMatch(/Date Note/);
+    expect(message).not.toMatch(/\(Wedding\)|\(Corporate\)/);
     expect(message.split("\n")[0]).toBe("Client Type: Individual");
     expect(message).toContain("How They Found Us: Instagram");
+    expect(message).not.toContain("How They Found Us: Not specified");
   });
 
   it("send inquiry stays disabled until name, a valid email and phone are filled", async () => {
@@ -486,6 +493,25 @@ describe("BookingQuiz date first flow", () => {
       { step_number: 6, step_name: "contact_details" },
     ]);
     expect(queryText(/Want to lock in your date/)).toBeNull();
+  });
+
+
+  it("sends a clean Wedding event type and the quiz id, with no How They Found Us filler", async () => {
+    mockBackend({ data: { status: "booked", alternatives: ["2026-12-11", "2026-12-18", "2026-12-19"] }, error: null });
+    render(<BookingQuiz />);
+    await chooseDateAndCheck("2026-12-05");
+    click(await waitFor(() => getButton("Continue with December 5 anyway")));
+    await finishQuiz("Wedding", "30 to 75", "Event Planner");
+    const body = sendInquiryBody();
+    expect(body.eventType).toBe("Wedding");
+    expect(body.eventTypeId).toBe("wedding");
+    expect(body.guestCount).toBe("30 to 75");
+    expect(body.clientType).toBe("event_planner");
+    expect(body.date).toBe("2026-12-05");
+    const message = body.message as string;
+    expect(message).toContain("Date Note: Date requested 2026-12-05 has a reservation. Visitor kept this date.");
+    expect(message).not.toContain("How They Found Us");
+    expect(message).not.toMatch(/Wedding \(Wedding\)/);
   });
 
   it("thank-you screen says Thank you. and that Scott will be in touch within a few hours", async () => {

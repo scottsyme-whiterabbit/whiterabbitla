@@ -171,6 +171,18 @@ describe("Telegram inquiry alert format", () => {
     expect(t).toContain("Budget: $2,000 to $3,000");
   });
 
+
+  it("omits Found us when the source is empty or Not specified, and keeps a real source", () => {
+    const base = { ...full, foundUs: "Not specified" };
+    const omitted = buildInquiryAlert(base);
+    expect(omitted).not.toMatch(/Found us/);
+    expect(omitted).toContain("✉️ jane@example.com");
+    expect(omitted).toContain("Budget: $2,000 to $3,000");
+    expect(buildInquiryAlert({ ...full, foundUs: "  " })).not.toMatch(/Found us/);
+    expect(buildInquiryAlert({ ...full, foundUs: "n/a" })).not.toMatch(/Found us/);
+    expect(buildInquiryAlert({ ...full, foundUs: "Instagram" })).toContain("Found us: Instagram");
+  });
+
   it("leaves a contact-form message unchanged when it has no quiz detail lines, and has no Date note", () => {
     const t = buildInquiryAlert({
       name: "Sam",

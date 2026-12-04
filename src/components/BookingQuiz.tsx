@@ -141,9 +141,9 @@ const buildQuizMessage = (input: {
     `Client Type: ${input.clientTypeLabel}`,
     `Guest Count: ${input.guestLabel}`,
     "Budget: Not specified",
-    `How They Found Us: ${input.howFound || "Not specified"}`,
-    `Recommended: ${input.recommendation}`,
   );
+  if (input.howFound.trim()) lines.push(`How They Found Us: ${input.howFound.trim()}`);
+  lines.push(`Recommended: ${input.recommendation}`);
   if (input.queenCode) lines.push(`Find the Queen code: ${input.queenCode}`);
   return `${lines.join("\n")}\n\nNo additional message.`;
 };
@@ -293,7 +293,8 @@ const BookingQuiz = () => {
           name: quizData.name,
           email: quizData.email,
           phone: quizData.phone,
-          eventType: `${quizData.eventLabel} (${rec.format})`,
+          eventType: quizData.eventLabel,
+          eventTypeId: quizData.eventType,
           date: quizData.altDate && availability === "booked" ? quizData.altDate : quizData.date,
           location: quizData.location,
           message: buildQuizMessage({

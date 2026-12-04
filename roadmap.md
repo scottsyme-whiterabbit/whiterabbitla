@@ -22,6 +22,7 @@
   - [ ] No unique constraint yet
 
 ## Done
+- Preview-only quiz fixes: clean event labels and ids, deal guest ranges preserved, Telegram empty referral sources omitted; 41 test files and 671 tests passed with mocked sends, no records changed or deployment.
 - Personal reply follow-ups (Nov 19): five more one-click replies in the client panel (Re-engage quiet lead, Proposal check-in, Date still open nudge, Stay in touch / Magic Castle invite, Smart AI draft) with their situation checks, still Booking Inquiry thread only. Drafts tried on real clients; nothing sent. Not published.
 - Personal reply upgrade (Nov 20): Date still open nudge names their occasion; Smart AI draft sees company and event date, leans on their inquiry details, and is refused if it says a date is open. Tests pass. Server copy not yet updated; not published.
 - PostHog on the public site (Nov 19): loads only after Accept, never on internal pages, seven custom events, page addresses cleaned. Waiting on Scott: turn on session replay in PostHog settings, OK to publish.

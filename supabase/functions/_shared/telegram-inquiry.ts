@@ -86,6 +86,14 @@ export function visibleLength(html: string): number {
   return html.replace(/<[^>]*>/g, "").replace(/&(amp|lt|gt|quot);/g, "x").length;
 }
 
+/** Leave out Found us when the quiz or form has no real source (including "Not specified"). */
+function foundUsLine(raw: unknown): string {
+  const s = field(raw);
+  if (!s) return "";
+  if (/^(not specified|n\/a|none)$/i.test(s)) return "";
+  return s;
+}
+
 /** Build the alert. Lines with no detail are left out; nothing is invented. */
 export function buildInquiryAlert(input: InquiryAlertInput): string {
   const e = escapeTelegramHtml;
@@ -104,7 +112,7 @@ export function buildInquiryAlert(input: InquiryAlertInput): string {
     ["Guests", field(input.guestCount)],
     ["Budget", field(input.budget)],
     ["Location", field(input.location)],
-    ["Found us", field(input.foundUs)],
+    ["Found us", foundUsLine(input.foundUs)],
   ];
   for (const [label, value] of labelled) if (value) lines.push(`${label}: ${e(value)}`);
 
