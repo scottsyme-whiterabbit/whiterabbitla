@@ -172,6 +172,28 @@ describe("Telegram inquiry alert format", () => {
   });
 
 
+  it("shows the early show Date note accurately, without saying the date has a reservation, and keeps email, phone and budget", () => {
+    const t = buildInquiryAlert({
+      ...full,
+      foundUs: "Not specified",
+      message: [
+        "Date Note: Earlier show that day ends by 5 PM; evening open.",
+        "Client Type: Event Planner",
+        "Guest Count: 30 to 75",
+        "Budget: Not specified",
+        "Recommended: Wedding & Celebration Magic",
+        "",
+        "No additional message.",
+      ].join("\n"),
+    });
+    expect(t).toContain("Date note: Earlier show that day ends by 5 PM; evening open.");
+    expect(t).not.toMatch(/reservation/i);
+    expect(t).not.toMatch(/Found us/);
+    expect(t).not.toMatch(/Message:/);
+    expect(t).toContain("✉️ jane@example.com");
+    expect(t).toContain("Budget: $2,000 to $3,000");
+  });
+
   it("omits Found us when the source is empty or Not specified, and keeps a real source", () => {
     const base = { ...full, foundUs: "Not specified" };
     const omitted = buildInquiryAlert(base);

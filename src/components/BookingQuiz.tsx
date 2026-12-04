@@ -122,6 +122,8 @@ const cleanAlternatives = (raw: unknown, requested: string): string[] => {
 /** The message sent to send-inquiry, one detail per line. */
 const buildQuizMessage = (input: {
   availability: DateAvailability | null;
+  /** True when the date reads open only because every show that day ends by 5 PM. */
+  earlyShow?: boolean;
   /** The date field's value, and the date picked from the nearest open dates ("" when kept). */
   requestedDate: string;
   chosenDate: string;
@@ -132,6 +134,9 @@ const buildQuizMessage = (input: {
   queenCode: string;
 }) => {
   const lines: string[] = [];
+  if (input.availability === "open" && input.earlyShow) {
+    lines.push("Date Note: Earlier show that day ends by 5 PM; evening open.");
+  }
   if (input.availability === "booked") {
     lines.push(input.chosenDate
       ? `Date Note: Date requested ${input.requestedDate} has a reservation. Visitor chose ${input.chosenDate} from the nearest open dates.`
@@ -165,6 +170,7 @@ const BookingQuiz = () => {
   const [data, setData] = useState<QuizData>(EMPTY_DATA);
   const [availability, setAvailability] = useState<DateAvailability | null>(null);
   const [alternatives, setAlternatives] = useState<string[]>([]);
+  const [earlyShow, setEarlyShow] = useState(false);
   const [checking, setChecking] = useState(false);
   const [scarcityMonthName, setScarcityMonthName] = useState<string | null>(null);
   const checkIdRef = useRef(0);
@@ -241,6 +247,7 @@ const BookingQuiz = () => {
     setChecking(false);
     setAvailability(null);
     setAlternatives([]);
+    setEarlyShow(false);
     setData(prev => ({ ...prev, date: value, altDate: "" }));
   };
 
@@ -250,16 +257,19 @@ const BookingQuiz = () => {
     setChecking(true);
     let status: DateAvailability = "unknown";
     let nearby: string[] = [];
+    let early = false;
     try {
       const { data: res, error } = await supabase.functions.invoke("check-date-availability", { body: { date: data.date } });
       const s = (res as { status?: unknown } | null)?.status;
       if (!error && (s === "open" || s === "booked" || s === "past" || s === "invalid")) status = s;
       if (status === "booked") nearby = cleanAlternatives((res as { alternatives?: unknown } | null)?.alternatives, data.date);
+      if (status === "open") early = (res as { earlyShow?: unknown } | null)?.earlyShow === true;
     } catch {
       status = "unknown";
     }
     if (id !== checkIdRef.current) return;
     setAlternatives(nearby);
+    setEarlyShow(early);
     setAvailability(status);
     setChecking(false);
   };
@@ -299,6 +309,7 @@ const BookingQuiz = () => {
           location: quizData.location,
           message: buildQuizMessage({
             availability,
+            earlyShow,
             requestedDate: quizData.date,
             chosenDate: quizData.altDate,
             clientTypeLabel: quizData.clientTypeLabel,
@@ -511,7 +522,9 @@ const BookingQuiz = () => {
                       )}
                       {availability === "open" && (
                         <div className="mt-5" role="status">
-                          <p className="font-sans text-sm text-foreground">{dateLabel} appears open.</p>
+                          <p className="font-sans text-sm text-foreground">
+                            {dateLabel} appears open{earlyShow ? " for an evening show" : ""}.
+                          </p>
                           {confirmLine}
                         </div>
                       )}

@@ -91,8 +91,7 @@ function getTestId(id: string): HTMLElement {
 const queryTestId = (id: string) => document.body.querySelector<HTMLElement>(`[data-testid="${id}"]`);
 const CONFIRM_LINE = "Scott will confirm personally, usually within a few hours.";
 function setValue(input: HTMLInputElement, value: string) {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
-  if (!setter) throw new Error("input value setter not found");
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
   act(() => {
     setter.call(input, value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -193,6 +192,50 @@ describe("BookingQuiz date first flow", () => {
     click(getButton("Continue"));
     expect(getText("Step 2 of 6")).toBeInTheDocument();
     expect(getTestId("quiz-date-line")).toHaveTextContent(/^December 12$/);
+  });
+
+  it("an open date held only by an earlier show says evening show, still asks for Scott's confirmation, and never calls it booked", async () => {
+    mockBackend({ data: { status: "open", earlyShow: true }, error: null });
+    render(<BookingQuiz />);
+    await chooseDateAndCheck("2026-12-15");
+    expect(await waitFor(() => getText("December 15 appears open for an evening show."))).toBeInTheDocument();
+    expect(getTestId("quiz-confirm-line")).toHaveTextContent(CONFIRM_LINE);
+    expect(queryText(/already has a reservation/)).toBeNull();
+    expect(queryTestId("quiz-alternates")).toBeNull();
+    expect(queryText(/guarantee|secured|confirmed booking/i)).toBeNull();
+    click(getButton("Continue"));
+    await finishQuiz("Wedding", "30 to 75", "Event Planner");
+    const body = sendInquiryBody();
+    expect(body.date).toBe("2026-12-15");
+    const lines = (body.message as string).split("\n");
+    expect(lines[0]).toBe("Date Note: Earlier show that day ends by 5 PM; evening open.");
+    expect(body.message as string).not.toMatch(/has a reservation/);
+    expect(freeMessage(body.message as string)).toBe("");
+  });
+
+  it("an open date with no early show flag has no Date Note and the plain open wording", async () => {
+    mockBackend({ data: { status: "open", earlyShow: false }, error: null });
+    render(<BookingQuiz />);
+    await chooseDateAndCheck();
+    expect(await waitFor(() => getText("December 12 appears open."))).toBeInTheDocument();
+    expect(queryText(/for an evening show/)).toBeNull();
+  });
+
+  it("an early show flag is ignored on a reserved date", async () => {
+    mockBackend({ data: { status: "booked", earlyShow: true, alternatives: ["2026-12-18"] }, error: null });
+    render(<BookingQuiz />);
+    await chooseDateAndCheck("2026-12-05");
+    expect(await waitFor(() => getText("December 5 already has a reservation."))).toBeInTheDocument();
+    expect(queryText(/for an evening show/)).toBeNull();
+  });
+
+  it("changing the date clears an early show answer", async () => {
+    mockBackend({ data: { status: "open", earlyShow: true }, error: null });
+    render(<BookingQuiz />);
+    await chooseDateAndCheck("2026-12-15");
+    await waitFor(() => getText(/for an evening show/));
+    setValue(getLabel("Event date"), "2026-12-16");
+    expect(queryText(/appears open/)).toBeNull();
   });
 
   it("changing the date clears the previous answer", async () => {
