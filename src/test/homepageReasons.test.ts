@@ -10,6 +10,7 @@ const afterLogos = homepage.split("IN GOOD COMPANY")[1] ?? "";
 const reasons = afterLogos.split("{/* Cities */}")[0] ?? "";
 const cities = afterLogos.split("{/* Cities */}")[1]?.split("{/* The Experience Teaser */}")[0] ?? "";
 const experience = afterLogos.split("{/* The Experience Teaser */}")[0] ?? "";
+const eyebrowClass = 'className="text-center font-sans text-[11px] tracking-[0.4em] uppercase text-gold mb-10"';
 
 describe("homepage three reasons and cities band", () => {
   it("places the three reasons after the logo strip and before the cities band", () => {
@@ -22,6 +23,15 @@ describe("homepage three reasons and cities band", () => {
     expect(reasonsAt).toBeGreaterThan(-1);
     expect(citiesAt).toBeGreaterThan(reasonsAt);
     expect(essayAt).toBeGreaterThan(citiesAt);
+  });
+
+  it("adds a RIGHT THIS WAY eyebrow styled like IN GOOD COMPANY", () => {
+    const logos = homepage.split("{/* Client Logos")[1]?.split("{/* Three reasons */}")[0] ?? "";
+    expect(logos).toContain(eyebrowClass);
+    expect(reasons).toContain(eyebrowClass);
+    expect(reasons).toContain("RIGHT THIS WAY");
+    expect(reasons.indexOf("RIGHT THIS WAY")).toBeGreaterThan(reasons.indexOf('id="wr-reasons-heading"'));
+    expect(reasons.indexOf("RIGHT THIS WAY")).toBeLessThan(reasons.indexOf("Close-up and Parlor Magic."));
   });
 
   it("uses Scott's approved three-reasons copy", () => {

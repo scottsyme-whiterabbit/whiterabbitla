@@ -338,6 +338,9 @@ const Index = () => {
             <h2 id="wr-reasons-heading" className="sr-only">
               Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond
             </h2>
+            <p className="text-center font-sans text-[11px] tracking-[0.4em] uppercase text-gold mb-10">
+              RIGHT THIS WAY
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-14">
               <div>
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
