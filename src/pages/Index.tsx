@@ -336,16 +336,16 @@ const Index = () => {
         <section aria-labelledby="wr-reasons-heading" className="bg-background py-16 md:py-20">
           <div className="max-w-6xl mx-auto px-6">
             <h2 id="wr-reasons-heading" className="sr-only">
-              Close-up and parlor magic with Scott Syme, for private events nationwide
+              Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-14">
               <div>
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
-                  Close-up magic and a parlor show in your space.
+                  Close-up and Parlor Magic.
                 </h3>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed">
-                  Close-up is strolling magic at the guests' side. The parlor show is built in the host's own home, ballroom or suite, with curtains and a staged setting, so the room becomes a private theatre.
+                  Close-up magic happens in the midst of your guests, typically during a cocktail hour. Parlor magic is the seated show after dinner. We dim the lights, draw the curtains, and turn your living room, ballroom or suite into a private theatre for the night.
                 </p>
               </div>
               <div>
@@ -354,16 +354,16 @@ const Index = () => {
                   For private parties, corporate events and weddings.
                 </h3>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed">
-                  White Rabbit is based in Los Angeles and travels nationwide, by reservation.
+                  Every show is made for the room it's in. Guests put their phones down, then pull their friends over to see what just happened.
                 </p>
               </div>
               <div>
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
-                  Scott Syme, White Rabbit's principal magician.
+                  Magic for Los Angeles and beyond.
                 </h3>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed">
-                  A Magic Castle member, he performs the close-up and the parlor show.
+                  Scott Syme is based in Los Angeles and travels the country by reservation only. He's a Magic Castle member and belongs to the International Brotherhood of Magicians, so you're in very good hands with White Rabbit's world-class service.
                 </p>
               </div>
             </div>

@@ -24,16 +24,19 @@ describe("homepage three reasons and cities band", () => {
     expect(essayAt).toBeGreaterThan(citiesAt);
   });
 
-  it("uses the approved plain-language copy", () => {
-    expect(reasons).toContain("Close-up magic and a parlor show in your space.");
-    expect(reasons).toContain("Close-up is strolling magic at the guests' side. The parlor show is built in the host's own home, ballroom or suite, with curtains and a staged setting, so the room becomes a private theatre.");
+  it("uses Scott's approved three-reasons copy", () => {
+    expect(reasons).toContain("Close-up and Parlor Magic.");
+    expect(reasons).toContain("Close-up magic happens in the midst of your guests, typically during a cocktail hour. Parlor magic is the seated show after dinner. We dim the lights, draw the curtains, and turn your living room, ballroom or suite into a private theatre for the night.");
     expect(reasons).toContain("For private parties, corporate events and weddings.");
-    expect(reasons).toContain("White Rabbit is based in Los Angeles and travels nationwide, by reservation.");
-    expect(reasons).toContain("Scott Syme, White Rabbit's principal magician.");
-    expect(reasons).toContain("A Magic Castle member, he performs the close-up and the parlor show.");
+    expect(reasons).toContain("Every show is made for the room it's in. Guests put their phones down, then pull their friends over to see what just happened.");
+    expect(reasons).toContain("Magic for Los Angeles and beyond.");
+    expect(reasons).toContain("Scott Syme is based in Los Angeles and travels the country by reservation only. He's a Magic Castle member and belongs to the International Brotherhood of Magicians, so you're in very good hands with White Rabbit's world-class service.");
+    expect(reasons).not.toContain("world class");
     expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
     expect(reasons).not.toMatch(/<em\b|italic/);
     expect(reasons).not.toMatch(/\$\d/);
+    // Apostrophes in this section match the rest of the homepage: straight, not curly.
+    expect(reasons).not.toMatch(/[\u2018\u2019]/);
   });
 
   it("gives the cities band a forest-dark background and keeps the city copy", () => {
