@@ -10,8 +10,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import HeroReviewMarquee from "@/components/HeroReviewMarquee";
 import AnimatedSection from "@/components/AnimatedSection";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
-import QuizCTA from "@/components/QuizCTA";
-import QuizNudge from "@/components/QuizNudge";
+import { Button } from "@/components/ui/button";
 import FAQSection from "@/components/FAQSection";
 
 import TestimonialCarousel from "@/components/TestimonialCarousel";
@@ -29,6 +28,7 @@ import heroPoster3 from "@/assets/triptych/triptych-3-poster.jpg.asset.json";
 import SEOHead from "@/components/SEOHead";
 import { useJsonLd } from "@/hooks/useSchemaOrg";
 import { track } from "@/lib/posthog";
+import { trackCTAClick } from "@/lib/analytics";
 
 import heroImage from "@/assets/hero-magic-cinematic.jpg";
 import experienceImg from "@/assets/experience-closeup.jpg";
@@ -334,9 +334,6 @@ const Index = () => {
 
 
 
-      {/* Quiz Nudge */}
-      <QuizNudge />
-
       <div className="flex justify-center py-10">
         <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-16 w-auto opacity-50" />
       </div>
@@ -430,8 +427,36 @@ const Index = () => {
         </div>
       </AnimatedSection>
 
-      {/* Discovery Quiz CTA */}
-      <QuizCTA title="Wondering If Magic Is Right for Your Event?" />
+      {/* Mid-page booking CTA */}
+      <AnimatedSection>
+        <section className="py-16 lg:py-20">
+          <div className="max-w-3xl mx-auto px-6 text-center">
+            <div className="border border-secondary/30 rounded p-10 md:p-14 bg-secondary/10">
+              <div className="flex justify-center mb-4">
+                <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={200} height={80} className="h-20 w-auto opacity-70 -my-2" />
+              </div>
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">
+                See whether your date is open.
+              </h2>
+              <p className="font-sans text-base text-muted-foreground mb-8 max-w-lg mx-auto">
+                Scott will confirm personally, usually within a few hours.
+              </p>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  track("hero_cta_clicked", { label: "Check your date mid" });
+                  trackCTAClick("Check your date", "homepage_mid");
+                  openQuiz();
+                }}
+                className="inline-block h-auto rounded-none font-normal font-sans text-sm tracking-[0.2em] uppercase border border-accent text-accent px-10 py-4 hover:bg-accent hover:text-accent-foreground transition-colors"
+              >
+                Check your date
+              </Button>
+            </div>
+          </div>
+        </section>
+      </AnimatedSection>
 
       <div className="flex justify-center">
         <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-14 w-auto opacity-50" />
@@ -644,11 +669,17 @@ const Index = () => {
             <p className="font-sans text-base text-muted-foreground italic mb-10 max-w-lg mx-auto">
               Your guests don't watch the show. They become the show.
             </p>
-            <Link
-              to="/contact"
-              className="inline-block font-sans text-sm tracking-[0.2em] uppercase border border-primary text-primary px-10 py-4 hover:bg-primary hover:text-primary-foreground transition-colors">
-              Inquire
-            </Link>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                track("hero_cta_clicked", { label: "Check your date footer" });
+                trackCTAClick("Check your date", "homepage_footer");
+                openQuiz();
+              }}
+              className="inline-block h-auto rounded-none font-normal font-sans text-sm tracking-[0.2em] uppercase border border-primary text-primary px-10 py-4 hover:bg-primary hover:text-primary-foreground transition-colors">
+              Check your date
+            </Button>
           </div>
         </section>
       </AnimatedSection>
