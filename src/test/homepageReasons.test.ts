@@ -25,12 +25,12 @@ describe("homepage three reasons and cities band", () => {
   });
 
   it("uses the approved plain-language copy", () => {
-    expect(reasons).toContain("Close-up and parlor magic.");
-    expect(reasons).toContain("Close-up is strolling magic at the guests' side, at arm's length. A parlor show is a seated performance. Scott offers both.");
+    expect(reasons).toContain("Close-up magic and a parlor show in your space.");
+    expect(reasons).toContain("Close-up is strolling magic at the guests' side. The parlor show is built in the host's own home, ballroom or suite, with curtains and a staged setting, so the room becomes a private theatre.");
     expect(reasons).toContain("For private parties, corporate events and weddings.");
-    expect(reasons).toContain("The performance is self-contained and needs no stage, so the planner and venue keep their timeline.");
-    expect(reasons).toContain("A Los Angeles magician, by reservation.");
-    expect(reasons).toContain("Scott Syme is a Magic Castle member. He meets the room, and every guest becomes part of the story.");
+    expect(reasons).toContain("White Rabbit is based in Los Angeles and travels nationwide, by reservation.");
+    expect(reasons).toContain("Scott Syme, White Rabbit's principal magician.");
+    expect(reasons).toContain("A Magic Castle member, he performs the close-up and the parlor show.");
     expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
     expect(reasons).not.toMatch(/<em\b|italic/);
     expect(reasons).not.toMatch(/\$\d/);
@@ -52,10 +52,13 @@ describe("homepage three reasons and cities band", () => {
     expect(experience).not.toMatch(/\$\d/);
   });
 
-  it("leaves the sticky Inquire bar unchanged", () => {
+  it("leaves the sticky Inquire bar and the logo strip unchanged", () => {
     expect(sticky).toContain('trackCTAClick("Inquire", "sticky_mobile")');
     expect(sticky).toContain('trackCTAClick("Inquire", "sticky_desktop")');
     expect(sticky).toMatch(/>\s*Inquire\s*</);
     expect(sticky).not.toContain("Check your date");
+    const logos = homepage.split("{/* Client Logos")[1]?.split("{/* Three reasons */}")[0] ?? "";
+    expect(logos).toContain("IN GOOD COMPANY");
+    expect(logos).toContain("clients.map((client)");
   });
 });
