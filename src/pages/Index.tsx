@@ -331,42 +331,80 @@ const Index = () => {
           </div>
         </section>
       </AnimatedSection>
-
-
-
-      <div className="flex justify-center py-10">
-        <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-16 w-auto opacity-50" />
-      </div>
+      {/* Three reasons */}
+      <AnimatedSection>
+        <section aria-labelledby="wr-reasons-heading" className="bg-background py-16 md:py-20">
+          <div className="max-w-6xl mx-auto px-6">
+            <h2 id="wr-reasons-heading" className="sr-only">
+              Close-up and parlor magic for private parties, corporate events and weddings
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-14">
+              <div>
+                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+                  Close-up and parlor magic.
+                </h3>
+                <p className="font-sans text-base text-muted-foreground leading-relaxed">
+                  Close-up is strolling magic at the guests' side, at arm's length. A parlor show is a seated performance. Scott offers both.
+                </p>
+              </div>
+              <div>
+                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+                  For private parties, corporate events and weddings.
+                </h3>
+                <p className="font-sans text-base text-muted-foreground leading-relaxed">
+                  The performance is self-contained and needs no stage, so the planner and venue keep their timeline.
+                </p>
+              </div>
+              <div>
+                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+                  A Los Angeles magician, by reservation.
+                </h3>
+                <p className="font-sans text-base text-muted-foreground leading-relaxed">
+                  Scott Syme is a Magic Castle member. He meets the room, and every guest becomes part of the story.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </AnimatedSection>
 
       {/* Cities */}
-      <p className="max-w-4xl mx-auto px-6 py-10 text-center font-sans text-xs uppercase leading-loose tracking-[0.3em] text-muted-foreground">
-        <span className="whitespace-nowrap">
-          <Link to="/areas/los-angeles" className="no-underline hover:font-bold">Los Angeles</Link>
-        </span>{" "}
-        {!retiredCityPaths.has("/areas/new-york") && <span className="whitespace-nowrap">
-          <span aria-hidden="true" className="mx-3 text-muted-foreground/40 hidden md:inline">·</span>
-          <Link to="/areas/new-york" className="no-underline hover:font-bold">New York</Link>
-        </span>}{" "}
-        {!retiredCityPaths.has("/areas/miami") && <span className="whitespace-nowrap">
-          <span aria-hidden="true" className="mx-3 text-muted-foreground/40 hidden md:inline">·</span>
-          <Link to="/areas/miami" className="no-underline hover:font-bold">Miami</Link>
-        </span>}{" "}
-        {!retiredCityPaths.has("/areas/san-francisco") && <span className="whitespace-nowrap">
-          <span aria-hidden="true" className="mx-3 text-muted-foreground/40 hidden md:inline">·</span>
-          <Link to="/areas/san-francisco" className="no-underline hover:font-bold">San Francisco</Link>
-        </span>}{" "}
-        <span className="whitespace-nowrap">
-          <span aria-hidden="true" className="mx-3 text-muted-foreground/40 hidden md:inline">·</span>
-          <Link to="/areas" className="no-underline hover:font-bold">By invitation elsewhere</Link>
-        </span>
-      </p>
-      <p className="max-w-4xl mx-auto px-6 -mt-4 pb-10 text-center font-sans text-sm text-muted-foreground leading-relaxed">
-        Planning an evening in the city? See how to{" "}
-        <Link to="/areas/los-angeles" className="text-accent underline underline-offset-4 hover:text-accent/80 transition-colors">
-          hire a magician in Los Angeles
-        </Link>
-        .
-      </p>
+      <section className="bg-forest-dark">
+        <div className="flex justify-center pt-10">
+          <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-16 w-auto opacity-80" />
+        </div>
+        <p className="max-w-4xl mx-auto px-6 py-10 text-center font-sans text-xs uppercase leading-loose tracking-[0.3em] text-cream">
+          <span className="whitespace-nowrap">
+            <Link to="/areas/los-angeles" className="no-underline hover:font-bold">Los Angeles</Link>
+          </span>{" "}
+          {!retiredCityPaths.has("/areas/new-york") && <span className="whitespace-nowrap">
+            <span aria-hidden="true" className="mx-3 text-cream/40 hidden md:inline">·</span>
+            <Link to="/areas/new-york" className="no-underline hover:font-bold">New York</Link>
+          </span>}{" "}
+          {!retiredCityPaths.has("/areas/miami") && <span className="whitespace-nowrap">
+            <span aria-hidden="true" className="mx-3 text-cream/40 hidden md:inline">·</span>
+            <Link to="/areas/miami" className="no-underline hover:font-bold">Miami</Link>
+          </span>}{" "}
+          {!retiredCityPaths.has("/areas/san-francisco") && <span className="whitespace-nowrap">
+            <span aria-hidden="true" className="mx-3 text-cream/40 hidden md:inline">·</span>
+            <Link to="/areas/san-francisco" className="no-underline hover:font-bold">San Francisco</Link>
+          </span>}{" "}
+          <span className="whitespace-nowrap">
+            <span aria-hidden="true" className="mx-3 text-cream/40 hidden md:inline">·</span>
+            <Link to="/areas" className="no-underline hover:font-bold">By invitation elsewhere</Link>
+          </span>
+        </p>
+        <p className="max-w-4xl mx-auto px-6 -mt-4 pb-10 text-center font-sans text-sm text-cream/80 leading-relaxed">
+          Planning an evening in the city? See how to{" "}
+          <Link to="/areas/los-angeles" className="text-accent underline underline-offset-4 hover:text-accent/80 transition-colors">
+            hire a magician in Los Angeles
+          </Link>
+          .
+        </p>
+      </section>
 
       {/* The Experience Teaser */}
       <section className="py-28 lg:py-36">
