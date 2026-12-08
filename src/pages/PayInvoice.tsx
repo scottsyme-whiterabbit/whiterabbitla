@@ -150,6 +150,13 @@ export default function PayInvoice() {
                       Pay remaining balance · {money(invoice.balance_cents)}
                     </button>
                   </>
+                ) : invoice.deposit_percent >= 100 ? (
+                  <button
+                    onClick={() => startCheckout("full")}
+                    className="w-full bg-[#C9A3A8] px-6 py-4 text-xs uppercase tracking-[0.16em] text-[#223D34]"
+                  >
+                    Pay in full · {money(invoice.total_cents)}
+                  </button>
                 ) : (
                   <>
                     <button

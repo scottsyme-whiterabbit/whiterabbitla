@@ -4,6 +4,7 @@ import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
 import {
   type Invoice, balanceCents, depositCents, invoiceEmail, money, sendEmail,
 } from "../_shared/invoice-email.ts";
+import { isFullPaymentPercent } from "../_shared/payment-choice.ts";
 import { isAdminRequest } from "../_shared/require-admin.ts";
 
 const corsHeaders = {
@@ -89,7 +90,10 @@ Deno.serve(async (req) => {
 
 
       const kind: "deposit" | "full" | "balance" =
-        inv.amount_paid_cents > 0 ? "balance" : option === "full" ? "full" : "deposit";
+        inv.amount_paid_cents > 0
+          ? "balance"
+          // An invoice the client chose to pay in full has no deposit step.
+          : option === "full" || isFullPaymentPercent(inv.deposit_percent) ? "full" : "deposit";
       const amount =
         kind === "balance" ? balanceCents(inv) : kind === "full" ? inv.total_cents : depositCents(inv);
       if (amount < 50) return json({ error: "Nothing left to pay." }, 400);

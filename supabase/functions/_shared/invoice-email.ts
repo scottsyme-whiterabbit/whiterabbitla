@@ -1,5 +1,6 @@
 import { gatedSend } from "./send-gate.ts";
 import { eventDateForClient } from "./event-date.ts";
+import { isFullPaymentPercent } from "./payment-choice.ts";
 import { confirmableVenue, twoWeeksLogisticsText, type DealLogistics } from "./day-of-logistics.ts";
 // Shared helpers for White Rabbit LA event invoices: money math, brand-styled
 // email templates, and Resend delivery.
@@ -34,16 +35,9 @@ export const balanceCents = (inv: Invoice) =>
 
 export const payUrl = (inv: Invoice) => `${SITE_URL}/pay/${inv.pay_token}`;
 
-/** Parse a price string like "$2,500" or "2500" into cents. Returns null when unusable. */
-export function parsePriceToCents(raw: unknown): number | null {
-  if (typeof raw === "number" && isFinite(raw)) return Math.round(raw * 100);
-  if (typeof raw !== "string") return null;
-  const match = raw.replace(/,/g, "").match(/(\d+(?:\.\d{1,2})?)/);
-  if (!match) return null;
-  const value = parseFloat(match[1]);
-  if (!isFinite(value) || value <= 0) return null;
-  return Math.round(value * 100);
-}
+// The price parser lives in its own pure file so the sign form can show the
+// same amounts the invoice will use.
+export { parsePriceToCents } from "./price-cents.ts";
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -85,6 +79,17 @@ function detailsBlock(inv: Invoice) {
 /** The first invoice email, sent alongside the signed agreement. */
 export function invoiceEmail(inv: Invoice) {
   const name = inv.client_name?.split(" ")[0] || "there";
+  // The client chose to pay in full when signing: one amount, no deposit wording.
+  if (isFullPaymentPercent(inv.deposit_percent)) {
+    const fullBody = `<p>${esc(name)},</p>
+  <p>Your agreement is signed and your date is being held. Below is the invoice for the full <strong>${money(inv.total_cents)}</strong>, as you chose when you signed.</p>
+  ${detailsBlock(inv)}
+  <p>Payment takes about a minute. Once it lands, the date is locked and I take it from there.</p>`;
+    return {
+      subject: `Invoice for ${inv.tier_name || "your White Rabbit LA evening"}`,
+      html: emailShell(fullBody, payUrl(inv), "View & pay invoice"),
+    };
+  }
   const body = `<p>${esc(name)},</p>
   <p>Your agreement is signed and your date is being held. Below is the invoice. You can secure it with the ${inv.deposit_percent}% deposit of <strong>${money(depositCents(inv))}</strong>, or settle the full <strong>${money(inv.total_cents)}</strong> now and be done with it.</p>
   ${detailsBlock(inv)}
@@ -98,7 +103,13 @@ export function invoiceEmail(inv: Invoice) {
 /** Daily reminder while nothing has been paid. Four of these go out. */
 export function reminderEmail(inv: Invoice, n: number) {
   const name = inv.client_name?.split(" ")[0] || "there";
-  const lines = [
+  const payInFull = isFullPaymentPercent(inv.deposit_percent);
+  const lines = payInFull ? [
+    `Just making sure the invoice reached you. The date is held until payment lands.`,
+    `Following up on the invoice for your evening. Payment in full will lock the date.`,
+    `Your date is still being held, though I can only hold it so long. The invoice is one click away.`,
+    `Last note from me on this one. If the timing has changed, tell me and I'll release the date with no hard feelings.`,
+  ] : [
     `Just making sure the invoice reached you. The date is held until the deposit lands.`,
     `Following up on the invoice for your evening. Either the ${inv.deposit_percent}% deposit or payment in full will lock the date.`,
     `Your date is still being held, though I can only hold it so long. The invoice is one click away.`,
@@ -107,7 +118,9 @@ export function reminderEmail(inv: Invoice, n: number) {
   const body = `<p>${esc(name)},</p>
   <p>${esc(lines[Math.min(n - 1, lines.length - 1)])}</p>
   ${detailsBlock(inv)}
-  <p>Deposit: <strong>${money(depositCents(inv))}</strong> &nbsp;·&nbsp; Pay in full: <strong>${money(inv.total_cents)}</strong></p>`;
+  ${payInFull
+    ? `<p>Pay in full: <strong>${money(inv.total_cents)}</strong></p>`
+    : `<p>Deposit: <strong>${money(depositCents(inv))}</strong> &nbsp;·&nbsp; Pay in full: <strong>${money(inv.total_cents)}</strong></p>`}`;
   return {
     subject: n >= 4
       ? `Closing the loop on ${inv.tier_name || "your evening"}`

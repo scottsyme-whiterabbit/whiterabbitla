@@ -4,6 +4,14 @@ import { toast } from "sonner";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { applyAgreementTerms } from "../../supabase/functions/_shared/agreement-terms";
 import { START_TIME_RE, formatStartTime12h } from "../../supabase/functions/_shared/package-timing";
+import { parsePriceToCents } from "../../supabase/functions/_shared/price-cents";
+import {
+  type PaymentChoice,
+  DEFAULT_PAYMENT_CHOICE,
+  PAYMENT_CHOICES,
+  amountDueCents,
+  paymentChoiceLabel,
+} from "../../supabase/functions/_shared/payment-choice";
 
 import type { Tier, ProposalData } from "@/pages/ProposalTemplate";
 
@@ -14,6 +22,7 @@ type PayInfo = {
   total_cents: number | null;
   deposit_cents: number | null;
   pay_url: string | null;
+  payment_choice: PaymentChoice | null;
 };
 
 const money = (cents: number) =>
@@ -24,7 +33,7 @@ interface Props {
   onClose: () => void;
   tier: Tier | null;
   proposal: ProposalData & { id?: string; slug?: string };
-  onSigned?: (info: { tierName: string; startTime: string }) => void;
+  onSigned?: (info: { tierName: string; startTime: string; paymentChoice?: PaymentChoice }) => void;
 }
 
 const detectDefaultArrival = (tier: Tier): string => {
@@ -131,7 +140,11 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
     tier ? detectDefaultArrival(tier) : "30 minutes before show time"
   );
   const [startTime, setStartTime] = useState("");
-  const [signedInfo, setSignedInfo] = useState<{ tierName: string; startTime: string } | null>(null);
+  const [signedInfo, setSignedInfo] = useState<{ tierName: string; startTime: string; paymentChoice?: PaymentChoice } | null>(null);
+  // Template v2 only: pay in full or the 50% deposit, chosen before signing.
+  const [paymentChoice, setPaymentChoice] = useState<PaymentChoice>(DEFAULT_PAYMENT_CHOICE);
+  const tierCents = tier ? parsePriceToCents(tier.price) : null;
+  const offersPaymentChoice = proposal.template_v2 === true && !!tierCents;
   const startTime12 = formatStartTime12h(startTime) || "";
   const [eventLocation, setEventLocation] = useState(proposal.venue || "");
 
@@ -215,6 +228,7 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
           performance_time: startTime12 || null,
           event_start_time: startTime,
           arrival_time: arrivalTime.trim() || detectDefaultArrival(tier),
+          ...(offersPaymentChoice ? { payment_choice: paymentChoice } : {}),
         }),
       });
       const j = await res.json();
@@ -224,8 +238,13 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
         total_cents: j.total_cents ?? null,
         deposit_cents: j.deposit_cents ?? null,
         pay_url: j.pay_url ?? null,
+        payment_choice: offersPaymentChoice && (j.payment_choice === "full" || j.payment_choice === "deposit")
+          ? j.payment_choice
+          : null,
       });
-      setSignedInfo({ tierName: tier.name, startTime });
+      setSignedInfo(offersPaymentChoice
+        ? { tierName: tier.name, startTime, paymentChoice: j.payment_choice === "full" || j.payment_choice === "deposit" ? j.payment_choice : paymentChoice }
+        : { tierName: tier.name, startTime });
       setDone(true);
       toast.success("Agreement signed, check your email for a copy.");
     } catch (e) {
@@ -255,6 +274,18 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
               a minute, by bank transfer or card, whichever you prefer. The moment it lands, the
               evening is yours.
             </p>
+            {payInfo.payment_choice ? (
+              <div className="space-y-3 max-w-sm mx-auto">
+                <button
+                  onClick={() => startCheckout(payInfo.payment_choice as PaymentChoice)}
+                  className="w-full bg-gold text-forest-dark py-4 text-xs tracking-[0.2em] uppercase hover:opacity-90"
+                >
+                  {payInfo.payment_choice === "full"
+                    ? `Pay in full, ${money(payInfo.total_cents ?? 0)}`
+                    : `Pay the 50% deposit, ${money(payInfo.deposit_cents ?? 0)}`}
+                </button>
+              </div>
+            ) : (
             <div className="space-y-3 max-w-sm mx-auto">
               <button
                 onClick={() => startCheckout("deposit")}
@@ -269,6 +300,7 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
                 Pay in full, {money(payInfo.total_cents ?? 0)}
               </button>
             </div>
+            )}
             <p className="mt-5 text-[11px] text-forest-dark/50">
               Prefer to pay later? The same link is waiting in your email.
             </p>
@@ -384,6 +416,37 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
               </span>
             </label>
 
+
+            {offersPaymentChoice && tierCents && (
+              <fieldset className="mb-4">
+                <legend className="text-xs uppercase tracking-wider text-forest-dark/60 mb-2">
+                  How would you like to pay?
+                </legend>
+                <div className="space-y-2">
+                  {PAYMENT_CHOICES.map((choice) => {
+                    const selected = paymentChoice === choice;
+                    return (
+                      <label
+                        key={choice}
+                        className={`flex items-center gap-3 min-h-[56px] px-4 py-3 border cursor-pointer bg-white ${selected ? "border-forest-dark" : "border-forest-dark/20"}`}
+                      >
+                        <input
+                          type="radio"
+                          name="payment_choice"
+                          value={choice}
+                          checked={selected}
+                          onChange={() => setPaymentChoice(choice)}
+                          className="w-5 h-5 shrink-0 accent-forest-dark"
+                        />
+                        <span className="text-sm leading-snug text-forest-dark/90">
+                          {paymentChoiceLabel(tierCents, choice)}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            )}
 
             <div className="border border-forest-dark/15 bg-white/60 p-4 max-h-72 overflow-y-auto mb-4">
               <pre className="font-sans text-[13px] leading-[1.7] whitespace-pre-wrap text-forest-dark/90">

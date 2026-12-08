@@ -13,6 +13,16 @@ import { isAdminRequest } from "../_shared/require-admin.ts";
 import { buildAgreementPdf } from "../_shared/agreement-pdf.ts";
 import { applyAgreementTerms } from "../_shared/agreement-terms.ts";
 import { resolveSelectedTier } from "./selected-tier.ts";
+import {
+  type PaymentChoice,
+  amountDueCents,
+  choiceFromDepositPercent,
+  clientPaymentChoiceButton,
+  clientPaymentChoiceParagraphHtml,
+  depositPercentFor,
+  ownerPaymentChoiceLine,
+  resolvePaymentChoice,
+} from "../_shared/payment-choice.ts";
 import { safeErrorPayload } from "../_shared/safe-error.ts";
 import {
   defaultHoldUntilIso,
@@ -241,15 +251,19 @@ const signDetailsBlock = (inv: Invoice) => {
 };
 
 /** The single combined agreement + invoice email sent to the client on signing. */
-function agreementInvoiceEmail(inv: Invoice, agreementText: string) {
+// `chosen` is set only when a template v2 client picked a payment option in the
+// sign form. Without it the email is word for word what it has always been.
+function agreementInvoiceEmail(inv: Invoice, agreementText: string, chosen: PaymentChoice | null = null) {
   const first = (inv.client_name || "").trim().split(/\s+/)[0] || "there";
   const body = `<h1 style="font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:normal;color:#223D34;text-align:center;margin:0 0 26px;">Agreement &amp; Reservation Invoice</h1>
   <p>${esc(first)}, your agreement is signed and your date is being held. This is everything in one place — your reservation, your invoice, and a copy of the agreement for your records.</p>
-  <p>Reserve your date with the 50% deposit of <strong>${money(depositCents(inv))}</strong>, or settle the full <strong>${money(inv.total_cents)}</strong> now — whichever you prefer. The moment payment lands, the date is locked and I take it from there.</p>
+  ${chosen
+    ? clientPaymentChoiceParagraphHtml(inv.total_cents, chosen)
+    : `<p>Reserve your date with the 50% deposit of <strong>${money(depositCents(inv))}</strong>, or settle the full <strong>${money(inv.total_cents)}</strong> now — whichever you prefer. The moment payment lands, the date is locked and I take it from there.</p>`}
   ${signDetailsBlock(inv)}`;
   const agreementHtml = `<p style="font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin-top:8px;">Your signed agreement is attached as a PDF, and included below for your records:</p>
   <div style="background:#ffffff;border:1px solid #e3ddd3;padding:22px;font-family:Georgia,'Times New Roman',serif;font-size:13px;line-height:1.7;color:#223D34;white-space:pre-wrap;">${esc(agreementText)}</div>`;
-  const shell = emailShell(body, payUrl(inv), "Reserve Your Date");
+  const shell = emailShell(body, payUrl(inv), chosen ? clientPaymentChoiceButton(chosen) : "Reserve Your Date");
   // Insert the agreement block just above the signature footer.
   const html = shell.replace(
     '<div style="border-top:1px solid #e3ddd3;',
@@ -372,11 +386,11 @@ Deno.serve(async (req) => {
         if (first) {
           const { data: invoices } = await supabase
             .from("event_invoices")
-            .select("status, deposit_paid_at")
+            .select("status, deposit_paid_at, deposit_percent")
             .eq("agreement_id", first.id)
             .not("status", "in", INACTIVE_INVOICE_STATUS_FILTER)
             .limit(10);
-          reservation = publicReservation(first, invoices || []);
+          reservation = publicReservation(first, invoices || [], { templateV2: data.template_v2 === true });
         }
       } catch (e) {
         console.error("reservation lookup failed", e);
@@ -426,7 +440,7 @@ Deno.serve(async (req) => {
         proposal_id, proposal_slug, tier_name, tier_price,
         client_name, client_email, event_type, event_date, venue,
         agreement_text: submittedAgreementText, performance_time, arrival_time,
-        event_start_time,
+        event_start_time, payment_choice,
       } = body || {};
       let agreement_text = submittedAgreementText;
       if (!tier_name || !client_name || !agreement_text) {
@@ -490,6 +504,25 @@ Deno.serve(async (req) => {
       const selectedTier = resolveSelectedTier(storedTiers, tier_name);
       if (selectedTier.status === 400) return json({ error: selectedTier.error }, 400);
 
+      // Pay in full or 50% deposit. Only template v2 proposals can choose; a
+      // failed or missing template_v2 read counts as "not v2", so signing can
+      // never break on it. No field, or any other proposal: 50%, as always.
+      let signIsV2 = false;
+      try {
+        const { data: v2row, error: v2err } = await supabase
+          .from("proposals").select("template_v2").eq("id", storedProposalId).maybeSingle();
+        signIsV2 = !v2err && (v2row as any)?.template_v2 === true;
+      } catch { signIsV2 = false; }
+      const pay = resolvePaymentChoice(payment_choice, signIsV2);
+      if (!pay.ok) return json({ error: pay.error }, 400);
+      // Only an option the client actually picked changes any wording.
+      const chosenPayment: PaymentChoice | null = pay.explicit ? pay.choice : null;
+      const v2PayFields = (inv: Invoice) => {
+        if (!signIsV2) return {};
+        const choice = choiceFromDepositPercent(inv.deposit_percent);
+        return { payment_choice: choice, due_cents: amountDueCents(inv.total_cents, choice) };
+      };
+
       // Idempotent signing: an existing agreement for this proposal returns the
       // same payment details instead of creating a second agreement/invoice.
       {
@@ -514,6 +547,7 @@ Deno.serve(async (req) => {
               total_cents: inv.total_cents,
               deposit_cents: Math.round(inv.total_cents * 0.5),
               pay_url: payUrl(inv),
+              ...v2PayFields(inv),
             }));
           }
           return json(publicSignResponse({}));
@@ -577,7 +611,7 @@ Deno.serve(async (req) => {
             venue: trim(venue, 300),
             tier_name: trim(tier_name, 200),
             total_cents: cents,
-            deposit_percent: 50,
+            deposit_percent: depositPercentFor(pay.choice),
           }).select().single();
           if (inv) {
             createdInvoice = inv as Invoice;
@@ -633,13 +667,13 @@ Deno.serve(async (req) => {
 
 Event: ${event_type || "—"} on ${eventDateForAlert(event_date)}${venue ? ` at ${venue}` : ""}
 Client email: ${client_email || "—"}
-Signed at: ${new Date().toISOString()}
+${chosenPayment && createdInvoice ? `${ownerPaymentChoiceLine(createdInvoice.total_cents, chosenPayment)}\n` : ""}Signed at: ${new Date().toISOString()}
 
 --- AGREEMENT ---
 ${agreement_text}
 --- END AGREEMENT ---
 
-${invoiceLink ? `Invoice sent automatically: ${invoiceLink}\nDaily reminders will run until the deposit or full amount is paid.` : "Invoice NOT auto-created — tier price could not be resolved from the stored proposal; create manually from the Payments tab."}`;
+${invoiceLink ? `Invoice sent automatically: ${invoiceLink}\nDaily reminders will run until the ${chosenPayment === "full" ? "full amount" : "deposit or full amount"} is paid.` : "Invoice NOT auto-created — tier price could not be resolved from the stored proposal; create manually from the Payments tab."}`;
         const htmlBody = `<pre style="font-family:Georgia,serif;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#223D34;background:#F8F5F0;padding:24px;border-radius:4px;">${plain.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>`;
         try {
           await gatedResendFetch("https://api.resend.com/emails", {
@@ -659,7 +693,7 @@ ${invoiceLink ? `Invoice sent automatically: ${invoiceLink}\nDaily reminders wil
           // ONE combined "White Rabbit Agreement & Reservation Invoice" email,
           // with the signed agreement attached as a PDF (best-effort).
           try {
-            const { subject: cSubject, html: cHtml } = agreementInvoiceEmail(createdInvoice, agreement_text);
+            const { subject: cSubject, html: cHtml } = agreementInvoiceEmail(createdInvoice, agreement_text, chosenPayment);
             const pdfB64 = await buildAgreementPdf(createdInvoice, agreement_text);
             const lastName = (client_name || "client").trim().split(/\s+/).pop() || "client";
             const fileSafe = lastName.replace(/[^A-Za-z0-9-]/g, "") || "client";
@@ -720,6 +754,7 @@ White Rabbit LA`,
           total_cents: createdInvoice.total_cents,
           deposit_cents: Math.round(createdInvoice.total_cents * 0.5),
           pay_url: payUrl(createdInvoice),
+          ...v2PayFields(createdInvoice),
         }));
       }
       return json(publicSignResponse({ pay_token: null }));

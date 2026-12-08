@@ -1,3 +1,4 @@
+import { isFullPaymentPercent } from "../_shared/payment-choice.ts";
 export const PUBLIC_PROPOSAL_FIELDS = [
   "id", "slug", "first_name", "last_name", "recipient_email", "event_type", "event_date", "venue",
   "letter_intro", "intro_paragraph", "hero_image", "timeline", "tiers", "faqs", "gallery_photos",
@@ -35,7 +36,8 @@ export function publicProposal(row: Record<string, unknown>, holdDisplay: HoldDi
 }
 
 export function publicSignResponse(row: Record<string, unknown>) {
-  return pick(row, ["pay_token", "total_cents", "deposit_cents", "pay_url"]);
+  // payment_choice and due_cents are only ever passed for template v2 proposals.
+  return pick(row, ["pay_token", "total_cents", "deposit_cents", "pay_url", "payment_choice", "due_cents"]);
 }
 const RESERVATION_START_TIME = /^([01][0-9]|2[0-3]):[0-5][0-9]$/;
 const INACTIVE_STATUSES = ["void", "cancelled", "canceled"];
@@ -45,6 +47,7 @@ const INACTIVE_STATUSES = ["void", "cancelled", "canceled"];
 export function publicReservation(
   agreement: Record<string, unknown> | null | undefined,
   invoices: Array<Record<string, unknown>> | null | undefined,
+  opts: { templateV2?: boolean } = {},
 ) {
   if (!agreement) return null;
   const start = typeof agreement.event_start_time === "string" ? agreement.event_start_time.trim().slice(0, 5) : "";
@@ -53,9 +56,19 @@ export function publicReservation(
     if (INACTIVE_STATUSES.includes(status)) return false;
     return status === "deposit_paid" || status === "paid" || !!inv?.deposit_paid_at;
   });
-  return {
+  const base = {
     tier_name: typeof agreement.tier_name === "string" ? agreement.tier_name : "",
     start_time: RESERVATION_START_TIME.test(start) ? start : null,
     deposit_paid: depositPaid,
+  };
+  // Template v2 only: which payment option was chosen at signing, and whether
+  // it is settled. Two fixed words and a boolean, never an amount.
+  if (opts.templateV2 !== true) return base;
+  const active = (invoices || []).filter((inv) =>
+    !INACTIVE_STATUSES.includes(typeof inv?.status === "string" ? inv.status : ""));
+  return {
+    ...base,
+    payment_choice: active.some((inv) => isFullPaymentPercent(inv?.deposit_percent)) ? "full" as const : "deposit" as const,
+    paid_in_full: active.some((inv) => inv?.status === "paid"),
   };
 }

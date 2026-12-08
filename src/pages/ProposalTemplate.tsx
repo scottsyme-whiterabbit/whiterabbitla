@@ -12,6 +12,8 @@ import { DEFAULT_GALLERY_KEYS, V2_DEFAULT_GALLERY_KEYS, photoKeyToSrc, reviewsFo
 import { adminViewHeaders } from "@/lib/adminAuth";
 import { normalizeTiers } from "@/lib/proposalTiers";
 import { formatStartTime12h } from "../../supabase/functions/_shared/package-timing";
+import { reservationPaymentDisplay } from "../../supabase/functions/_shared/payment-choice";
+import { parsePriceToCents } from "../../supabase/functions/_shared/price-cents";
 
 import disneyLogo from "@/assets/logos/normalized/disney.png";
 import rollsroyceLogo from "@/assets/logos/normalized/rollsroyce.png";
@@ -106,6 +108,9 @@ export interface ProposalReservation {
   tier_name: string;
   start_time: string | null;
   deposit_paid: boolean;
+  // Template v2 only.
+  payment_choice?: "deposit" | "full" | null;
+  paid_in_full?: boolean | null;
 }
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -176,6 +181,10 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
     : data.hold_mode === "competing" ? "competing" : "standard";
   const v2HoldDate = isV2 ? formatHoldMonthDay(data.hold_until) : null;
   const v2Tiers = isV2 ? v2TierDisplays(data.tiers) : null;
+  // Which payment option was chosen at signing, and where it stands.
+  const v2Payment = isV2 && reservation
+    ? reservationPaymentDisplay(reservation, signedTier ? parsePriceToCents(signedTier.price) : null)
+    : null;
   const V2Corners = () => (
     <>
       <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
@@ -372,13 +381,22 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
                     )}
                   </div>
                 )}
+                {v2Payment && (
+                  <div>
+                    <dt className="text-[10px] tracking-[0.35em] uppercase text-gold mb-1">Payment</dt>
+                    <dd className="font-serif text-xl md:text-2xl text-forest-dark">{v2Payment.label}</dd>
+                  </div>
+                )}
               </dl>
             </div>
             {reservedStart && (
               <p className="font-sans text-sm text-forest-dark/70 mt-8">We will confirm the time closer to the date.</p>
             )}
-            {!reservation.deposit_paid && (
+            {!v2Payment && !reservation.deposit_paid && (
               <p className={`font-sans text-sm text-forest-dark/70 ${reservedStart ? "mt-2" : "mt-8"}`}>Your deposit is still due. The payment link is in your confirmation email.</p>
+            )}
+            {v2Payment && (
+              <p className={`font-sans text-sm text-forest-dark/70 ${reservedStart ? "mt-2" : "mt-8"}`}>{v2Payment.note}</p>
             )}
           </div>
         </section>
@@ -648,7 +666,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             <span className="w-10 h-px bg-gold/60" />
           </div>
           <div className="font-sans text-base leading-relaxed text-cream/80 max-w-2xl mx-auto space-y-4">
-            <p>A 50% deposit holds your date and locks the booking. The remaining 50% is due before the performance.</p>
+            {v2Payment && reservation?.payment_choice === "full"
+              ? <p>You chose to pay in full, so a single payment locks the booking and nothing further is due.</p>
+              : <p>A 50% deposit holds your date and locks the booking. The remaining 50% is due before the performance.</p>}
             {!reservation && !isV2 && <p>{holdUntil
               ? `This proposal, and your date, is held through ${holdUntil}, seven days from the day I sent it.`
               : "This proposal, and your date, is held for seven days from the day I sent it."} If you need more time, tell me in writing or on a call and I will happily extend the hold.</p>}
@@ -732,8 +752,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         onClose={() => setSignTier(null)}
         tier={signTier}
         proposal={data as ProposalData & { id?: string; slug?: string }}
-        onSigned={({ tierName, startTime }) =>
-          setJustSigned({ tier_name: tierName, start_time: startTime, deposit_paid: false })
+        onSigned={({ tierName, startTime, paymentChoice }) =>
+          setJustSigned({
+            tier_name: tierName, start_time: startTime, deposit_paid: false,
+            ...(paymentChoice ? { payment_choice: paymentChoice, paid_in_full: false } : {}),
+          })
         }
       />
     </div>
