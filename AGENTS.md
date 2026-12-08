@@ -1,6 +1,6 @@
 # Project architecture rules
 
-- Inquiry deal event types resolve through `_shared/deal-event-type.ts` so quiz ids, labels, legacy suffixes and Contact wording share one mapping.
+- Inquiry deal event types resolve through `_shared/deal-event-type.ts`: one mapping for quiz ids, labels, legacy suffixes and Contact wording.
 
 - Area pages render a dedicated "hire" layout only when their cityContent entry sets the optional `hirePage` field (see `src/data/cityHirePages.ts`); every other city keeps the default CityPage template output unchanged.
 
@@ -11,8 +11,8 @@
 - Shared inquiry-email parsing and Pacific-time rules live in `supabase/functions/_shared/inquiry-email.ts` so instant and scheduled messages make identical eligibility decisions.
 - Service-page CTAs use the optional `ctaLabel` data field to override the default "Inquire" label without branching the template.
 - Customer-facing copy must place magic during cocktail hour, before or after meals, or only once plates are cleared, because Scott never performs while guests eat.
-- Lost-stage UI transitions use LostReasonPicker; frontend and newsletter-admin share the pure lost-reason validator so cancellation and required reasons stay consistent.
-- Normalize legacy proposal tier fields at editor/render boundaries without inventing pricing; empty arrays stay empty and do not render an empty pricing section.
+- Lost-stage UI transitions use LostReasonPicker; frontend and newsletter-admin share the pure lost-reason validator, keeping required reasons consistent.
+- Normalize legacy proposal tier fields at editor/render boundaries without inventing pricing; empty arrays stay empty and render no pricing section.
 - Agreement signing resolves tier identity against the stored proposal before writing; agreement name and price are server-authoritative to prevent browser price tampering.
 - Public proposal and signing responses use explicit field allowlists; authenticated admin reads retain their existing shapes to keep internal data private without breaking editing.
 - Browser-facing infrastructure failures use the shared safe-error payload with a per-request ID; real errors are logged only server side for traceable diagnostics.
@@ -36,5 +36,5 @@
 - The proposal email (wording, default message, legacy-default detection, hold date, whiterabbitla.com link, HTML and text) lives only in `supabase/functions/_shared/proposal-send-email.ts`; proposals-api send and the admin send preview (via `src/lib/proposalSendEmail.ts`) both render from it, so the preview cannot drift from what goes out.
 - Proposal template v2 is opt-in per row via `proposals.template_v2`; every v2 branch (page, `src/lib/proposalV2.ts`, `publicProposal` keys, send hold) checks it first so other rows stay identical. The competing-hold line comes only from read-only `_shared/date-conflicts.ts` (boolean).
 - v2 follow-ups name a hold only while `followupHoldState` runs; `template_v2` reads retry without it.
-- Sign-time payment choice rules live in `_shared/payment-choice.ts`; v2 only, stored as invoice `deposit_percent`.
+- Sign-time payment choice: `_shared/payment-choice.ts`; v2 only, stored as invoice `deposit_percent`.
 - v2 agreement payment wording: only `applyV2PaymentWording` (`_shared/agreement-terms.ts`), called by sign form and sign action.
