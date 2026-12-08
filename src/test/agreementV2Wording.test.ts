@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { buildAgreement } from "@/components/SignAgreementModal";
@@ -11,6 +11,16 @@ import {
   V2_ACKNOWLEDGEMENT_LINE,
 } from "../../supabase/functions/_shared/agreement-terms";
 import { invoiceIsTemplateV2, balanceReminderDuePhrase, receiptBalanceDuePhrase } from "../../supabase/functions/_shared/invoice-template";
+
+// Rendering must never load the delivery client or send an email.
+vi.mock("../../supabase/functions/_shared/send-gate.ts", () => ({
+  gatedSend: () => { throw new Error("Email delivery is forbidden in wording tests"); },
+}));
+
+// Keep server-only delivery dependencies out of the app's type-check scope.
+const invoiceEmailModulePath = "../../supabase/functions/_shared/invoice-email.ts";
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const { balanceReminderEmail }: any = await import(/* @vite-ignore */ invoiceEmailModulePath);
 
 const base = () =>
   buildAgreement({
@@ -112,6 +122,40 @@ describe("agreement payment wording", () => {
 
 describe("balance timing in invoice emails and the proposal page", () => {
   const emails = readFileSync(resolve(__dirname, "../../supabase/functions/_shared/invoice-email.ts"), "utf8");
+  const invoice = {
+    id: "example-invoice", pay_token: "example-token", client_name: "Avery Sample",
+    client_email: "avery@example.com", event_type: "Wedding", event_date: "June 5, 2027",
+    venue: null, tier_name: "Two Hours", total_cents: 200000, deposit_percent: 50,
+    amount_paid_cents: 100000, status: "deposit_paid",
+  };
+
+  it("v2 show-day balance was due yesterday and keeps the existing money formatting", () => {
+    const { html } = balanceReminderEmail(invoice, 0, { templateV2: true });
+    expect(html).toContain("<p>Your remaining balance of <strong>$1,000</strong> was due yesterday. Please take care of it before this evening's performance using the link below.</p>");
+    expect(html).not.toContain("is due before this evening's performance");
+    expect(html).not.toMatch(/[\u2013\u2014]/);
+  });
+
+  it("old-template show-day wording stays unchanged for every non-v2 flag", () => {
+    for (const wording of [undefined, {}, { templateV2: false }, { templateV2: null }]) {
+      const { html } = balanceReminderEmail(invoice, 0, wording);
+      expect(html).toContain("<p>A gentle reminder that the remaining balance of <strong>$1,000</strong> is due before this evening's performance.</p>");
+      expect(html).not.toContain("was due yesterday");
+    }
+  });
+
+  it("a missed v2 lookup keeps the old show-day wording", async () => {
+    const templateV2 = await invoiceIsTemplateV2({}, null);
+    expect(balanceReminderEmail(invoice, 0, { templateV2 }).html).toContain("<p>A gentle reminder that the remaining balance of <strong>$1,000</strong> is due before this evening's performance.</p>");
+  });
+
+  it("v2 reminders before show day keep their existing wording", () => {
+    for (const daysOut of [1, 2, 7]) {
+      expect(balanceReminderEmail(invoice, daysOut, { templateV2: true }).html).toContain(
+        `<p>We're ${daysOut} ${daysOut === 1 ? "day" : "days"} out. The remaining balance of <strong>$1,000</strong> is due the day before the performance.</p>`,
+      );
+    }
+  });
 
   it("template v2 balance reminder and deposit receipt say the day before", () => {
     expect(balanceReminderDuePhrase({ templateV2: true })).toBe("the day before the performance");

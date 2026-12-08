@@ -137,7 +137,9 @@ export function balanceReminderEmail(inv: Invoice, daysOut: number, wording: Inv
   const name = inv.client_name?.split(" ")[0] || "there";
   const lead =
     daysOut <= 0
-      ? `A gentle reminder that the remaining balance of <strong>${money(balanceCents(inv))}</strong> is due before this evening's performance.`
+      ? wording.templateV2 === true
+        ? `Your remaining balance of <strong>${money(balanceCents(inv))}</strong> was due yesterday. Please take care of it before this evening's performance using the link below.`
+        : `A gentle reminder that the remaining balance of <strong>${money(balanceCents(inv))}</strong> is due before this evening's performance.`
       : `We're ${daysOut} ${daysOut === 1 ? "day" : "days"} out. The remaining balance of <strong>${money(balanceCents(inv))}</strong> is due ${due}.`;
   const body = `<p>${esc(name)},</p>
   <p>${lead}</p>
