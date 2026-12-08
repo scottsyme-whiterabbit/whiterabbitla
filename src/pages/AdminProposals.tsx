@@ -40,6 +40,7 @@ interface ProposalRow {
   followup_paused?: boolean;
   last_followup_at?: string | null;
   hold_until?: string | null;
+  template_v2?: boolean;
   signed_at?: string | null;
   invoice_status?: string | null;
   deal_stage?: string | null;
@@ -294,6 +295,7 @@ const AdminProposals = () => {
       eventType: proposal.event_type,
       eventDate: proposal.event_date,
       holdUntil: "hold_until" in proposal ? proposal.hold_until : null,
+      templateV2: proposal.template_v2 === true,
     });
     setSendDraft({
       to: proposal.recipient_email || "",
@@ -1274,6 +1276,36 @@ const ProposalEditor = ({
             <span className="text-base text-forest-dark">Remove the photography and video clause</span>
           </label>
           <p className="text-xs text-forest-dark/60 mb-5 pl-9">Use when a client asks not to be photographed or filmed.</p>
+
+          <label className="flex items-start gap-3 min-h-[44px] cursor-pointer mb-1">
+            <input
+              type="checkbox"
+              className="mt-1 h-6 w-6 shrink-0"
+              checked={proposal.template_v2 === true}
+              onChange={(e) => update({ template_v2: e.target.checked })}
+            />
+            <span className="text-base text-forest-dark">Template v2 (new layout)</span>
+          </label>
+          <label className="flex items-start gap-3 min-h-[44px] cursor-pointer mb-3">
+            <input
+              type="checkbox"
+              className="mt-1 h-6 w-6 shrink-0"
+              checked={proposal.castle_invitation === true}
+              onChange={(e) => update({ castle_invitation: e.target.checked })}
+            />
+            <span className="text-base text-forest-dark">Magic Castle invitation badge</span>
+          </label>
+          <label className={labelCls}>Hold display</label>
+          <select
+            className={inputCls + " mb-5"}
+            value={proposal.hold_mode || "auto"}
+            onChange={(e) => update({ hold_mode: e.target.value as "auto" | "standard" | "competing" | "off" })}
+          >
+            <option value="auto">Auto</option>
+            <option value="standard">Standard</option>
+            <option value="competing">Competing</option>
+            <option value="off">Off</option>
+          </select>
 
           <label className={labelCls}>Additional terms</label>
           <ExpandableField

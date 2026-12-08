@@ -11,6 +11,7 @@ export {
   LEGACY_PROPOSAL_SEND_MESSAGE,
   buildProposalSendMessage,
   defaultHoldUntilIso,
+  defaultHoldUntilIsoV2,
   effectiveHoldUntilIso,
   effectiveProposalSubject,
   formatHoldDate,

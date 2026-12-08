@@ -6,6 +6,7 @@ import OrnamentalDivider from "@/components/OrnamentalDivider";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import threeStars from "@/assets/three-stars-gold.png";
+import { formatHoldMonthDay, v2TierDisplays } from "@/lib/proposalV2";
 import wrScriptLogo from "@/assets/wr-wordmark-cream.png";
 import { DEFAULT_GALLERY_KEYS, photoKeyToSrc, reviewsForEventType, reviewsForProposal, type ProposalReview } from "@/data/proposalAssets";
 import { adminViewHeaders } from "@/lib/adminAuth";
@@ -87,7 +88,12 @@ export interface ProposalData {
   square_invoice_url?: string | null; // single Square invoice URL, fills every Reserve button if set
   sent_at?: string | null;
   created_at?: string | null;
-
+  // Template v2 only. Absent or false on every older proposal.
+  template_v2?: boolean | null;
+  castle_invitation?: boolean | null;
+  hold_until?: string | null;
+  hold_display?: "standard" | "competing" | null;
+  hold_mode?: "auto" | "standard" | "competing" | "off" | null; // editor only, never in the public payload
 }
 
 interface Props {
@@ -160,6 +166,29 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
   })();
 
 
+  // Template v2 only. Everything below is skipped unless the proposal opted in.
+  const isV2 = data.template_v2 === true;
+  // The saved page gets hold_display from the server. The editor preview has
+  // no server answer, so it reads the editor's own setting (Auto shows standard).
+  const v2HoldDisplay = !isV2 ? null
+    : data.hold_display !== undefined ? data.hold_display
+    : data.hold_mode === "off" ? null
+    : data.hold_mode === "competing" ? "competing" : "standard";
+  const v2HoldDate = isV2 ? formatHoldMonthDay(data.hold_until) : null;
+  const v2Tiers = isV2 ? v2TierDisplays(data.tiers) : null;
+  const V2Corners = () => (
+    <>
+      <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
+      <span className="absolute top-0 left-0 w-px h-4 bg-gold/70" />
+      <span className="absolute top-0 right-0 w-4 h-px bg-gold/70" />
+      <span className="absolute top-0 right-0 w-px h-4 bg-gold/70" />
+      <span className="absolute bottom-0 left-0 w-4 h-px bg-gold/70" />
+      <span className="absolute bottom-0 left-0 w-px h-4 bg-gold/70" />
+      <span className="absolute bottom-0 right-0 w-4 h-px bg-gold/70" />
+      <span className="absolute bottom-0 right-0 w-px h-4 bg-gold/70" />
+    </>
+  );
+
   // Corner flourishes — currently disabled
   const Flourishes = (_: { tone?: "gold" | "cream"; size?: "sm" | "md" | "lg" }) => null;
 
@@ -190,6 +219,48 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <p className="mt-10 text-[11px] tracking-[0.4em] uppercase text-cream/50">White Rabbit LA</p>
         </div>
       </section>
+
+      {/* TEMPLATE V2: promise, hold and bonus, right under the hero */}
+      {isV2 && (
+        <section className="relative bg-cream pt-16 md:pt-24 px-6">
+          <div className="max-w-2xl mx-auto space-y-6 text-center">
+            <div className="relative border border-forest-dark/10 px-6 py-8 md:px-10 md:py-10">
+              <V2Corners />
+              <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">The On-Cue Promise</p>
+              <OrnamentalDivider />
+              <p className="font-serif font-light text-2xl md:text-3xl leading-snug text-forest-dark mt-6">
+                I wrap the moment your planner says, to the minute.
+              </p>
+            </div>
+
+            {v2HoldDisplay && v2HoldDate && !reservation && (
+              <div className="relative border border-forest-dark/10 px-6 py-8 md:px-10">
+                <V2Corners />
+                <p className="font-sans text-base leading-relaxed text-forest-dark/85">
+                  This date is held for you until <span className="text-forest-dark font-medium">{v2HoldDate}</span>. Need a little more time? Call or email me and I'm happy to extend it. Until a date is reserved, it remains open to other clients.
+                </p>
+                {v2HoldDisplay === "competing" && (
+                  <p className="font-sans text-base leading-relaxed text-forest-dark font-medium mt-4">
+                    FYI, another party currently holds this date. It's first come, first served from here.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {data.castle_invitation === true && (
+              <div className="relative bg-forest-dark text-cream border border-gold/50 px-6 py-9 md:px-10 md:py-10">
+                <V2Corners />
+                <img src={threeStars} alt="" className="w-10 mx-auto mb-5 opacity-90" />
+                <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">A Bonus for You</p>
+                <h2 className="font-serif font-light text-2xl md:text-3xl leading-snug mb-4">Your invitation to the Magic Castle.</h2>
+                <p className="font-sans text-sm md:text-base leading-relaxed text-cream/80 max-w-md mx-auto">
+                  This booking includes a guest invitation to the Magic Castle in Hollywood, by ticket or on my personal guest list.
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* LETTER */}
       <section className="relative bg-cream py-20 md:py-28 px-6">
@@ -352,8 +423,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
                   <h3 className="font-serif font-light text-2xl md:text-3xl leading-tight mb-2">{tier.name}</h3>
                   <p className="font-sans text-cream/65 mb-5 text-sm">{tier.tagline}</p>
                   <div className="w-10 h-px bg-gold/60 mb-5" />
+                  {v2Tiers?.[i]?.lead && <p className="font-sans text-sm text-cream mb-3">{v2Tiers[i].lead}</p>}
                   <ul className="space-y-2.5 flex-1 mb-6 text-sm text-cream/85 leading-relaxed">
-                    {tier.items.map((it, j) => (
+                    {(v2Tiers ? v2Tiers[i].items : tier.items).map((it, j) => (
                       <li key={j} className="flex gap-2.5"><span className="text-gold mt-1 text-[10px]">✦</span><span>{it}</span></li>
                     ))}
                   </ul>
@@ -395,7 +467,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               </div>
             ))}
           </div>
-          {holdUntil && (
+          {holdUntil && !isV2 && (
             <p className="font-sans text-sm text-forest-dark/70 mt-8 max-w-2xl mx-auto">
               Your date is held through <span className="text-forest-dark font-medium">{holdUntil}</span>. If you need longer, just say so, in writing or on a call, and I will extend the hold.
             </p>
@@ -585,7 +657,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           </div>
           <div className="font-sans text-base leading-relaxed text-cream/80 max-w-2xl mx-auto space-y-4">
             <p>A 50% deposit holds your date and locks the booking. The remaining 50% is due before the performance.</p>
-            {!reservation && <p>{holdUntil
+            {!reservation && !isV2 && <p>{holdUntil
               ? `This proposal, and your date, is held through ${holdUntil}, seven days from the day I sent it.`
               : "This proposal, and your date, is held for seven days from the day I sent it."} If you need more time, tell me in writing or on a call and I will happily extend the hold.</p>}
 
@@ -705,7 +777,10 @@ const ProposalTemplate = ({ data: dataProp, preview }: Props) => {
         });
         const j = await res.json();
         if (!res.ok) throw new Error(j.error || "Failed to load");
-        setData(j.proposal);
+        // Signed-in v2 views get the hold line beside the full row, not inside it.
+        setData(j.proposal?.template_v2 === true && j.hold_display !== undefined
+          ? { ...j.proposal, hold_display: j.hold_display }
+          : j.proposal);
         setReservation(j.reservation ?? null);
       } catch (e) {
         setError((e as Error).message);

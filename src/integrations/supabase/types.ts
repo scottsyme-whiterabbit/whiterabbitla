@@ -2048,6 +2048,7 @@ export type Database = {
       }
       proposals: {
         Row: {
+          castle_invitation: boolean
           closing_attribution: string | null
           closing_quote: string | null
           created_at: string
@@ -2060,6 +2061,7 @@ export type Database = {
           followup_step: number
           gallery_photos: Json
           hero_image: string
+          hold_mode: string
           hold_until: string | null
           id: string
           intro_paragraph: string
@@ -2073,12 +2075,14 @@ export type Database = {
           slug: string
           special_terms: string | null
           square_invoice_url: string | null
+          template_v2: boolean
           tiers: Json
           timeline: Json
           updated_at: string
           venue: string | null
         }
         Insert: {
+          castle_invitation?: boolean
           closing_attribution?: string | null
           closing_quote?: string | null
           created_at?: string
@@ -2091,6 +2095,7 @@ export type Database = {
           followup_step?: number
           gallery_photos?: Json
           hero_image?: string
+          hold_mode?: string
           hold_until?: string | null
           id?: string
           intro_paragraph?: string
@@ -2104,12 +2109,14 @@ export type Database = {
           slug: string
           special_terms?: string | null
           square_invoice_url?: string | null
+          template_v2?: boolean
           tiers?: Json
           timeline?: Json
           updated_at?: string
           venue?: string | null
         }
         Update: {
+          castle_invitation?: boolean
           closing_attribution?: string | null
           closing_quote?: string | null
           created_at?: string
@@ -2122,6 +2129,7 @@ export type Database = {
           followup_step?: number
           gallery_photos?: Json
           hero_image?: string
+          hold_mode?: string
           hold_until?: string | null
           id?: string
           intro_paragraph?: string
@@ -2135,6 +2143,7 @@ export type Database = {
           slug?: string
           special_terms?: string | null
           square_invoice_url?: string | null
+          template_v2?: boolean
           tiers?: Json
           timeline?: Json
           updated_at?: string
@@ -2781,3 +2790,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+

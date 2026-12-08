@@ -60,7 +60,7 @@ describe("proposal send email: server and preview stay in lockstep", () => {
   });
 
   it("the hold named in the email is the hold the send action stores", () => {
-    expect(sendBlock).toContain("const newHoldUntil = defaultHoldUntilIso(sendNow);");
+    expect(sendBlock).toContain("const newHoldUntil = isV2 ? defaultHoldUntilIsoV2(sendNow) : defaultHoldUntilIso(sendNow);");
     expect(sendBlock).toContain("holdUntil: stored?.hold_until || newHoldUntil");
     expect(sendBlock).toContain('.update({ hold_until: newHoldUntil })\n            .eq("id", id)\n            .is("hold_until", null);');
   });

@@ -16,13 +16,15 @@ import { resolveSelectedTier } from "./selected-tier.ts";
 import { safeErrorPayload } from "../_shared/safe-error.ts";
 import {
   defaultHoldUntilIso,
+  defaultHoldUntilIsoV2,
   proposalLinkFromPosted,
   proposalPublicLink,
   renderProposalSendEmailHtml,
   renderProposalSendEmailText,
   resolveProposalSendMessage,
 } from "../_shared/proposal-send-email.ts";
-import { publicProposal, publicReservation, publicSignResponse } from "./public-response.ts";
+import { type HoldDisplay, publicProposal, publicReservation, publicSignResponse } from "./public-response.ts";
+import { hasCompetingHold } from "../_shared/date-conflicts.ts";
 import { INACTIVE_INVOICE_STATUS_FILTER } from "../_shared/invoice-status.ts";
 import { proposalValueCents, shouldFillDealValue } from "./deal-value.ts";
 
@@ -378,6 +380,22 @@ Deno.serve(async (req) => {
         }
       } catch (e) {
         console.error("reservation lookup failed", e);
+      }
+
+      // Template v2 only: which hold line the page shows. Older proposals
+      // skip this entirely and return exactly what they always have.
+      if (data.template_v2 === true) {
+        const mode = data.hold_mode;
+        const holdDisplay: HoldDisplay = mode === "off"
+          ? null
+          : mode === "standard"
+          ? "standard"
+          : mode === "competing"
+          ? "competing"
+          : (await hasCompetingHold(supabase, data)) ? "competing" : "standard";
+        return admin
+          ? json({ proposal: data, reservation, hold_display: holdDisplay })
+          : json({ proposal: publicProposal(data, holdDisplay), reservation });
       }
 
       return json({ proposal: admin ? data : publicProposal(data), reservation });
@@ -771,7 +789,7 @@ White Rabbit LA`,
     if (action === "list") {
       const { data, error } = await supabase
         .from("proposals")
-        .select("id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, sent_at, created_at, deal_id, followup_step, followup_paused, last_followup_at, hold_until")
+        .select("id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, sent_at, created_at, deal_id, followup_step, followup_paused, last_followup_at, hold_until, template_v2")
         .order("created_at", { ascending: false });
       if (error) return fail(error);
 
@@ -1095,7 +1113,7 @@ White Rabbit LA — Luxury Magic
       const { data: stored } = id
         ? await supabase
             .from("proposals")
-            .select("slug, first_name, event_type, event_date, hold_until")
+            .select("slug, first_name, event_type, event_date, hold_until, template_v2")
             .eq("id", id)
             .maybeSingle()
         : { data: null };
@@ -1103,7 +1121,9 @@ White Rabbit LA — Luxury Magic
       if (!proposalLink) return json({ error: "Invalid proposal link" }, 400);
 
       const sendNow = new Date();
-      const newHoldUntil = defaultHoldUntilIso(sendNow);
+      // Template v2 proposals hold for two days; every other proposal keeps seven.
+      const isV2 = stored?.template_v2 === true;
+      const newHoldUntil = isV2 ? defaultHoldUntilIsoV2(sendNow) : defaultHoldUntilIso(sendNow);
       const greetingName = (firstName || "").toString().trim() || (stored?.first_name || "").toString().trim();
       const finalSubject = subject || "Your White Rabbit LA Proposal";
       const messageText = resolveProposalSendMessage(message, {
@@ -1111,6 +1131,7 @@ White Rabbit LA — Luxury Magic
         eventDate: stored?.event_date,
         holdUntil: stored?.hold_until || newHoldUntil,
         now: sendNow,
+        templateV2: isV2,
       });
       const emailInput = { firstName: greetingName, message: messageText, link: proposalLink };
       const html = renderProposalSendEmailHtml(emailInput);

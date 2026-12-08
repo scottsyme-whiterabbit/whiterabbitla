@@ -120,6 +120,13 @@
       "when": 1795804170269,
       "tag": "0016_deals_day_of_logistics",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796688077184,
+      "tag": "0017_proposals_template_v2",
+      "breakpoints": true
     }
   ]
 }

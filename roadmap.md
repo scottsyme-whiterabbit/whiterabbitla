@@ -63,3 +63,4 @@
 - [x] Proposal email: Scott's new body (event, date, hold), Hi greeting, whiterabbitla.com link, comma signature; old default auto-upgraded on the server
 - [x] Booking quiz rebuilt date first (6 steps) with the public read-only check-date-availability function; Which best describes you is the second question
 - [x] Reserved dates offer the nearest open dates instead of asking for a time; real scarcity month line; entertainment prices removed from blog copy
+- [x] Proposal template v2, gated per proposal (migration 0017: template_v2, castle_invitation, hold_mode); mock proposal avery-sample-v2mock lives only in the draft's data

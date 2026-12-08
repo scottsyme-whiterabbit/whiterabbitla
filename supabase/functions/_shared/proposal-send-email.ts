@@ -58,6 +58,11 @@ export function defaultHoldUntilIso(now: Date = new Date()): string {
   return iso(addDays(todayPacific(now), 7));
 }
 
+/** Template v2 proposals only: today in Los Angeles plus two days (48 hours). */
+export function defaultHoldUntilIsoV2(now: Date = new Date()): string {
+  return iso(addDays(todayPacific(now), 2));
+}
+
 /** "December 1": long month, numeric day, no weekday or year. */
 export function formatHoldDate(holdIso: string): string {
   const d = parseEventDate(holdIso) as EventDate;
@@ -66,9 +71,13 @@ export function formatHoldDate(holdIso: string): string {
 }
 
 /** The hold date the email names: the stored hold when it reads as a date, otherwise the one send will store. */
-export function effectiveHoldUntilIso(holdUntil: string | null | undefined, now: Date = new Date()): string {
+export function effectiveHoldUntilIso(
+  holdUntil: string | null | undefined,
+  now: Date = new Date(),
+  templateV2 = false,
+): string {
   const d = holdUntil ? parseEventDate(String(holdUntil), now) : null;
-  return d ? iso(d) : defaultHoldUntilIso(now);
+  return d ? iso(d) : templateV2 ? defaultHoldUntilIsoV2(now) : defaultHoldUntilIso(now);
 }
 
 export interface ProposalSendContext {
@@ -76,6 +85,8 @@ export interface ProposalSendContext {
   eventDate?: string | null;
   holdUntil?: string | null;
   now?: Date;
+  /** True only for proposals with template_v2 = true. */
+  templateV2?: boolean;
 }
 
 /** The default personal message (the paragraphs between the greeting and the button). */
@@ -84,10 +95,14 @@ export function buildProposalSendMessage(ctx: ProposalSendContext = {}): string 
   const event = (ctx.eventType || "").trim().toLowerCase() || "event";
   const parsed = parseEventDate(ctx.eventDate ?? "", now);
   const forWhat = parsed ? formatEventDate(parsed) : "you";
-  const hold = formatHoldDate(effectiveHoldUntilIso(ctx.holdUntil, now));
+  const v2 = ctx.templateV2 === true;
+  const hold = formatHoldDate(effectiveHoldUntilIso(ctx.holdUntil, now, v2));
+  const holdSentence = v2
+    ? `This date is held for you until ${hold}.`
+    : `Your date is held for seven days, through ${hold}.`;
   return [
     `Thank you so much for thinking of White Rabbit for your ${event}! I've put together a proposal for ${forWhat}. Feel free to share it with anyone helping you plan.`,
-    `Your date is held for seven days, through ${hold}. If you'd like to talk anything through, I'm happy to hop on a call.`,
+    `${holdSentence} If you'd like to talk anything through, I'm happy to hop on a call.`,
     "Please let me know if there is anything I can do for you.",
     "Best,\n-Scott",
   ].join("\n\n");

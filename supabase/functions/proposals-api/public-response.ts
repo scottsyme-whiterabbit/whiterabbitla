@@ -8,8 +8,10 @@ function pick(row: Record<string, unknown>, fields: readonly string[]) {
   return Object.fromEntries(fields.filter(key => key in row).map(key => [key, row[key]]));
 }
 
-export function publicProposal(row: Record<string, unknown>) {
-  const result = pick(row, PUBLIC_PROPOSAL_FIELDS);
+export type HoldDisplay = "standard" | "competing" | null;
+
+export function publicProposal(row: Record<string, unknown>, holdDisplay: HoldDisplay = null) {
+  const result: Record<string, unknown> = pick(row, PUBLIC_PROPOSAL_FIELDS);
   // JSON columns must not carry extra internal fields either.
   for (const [key, fields] of [
     ["tiers", ["name", "tagline", "items", "price", "href", "cta", "recommended"]],
@@ -18,6 +20,16 @@ export function publicProposal(row: Record<string, unknown>) {
     if (Array.isArray(result[key])) {
       result[key] = result[key].map(item => item && typeof item === "object" ? pick(item, fields) : item);
     }
+  }
+  // Template v2 only. Older proposals get no new keys at all. hold_display is
+  // a fixed word, so nothing about another client can travel through it.
+  if (row.template_v2 === true) {
+    result.template_v2 = true;
+    result.castle_invitation = row.castle_invitation === true;
+    result.hold_until = typeof row.hold_until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(row.hold_until)
+      ? row.hold_until
+      : null;
+    result.hold_display = holdDisplay === "standard" || holdDisplay === "competing" ? holdDisplay : null;
   }
   return result;
 }
