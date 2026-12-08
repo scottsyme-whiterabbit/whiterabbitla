@@ -108,3 +108,26 @@ export function isFutureEventDate(raw: unknown, now: Date = new Date()): boolean
   const d = parseEventDate(raw, now);
   return !!d && cmp(d, todayPacific(now)) >= 0;
 }
+
+/**
+ * Whole calendar days from today in Los Angeles to the event date. 0 is today,
+ * negative is in the past, null when the date cannot be read.
+ */
+export function daysUntilEventPacific(raw: unknown, now: Date = new Date()): number | null {
+  const d = parseEventDate(raw, now);
+  if (!d) return null;
+  const t = todayPacific(now);
+  return Math.round((Date.UTC(d.year, d.month - 1, d.day) - Date.UTC(t.year, t.month - 1, t.day)) / 864e5);
+}
+
+/** An event this many days away or less (today and past dates included) is short notice. */
+export const SHORT_NOTICE_DAYS = 7;
+
+/**
+ * Template v2 only: is the event seven days away or less? An unreadable date
+ * answers false, so the normal behavior is always the fallback.
+ */
+export function isShortNoticeEvent(raw: unknown, now: Date = new Date()): boolean {
+  const days = daysUntilEventPacific(raw, now);
+  return days !== null && days <= SHORT_NOTICE_DAYS;
+}

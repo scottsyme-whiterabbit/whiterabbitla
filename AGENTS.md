@@ -38,3 +38,6 @@
 - v2 follow-ups name a hold only while `followupHoldState` runs; `template_v2` reads retry without it.
 - Sign-time payment choice: `_shared/payment-choice.ts`; v2 only, stored as invoice `deposit_percent`.
 - v2 payment wording: `applyV2PaymentWording`; invoice emails: read-only `_shared/invoice-template.ts`.
+- v2 short notice: `isShortNoticeEvent`, server side from the stored date (sign pays in full, send caps hold, pauses nudges).
+- Signing day-of answers: `_shared/day-of-logistics.ts`; kept on `signed_agreements.day_of_*`, fill only EMPTY deal fields.
+- v2 payment timing: `V2_PAYMENT_TIMING` feeds agreement line and new v2 FAQ default.

@@ -1,6 +1,14 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { gatedResendFetch } from "../_shared/send-gate.ts";
-import { eventDateForAlert, eventDateForClient, eventDateIso, parseEventDate } from "../_shared/event-date.ts";
+import { eventDateForAlert, eventDateForClient, eventDateIso, isShortNoticeEvent, parseEventDate } from "../_shared/event-date.ts";
+import {
+  type DayOfDetails,
+  dayOfAgreementColumns,
+  dealLogisticsFill,
+  hasDayOfDetails,
+  ownerDayOfDetailsBlock,
+  sanitizeDayOfDetails,
+} from "../_shared/day-of-logistics.ts";
 import {
   type Invoice,
   depositCents,
@@ -22,11 +30,12 @@ import {
   depositPercentFor,
   ownerPaymentChoiceLine,
   resolvePaymentChoice,
+  shortNoticePaymentChoice,
 } from "../_shared/payment-choice.ts";
 import { safeErrorPayload } from "../_shared/safe-error.ts";
 import {
   defaultHoldUntilIso,
-  defaultHoldUntilIsoV2,
+  v2SendHoldUntilIso,
   proposalLinkFromPosted,
   proposalPublicLink,
   renderProposalSendEmailHtml,
@@ -440,7 +449,7 @@ Deno.serve(async (req) => {
         proposal_id, proposal_slug, tier_name, tier_price,
         client_name, client_email, event_type, event_date, venue,
         agreement_text: submittedAgreementText, performance_time, arrival_time,
-        event_start_time, payment_choice,
+        event_start_time, payment_choice: postedPaymentChoice, day_of: postedDayOf,
       } = body || {};
       let agreement_text = submittedAgreementText;
       if (!tier_name || !client_name || !agreement_text) {
@@ -477,14 +486,16 @@ Deno.serve(async (req) => {
       let linkedDealId: string | null = null;
       let storedTiers: any[] = [];
       let storedProposalId: string | null = null;
+      let storedEventDate: unknown = null;
       if (proposal_id || proposal_slug) {
-        const q = supabase.from("proposals").select("id, deal_id, tiers, special_terms, omit_photography");
+        const q = supabase.from("proposals").select("id, deal_id, tiers, special_terms, omit_photography, event_date");
         const { data: prop } = proposal_id
           ? await q.eq("id", proposal_id).maybeSingle()
           : await q.eq("slug", proposal_slug).maybeSingle();
         if (prop) {
           linkedDealId = prop.deal_id || null;
           storedProposalId = prop.id as string;
+          storedEventDate = (prop as any).event_date ?? null;
           storedTiers = Array.isArray(prop.tiers) ? (prop.tiers as any[]) : [];
           // Agreement terms come ONLY from the stored proposal row, never the browser.
           if (typeof agreement_text === "string") {
@@ -515,13 +526,22 @@ Deno.serve(async (req) => {
       } catch { signIsV2 = false; }
       // Template v2 agreements never assume a deposit, whatever page sent the
       // text. Every other proposal keeps its agreement wording untouched.
+      // Template v2 short notice: the event is seven days away or less (Los
+      // Angeles days, from the STORED event date), so pay in full is the only
+      // option. An unreadable date is not short notice.
+      const signShortNotice = signIsV2 && isShortNoticeEvent(storedEventDate);
       if (signIsV2 && typeof agreement_text === "string") {
-        agreement_text = applyV2PaymentWording(agreement_text);
+        agreement_text = applyV2PaymentWording(agreement_text, { shortNotice: signShortNotice });
       }
+      // A stale open form may still post "deposit": short notice reads it as "full".
+      const payment_choice = shortNoticePaymentChoice(postedPaymentChoice, signShortNotice);
       const pay = resolvePaymentChoice(payment_choice, signIsV2);
       if (!pay.ok) return json({ error: pay.error }, 400);
       // Only an option the client actually picked changes any wording.
       const chosenPayment: PaymentChoice | null = pay.explicit ? pay.choice : null;
+      // Template v2 only: optional day-of answers, cleaned to plain text. Every
+      // other proposal ignores the field entirely.
+      const dayOf: DayOfDetails | null = signIsV2 ? sanitizeDayOfDetails(postedDayOf) : null;
       const v2PayFields = (inv: Invoice) => {
         if (!signIsV2) return {};
         const choice = choiceFromDepositPercent(inv.deposit_percent);
@@ -579,6 +599,31 @@ Deno.serve(async (req) => {
         signer_ip: ip.slice(0, 64),
       }).select().single();
       if (error) return fail(error);
+
+      // Template v2 day-of answers. Best effort and separate from the insert
+      // above, so signing can never fail on them. The client's own words stay
+      // on the agreement; the deal only has its EMPTY logistics fields filled.
+      if (dayOf && hasDayOfDetails(dayOf)) {
+        try {
+          const { error: dayOfErr } = await supabase
+            .from("signed_agreements").update(dayOfAgreementColumns(dayOf)).eq("id", data.id);
+          if (dayOfErr) console.error("day-of details save failed", dayOfErr);
+        } catch (e) { console.error("day-of details save failed", e); }
+        if (linkedDealId) {
+          try {
+            const { data: dealLog } = await supabase
+              .from("deals")
+              .select("arrival_time, on_site_contact_name, on_site_contact_phone, parking_access")
+              .eq("id", linkedDealId)
+              .maybeSingle();
+            const fill = dealLog ? dealLogisticsFill(dealLog, dayOf) : {};
+            if (Object.keys(fill).length) {
+              const { error: fillErr } = await supabase.from("deals").update(fill).eq("id", linkedDealId);
+              if (fillErr) console.error("deal day-of fill failed", fillErr);
+            }
+          } catch (e) { console.error("deal day-of fill failed", e); }
+        }
+      }
 
 
       // Auto-create the payment invoice (50% deposit or pay-in-full) and email it
@@ -672,8 +717,8 @@ Deno.serve(async (req) => {
 
 Event: ${event_type || "—"} on ${eventDateForAlert(event_date)}${venue ? ` at ${venue}` : ""}
 Client email: ${client_email || "—"}
-${chosenPayment && createdInvoice ? `${ownerPaymentChoiceLine(createdInvoice.total_cents, chosenPayment)}\n` : ""}Signed at: ${new Date().toISOString()}
-
+${chosenPayment && createdInvoice ? `${ownerPaymentChoiceLine(createdInvoice.total_cents, chosenPayment, signShortNotice)}\n` : ""}Signed at: ${new Date().toISOString()}
+${ownerDayOfDetailsBlock(dayOf) ? `\n${ownerDayOfDetailsBlock(dayOf)}` : ""}
 --- AGREEMENT ---
 ${agreement_text}
 --- END AGREEMENT ---
@@ -1168,7 +1213,10 @@ White Rabbit LA — Luxury Magic
       const sendNow = new Date();
       // Template v2 proposals hold for two days; every other proposal keeps seven.
       const isV2 = stored?.template_v2 === true;
-      const newHoldUntil = isV2 ? defaultHoldUntilIsoV2(sendNow) : defaultHoldUntilIso(sendNow);
+      // v2: capped so it never runs past the day before the event.
+      const newHoldUntil = isV2 ? v2SendHoldUntilIso(stored?.event_date, sendNow) : defaultHoldUntilIso(sendNow);
+      // v2 short notice (event seven days away or less): no follow-up nudges.
+      const pauseFollowups = isV2 && isShortNoticeEvent(stored?.event_date, sendNow);
       const greetingName = (firstName || "").toString().trim() || (stored?.first_name || "").toString().trim();
       const finalSubject = subject || "Your White Rabbit LA Proposal";
       const messageText = resolveProposalSendMessage(message, {
@@ -1215,6 +1263,9 @@ White Rabbit LA — Luxury Magic
             .update({ hold_until: newHoldUntil })
             .eq("id", id)
             .is("hold_until", null);
+        }
+        if (pauseFollowups) {
+          await supabase.from("proposals").update({ followup_paused: true }).eq("id", id);
         }
 
         // Auto-create / update CRM deal in "proposal_sent" stage

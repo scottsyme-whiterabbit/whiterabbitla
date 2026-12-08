@@ -13,6 +13,7 @@ export {
   defaultHoldUntilIso,
   defaultHoldUntilIsoV2,
   effectiveHoldUntilIso,
+  v2SendHoldUntilIso,
   effectiveProposalSubject,
   formatHoldDate,
   isLegacyDefaultProposalMessage,

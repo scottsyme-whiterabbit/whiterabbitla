@@ -35,6 +35,19 @@ export function resolvePaymentChoice(raw: unknown, templateV2: unknown): Resolve
   return { ok: false, error: "Please choose a payment option." };
 }
 
+/**
+ * Template v2 short notice (event seven days away or less): pay in full is the
+ * only option, so whatever a page posted, even a stale open form that still
+ * says "deposit", is read as "full". Callers pass shortNotice = true only for
+ * template v2 proposals; false returns the posted value untouched.
+ */
+export const shortNoticePaymentChoice = (raw: unknown, shortNotice: boolean): unknown =>
+  shortNotice === true ? "full" : raw;
+
+/** The options the sign form shows. Short notice hides the 50% deposit. */
+export const paymentChoicesOffered = (shortNotice: boolean): readonly PaymentChoice[] =>
+  shortNotice === true ? ["full"] : PAYMENT_CHOICES;
+
 export const depositPercentFor = (choice: PaymentChoice): number =>
   choice === "full" ? FULL_PAYMENT_PERCENT : DEPOSIT_PERCENT;
 
@@ -66,7 +79,10 @@ export function paymentChoiceLabel(totalCents: number, choice: PaymentChoice): s
 }
 
 /** One line for Scott's signing alert. */
-export function ownerPaymentChoiceLine(totalCents: number, choice: PaymentChoice): string {
+export function ownerPaymentChoiceLine(totalCents: number, choice: PaymentChoice, shortNotice = false): string {
+  if (shortNotice === true) {
+    return `Payment: pay in full, ${formatCents(amountDueCents(totalCents, "full"))} due now (short notice, pay in full was the only option)`;
+  }
   return choice === "full"
     ? `Payment choice: pay in full, ${formatCents(amountDueCents(totalCents, "full"))} due now`
     : `Payment choice: 50% deposit, ${formatCents(amountDueCents(totalCents, "deposit"))} due now, balance of ${formatCents(balanceAfterFirstPaymentCents(totalCents, "deposit"))} due the day before the show`;

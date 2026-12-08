@@ -134,6 +134,13 @@
       "when": 1796690734247,
       "tag": "0018_proposals_template_v2_default_true",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796710546785,
+      "tag": "0019_signed_agreements_day_of_details",
+      "breakpoints": true
     }
   ]
 }

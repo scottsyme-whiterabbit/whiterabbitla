@@ -8,10 +8,12 @@ import { parsePriceToCents } from "../../supabase/functions/_shared/price-cents"
 import {
   type PaymentChoice,
   DEFAULT_PAYMENT_CHOICE,
-  PAYMENT_CHOICES,
   amountDueCents,
   paymentChoiceLabel,
+  paymentChoicesOffered,
 } from "../../supabase/functions/_shared/payment-choice";
+import { isShortNoticeEvent } from "../../supabase/functions/_shared/event-date";
+import { DAY_OF_LIMITS, DAY_OF_SIGN_NOTE } from "../../supabase/functions/_shared/day-of-logistics";
 
 import type { Tier, ProposalData } from "@/pages/ProposalTemplate";
 
@@ -142,9 +144,19 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
   const [startTime, setStartTime] = useState("");
   const [signedInfo, setSignedInfo] = useState<{ tierName: string; startTime: string; paymentChoice?: PaymentChoice } | null>(null);
   // Template v2 only: pay in full or the 50% deposit, chosen before signing.
-  const [paymentChoice, setPaymentChoice] = useState<PaymentChoice>(DEFAULT_PAYMENT_CHOICE);
+  const [chosenPayment, setPaymentChoice] = useState<PaymentChoice>(DEFAULT_PAYMENT_CHOICE);
   const tierCents = tier ? parsePriceToCents(tier.price) : null;
+  const isV2 = proposal.template_v2 === true;
   const offersPaymentChoice = proposal.template_v2 === true && !!tierCents;
+  // Template v2 short notice: the event is seven days away or less, so pay in
+  // full is the only option. An unreadable date keeps both options.
+  const shortNotice = isV2 && isShortNoticeEvent(proposal.event_date);
+  const paymentChoice: PaymentChoice = shortNotice ? "full" : chosenPayment;
+  // Template v2 only: optional day-of details.
+  const [dayOfArrival, setDayOfArrival] = useState("");
+  const [dayOfContactName, setDayOfContactName] = useState("");
+  const [dayOfContactPhone, setDayOfContactPhone] = useState("");
+  const [dayOfParking, setDayOfParking] = useState("");
   const startTime12 = formatStartTime12h(startTime) || "";
   const [eventLocation, setEventLocation] = useState(proposal.venue || "");
 
@@ -204,6 +216,7 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
     omit_photography: proposal.omit_photography === true,
     special_terms: proposal.special_terms ?? null,
     template_v2: proposal.template_v2 === true,
+    short_notice: shortNotice,
   });
 
   const submit = async () => {
@@ -230,6 +243,14 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
           event_start_time: startTime,
           arrival_time: arrivalTime.trim() || detectDefaultArrival(tier),
           ...(offersPaymentChoice ? { payment_choice: paymentChoice } : {}),
+          ...(isV2 ? {
+            day_of: {
+              arrival_time: dayOfArrival,
+              contact_name: dayOfContactName.trim(),
+              contact_phone: dayOfContactPhone.trim(),
+              parking_notes: dayOfParking.trim(),
+            },
+          } : {}),
         }),
       });
       const j = await res.json();
@@ -424,7 +445,7 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
                   How would you like to pay?
                 </legend>
                 <div className="space-y-2">
-                  {PAYMENT_CHOICES.map((choice) => {
+                  {paymentChoicesOffered(shortNotice).map((choice) => {
                     const selected = paymentChoice === choice;
                     return (
                       <label
@@ -446,6 +467,58 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
                     );
                   })}
                 </div>
+              </fieldset>
+            )}
+
+            {isV2 && (
+              <fieldset className="mb-4">
+                <legend className="text-xs uppercase tracking-wider text-forest-dark/60 mb-2">
+                  Day-of details (optional)
+                </legend>
+                <div className="grid md:grid-cols-2 gap-3">
+                  <label className="block md:col-span-2">
+                    <span className="text-xs text-forest-dark/60">Arrival or load-in time</span>
+                    <input
+                      type="time"
+                      value={dayOfArrival}
+                      onChange={(e) => setDayOfArrival(e.target.value)}
+                      className="mt-1 w-full md:w-1/2 border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-xs text-forest-dark/60">On-site contact name</span>
+                    <input
+                      type="text"
+                      value={dayOfContactName}
+                      onChange={(e) => setDayOfContactName(e.target.value)}
+                      className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                      maxLength={DAY_OF_LIMITS.contact_name}
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-xs text-forest-dark/60">On-site contact phone</span>
+                    <input
+                      type="tel"
+                      value={dayOfContactPhone}
+                      onChange={(e) => setDayOfContactPhone(e.target.value)}
+                      className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                      maxLength={DAY_OF_LIMITS.contact_phone}
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label className="block md:col-span-2">
+                    <span className="text-xs text-forest-dark/60">Parking or load-in notes</span>
+                    <textarea
+                      value={dayOfParking}
+                      onChange={(e) => setDayOfParking(e.target.value)}
+                      rows={2}
+                      className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                      maxLength={DAY_OF_LIMITS.parking_notes}
+                    />
+                  </label>
+                </div>
+                <p className="mt-2 text-[11px] text-forest-dark/50">{DAY_OF_SIGN_NOTE}</p>
               </fieldset>
             )}
 

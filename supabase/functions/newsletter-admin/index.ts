@@ -2152,6 +2152,21 @@ serve(async (req) => {
         const agreements = uniq([...(agrEmail.data || []), ...(agrProp.data || []), ...(agrDeal.data || []), ...(agrInv.data || [])])
           .sort((a, b) => String(b.signed_at).localeCompare(String(a.signed_at)));
 
+        // Day-of answers the client gave at signing (template v2). Best effort
+        // and read separately, so the client file never fails on them.
+        try {
+          const agrIds = agreements.map((a) => a.id);
+          if (agrIds.length) {
+            const { data: dayOfRows } = await supabase.from("signed_agreements")
+              .select("id, day_of_arrival_time, day_of_contact_name, day_of_contact_phone, day_of_parking_notes")
+              .in("id", agrIds);
+            for (const r of dayOfRows || []) {
+              const a = agreements.find((x) => x.id === r.id);
+              if (a) Object.assign(a, r);
+            }
+          }
+        } catch (e) { console.error("day-of details read failed", e); }
+
         const proposals = proposalsRaw.map((p) => {
           const v = (views.data || []).filter((x) => x.proposal_id === p.id).map((x) => x.viewed_at).sort();
           return { ...p, view_count: v.length, last_viewed_at: v.pop() || null };

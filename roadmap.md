@@ -69,3 +69,4 @@
 - [ ] Template v2 signing test on the mock: waiting on Scott, because signing emails scott.syme@whiterabbitla.com and writes to the real Google Calendar
 - [x] Pay in full or 50% deposit choice at signing, template v2 only (no migration; pay in full is stored as deposit_percent 100); tested on the mock avery-sample-paymock in the draft's data only
 - [x] Template v2 agreement payment wording (no deposit assumption) and dash free client confirmation emails after signing; draft only, no migration
+- [x] Template v2 only, draft only: pay in full only when the event is 7 days away or less; optional day-of details at signing (migration 0019 adds signed_agreements.day_of_*) shown back in the two weeks email; holds capped to the day before the event and nudges paused on short notice; one shared payment wording for the agreement and the new v2 FAQ default

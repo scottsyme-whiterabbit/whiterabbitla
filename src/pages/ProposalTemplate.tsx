@@ -1,4 +1,5 @@
 import { pricingTiersForEventType } from "@/data/pricingTierSets";
+import { v2DefaultFaqs } from "../../supabase/functions/_shared/agreement-terms";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { Plus, Instagram, Linkedin } from "lucide-react";
@@ -144,6 +145,11 @@ export const DEFAULT_PROPOSAL: ProposalData = {
   closing_quote: "In those moments, nothing feels impossible. And maybe, for the guests who were there, nothing quite does afterward either.",
   closing_attribution: "",
 };
+
+// Template v2 only: the FAQs a NEW v2 proposal starts with. The payment answer
+// comes from the shared wording the v2 agreement also uses; everything else is
+// the standard default above, which stays as it is for the original template.
+export const V2_DEFAULT_PROPOSAL_FAQS: FaqItem[] = v2DefaultFaqs(DEFAULT_PROPOSAL.faqs);
 
 export const ProposalView = ({ data: input, reservation: loadedReservation }: { data: ProposalData; reservation?: ProposalReservation | null }) => {
   const data = { ...input, tiers: normalizeTiers(input.tiers) };

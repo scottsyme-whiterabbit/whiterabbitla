@@ -2,7 +2,7 @@ import { gatedSend } from "./send-gate.ts";
 import { eventDateForClient } from "./event-date.ts";
 import { isFullPaymentPercent } from "./payment-choice.ts";
 import { type InvoiceWording, balanceReminderDuePhrase, receiptBalanceDuePhrase } from "./invoice-template.ts";
-import { confirmableVenue, twoWeeksLogisticsText, type DealLogistics } from "./day-of-logistics.ts";
+import { confirmableVenue, twoWeeksDayOfParagraphsV2, twoWeeksLogisticsText, type DealLogistics } from "./day-of-logistics.ts";
 // Shared helpers for White Rabbit LA event invoices: money math, brand-styled
 // email templates, and Resend delivery.
 
@@ -157,7 +157,9 @@ export function balanceReminderEmail(inv: Invoice, daysOut: number, wording: Inv
 export { clockArrival, isCityOnlyVenue, confirmableVenue, twoWeeksLogisticsText } from "./day-of-logistics.ts";
 export type { DealLogistics } from "./day-of-logistics.ts";
 
-export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: DealLogistics | null) {
+// `wording.templateV2` is true only for invoices that came from a template v2
+// proposal. Without it the email is word for word what it has always been.
+export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: DealLogistics | null, wording: InvoiceWording = {}) {
   const name = inv.client_name?.split(" ")[0] || "there";
   const whenDate = eventDateForClient(inv.event_date);
   const when = whenDate ? `<div style="font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin:22px 0;letter-spacing:.04em;">${esc(whenDate)}${inv.venue ? ` &nbsp;·&nbsp; ${esc(inv.venue)}` : ""}</div>` : "";
@@ -172,7 +174,9 @@ export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: Dea
     <p>Your event is a little under two weeks away now, and I couldn't be more excited for it!</p>
     <p>I'm looking forward to being there with you and your guests. When I'm in the room, my whole focus is on making people feel looked after, surprised, and completely present.</p>
     ${twoWeeksWhen}
-    <p>${esc(twoWeeksLogisticsText(l))}</p>
+    ${wording.templateV2 === true
+      ? twoWeeksDayOfParagraphsV2(l).map((lines) => `<p>${lines.map((line) => esc(line)).join("<br/>")}</p>`).join("\n    ")
+      : `<p>${esc(twoWeeksLogisticsText(l))}</p>`}
     <p>Please let me know if there is anything I can do for you.</p>`;
     return {
       subject: `Two weeks to go`,

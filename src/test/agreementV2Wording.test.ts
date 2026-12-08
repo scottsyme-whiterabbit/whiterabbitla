@@ -95,7 +95,7 @@ describe("agreement payment wording", () => {
   const modal = readFileSync(resolve(__dirname, "../components/SignAgreementModal.tsx"), "utf8");
 
   it("the server rewrites the stored and emailed agreement for v2 only", () => {
-    expect(api).toMatch(/if \(signIsV2 && typeof agreement_text === "string"\) \{\s*agreement_text = applyV2PaymentWording\(agreement_text\);/);
+    expect(api).toMatch(/if \(signIsV2 && typeof agreement_text === "string"\) \{\s*agreement_text = applyV2PaymentWording\(agreement_text, \{ shortNotice: signShortNotice \}\);/);
     expect(modal).toContain("template_v2: proposal.template_v2 === true");
   });
 

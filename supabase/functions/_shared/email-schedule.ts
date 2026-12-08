@@ -221,6 +221,9 @@ export function proposalFollowupDue(p: ScheduleProposal, now: number): 1 | 2 | 3
   if ((p.followup_step || 0) >= 3) return null;
   if (hoursSince(p.last_followup_at, now) < MIN_HOURS_BETWEEN) return null;
   if (p.event_end_ms !== null && p.event_end_ms < now) return null;
+  // Template v2 safeguard: never nudge on or after the event date (Los Angeles day).
+  if (p.template_v2 === true && p.event_end_ms !== null
+    && pacificDayIso(now) >= new Date(p.event_end_ms - DAY_MS).toISOString().slice(0, 10)) return null;
   const step = p.followup_step || 0;
   const offset = FOLLOWUP_OFFSETS[step];
   if (offset === undefined) return null;

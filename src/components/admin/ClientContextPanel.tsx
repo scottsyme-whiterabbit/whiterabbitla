@@ -1,4 +1,5 @@
 import EmailTimeline, { type EmailTimelineData } from "@/components/admin/EmailTimeline";
+import { dayOfDetailLines, dayOfFromAgreement } from "../../../supabase/functions/_shared/day-of-logistics";
 import { TIMING_OPTIONS } from "@/lib/findTheLadyPopup";
 import { Button } from "@/components/ui/button";
 import { invoiceMoneyFlags } from "@/lib/invoiceMoneyFlag";
@@ -97,6 +98,8 @@ interface Proposal {
 interface Agreement {
   id: string; proposal_id: string | null; proposal_slug: string | null; tier_name: string; tier_price: string | null;
   client_name: string; agreement_text: string; signed_at: string; signer_ip: string | null;
+  day_of_arrival_time?: string | null; day_of_contact_name?: string | null;
+  day_of_contact_phone?: string | null; day_of_parking_notes?: string | null;
 }
 
 interface Inquiry {
@@ -1129,6 +1132,19 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
                         </a>
                       )}
                     </div>
+                    {(() => {
+                      const lines = dayOfDetailLines(dayOfFromAgreement(a as unknown as Record<string, unknown>));
+                      if (!lines.length) return null;
+                      return (
+                        <div className="border border-border bg-muted/10 p-3">
+                          <p className="font-sans text-[10px] tracking-[0.15em] uppercase text-accent mb-1.5">Day-of details from the client at signing</p>
+                          {lines.map((line) => (
+                            <p key={line} className="text-sm text-foreground break-words leading-relaxed">{line}</p>
+                          ))}
+                          <p className="text-xs text-muted-foreground mt-1.5">These are the client's own answers. They fill empty day-of fields on the deal and never replace what is already there.</p>
+                        </div>
+                      );
+                    })()}
                     <div className="max-h-[50vh] overflow-y-auto border border-border bg-muted/10 p-3">
                       <p className="text-sm text-foreground whitespace-pre-wrap break-words leading-relaxed">{a.agreement_text}</p>
                     </div>

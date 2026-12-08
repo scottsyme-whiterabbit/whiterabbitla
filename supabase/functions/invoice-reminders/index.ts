@@ -14,7 +14,8 @@
 // most one step per type.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { invoiceDecisions, isShiftHoliday, pacificYmd as pacificYmdAt } from "../_shared/email-schedule.ts";
-import { invoiceIsTemplateV2 } from "../_shared/invoice-template.ts";
+import { invoiceDayOfContext, invoiceIsTemplateV2 } from "../_shared/invoice-template.ts";
+import { mergeDayOfLogistics } from "../_shared/day-of-logistics.ts";
 import {
   type Invoice, type DealLogistics, anticipationEmail, balanceReminderEmail, reminderEmail, sendEmail,
 } from "../_shared/invoice-email.ts";
@@ -141,7 +142,16 @@ Deno.serve(async (req) => {
                 .maybeSingle();
               if (dl) logistics = { ...dl, venueName: inv.venue || dl.location || null };
             }
-            const { subject, html } = anticipationEmail(inv, d.days, logistics);
+            // Template v2 only: the two weeks email shows the day-of details
+            // back (deal first, signing answers fill the gaps). Any miss keeps
+            // the standard wording exactly.
+            const dayOfCtx = d.days >= 7
+              ? await invoiceDayOfContext(supabase, inv.agreement_id)
+              : { templateV2: false, dayOf: null };
+            if (dayOfCtx.templateV2) {
+              logistics = { ...mergeDayOfLogistics(logistics, dayOfCtx.dayOf), venueName: logistics?.venueName ?? inv.venue ?? null };
+            }
+            const { subject, html } = anticipationEmail(inv, d.days, logistics, { templateV2: dayOfCtx.templateV2 });
             const ok = await sendEmail(inv.client_email, subject, html);
             if (ok) {
               await supabase.from("event_invoices").update({

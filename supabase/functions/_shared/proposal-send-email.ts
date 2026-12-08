@@ -63,6 +63,24 @@ export function defaultHoldUntilIsoV2(now: Date = new Date()): string {
   return iso(addDays(todayPacific(now), 2));
 }
 
+/**
+ * Template v2 only: the hold the send action stores when none is set. The
+ * normal two day hold, capped so it never runs past the day before the event.
+ * An event today or tomorrow is held through the event date itself. An
+ * unreadable or past event date keeps the normal hold.
+ */
+export function v2SendHoldUntilIso(eventDate: string | null | undefined, now: Date = new Date()): string {
+  const normal = defaultHoldUntilIsoV2(now);
+  const ev = parseEventDate(eventDate ?? "", now);
+  if (!ev) return normal;
+  const today = todayPacific(now);
+  const days = Math.round((Date.UTC(ev.year, ev.month - 1, ev.day) - Date.UTC(today.year, today.month - 1, today.day)) / 864e5);
+  if (days < 0) return normal;
+  if (days <= 1) return iso(ev);
+  const dayBefore = iso(addDays(ev, -1));
+  return dayBefore < normal ? dayBefore : normal;
+}
+
 /** "December 1": long month, numeric day, no weekday or year. */
 export function formatHoldDate(holdIso: string): string {
   const d = parseEventDate(holdIso) as EventDate;
@@ -75,9 +93,10 @@ export function effectiveHoldUntilIso(
   holdUntil: string | null | undefined,
   now: Date = new Date(),
   templateV2 = false,
+  eventDate: string | null = null,
 ): string {
   const d = holdUntil ? parseEventDate(String(holdUntil), now) : null;
-  return d ? iso(d) : templateV2 ? defaultHoldUntilIsoV2(now) : defaultHoldUntilIso(now);
+  return d ? iso(d) : templateV2 ? v2SendHoldUntilIso(eventDate, now) : defaultHoldUntilIso(now);
 }
 
 export interface ProposalSendContext {
@@ -96,7 +115,7 @@ export function buildProposalSendMessage(ctx: ProposalSendContext = {}): string 
   const parsed = parseEventDate(ctx.eventDate ?? "", now);
   const forWhat = parsed ? formatEventDate(parsed) : "you";
   const v2 = ctx.templateV2 === true;
-  const hold = formatHoldDate(effectiveHoldUntilIso(ctx.holdUntil, now, v2));
+  const hold = formatHoldDate(effectiveHoldUntilIso(ctx.holdUntil, now, v2, v2 ? ctx.eventDate ?? null : null));
   const holdSentence = v2
     ? `This date is held for you until ${hold}.`
     : `Your date is held for seven days, through ${hold}.`;

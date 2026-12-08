@@ -4,7 +4,8 @@ import { toast } from "sonner";
 import { Plus, Trash2, Copy, Send, Eye, ChevronDown, ChevronUp, X, Sparkles, Loader2, ArrowLeft, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Check, Search } from "lucide-react";
 import { filterProposals } from "@/lib/proposalListSearch";
 import { proposalListStatus, formatListEventDate, type ProposalListStatus } from "@/lib/proposalListStatus";
-import { ProposalView, DEFAULT_PROPOSAL, type ProposalData, type Tier, type TimelineItem, type FaqItem } from "./ProposalTemplate";
+import { standardDefaultFaqs, v2DefaultFaqs } from "../../supabase/functions/_shared/agreement-terms";
+import { ProposalView, DEFAULT_PROPOSAL, V2_DEFAULT_PROPOSAL_FAQS, type ProposalData, type Tier, type TimelineItem, type FaqItem } from "./ProposalTemplate";
 import { additionalTermsBlock } from "../../supabase/functions/_shared/agreement-terms";
 import { BRAND_PHOTOS, DEFAULT_GALLERY_KEYS, V2_DEFAULT_GALLERY_KEYS, GALLERY_UPLOAD_PHOTOS, PROPOSAL_TEMPLATES, standardLinesForEventType, tierLinesForProposal, photoKeyToSrc, reviewsForEventType, ALL_PROPOSAL_REVIEWS, type ProposalReview } from "@/data/proposalAssets";
 import { PRICING_TIER_SETS, pricingTiersForEventType, tiersHaveContent, type PricingTierSetName } from "@/data/pricingTierSets";
@@ -79,6 +80,8 @@ export const NEW_PROPOSAL_V2_DEFAULTS = {
   castle_invitation: false,
   hold_mode: "auto" as const,
   gallery_photos: [...V2_DEFAULT_GALLERY_KEYS],
+  // Same defaults as always, with the payment answer from the shared v2 wording.
+  faqs: V2_DEFAULT_PROPOSAL_FAQS,
 };
 
 const EVENT_TYPES = ["Wedding", "Corporate Event", "Private Event", "Fundraiser", "Birthday", "Holiday Party"];
@@ -718,7 +721,7 @@ const ProposalEditor = ({
       gallery_photos: tpl.gallery_photos,
       timeline: tpl.timeline,
       tiers: tierLinesForProposal(pricingTiersForEventType(eventType), eventType, isNew),
-      faqs: tpl.faqs,
+      faqs: proposal.template_v2 === true ? v2DefaultFaqs(tpl.faqs) : tpl.faqs,
       closing_quote: tpl.closing_quote || "",
       closing_attribution: tpl.closing_attribution || "",
     });
@@ -773,7 +776,7 @@ const ProposalEditor = ({
         gallery_photos: tpl?.gallery_photos || proposal.gallery_photos,
         timeline: tpl?.timeline || proposal.timeline,
         tiers: tiersWithPricing,
-        faqs: tpl?.faqs || proposal.faqs,
+        faqs: tpl?.faqs ? (proposal.template_v2 === true ? v2DefaultFaqs(tpl.faqs) : tpl.faqs) : proposal.faqs,
         closing_quote: tpl?.closing_quote ?? proposal.closing_quote,
       });
 
@@ -1292,7 +1295,10 @@ const ProposalEditor = ({
               type="checkbox"
               className="mt-1 h-6 w-6 shrink-0"
               checked={proposal.template_v2 === true}
-              onChange={(e) => update({ template_v2: e.target.checked })}
+              onChange={(e) => update(isNew
+                // A NEW proposal's untouched payment answer follows the template; saved proposals keep their FAQs.
+                ? { template_v2: e.target.checked, faqs: e.target.checked ? v2DefaultFaqs(proposal.faqs) : standardDefaultFaqs(proposal.faqs) }
+                : { template_v2: e.target.checked })}
             />
             <span className="text-base text-forest-dark">Template v2 (new layout)</span>
           </label>
