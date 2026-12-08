@@ -177,7 +177,7 @@ describe("the sign action and the sign form", () => {
   });
 
   it("old wording is still in place for signings without a chosen option", () => {
-    expect(api).toContain("Reserve your date with the 50% deposit of <strong>${money(depositCents(inv))}</strong>, or settle the full <strong>${money(inv.total_cents)}</strong> now — whichever you prefer.");
+    expect(api).toContain("Reserve your date with the 50% deposit of <strong>${money(depositCents(inv))}</strong>, or settle the full <strong>${money(inv.total_cents)}</strong> now, whichever you prefer.");
     expect(api).toContain('chosen ? clientPaymentChoiceButton(chosen) : "Reserve Your Date"');
     expect(api).toContain("const chosenPayment: PaymentChoice | null = pay.explicit ? pay.choice : null;");
   });

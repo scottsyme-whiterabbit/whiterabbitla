@@ -11,7 +11,7 @@ import {
 } from "../_shared/invoice-email.ts";
 import { isAdminRequest } from "../_shared/require-admin.ts";
 import { buildAgreementPdf } from "../_shared/agreement-pdf.ts";
-import { applyAgreementTerms } from "../_shared/agreement-terms.ts";
+import { applyAgreementTerms, applyV2PaymentWording } from "../_shared/agreement-terms.ts";
 import { resolveSelectedTier } from "./selected-tier.ts";
 import {
   type PaymentChoice,
@@ -256,10 +256,10 @@ const signDetailsBlock = (inv: Invoice) => {
 function agreementInvoiceEmail(inv: Invoice, agreementText: string, chosen: PaymentChoice | null = null) {
   const first = (inv.client_name || "").trim().split(/\s+/)[0] || "there";
   const body = `<h1 style="font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:normal;color:#223D34;text-align:center;margin:0 0 26px;">Agreement &amp; Reservation Invoice</h1>
-  <p>${esc(first)}, your agreement is signed and your date is being held. This is everything in one place — your reservation, your invoice, and a copy of the agreement for your records.</p>
+  <p>${esc(first)}, your agreement is signed and your date is being held. This is everything in one place, your reservation, your invoice, and a copy of the agreement for your records.</p>
   ${chosen
     ? clientPaymentChoiceParagraphHtml(inv.total_cents, chosen)
-    : `<p>Reserve your date with the 50% deposit of <strong>${money(depositCents(inv))}</strong>, or settle the full <strong>${money(inv.total_cents)}</strong> now — whichever you prefer. The moment payment lands, the date is locked and I take it from there.</p>`}
+    : `<p>Reserve your date with the 50% deposit of <strong>${money(depositCents(inv))}</strong>, or settle the full <strong>${money(inv.total_cents)}</strong> now, whichever you prefer. The moment payment lands, the date is locked and I take it from there.</p>`}
   ${signDetailsBlock(inv)}`;
   const agreementHtml = `<p style="font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin-top:8px;">Your signed agreement is attached as a PDF, and included below for your records:</p>
   <div style="background:#ffffff;border:1px solid #e3ddd3;padding:22px;font-family:Georgia,'Times New Roman',serif;font-size:13px;line-height:1.7;color:#223D34;white-space:pre-wrap;">${esc(agreementText)}</div>`;
@@ -270,7 +270,7 @@ function agreementInvoiceEmail(inv: Invoice, agreementText: string, chosen: Paym
     `${agreementHtml}<div style="border-top:1px solid #e3ddd3;`,
   );
   return {
-    subject: `Your White Rabbit Agreement & Reservation Invoice — ${inv.tier_name || "your evening"}`,
+    subject: `Your White Rabbit Agreement & Reservation Invoice, ${inv.tier_name || "your evening"}`,
     html,
   };
 }
@@ -513,6 +513,11 @@ Deno.serve(async (req) => {
           .from("proposals").select("template_v2").eq("id", storedProposalId).maybeSingle();
         signIsV2 = !v2err && (v2row as any)?.template_v2 === true;
       } catch { signIsV2 = false; }
+      // Template v2 agreements never assume a deposit, whatever page sent the
+      // text. Every other proposal keeps its agreement wording untouched.
+      if (signIsV2 && typeof agreement_text === "string") {
+        agreement_text = applyV2PaymentWording(agreement_text);
+      }
       const pay = resolvePaymentChoice(payment_choice, signIsV2);
       if (!pay.ok) return json({ error: pay.error }, 400);
       // Only an option the client actually picked changes any wording.
@@ -725,12 +730,12 @@ ${invoiceLink ? `Invoice sent automatically: ${invoiceLink}\nDaily reminders wil
               body: JSON.stringify({
                 from: "Scott Syme <scott.syme@whiterabbitla.com>",
                 to: [client_email],
-                subject: `Your White Rabbit LA agreement — ${tier_name}`,
+                subject: `Your White Rabbit LA agreement, ${tier_name}`,
                 text: `${client_name},
 
 Thank you for choosing the ${tier_name} option. A copy of the agreement you just signed is below for your records.
 
-Next, keep an eye out for a second email from me with your invoice and payment link — that's what holds the date. It should land within the hour.
+Next, keep an eye out for a second email from me with your invoice and payment link. That is what holds the date. It should land within the hour.
 
 --- AGREEMENT ---
 ${agreement_text}

@@ -44,7 +44,7 @@ const detectDefaultArrival = (tier: Tier): string => {
   return "30 minutes before show time";
 };
 
-const buildAgreement = (opts: {
+export const buildAgreement = (opts: {
   clientName: string;
   clientEmail: string;
   tier: Tier;
@@ -203,6 +203,7 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
   }), {
     omit_photography: proposal.omit_photography === true,
     special_terms: proposal.special_terms ?? null,
+    template_v2: proposal.template_v2 === true,
   });
 
   const submit = async () => {

@@ -4,7 +4,26 @@
 export interface AgreementTermOptions {
   omit_photography?: boolean | null;
   special_terms?: string | null;
+  /** Template v2 proposals offer pay in full, so the payment lines must not assume a deposit. */
+  template_v2?: boolean | null;
 }
+
+// Payment wording. The standard lines stay word for word for every proposal
+// that is not template v2; v2 swaps them because the client may pay in full.
+export const STANDARD_DEPOSIT_LINE =
+  "- A 50% deposit is due upon receipt to lock the date. The remaining 50% is due before the performance, unless otherwise agreed upon in writing.";
+export const V2_PAYMENT_LINE =
+  "- Payment is due upon receipt, either the 50% deposit or the full amount, as selected. If the 50% deposit is selected, the remaining 50% is due before the performance, unless otherwise agreed upon in writing.";
+export const STANDARD_ACKNOWLEDGEMENT_LINE =
+  "By paying the deposit invoice, the client acknowledges and agrees to the terms outlined in this agreement.";
+export const V2_ACKNOWLEDGEMENT_LINE =
+  "By paying the invoice, the client acknowledges and agrees to the terms outlined in this agreement.";
+
+/** Swap the two deposit only lines for the v2 wording. Safe to run twice. */
+export const applyV2PaymentWording = (text: string): string =>
+  text
+    .replace(STANDARD_DEPOSIT_LINE, () => V2_PAYMENT_LINE)
+    .replace(STANDARD_ACKNOWLEDGEMENT_LINE, () => V2_ACKNOWLEDGEMENT_LINE);
 
 const ADDITIONAL_HEADING = "Additional Terms Agreed:";
 const CONTACT_HEADING = "Contact Information:";
@@ -34,6 +53,7 @@ const stripPhotography = (text: string): string =>
 export function applyAgreementTerms(text: string, opts: AgreementTermOptions): string {
   let out = stripAdditional(text);
   if (opts.omit_photography) out = stripPhotography(out);
+  if (opts.template_v2 === true) out = applyV2PaymentWording(out);
   const block = additionalTermsBlock(opts.special_terms);
   if (block) {
     const idx = out.indexOf(`\n${CONTACT_HEADING}`);
