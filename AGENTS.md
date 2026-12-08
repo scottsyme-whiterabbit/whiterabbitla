@@ -37,5 +37,4 @@
 - Proposal template v2 is opt-in per row via `proposals.template_v2`; every v2 branch (page, `src/lib/proposalV2.ts`, `publicProposal` keys, send hold) checks it first so other rows stay identical. The competing-hold line comes only from read-only `_shared/date-conflicts.ts` (boolean).
 - v2 follow-ups name a hold only while `followupHoldState` runs; `template_v2` reads retry without it.
 - Sign-time payment choice: `_shared/payment-choice.ts`; v2 only, stored as invoice `deposit_percent`.
-- v2 agreement payment wording: only `applyV2PaymentWording` (`_shared/agreement-terms.ts`), form and sign action.
-- v2 balance timing in invoice emails: read-only `_shared/invoice-template.ts` lookup; any miss keeps standard wording.
+- v2 payment wording: `applyV2PaymentWording` (agreement); invoice emails via read-only `_shared/invoice-template.ts`, miss = standard.
