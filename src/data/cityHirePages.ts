@@ -89,7 +89,7 @@ export const losAngelesHirePage: CityHirePage = {
   faqs: [
     {
       question: "How do I hire a magician in Los Angeles?",
-      answer: "Share your date, venue and guest count through the inquiry form, or call (424) 394-1850. Scott replies personally and suggests a short call to shape the evening. Your proposal arrives with a seven day hold on the date.",
+      answer: "Share your date, venue and guest count through the inquiry form, or call (424) 394-1850. Scott replies personally and suggests a short call to shape the evening. Your proposal arrives with a 48 hour hold on the date, and Scott is happy to extend it if you need a little more time.",
     },
     {
       question: "How much does it cost to hire a magician in Los Angeles?",

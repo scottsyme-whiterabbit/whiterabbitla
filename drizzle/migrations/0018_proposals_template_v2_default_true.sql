@@ -1,0 +1,1 @@
+ALTER TABLE public.proposals ALTER COLUMN template_v2 SET DEFAULT true;

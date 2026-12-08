@@ -183,9 +183,34 @@ export type ScheduleProposal = {
   last_followup_at: string | null;
   followup_paused?: boolean | null;
   hold_until: string | null;
+  /** True only for proposals with template_v2 = true (two day hold). */
+  template_v2?: boolean | null;
   /** End of the Pacific event day in ms, or null when the date is unusable. */
   event_end_ms: number | null;
 };
+
+/** The calendar day in Los Angeles, as YYYY-MM-DD. */
+export function pacificDayIso(now: number): string {
+  return new Date(now).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+}
+
+export type FollowupHold = "held" | "ends_today" | "lapsed" | "none";
+
+/**
+ * Template v2 only: where the hold stands on the Los Angeles day a follow-up
+ * goes out. The hold covers its last day, so "held" and "ends_today" are the
+ * only states in which an email may say the date is held.
+ */
+export function followupHoldState(holdUntil: string | null | undefined, now: number): FollowupHold {
+  const hold = /^\d{4}-\d{2}-\d{2}/.test(holdUntil || "") ? String(holdUntil).slice(0, 10) : "";
+  if (!hold) return "none";
+  const today = pacificDayIso(now);
+  return hold > today ? "held" : hold === today ? "ends_today" : "lapsed";
+}
+
+/** Template v2 follow-up hold line, used only while the hold is still running. */
+export const v2FollowupHoldLine = (monthDay: string) =>
+  `Your date is held until ${monthDay}. If you need a little more time, call or email me and I'm happy to extend it.`;
 
 /**
  * Next follow-up step the proposal-followup run would send now, or null.
@@ -199,7 +224,12 @@ export function proposalFollowupDue(p: ScheduleProposal, now: number): 1 | 2 | 3
   const step = p.followup_step || 0;
   const offset = FOLLOWUP_OFFSETS[step];
   if (offset === undefined) return null;
-  if (step === 2 && p.hold_until) {
+  if (p.template_v2 === true) {
+    // Two day hold: keep the day 2, 5, 7 rhythm, and hold the last email
+    // back while a hold Scott extended is still running.
+    if (daysSince(p.sent_at, now) < offset - 0.25) return null;
+    if (step === 2 && followupHoldState(p.hold_until, now) === "held") return null;
+  } else if (step === 2 && p.hold_until) {
     const today = new Date(now).toISOString().slice(0, 10);
     if (p.hold_until > today) return null;
   } else if (daysSince(p.sent_at, now) < offset - 0.25) return null;

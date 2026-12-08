@@ -42,15 +42,27 @@ export async function upcomingEmails(supabase: any, opts: { dealId?: string; hor
   for (const d of dealList) if (d.contact_email) byEmail.set(lower(d.contact_email), d);
 
   let invQ = supabase.from("event_invoices").select("*").in("status", ["open", "deposit_paid", "paid"]);
-  let propQ = supabase.from("proposals")
-    .select("id, deal_id, recipient_email, event_date, sent_at, followup_step, last_followup_at, followup_paused, hold_until")
-    .not("sent_at", "is", null).not("recipient_email", "is", null).lt("followup_step", 3).eq("followup_paused", false);
+  const PROP_COLS = "id, deal_id, recipient_email, event_date, sent_at, followup_step, last_followup_at, followup_paused, hold_until";
+  const propQuery = (cols: string) => {
+    let q = supabase.from("proposals").select(cols)
+      .not("sent_at", "is", null).not("recipient_email", "is", null).lt("followup_step", 3).eq("followup_paused", false);
+    if (opts.dealId) {
+      const email = lower(dealList[0]?.contact_email);
+      q = q.or(`deal_id.eq.${opts.dealId}${email ? `,recipient_email.ilike.${email}` : ""}`);
+    }
+    return q.limit(500);
+  };
   if (opts.dealId) {
     const email = lower(dealList[0]?.contact_email);
     invQ = invQ.or(`deal_id.eq.${opts.dealId}${email ? `,client_email.ilike.${email}` : ""}`);
-    propQ = propQ.or(`deal_id.eq.${opts.dealId}${email ? `,recipient_email.ilike.${email}` : ""}`);
   }
-  const [{ data: invoices }, { data: proposals }] = await Promise.all([invQ.limit(500), propQ.limit(500)]);
+  // template_v2 changes the follow-up timing; a database without the column
+  // yet has only original-template proposals, so read without it.
+  const loadProposals = async () => {
+    const withV2 = await propQuery(`${PROP_COLS}, template_v2`);
+    return withV2.error && /template_v2/.test(withV2.error.message || "") ? await propQuery(PROP_COLS) : withV2;
+  };
+  const [{ data: invoices }, { data: proposals }] = await Promise.all([invQ.limit(500), loadProposals()]);
   const props = (proposals || []) as any[];
   const { data: signed } = props.length
     ? await supabase.from("signed_agreements").select("proposal_id").in("proposal_id", props.map((p) => p.id))

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { invoiceDecisions, simulateInvoice, simulateProposal, simulatePostShow, isShiftHoliday, markDuplicates, classifyEmail, proposalFollowupDue } from "../../supabase/functions/_shared/email-schedule";
+import { invoiceDecisions, simulateInvoice, simulateProposal, simulatePostShow, isShiftHoliday, markDuplicates, classifyEmail, proposalFollowupDue, followupHoldState, v2FollowupHoldLine } from "../../supabase/functions/_shared/email-schedule";
 import { sentStatus } from "@/lib/emailTimeline";
 
 const NOW = Date.parse("2026-10-21T20:00:00Z");
@@ -30,6 +30,35 @@ describe("email schedule rules", () => {
     const out = simulateProposal({ recipient_email: "p@x.com", sent_at: "2026-10-21T17:00:00Z", followup_step: 0, last_followup_at: null, hold_until: null, event_end_ms: null }, NOW, 30);
     expect(out.map(e => e.planned_date_pt)).toEqual(["2026-10-23", "2026-10-26", "2026-10-28"]);
     expect(proposalFollowupDue({ recipient_email: "p@x.com", sent_at: "2026-10-01T00:00:00Z", followup_step: 0, last_followup_at: null, hold_until: null, event_end_ms: NOW - 1 }, NOW)).toBeNull();
+  });
+  it("template v2 follow ups keep day 2, 5 and 7 and never claim a lapsed hold", () => {
+    const base = { recipient_email: "p@x.com", sent_at: "2026-10-21T17:00:00Z", followup_step: 0, last_followup_at: null, event_end_ms: null };
+    // Two day hold: the last email waits for day 7 rather than firing right after day 5.
+    expect(simulateProposal({ ...base, hold_until: "2026-10-23", template_v2: true }, NOW, 30).map(e => e.planned_date_pt)).toEqual(["2026-10-23", "2026-10-26", "2026-10-28"]);
+    // A hold Scott extended: the last email waits for the hold's last day.
+    expect(simulateProposal({ ...base, hold_until: "2026-11-05", template_v2: true }, NOW, 30).map(e => e.planned_date_pt)).toEqual(["2026-10-23", "2026-10-26", "2026-11-05"]);
+    // Every other proposal is untouched by the v2 branch.
+    const old = { ...base, hold_until: "2026-10-28" };
+    expect(simulateProposal(old, NOW, 30)).toEqual(simulateProposal({ ...old, template_v2: false }, NOW, 30));
+    expect(simulateProposal(old, NOW, 30).map(e => e.planned_date_pt)).toEqual(["2026-10-23", "2026-10-26", "2026-10-28"]);
+
+    const noonDec9 = Date.parse("2026-12-09T20:00:00Z");
+    expect(followupHoldState("2026-12-10", noonDec9)).toBe("held");
+    expect(followupHoldState("2026-12-09", noonDec9)).toBe("ends_today");
+    expect(followupHoldState("2026-12-08", noonDec9)).toBe("lapsed");
+    expect(followupHoldState(null, noonDec9)).toBe("none");
+    // 9 PM in Los Angeles on December 9 is already December 10 in UTC.
+    expect(followupHoldState("2026-12-09", Date.parse("2026-12-10T05:00:00Z"))).toBe("ends_today");
+
+    expect(v2FollowupHoldLine("December 9")).toBe("Your date is held until December 9. If you need a little more time, call or email me and I'm happy to extend it.");
+    const fn = readFileSync("supabase/functions/proposal-followup/index.ts", "utf8");
+    // The hold line is only built while the hold is running, and only for v2.
+    expect(fn).toContain('prop.template_v2 === true ? followupHoldState(prop.hold_until, now) : null');
+    expect(fn).toContain('v2Hold === "held" || v2Hold === "ends_today"');
+    // Original wording is still in place for every other proposal.
+    expect(fn).toContain("No rush on it. If anything in there needs adjusting");
+    expect(fn).toContain("If you want me to keep holding it, say the word.");
+    expect(fn).not.toMatch(/just checking in/i);
   });
   it("post-show thank you and referral follow 1 and 21 days", () => {
     const out = simulatePostShow({ contact_email: "c@x.com", stage: "completed", event_date: "2026-10-20", post_show_step: 0, post_show_started_at: "2026-10-21T16:00:00Z", post_show_last_sent_at: null }, NOW, 40);

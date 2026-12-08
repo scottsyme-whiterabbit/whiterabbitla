@@ -1,10 +1,14 @@
 // Proposal follow-up ladder.
 // Three emails on a sent-but-unsigned proposal: day 2, day 5, day 7 (the day
 // the seven-day hold lapses). Modelled on invoice-reminders.
+// Proposals with template_v2 = true hold for two days: their emails name the
+// hold only while it is still running, and every other proposal keeps the
+// original wording exactly.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { eventDateForClient, parseEventDate as sharedParseEventDate } from "../_shared/event-date.ts";
 import { gatedSend } from "../_shared/send-gate.ts";
-import { proposalFollowupDue } from "../_shared/email-schedule.ts";
+import { followupHoldState, proposalFollowupDue, v2FollowupHoldLine, type FollowupHold } from "../_shared/email-schedule.ts";
+import { formatHoldDate } from "../_shared/proposal-send-email.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -145,9 +149,18 @@ type Proposal = {
   last_followup_at: string | null;
   followup_paused: boolean;
   hold_until: string | null;
+  template_v2?: boolean | null;
 };
 
-function buildEmail(prop: Proposal, step: 1 | 2 | 3) {
+const PROPOSAL_COLS =
+  "id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, tiers, sent_at, followup_step, last_followup_at, followup_paused, hold_until";
+
+function buildEmail(prop: Proposal, step: 1 | 2 | 3, now: number = Date.now()) {
+  // Template v2 only. null keeps the original wording for every other proposal.
+  const v2Hold: FollowupHold | null = prop.template_v2 === true ? followupHoldState(prop.hold_until, now) : null;
+  const v2HoldLine = v2Hold === "held" || v2Hold === "ends_today"
+    ? v2FollowupHoldLine(formatHoldDate(String(prop.hold_until).slice(0, 10)))
+    : null;
   const name = firstNameOf(prop);
   const nameE = esc(name);
   const url = `${SITE_URL}/proposal/${prop.slug}`;
@@ -156,6 +169,28 @@ function buildEmail(prop: Proposal, step: 1 | 2 | 3) {
   if (step === 1) {
     const sentDate = fmtDate(prop.sent_at);
     const subject = `${name}, just wanted to make sure this found you`;
+    if (v2HoldLine) {
+      const landed = `I sent your proposal over on ${sentDate}. Just making sure it landed, since email has a way of burying things.`;
+      const adjust = "If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.";
+      return {
+        subject,
+        html: shell(p(`${nameE},`) + p(esc(landed)) + p(esc(v2HoldLine)) + p(adjust) + button(url, "View your proposal") + signature()),
+        text: `${name},
+
+${landed}
+
+${v2HoldLine}
+
+${adjust}
+
+View your proposal: ${url}
+
+Scott Syme
+Magician
+(424) 394-1850
+whiterabbitla.com`,
+      };
+    }
     const html = shell(
       p(`${nameE},`) +
       p(`I sent your proposal over on ${esc(sentDate)}. Just making sure it landed, since email has a way of burying things.`) +
@@ -212,6 +247,38 @@ whiterabbitla.com`;
   }
 
   const subject = `${name}, about ${eventDate}`;
+  if (v2Hold !== null) {
+    // Template v2: say the hold "comes off today" only on its last day.
+    const opening = v2Hold === "held" && v2HoldLine
+      ? v2HoldLine
+      : v2Hold === "ends_today"
+      ? `The hold on ${eventDate} comes off today.`
+      : `The hold on ${eventDate} has come off.`;
+    const middle = v2Hold === "held"
+      ? "Until a date is reserved, it remains open to other clients."
+      : "Not a push. It just means the date is open again, and if someone asks for it I will not be able to turn them down on your behalf.";
+    const closing = v2Hold === "held"
+      ? ""
+      : v2Hold === "ends_today"
+      ? "If you need a little more time, call or email me and I'm happy to extend it."
+      : "If you would like me to hold it again, call or email me and I'm happy to do that.";
+    return {
+      subject,
+      html: shell(p(`${nameE},`) + p(esc(opening)) + p(middle) + (closing ? p(esc(closing)) : "") + button(url, "View your proposal") + signature()),
+      text: `${name},
+
+${opening}
+
+${middle}
+${closing ? `\n${closing}\n` : ""}
+View your proposal: ${url}
+
+Scott Syme
+Magician
+(424) 394-1850
+whiterabbitla.com`,
+    };
+  }
   const html = shell(
     p(`${nameE},`) +
       p(`The hold on ${esc(eventDate)} comes off today.`) +
@@ -308,7 +375,9 @@ Deno.serve(async (req) => {
         followup_step: 0,
         last_followup_at: null,
         followup_paused: false,
-        hold_until: null,
+        // Optional: preview the template v2 wording with a chosen hold date.
+        hold_until: typeof body?.hold_until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.hold_until) ? body.hold_until : null,
+        template_v2: body?.template_v2 === true,
       };
 
       for (const step of steps) {
@@ -322,19 +391,22 @@ Deno.serve(async (req) => {
     }
 
 
-    const { data, error } = await supabase
-      .from("proposals")
-      .select(
-        "id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, tiers, sent_at, followup_step, last_followup_at, followup_paused, hold_until",
-      )
-      .not("sent_at", "is", null)
-      .not("recipient_email", "is", null)
-      .lt("followup_step", 3)
-      .eq("followup_paused", false)
-      .limit(500);
+    const loadCandidates = (cols: string) =>
+      supabase
+        .from("proposals")
+        .select(cols)
+        .not("sent_at", "is", null)
+        .not("recipient_email", "is", null)
+        .lt("followup_step", 3)
+        .eq("followup_paused", false)
+        .limit(500);
+    let { data, error } = await loadCandidates(`${PROPOSAL_COLS}, template_v2`);
+    // A database without the template_v2 column yet: every proposal is the
+    // original template, so read without it.
+    if (error && /template_v2/.test(error.message || "")) ({ data, error } = await loadCandidates(PROPOSAL_COLS));
     if (error) return json({ error: error.message }, 500);
 
-    const candidates = (data || []) as Proposal[];
+    const candidates = (data || []) as unknown as Proposal[];
     if (candidates.length === 0) return json({ success: true, dryRun, ...results });
 
     // Exclude anything already signed.

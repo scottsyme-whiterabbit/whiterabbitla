@@ -72,6 +72,10 @@ interface FullProposal extends ProposalData {
   deal_id?: string | null;
 }
 
+// A brand-new proposal starts on template v2. Opening an existing proposal
+// never uses these: its stored values come back from the server.
+const NEW_PROPOSAL_V2_DEFAULTS = { template_v2: true, castle_invitation: false, hold_mode: "auto" as const };
+
 const EVENT_TYPES = ["Wedding", "Corporate Event", "Private Event", "Fundraiser", "Birthday", "Holiday Party"];
 
 const formatRelative = (iso: string) => {
@@ -159,6 +163,7 @@ const AdminProposals = () => {
         };
         setEditing({
           ...DEFAULT_PROPOSAL,
+          ...NEW_PROPOSAL_V2_DEFAULTS,
           id: "", slug: "",
           first_name: firstName || "",
           last_name: rest.join(" "),
@@ -199,7 +204,7 @@ const AdminProposals = () => {
   };
 
   const startNew = () => {
-    setEditing({ ...DEFAULT_PROPOSAL, tiers: tierLinesForProposal(pricingTiersForEventType(DEFAULT_PROPOSAL.event_type), DEFAULT_PROPOSAL.event_type, true), id: "", slug: "" } as FullProposal);
+    setEditing({ ...DEFAULT_PROPOSAL, ...NEW_PROPOSAL_V2_DEFAULTS, tiers: tierLinesForProposal(pricingTiersForEventType(DEFAULT_PROPOSAL.event_type), DEFAULT_PROPOSAL.event_type, true), id: "", slug: "" } as FullProposal);
   };
 
   const startEdit = async (slug: string) => {

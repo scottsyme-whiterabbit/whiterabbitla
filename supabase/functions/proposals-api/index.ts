@@ -787,10 +787,12 @@ White Rabbit LA`,
     }
 
     if (action === "list") {
-      const { data, error } = await supabase
-        .from("proposals")
-        .select("id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, sent_at, created_at, deal_id, followup_step, followup_paused, last_followup_at, hold_until, template_v2")
-        .order("created_at", { ascending: false });
+      const LIST_COLS = "id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, sent_at, created_at, deal_id, followup_step, followup_paused, last_followup_at, hold_until";
+      const loadList = (cols: string) => supabase.from("proposals").select(cols).order("created_at", { ascending: false });
+      let { data, error }: { data: any[] | null; error: any } = await loadList(`${LIST_COLS}, template_v2`);
+      // A database without the template_v2 column yet: list without it, so
+      // every row reads as the original template.
+      if (error && /template_v2/.test(error.message || "")) ({ data, error } = await loadList(LIST_COLS));
       if (error) return fail(error);
 
       // Attach view stats
@@ -1110,13 +1112,16 @@ White Rabbit LA — Luxury Magic
 
       // Event, date, hold and slug come from the stored proposal; older editors
       // post none of them and build the link from their own browser origin.
-      const { data: stored } = id
-        ? await supabase
-            .from("proposals")
-            .select("slug, first_name, event_type, event_date, hold_until, template_v2")
-            .eq("id", id)
-            .maybeSingle()
-        : { data: null };
+      const loadStored = (cols: string) => supabase.from("proposals").select(cols).eq("id", id).maybeSingle();
+      let storedRes: { data: any; error: any } = { data: null, error: null };
+      if (id) {
+        storedRes = await loadStored("slug, first_name, event_type, event_date, hold_until, template_v2");
+        // A database without the template_v2 column yet: read without it.
+        if (storedRes.error && /template_v2/.test(storedRes.error.message || "")) {
+          storedRes = await loadStored("slug, first_name, event_type, event_date, hold_until");
+        }
+      }
+      const stored = storedRes.data;
       const proposalLink = stored?.slug ? proposalPublicLink(stored.slug) : proposalLinkFromPosted(link);
       if (!proposalLink) return json({ error: "Invalid proposal link" }, 400);
 

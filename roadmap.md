@@ -64,3 +64,5 @@
 - [x] Booking quiz rebuilt date first (6 steps) with the public read-only check-date-availability function; Which best describes you is the second question
 - [x] Reserved dates offer the nearest open dates instead of asking for a time; real scarcity month line; entertainment prices removed from blog copy
 - [x] Proposal template v2, gated per proposal (migration 0017: template_v2, castle_invitation, hold_mode); mock proposal avery-sample-v2mock lives only in the draft's data
+- [x] Template v2 pre-launch: v2 follow-up hold wording and timing, new proposals default to v2 (migration 0018), list and send tolerate a missing template_v2 column
+- [ ] Template v2 signing test on the mock: waiting on Scott, because signing emails scott.syme@whiterabbitla.com and writes to the real Google Calendar
