@@ -6,7 +6,7 @@ import { filterProposals } from "@/lib/proposalListSearch";
 import { proposalListStatus, formatListEventDate, type ProposalListStatus } from "@/lib/proposalListStatus";
 import { ProposalView, DEFAULT_PROPOSAL, type ProposalData, type Tier, type TimelineItem, type FaqItem } from "./ProposalTemplate";
 import { additionalTermsBlock } from "../../supabase/functions/_shared/agreement-terms";
-import { BRAND_PHOTOS, DEFAULT_GALLERY_KEYS, GALLERY_UPLOAD_PHOTOS, PROPOSAL_TEMPLATES, standardLinesForEventType, tierLinesForProposal, photoKeyToSrc, reviewsForEventType, ALL_PROPOSAL_REVIEWS, type ProposalReview } from "@/data/proposalAssets";
+import { BRAND_PHOTOS, DEFAULT_GALLERY_KEYS, V2_DEFAULT_GALLERY_KEYS, GALLERY_UPLOAD_PHOTOS, PROPOSAL_TEMPLATES, standardLinesForEventType, tierLinesForProposal, photoKeyToSrc, reviewsForEventType, ALL_PROPOSAL_REVIEWS, type ProposalReview } from "@/data/proposalAssets";
 import { PRICING_TIER_SETS, pricingTiersForEventType, tiersHaveContent, type PricingTierSetName } from "@/data/pricingTierSets";
 import { addLinesCascading, normalizeTiers } from "@/lib/proposalTiers";
 import { StandardLinePicker } from "@/components/admin/StandardLinePicker";
@@ -74,7 +74,12 @@ interface FullProposal extends ProposalData {
 
 // A brand-new proposal starts on template v2. Opening an existing proposal
 // never uses these: its stored values come back from the server.
-const NEW_PROPOSAL_V2_DEFAULTS = { template_v2: true, castle_invitation: false, hold_mode: "auto" as const };
+export const NEW_PROPOSAL_V2_DEFAULTS = {
+  template_v2: true,
+  castle_invitation: false,
+  hold_mode: "auto" as const,
+  gallery_photos: [...V2_DEFAULT_GALLERY_KEYS],
+};
 
 const EVENT_TYPES = ["Wedding", "Corporate Event", "Private Event", "Fundraiser", "Birthday", "Holiday Party"];
 
@@ -782,7 +787,7 @@ const ProposalEditor = ({
 
   const galleryKeys: string[] = (proposal.gallery_photos && proposal.gallery_photos.length > 0)
     ? proposal.gallery_photos
-    : DEFAULT_GALLERY_KEYS;
+    : proposal.template_v2 === true ? V2_DEFAULT_GALLERY_KEYS : DEFAULT_GALLERY_KEYS;
 
   const togglePhoto = (key: string) => {
     const current = [...galleryKeys];

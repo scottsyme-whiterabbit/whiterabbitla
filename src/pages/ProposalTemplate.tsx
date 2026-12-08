@@ -8,7 +8,7 @@ import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import threeStars from "@/assets/three-stars-gold.png";
 import { formatHoldMonthDay, v2TierDisplays } from "@/lib/proposalV2";
 import wrScriptLogo from "@/assets/wr-wordmark-cream.png";
-import { DEFAULT_GALLERY_KEYS, photoKeyToSrc, reviewsForEventType, reviewsForProposal, type ProposalReview } from "@/data/proposalAssets";
+import { DEFAULT_GALLERY_KEYS, V2_DEFAULT_GALLERY_KEYS, photoKeyToSrc, reviewsForEventType, reviewsForProposal, type ProposalReview } from "@/data/proposalAssets";
 import { adminViewHeaders } from "@/lib/adminAuth";
 import { normalizeTiers } from "@/lib/proposalTiers";
 import { formatStartTime12h } from "../../supabase/functions/_shared/package-timing";
@@ -220,19 +220,10 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         </div>
       </section>
 
-      {/* TEMPLATE V2: promise, hold and bonus, right under the hero */}
-      {isV2 && (
+      {/* TEMPLATE V2: hold and bonus, right under the hero */}
+      {isV2 && ((v2HoldDisplay && v2HoldDate && !reservation) || data.castle_invitation === true) && (
         <section className="relative bg-cream pt-16 md:pt-24 px-6">
           <div className="max-w-2xl mx-auto space-y-6 text-center">
-            <div className="relative border border-forest-dark/10 px-6 py-8 md:px-10 md:py-10">
-              <V2Corners />
-              <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">The On-Cue Promise</p>
-              <OrnamentalDivider />
-              <p className="font-serif font-light text-2xl md:text-3xl leading-snug text-forest-dark mt-6">
-                I wrap the moment your planner says, to the minute.
-              </p>
-            </div>
-
             {v2HoldDisplay && v2HoldDate && !reservation && (
               <div className="relative border border-forest-dark/10 px-6 py-8 md:px-10">
                 <V2Corners />
@@ -321,7 +312,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {(() => {
         const keys = (data.gallery_photos && data.gallery_photos.length > 0)
           ? data.gallery_photos
-          : DEFAULT_GALLERY_KEYS;
+          : isV2 ? V2_DEFAULT_GALLERY_KEYS : DEFAULT_GALLERY_KEYS;
         const items = keys
           .map((k) => photoKeyToSrc(k))
           .filter((s): s is string => !!s);
@@ -493,6 +484,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               "Fully self-contained, I bring my own lighting, drapes and sound",
               "W-9, COI and vendor forms returned same day",
               "One pre-event call so your run of show is exact",
+              ...(isV2 ? ["I wrap the moment your planner says, to the minute."] : []),
             ].map((line) => (
               <div key={line} className="flex gap-3 font-sans text-sm text-cream/85 leading-relaxed">
                 <span className="text-gold mt-1 text-[10px]">✦</span>

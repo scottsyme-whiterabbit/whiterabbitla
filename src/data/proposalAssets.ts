@@ -204,6 +204,26 @@ export const DEFAULT_GALLERY_KEYS = [
   "gallery-5",
 ];
 
+// Template v2 only: Jenifer Eddy's approved gallery, in its original order.
+// A saved non-empty gallery_photos selection always takes precedence.
+export const V2_DEFAULT_GALLERY_KEYS = [
+  "proposal-cards-detail",
+  "gallery-1",
+  "parlor-audience",
+  "gallery-7",
+  "gallery-setup",
+  "curtain-greeting",
+  "gallery-6",
+  "upload:c1fe490d-8a38-4e14-89fa-1171552d90ec-IMG_0549.JPG",
+  "upload:42d64743-184c-41f5-a51e-7f7f2d6f0608-IMG_0554.JPG",
+  "upload:ada73250-5d52-4175-bc7d-eba963e26b7c-IMG_0553.JPG",
+  "drive:1QFag_HC3lwF8ffHstaInV0YI8HatZErN",
+  "drive:1y0YhYfmiVq_ETlxpJ7GKML5T3yhaAnop",
+  "drive:10QLJN5tZhZKTI47kpoq4ApvhMJ-wzTlJ",
+  "drive:1m5AjR6j5luKZpSYOnXgaiK23XDfS84cQ",
+  "drive:1WvOqm5a5y6uPD-UeirWl8GxRl36dwo7z",
+];
+
 // ── EVENT-TYPE TEMPLATES ──
 // Pre-fill tiers, FAQs, timeline, intro and hero photo when starting a new
 // proposal of a given type. Recipient name/date/venue stay blank.
