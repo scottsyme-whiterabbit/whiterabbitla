@@ -463,7 +463,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             {[
               { n: "One", t: "Choose your accommodations", d: "One click opens the agreement." },
               { n: "Two", t: "Sign in a minute", d: "Your copy arrives by email." },
-              { n: "Three", t: "Deposit holds the date", d: "The balance is due before the performance." },
+              { n: "Three", t: "Deposit holds the date", d: isV2 ? "The balance is due the day before the show." : "The balance is due before the performance." },
             ].map((s) => (
               <div key={s.n} className="relative border border-forest-dark/10 p-6 bg-cream">
                 <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
@@ -668,7 +668,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <div className="font-sans text-base leading-relaxed text-cream/80 max-w-2xl mx-auto space-y-4">
             {v2Payment && reservation?.payment_choice === "full"
               ? <p>You chose to pay in full, so a single payment locks the booking and nothing further is due.</p>
-              : <p>A 50% deposit holds your date and locks the booking. The remaining 50% is due before the performance.</p>}
+              : <p>A 50% deposit holds your date and locks the booking. The remaining 50% is due {isV2 ? "the day before the show" : "before the performance"}.</p>}
             {!reservation && !isV2 && <p>{holdUntil
               ? `This proposal, and your date, is held through ${holdUntil}, seven days from the day I sent it.`
               : "This proposal, and your date, is held for seven days from the day I sent it."} If you need more time, tell me in writing or on a call and I will happily extend the hold.</p>}

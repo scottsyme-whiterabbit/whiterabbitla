@@ -62,21 +62,21 @@ export const formatCents = (cents: number) =>
 export function paymentChoiceLabel(totalCents: number, choice: PaymentChoice): string {
   return choice === "full"
     ? `Pay in full (${formatCents(amountDueCents(totalCents, "full"))}) now.`
-    : `Pay the 50% deposit (${formatCents(amountDueCents(totalCents, "deposit"))}) now, balance before the show`;
+    : `Pay the 50% deposit (${formatCents(amountDueCents(totalCents, "deposit"))}) now, balance due the day before the show.`;
 }
 
 /** One line for Scott's signing alert. */
 export function ownerPaymentChoiceLine(totalCents: number, choice: PaymentChoice): string {
   return choice === "full"
     ? `Payment choice: pay in full, ${formatCents(amountDueCents(totalCents, "full"))} due now`
-    : `Payment choice: 50% deposit, ${formatCents(amountDueCents(totalCents, "deposit"))} due now, balance of ${formatCents(balanceAfterFirstPaymentCents(totalCents, "deposit"))} due before the show`;
+    : `Payment choice: 50% deposit, ${formatCents(amountDueCents(totalCents, "deposit"))} due now, balance of ${formatCents(balanceAfterFirstPaymentCents(totalCents, "deposit"))} due the day before the show`;
 }
 
 /** The payment paragraph in the client's signing confirmation, for a chosen option. */
 export function clientPaymentChoiceParagraphHtml(totalCents: number, choice: PaymentChoice): string {
   return choice === "full"
     ? `<p>You chose to pay in full, <strong>${formatCents(amountDueCents(totalCents, "full"))}</strong>. The moment payment lands, the date is locked and nothing further is due.</p>`
-    : `<p>You chose the 50% deposit of <strong>${formatCents(amountDueCents(totalCents, "deposit"))}</strong> to reserve your date. The balance of <strong>${formatCents(balanceAfterFirstPaymentCents(totalCents, "deposit"))}</strong> is due before the show. The moment payment lands, the date is locked and I take it from there.</p>`;
+    : `<p>You chose the 50% deposit of <strong>${formatCents(amountDueCents(totalCents, "deposit"))}</strong> to reserve your date. The balance of <strong>${formatCents(balanceAfterFirstPaymentCents(totalCents, "deposit"))}</strong> is due the day before the show. The moment payment lands, the date is locked and I take it from there.</p>`;
 }
 
 export const clientPaymentChoiceButton = (choice: PaymentChoice): string =>
@@ -112,14 +112,14 @@ export function reservationPaymentDisplay(
     return {
       label: "50% deposit",
       note: balance
-        ? `Your deposit is received. The balance of ${balance} is due before the show.`
-        : "Your deposit is received. The balance is due before the show.",
+        ? `Your deposit is received. The balance of ${balance} is due the day before the show.`
+        : "Your deposit is received. The balance is due the day before the show.",
     };
   }
   return {
     label: "50% deposit",
     note: has
-      ? `Your deposit of ${formatCents(amountDueCents(totalCents as number, "deposit"))} is still due, with the balance of ${balance} due before the show. The payment link is in your confirmation email.`
-      : "Your deposit is still due, with the balance due before the show. The payment link is in your confirmation email.",
+      ? `Your deposit of ${formatCents(amountDueCents(totalCents as number, "deposit"))} is still due, with the balance of ${balance} due the day before the show. The payment link is in your confirmation email.`
+      : "Your deposit is still due, with the balance due the day before the show. The payment link is in your confirmation email.",
   };
 }

@@ -2,6 +2,7 @@ import { isInactiveInvoice, INACTIVE_INVOICE_STATUS_FILTER } from "../_shared/in
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { type StripeEnv, stripeEnvironment, verifyWebhook } from "../_shared/stripe.ts";
 import { HANDLED_EVENTS, handleRefundOrDispute } from "./refund-dispute.ts";
+import { invoiceIsTemplateV2 } from "../_shared/invoice-template.ts";
 import { type Invoice, payUrl, paymentFailedEmail, receiptEmail, sendEmail } from "../_shared/invoice-email.ts";
 
 let _supabase: ReturnType<typeof createClient> | null = null;
@@ -153,11 +154,12 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   }
 
   const updated: Invoice = { ...inv, amount_paid_cents: newPaid };
+  const templateV2 = fullyPaid ? false : await invoiceIsTemplateV2(supabase, inv.agreement_id);
   if (inv.client_email) {
-    const { subject, html } = receiptEmail(updated, paid, fullyPaid);
+    const { subject, html } = receiptEmail(updated, paid, fullyPaid, { templateV2 });
     await sendEmail(inv.client_email, subject, html);
   }
-  const { subject, html } = receiptEmail(updated, paid, fullyPaid);
+  const { subject, html } = receiptEmail(updated, paid, fullyPaid, { templateV2 });
   await sendEmail("scott.syme@whiterabbitla.com", `[Payment] ${inv.client_name || "Client"}: ${subject}`, html);
 
   // Best-effort calendar safety net: a paid invoice (deposit or full) guarantees

@@ -1,6 +1,7 @@
 import { gatedSend } from "./send-gate.ts";
 import { eventDateForClient } from "./event-date.ts";
 import { isFullPaymentPercent } from "./payment-choice.ts";
+import { type InvoiceWording, balanceReminderDuePhrase, receiptBalanceDuePhrase } from "./invoice-template.ts";
 import { confirmableVenue, twoWeeksLogisticsText, type DealLogistics } from "./day-of-logistics.ts";
 // Shared helpers for White Rabbit LA event invoices: money math, brand-styled
 // email templates, and Resend delivery.
@@ -22,6 +23,7 @@ export type Invoice = {
   deposit_percent: number;
   amount_paid_cents: number;
   status: string;
+  agreement_id?: string | null;
 };
 
 export const money = (cents: number) =>
@@ -130,12 +132,13 @@ export function reminderEmail(inv: Invoice, n: number) {
 }
 
 /** Balance reminder before the event, for clients who paid the deposit only. */
-export function balanceReminderEmail(inv: Invoice, daysOut: number) {
+export function balanceReminderEmail(inv: Invoice, daysOut: number, wording: InvoiceWording = {}) {
+  const due = balanceReminderDuePhrase(wording);
   const name = inv.client_name?.split(" ")[0] || "there";
   const lead =
     daysOut <= 0
       ? `A gentle reminder that the remaining balance of <strong>${money(balanceCents(inv))}</strong> is due before this evening's performance.`
-      : `We're ${daysOut} ${daysOut === 1 ? "day" : "days"} out. The remaining balance of <strong>${money(balanceCents(inv))}</strong> is due before the performance.`;
+      : `We're ${daysOut} ${daysOut === 1 ? "day" : "days"} out. The remaining balance of <strong>${money(balanceCents(inv))}</strong> is due ${due}.`;
   const body = `<p>${esc(name)},</p>
   <p>${lead}</p>
   ${detailsBlock(inv)}
@@ -190,10 +193,11 @@ export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: Dea
 
 
 /** Receipt after a payment clears. */
-export function receiptEmail(inv: Invoice, paidCents: number, fullyPaid: boolean) {
+export function receiptEmail(inv: Invoice, paidCents: number, fullyPaid: boolean, wording: InvoiceWording = {}) {
+  const due = receiptBalanceDuePhrase(wording);
   const name = inv.client_name?.split(" ")[0] || "there";
   const body = `<p>${esc(name)},</p>
-  <p>Received, and thank you. ${money(paidCents)} is in${fullyPaid ? " and you are paid in full." : `, leaving a balance of <strong>${money(balanceCents(inv))}</strong> due before the event.`}</p>
+  <p>Received, and thank you. ${money(paidCents)} is in${fullyPaid ? " and you are paid in full." : `, leaving a balance of <strong>${money(balanceCents(inv))}</strong> ${due}.`}</p>
   ${detailsBlock(inv)}
   <p>Your date is confirmed. I'll be in touch closer to the evening with timing.</p>`;
   return {

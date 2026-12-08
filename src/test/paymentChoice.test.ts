@@ -113,7 +113,7 @@ describe("default and v2 gating", () => {
 
 describe("wording", () => {
   it("sign form labels", () => {
-    expect(paymentChoiceLabel(200000, "deposit")).toBe("Pay the 50% deposit ($1,000) now, balance before the show");
+    expect(paymentChoiceLabel(200000, "deposit")).toBe("Pay the 50% deposit ($1,000) now, balance due the day before the show.");
     expect(paymentChoiceLabel(200000, "full")).toBe("Pay in full ($2,000) now.");
     expect(paymentChoiceLabel(300000, "deposit")).toContain("($1,500)");
   });
@@ -121,7 +121,7 @@ describe("wording", () => {
   it("owner alert line names the option and the amount", () => {
     expect(ownerPaymentChoiceLine(300000, "full")).toBe("Payment choice: pay in full, $3,000 due now");
     expect(ownerPaymentChoiceLine(200000, "deposit"))
-      .toBe("Payment choice: 50% deposit, $1,000 due now, balance of $1,000 due before the show");
+      .toBe("Payment choice: 50% deposit, $1,000 due now, balance of $1,000 due the day before the show");
   });
 
   it("client confirmation paragraph and button follow the choice", () => {
@@ -138,9 +138,9 @@ describe("wording", () => {
       .toEqual({ label: "Pay in full", note: "The full amount of $3,000 is due. The payment link is in your confirmation email." });
     expect(reservationPaymentDisplay({ payment_choice: "full", deposit_paid: true, paid_in_full: true }, 300000).label).toBe("Paid in full");
     expect(reservationPaymentDisplay({ payment_choice: "deposit", deposit_paid: false, paid_in_full: false }, 200000))
-      .toEqual({ label: "50% deposit", note: "Your deposit of $1,000 is still due, with the balance of $1,000 due before the show. The payment link is in your confirmation email." });
+      .toEqual({ label: "50% deposit", note: "Your deposit of $1,000 is still due, with the balance of $1,000 due the day before the show. The payment link is in your confirmation email." });
     expect(reservationPaymentDisplay({ payment_choice: "deposit", deposit_paid: true, paid_in_full: false }, 200000).note)
-      .toBe("Your deposit is received. The balance of $1,000 is due before the show.");
+      .toBe("Your deposit is received. The balance of $1,000 is due the day before the show.");
     expect(reservationPaymentDisplay({ deposit_paid: false }, null).note).not.toContain("$");
   });
 

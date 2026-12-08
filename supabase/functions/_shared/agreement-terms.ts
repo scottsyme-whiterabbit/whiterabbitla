@@ -13,7 +13,7 @@ export interface AgreementTermOptions {
 export const STANDARD_DEPOSIT_LINE =
   "- A 50% deposit is due upon receipt to lock the date. The remaining 50% is due before the performance, unless otherwise agreed upon in writing.";
 export const V2_PAYMENT_LINE =
-  "- Payment is due upon receipt, either the 50% deposit or the full amount, as selected. If the 50% deposit is selected, the remaining 50% is due before the performance, unless otherwise agreed upon in writing.";
+  "- Payment is due upon receipt, either the 50% deposit or the full amount, as selected. If the 50% deposit is selected, the remaining 50% is due no later than the day before the performance, unless otherwise agreed upon in writing.";
 export const STANDARD_ACKNOWLEDGEMENT_LINE =
   "By paying the deposit invoice, the client acknowledges and agrees to the terms outlined in this agreement.";
 export const V2_ACKNOWLEDGEMENT_LINE =

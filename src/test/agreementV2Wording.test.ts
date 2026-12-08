@@ -10,6 +10,7 @@ import {
   V2_PAYMENT_LINE,
   V2_ACKNOWLEDGEMENT_LINE,
 } from "../../supabase/functions/_shared/agreement-terms";
+import { invoiceIsTemplateV2, balanceReminderDuePhrase, receiptBalanceDuePhrase } from "../../supabase/functions/_shared/invoice-template";
 
 const base = () =>
   buildAgreement({
@@ -41,6 +42,13 @@ describe("agreement payment wording", () => {
     const text = applyAgreementTerms(base(), { template_v2: true });
     expect(text).toContain(
       "Payment is due upon receipt, either the 50% deposit or the full amount, as selected.",
+    );
+    expect(V2_PAYMENT_LINE).toBe(
+      "- Payment is due upon receipt, either the 50% deposit or the full amount, as selected. If the 50% deposit is selected, the remaining 50% is due no later than the day before the performance, unless otherwise agreed upon in writing.",
+    );
+    expect(text).toContain(V2_PAYMENT_LINE);
+    expect(V2_ACKNOWLEDGEMENT_LINE).toBe(
+      "By paying the invoice, the client acknowledges and agrees to the terms outlined in this agreement.",
     );
     expect(text).toContain("By paying the invoice, the client acknowledges and agrees");
     expect(text).not.toContain("A 50% deposit is due upon receipt");
@@ -92,5 +100,46 @@ describe("agreement payment wording", () => {
     expect(fbStart).toBeGreaterThan(0);
     const fallback = api.slice(fbStart, api.indexOf("gatedResendFetch", fbStart) > 0 ? fbStart + 900 : fbStart + 900);
     expect(fallback).toContain("That is what holds the date.");
+  });
+
+  it("old template never says the day before", () => {
+    expect(base()).not.toContain("day before the performance");
+    expect(STANDARD_DEPOSIT_LINE).toBe(
+      "- A 50% deposit is due upon receipt to lock the date. The remaining 50% is due before the performance, unless otherwise agreed upon in writing.",
+    );
+  });
+});
+
+describe("balance timing in invoice emails and the proposal page", () => {
+  const emails = readFileSync(resolve(__dirname, "../../supabase/functions/_shared/invoice-email.ts"), "utf8");
+
+  it("template v2 balance reminder and deposit receipt say the day before", () => {
+    expect(balanceReminderDuePhrase({ templateV2: true })).toBe("the day before the performance");
+    expect(receiptBalanceDuePhrase({ templateV2: true })).toBe("due the day before the show");
+    expect(emails).toContain("The remaining balance of <strong>${money(balanceCents(inv))}</strong> is due ${due}.`");
+    expect(emails).toContain("leaving a balance of <strong>${money(balanceCents(inv))}</strong> ${due}.`");
+  });
+
+  it("old template invoice emails are word for word what they were", () => {
+    for (const w of [undefined, {}, { templateV2: false }, { templateV2: null }]) {
+      expect(balanceReminderDuePhrase(w)).toBe("before the performance");
+      expect(receiptBalanceDuePhrase(w)).toBe("due before the event");
+    }
+  });
+
+  it("the proposal page switches balance wording on template v2 only", () => {
+    const page = readFileSync(resolve(__dirname, "../pages/ProposalTemplate.tsx"), "utf8");
+    expect(page).toContain('d: isV2 ? "The balance is due the day before the show." : "The balance is due before the performance."');
+    expect(page).toContain('The remaining 50% is due {isV2 ? "the day before the show" : "before the performance"}.');
+  });
+
+  it("a missing or broken proposal link falls back to the old wording", async () => {
+    expect(await invoiceIsTemplateV2({}, null)).toBe(false);
+    expect(await invoiceIsTemplateV2({ from: () => { throw new Error("down"); } }, "a1")).toBe(false);
+    const db = (v2: boolean) => ({
+      from: (t: string) => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: t === "signed_agreements" ? { proposal_id: "p1" } : { template_v2: v2 } }) }) }) }),
+    });
+    expect(await invoiceIsTemplateV2(db(true), "a1")).toBe(true);
+    expect(await invoiceIsTemplateV2(db(false), "a1")).toBe(false);
   });
 });

@@ -14,6 +14,7 @@
 // most one step per type.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { invoiceDecisions, isShiftHoliday, pacificYmd as pacificYmdAt } from "../_shared/email-schedule.ts";
+import { invoiceIsTemplateV2 } from "../_shared/invoice-template.ts";
 import {
   type Invoice, type DealLogistics, anticipationEmail, balanceReminderEmail, reminderEmail, sendEmail,
 } from "../_shared/invoice-email.ts";
@@ -156,7 +157,8 @@ Deno.serve(async (req) => {
           }
         } else {
           if (!dryRun) {
-            const { subject, html } = balanceReminderEmail(inv, d.days);
+            const templateV2 = await invoiceIsTemplateV2(supabase, inv.agreement_id);
+            const { subject, html } = balanceReminderEmail(inv, d.days, { templateV2 });
             const ok = await sendEmail(inv.client_email, subject, html);
             if (!ok) { results.errors.push(`send failed ${inv.id}`); break; }
             await supabase.from("event_invoices").update({
