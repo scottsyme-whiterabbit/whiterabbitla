@@ -33,11 +33,9 @@
 - PostHog lives only in `src/lib/posthog.ts`: it loads after the cookie banner's Accept, never on internal path prefixes (admin, proposals, residency, pay, unsubscribe), custom events pass a per-event property allowlist and before_send strips query values from every URL, so no visitor details or CRM screens reach PostHog. The public project token is served at runtime by the `posthog-config` function.
 - The proposal card-flip strip is self-contained in `src/components/proposal/ProposalPhotoStrip.tsx` with its own card art, so it never imports or depends on the switched-off Find the Queen modules.
 - Package calendar timing lives only in `_shared/package-timing.ts`; newsletter-admin applies it only to booked deals whose latest agreement has `event_start_time`, so older signings, manual bookings and HOLD events are unchanged. The public proposal GET adds a separate allowlisted `reservation` object and never changes `proposal`.
-- The proposal email (wording, default message, legacy-default detection, hold date, whiterabbitla.com link, HTML and text) lives only in `supabase/functions/_shared/proposal-send-email.ts`; proposals-api send and the admin send preview (via `src/lib/proposalSendEmail.ts`) both render from it, so the preview cannot drift from what goes out.
-- Proposal template v2 is opt-in per row via `proposals.template_v2`; every v2 branch (page, `src/lib/proposalV2.ts`, `publicProposal` keys, send hold) checks it first so other rows stay identical. The competing-hold line comes only from read-only `_shared/date-conflicts.ts` (boolean).
+- The proposal email (wording, legacy-default detection, hold date, whiterabbitla.com link, HTML and text) lives only in `_shared/proposal-send-email.ts`; proposals-api send and the admin preview both render from it, so they cannot drift.
+- Template v2 is opt-in per row via `proposals.template_v2`; every v2 branch checks it first so other rows stay identical. The competing-hold line comes only from read-only `_shared/date-conflicts.ts`.
 - v2 follow-ups name a hold only while `followupHoldState` runs; `template_v2` reads retry without it.
-- Sign-time payment choice: `_shared/payment-choice.ts`; v2 only, stored as invoice `deposit_percent`.
-- v2 payment wording: `applyV2PaymentWording`; invoice emails: read-only `_shared/invoice-template.ts`.
+- v2 payment: choice in `_shared/payment-choice.ts` (invoice `deposit_percent`); wording and FAQ default from `V2_PAYMENT_TIMING` in `agreement-terms.ts`; invoice emails use read-only `_shared/invoice-template.ts`.
 - v2 short notice: `isShortNoticeEvent`, server side from the stored date (sign pays in full, send caps hold, pauses nudges).
 - Signing day-of answers: `_shared/day-of-logistics.ts`; kept on `signed_agreements.day_of_*`, fill only EMPTY deal fields.
-- v2 payment timing: `V2_PAYMENT_TIMING` feeds agreement line and new v2 FAQ default.
