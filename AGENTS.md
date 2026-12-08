@@ -37,5 +37,5 @@
 - Template v2 is opt-in per row via `proposals.template_v2`; every v2 branch checks it first so other rows stay identical. The competing-hold line comes only from read-only `_shared/date-conflicts.ts`.
 - v2 follow-ups name a hold only while `followupHoldState` runs; `template_v2` reads retry without it.
 - v2 payment: choice in `_shared/payment-choice.ts` (invoice `deposit_percent`); wording and FAQ default from `V2_PAYMENT_TIMING` in `agreement-terms.ts`; invoice emails use read-only `_shared/invoice-template.ts`.
-- v2 short notice: `isShortNoticeEvent`, server side from the stored date (sign pays in full, send caps hold, pauses nudges).
-- Signing day-of answers: `_shared/day-of-logistics.ts`; kept on `signed_agreements.day_of_*`, fill only EMPTY deal fields.
+- v2 short notice: `isShortNoticeEvent` on the stored date, server side (sign and send).
+- Signing day-of answers: `_shared/day-of-logistics.ts`; fill only EMPTY deal fields.
