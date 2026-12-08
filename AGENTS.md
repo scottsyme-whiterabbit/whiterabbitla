@@ -6,10 +6,10 @@
 
 - Retired city routes use the exact-path set in retiredCityRoutes for redirects, data generation, sitemap output, and independent link lists so retirement never prunes unrelated editorial content.
 
-- Client-panel Emails tile counts use the same loaded timeline records as the Sent and Upcoming sections, avoiding legacy-log count drift.
+- Client-panel Emails tile counts use the timeline records the Sent and Upcoming sections load, avoiding count drift.
 
 - Shared inquiry-email parsing and Pacific-time rules live in `supabase/functions/_shared/inquiry-email.ts` so instant and scheduled messages make identical eligibility decisions.
-- Shared service-page CTAs use the optional `ctaLabel` data field so individual services can override the default "Inquire" label without branching the template.
+- Service-page CTAs use the optional `ctaLabel` data field to override the default "Inquire" label without branching the template.
 - Customer-facing copy must place magic during cocktail hour, before or after meals, or only once plates are cleared, because Scott never performs while guests eat.
 - Lost-stage UI transitions use LostReasonPicker; frontend and newsletter-admin share the pure lost-reason validator so cancellation and required reasons stay consistent.
 - Normalize legacy proposal tier fields at editor/render boundaries without inventing pricing; empty arrays stay empty and do not render an empty pricing section.
@@ -21,7 +21,7 @@
 - Proposal tiers start with empty items; dropdown additions use the pure addLineCascading helper to inherit upward by index, while edits and removals stay local, preserving preset metadata and saved-load behavior.
 - Stripe refund/dispute webhooks claim each event id in stripe_webhook_events and store absolute refund totals from the Charge, so retries and duplicate deliveries never double count; this path never writes to Stripe or emails clients.
 - Email timing rules for invoice reminders, proposal follow-ups and post-show live as pure functions in supabase/functions/_shared/email-schedule.ts; the cron jobs and the admin email schedule preview both call them so the preview cannot drift from what actually sends. Every send attempt is logged to email_log from the send gate (and gmail-send), and logging failures are swallowed so they never block a send.
-- Sitemap `<lastmod>` is written only from a page-specific date (article publishDate); pages without one omit it, so rebuilds never stamp build dates onto unchanged pages.
+- Sitemap `<lastmod>` comes only from a page-specific date (article publishDate); pages without one omit it, so rebuilds never stamp build dates.
 - Personal replies use the pure templates, situation checks (quiet 7 days, sent proposal, open date) and send checks in `supabase/functions/_shared/personal-reply.ts`; `personal-reply` re-runs the situation check at send, finds the Booking Inquiry thread in Gmail, claims a `personal_replies` row, and sends only through gmail-send's `personal_reply` mode, so the signature is attached once and no new thread is ever started. The Smart AI draft gets only a redacted client record and is refused, never patched, when it fails the checks, so it cannot invent facts or prices.
 - Inquiry Telegram alerts are formatted and sent by `supabase/functions/_shared/telegram-inquiry.ts`; send-inquiry starts it after the inquiry saves, in the background with a short timeout, and a hashed-details claim in telegram_inquiry_alerts keeps it to one alert per inquiry, so Telegram can never block or duplicate the inquiry flow.
 - Blog articles opt into a bordered callout after the first paragraph with the optional `hostCallout` field (linked segments render as router Links); articles without one show the shared LosAngelesHireLine, so the two never appear together.
@@ -34,7 +34,7 @@
 - The proposal card-flip strip is self-contained in `src/components/proposal/ProposalPhotoStrip.tsx` with its own card art, so it never imports or depends on the switched-off Find the Queen modules.
 - Package calendar timing lives only in `_shared/package-timing.ts`; newsletter-admin applies it only to booked deals whose latest agreement has `event_start_time`, so older signings, manual bookings and HOLD events are unchanged. The public proposal GET adds a separate allowlisted `reservation` object and never changes `proposal`.
 - The proposal email (wording, default message, legacy-default detection, hold date, whiterabbitla.com link, HTML and text) lives only in `supabase/functions/_shared/proposal-send-email.ts`; proposals-api send and the admin send preview (via `src/lib/proposalSendEmail.ts`) both render from it, so the preview cannot drift from what goes out.
-- Proposal template v2 is opt-in per row via `proposals.template_v2`; every v2 branch (page, `src/lib/proposalV2.ts`, extra `publicProposal` keys, send hold) checks it first so other rows stay identical. The competing-hold line comes only from read-only `_shared/date-conflicts.ts`, which returns a boolean.
-- v2 follow-ups name a hold only while `followupHoldState` says it runs; `template_v2` reads retry without it.
+- Proposal template v2 is opt-in per row via `proposals.template_v2`; every v2 branch (page, `src/lib/proposalV2.ts`, `publicProposal` keys, send hold) checks it first so other rows stay identical. The competing-hold line comes only from read-only `_shared/date-conflicts.ts` (boolean).
+- v2 follow-ups name a hold only while `followupHoldState` runs; `template_v2` reads retry without it.
 - Sign-time payment choice rules live in `_shared/payment-choice.ts`; v2 only, stored as invoice `deposit_percent`.
-- v2 agreement payment wording is swapped only by `applyV2PaymentWording` in `_shared/agreement-terms.ts`; the sign form and the sign action both call it, so preview and stored text match and other templates stay untouched.
+- v2 agreement payment wording: only `applyV2PaymentWording` (`_shared/agreement-terms.ts`), called by sign form and sign action.
