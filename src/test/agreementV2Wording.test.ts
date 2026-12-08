@@ -173,7 +173,7 @@ describe("balance timing in invoice emails and the proposal page", () => {
 
   it("the proposal page switches balance wording on template v2 only", () => {
     const page = readFileSync(resolve(__dirname, "../pages/ProposalTemplate.tsx"), "utf8");
-    expect(page).toContain('d: isV2 ? "The balance is due the day before the show." : "The balance is due before the performance."');
+    expect(page).toContain('isV2 ? "The balance is due the day before the show." : "The balance is due before the performance."');
     expect(page).toContain('The remaining 50% is due {isV2 ? "the day before the show" : "before the performance"}.');
   });
 

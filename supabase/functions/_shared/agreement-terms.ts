@@ -35,6 +35,13 @@ export const V2_PAYMENT_LINE =
 export const V2_SHORT_NOTICE_PAYMENT_LINE =
   "- Payment is due in full upon receipt, unless otherwise agreed upon in writing.";
 
+/** Pre-signing page wording for short-notice v2 proposals only. */
+export const V2_SHORT_NOTICE_PAGE_PAYMENT = {
+  confirmation: "Paying in full holds your date and locks the booking.",
+  stepTitle: "Payment holds the date",
+  step: "Payment is due in full when you reserve the date.",
+} as const;
+
 /** The FAQ whose answer carries the payment timing. */
 export const RESERVE_FAQ_QUESTION = "What happens after I reserve the date?";
 /** The answer every proposal has always started with. Old template: word for word. */

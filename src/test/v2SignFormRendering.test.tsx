@@ -28,7 +28,8 @@ const renderForm = (overrides: Partial<ProposalData>) => {
   document.body.appendChild(container);
   root = createRoot(container);
   const proposal = { ...DEFAULT_PROPOSAL, first_name: "Avery", last_name: "Sample", ...overrides } as ProposalData;
-  act(() => { root!.render(<SignAgreementModal open onClose={() => {}} tier={tier} proposal={proposal} />); });
+  const formRoot = root;
+  act(() => { formRoot.render(<SignAgreementModal open onClose={() => {}} tier={tier} proposal={proposal} />); });
   const radios = Array.from(container.querySelectorAll<HTMLInputElement>('input[name="payment_choice"]')).map((r) => r.value);
   return { text: container.textContent || "", radios };
 };
@@ -71,11 +72,12 @@ describe("v2 sign form", () => {
 
   it("shows the optional day-of fields and the note, none of them required", () => {
     const { text } = renderForm({ template_v2: true, event_date: isoInDays(60) });
-    for (const label of ["Day-of details (optional)", "Arrival or load-in time", "On-site contact name", "On-site contact phone", "Parking or load-in notes"]) {
+    for (const label of ["Day-of details (optional)", "Venue access or load-in time, if there is one", "On-site contact name", "On-site contact phone", "Parking or load-in notes"]) {
       expect(text).toContain(label);
     }
     expect(text).toContain("If you don't know yet, no problem. We'll confirm these two weeks before the show.");
-    const fieldset = Array.from(container!.querySelectorAll("fieldset")).find((f) => f.textContent?.includes("Day-of details"))!;
+    const fieldset = Array.from(container?.querySelectorAll("fieldset") ?? []).find((f) => f.textContent?.includes("Day-of details"));
+    if (!fieldset) throw new Error("Missing optional day-of fields");
     expect(fieldset.querySelectorAll("input, textarea")).toHaveLength(4);
     expect(fieldset.querySelectorAll("[required]")).toHaveLength(0);
   });

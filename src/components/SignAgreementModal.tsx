@@ -477,7 +477,7 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
                 </legend>
                 <div className="grid md:grid-cols-2 gap-3">
                   <label className="block md:col-span-2">
-                    <span className="text-xs text-forest-dark/60">Arrival or load-in time</span>
+                    <span className="text-xs text-forest-dark/60">Venue access or load-in time, if there is one</span>
                     <input
                       type="time"
                       value={dayOfArrival}

@@ -1,5 +1,6 @@
 import { pricingTiersForEventType } from "@/data/pricingTierSets";
-import { v2DefaultFaqs } from "../../supabase/functions/_shared/agreement-terms";
+import { v2DefaultFaqs, V2_SHORT_NOTICE_PAGE_PAYMENT } from "../../supabase/functions/_shared/agreement-terms";
+import { isShortNoticeEvent } from "../../supabase/functions/_shared/event-date";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { Plus, Instagram, Linkedin } from "lucide-react";
@@ -179,6 +180,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
   // Template v2 only. Everything below is skipped unless the proposal opted in.
   const isV2 = data.template_v2 === true;
+  const shortNotice = isV2 && isShortNoticeEvent(data.event_date);
   // The saved page gets hold_display from the server. The editor preview has
   // no server answer, so it reads the editor's own setting (Auto shows standard).
   const v2HoldDisplay = !isV2 ? null
@@ -469,7 +471,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             {[
               { n: "One", t: "Choose your accommodations", d: "One click opens the agreement." },
               { n: "Two", t: "Sign in a minute", d: "Your copy arrives by email." },
-              { n: "Three", t: "Deposit holds the date", d: isV2 ? "The balance is due the day before the show." : "The balance is due before the performance." },
+              { n: "Three", t: shortNotice ? V2_SHORT_NOTICE_PAGE_PAYMENT.stepTitle : "Deposit holds the date", d: shortNotice ? V2_SHORT_NOTICE_PAGE_PAYMENT.step : isV2 ? "The balance is due the day before the show." : "The balance is due before the performance." },
             ].map((s) => (
               <div key={s.n} className="relative border border-forest-dark/10 p-6 bg-cream">
                 <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
@@ -674,6 +676,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <div className="font-sans text-base leading-relaxed text-cream/80 max-w-2xl mx-auto space-y-4">
             {v2Payment && reservation?.payment_choice === "full"
               ? <p>You chose to pay in full, so a single payment locks the booking and nothing further is due.</p>
+              : !reservation && shortNotice
+              ? <p>{V2_SHORT_NOTICE_PAGE_PAYMENT.confirmation}</p>
               : <p>A 50% deposit holds your date and locks the booking. The remaining 50% is due {isV2 ? "the day before the show" : "before the performance"}.</p>}
             {!reservation && !isV2 && <p>{holdUntil
               ? `This proposal, and your date, is held through ${holdUntil}, seven days from the day I sent it.`

@@ -22,6 +22,7 @@
   - [ ] No unique constraint yet
 
 ## Done
+- [x] Draft-only follow-up: short-notice v2 pre-signing lines use shared pay-in-full wording; optional venue access label clarified; normal notice, old templates and stored FAQs unchanged.
 - [x] Draft-only proposal v2 polish: moved the On-Cue line into the v2 planner bullets, added Jenifer Eddy's 15-photo empty-gallery and new-proposal v2 default, preserved custom and legacy galleries, and verified all eight remote photos return JPEG data. 46 test files and 728 tests passed; typecheck and preview build clean. No proposal-page visits, database writes, email, publication, or deployment.
 - Preview-only quiz fixes: clean event labels and ids, deal guest ranges preserved, Telegram empty referral sources omitted; 41 test files and 671 tests passed with mocked sends, no records changed or deployment.
 - Personal reply follow-ups (Nov 19): five more one-click replies in the client panel (Re-engage quiet lead, Proposal check-in, Date still open nudge, Stay in touch / Magic Castle invite, Smart AI draft) with their situation checks, still Booking Inquiry thread only. Drafts tried on real clients; nothing sent. Not published.
