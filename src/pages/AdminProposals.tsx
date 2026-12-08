@@ -84,6 +84,11 @@ export const NEW_PROPOSAL_V2_DEFAULTS = {
   faqs: V2_DEFAULT_PROPOSAL_FAQS,
 };
 
+// Only new v2 proposals inherit the shared gallery default. Legacy templates
+// and every existing proposal keep their own stored or event-type selection.
+export const galleryForNewProposal = (templateV2: boolean | null | undefined, fallback: string[]): string[] =>
+  templateV2 === true ? [...V2_DEFAULT_GALLERY_KEYS] : fallback;
+
 const EVENT_TYPES = ["Wedding", "Corporate Event", "Private Event", "Fundraiser", "Birthday", "Holiday Party"];
 
 const formatRelative = (iso: string) => {
@@ -718,7 +723,7 @@ const ProposalEditor = ({
       letter_intro: tpl.letter_intro,
       intro_paragraph: tpl.intro_paragraph,
       hero_image: tpl.hero_image,
-      gallery_photos: tpl.gallery_photos,
+      gallery_photos: galleryForNewProposal(proposal.template_v2, tpl.gallery_photos),
       timeline: tpl.timeline,
       tiers: tierLinesForProposal(pricingTiersForEventType(eventType), eventType, isNew),
       faqs: proposal.template_v2 === true ? v2DefaultFaqs(tpl.faqs) : tpl.faqs,
@@ -734,7 +739,11 @@ const ProposalEditor = ({
       const src = await loadFullProposal(duplicateSlug);
       // Clone everything except identity fields
       const { id, slug, sent_at, created_at, ...rest } = src as any;
-      onChange({ ...proposal, ...rest });
+      onChange({
+        ...proposal,
+        ...rest,
+        gallery_photos: galleryForNewProposal(rest.template_v2, rest.gallery_photos || []),
+      });
       toast.success("Cloned, update name, date, and venue");
     } catch (e) { toast.error((e as Error).message); }
   };
@@ -773,7 +782,9 @@ const ProposalEditor = ({
         letter_intro: d.letter_intro || proposal.letter_intro,
         intro_paragraph: d.intro_paragraph || proposal.intro_paragraph,
         hero_image: tpl?.hero_image || proposal.hero_image,
-        gallery_photos: tpl?.gallery_photos || proposal.gallery_photos,
+        gallery_photos: tpl
+          ? galleryForNewProposal(proposal.template_v2, tpl.gallery_photos)
+          : proposal.gallery_photos,
         timeline: tpl?.timeline || proposal.timeline,
         tiers: tiersWithPricing,
         faqs: tpl?.faqs ? (proposal.template_v2 === true ? v2DefaultFaqs(tpl.faqs) : tpl.faqs) : proposal.faqs,

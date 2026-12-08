@@ -2,15 +2,16 @@ import { afterEach, describe, expect, it } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { DEFAULT_PROPOSAL, ProposalView, type ProposalData } from "@/pages/ProposalTemplate";
-import { NEW_PROPOSAL_V2_DEFAULTS } from "@/pages/AdminProposals";
+import { NEW_PROPOSAL_V2_DEFAULTS, galleryForNewProposal } from "@/pages/AdminProposals";
 import {
   DEFAULT_GALLERY_KEYS,
+  PROPOSAL_TEMPLATES,
   V2_DEFAULT_GALLERY_KEYS,
   photoKeyToSrc,
 } from "@/data/proposalAssets";
 
 const ON_CUE_LINE = "I wrap the moment your planner says, to the minute.";
-const JENIFER_GALLERY_KEYS = [
+const CELIA_GALLERY_KEYS = [
   "proposal-cards-detail",
   "gallery-1",
   "parlor-audience",
@@ -24,8 +25,8 @@ const JENIFER_GALLERY_KEYS = [
   "drive:1QFag_HC3lwF8ffHstaInV0YI8HatZErN",
   "drive:1y0YhYfmiVq_ETlxpJ7GKML5T3yhaAnop",
   "drive:10QLJN5tZhZKTI47kpoq4ApvhMJ-wzTlJ",
-  "drive:1m5AjR6j5luKZpSYOnXgaiK23XDfS84cQ",
-  "drive:1WvOqm5a5y6uPD-UeirWl8GxRl36dwo7z",
+  "parlor-stage",
+  "scott-cards",
 ];
 
 let root: Root | undefined;
@@ -104,14 +105,14 @@ describe("template v2 On-Cue placement", () => {
 });
 
 describe("template v2 gallery defaults", () => {
-  it("stores Jenifer's exact 15-photo list in order and resolves every key", () => {
-    expect(V2_DEFAULT_GALLERY_KEYS).toEqual(JENIFER_GALLERY_KEYS);
-    for (const key of JENIFER_GALLERY_KEYS) {
+  it("stores Celia's exact 15-photo list in order and resolves every key", () => {
+    expect(V2_DEFAULT_GALLERY_KEYS).toEqual(CELIA_GALLERY_KEYS);
+    for (const key of CELIA_GALLERY_KEYS) {
       expect(photoKeyToSrc(key), key).not.toBeNull();
     }
   });
 
-  it("uses Jenifer's list for a v2 proposal with an empty gallery", () => {
+  it("uses Celia's list for a v2 proposal with an empty gallery", () => {
     const rendered = renderProposal({ template_v2: true, gallery_photos: [] });
     const expected = V2_DEFAULT_GALLERY_KEYS.map((key) => photoKeyToSrc(key));
     const actual = imageSources(rendered).filter((src) => expected.includes(src));
@@ -152,7 +153,21 @@ describe("template v2 gallery defaults", () => {
 
   it("preselects the v2 gallery for newly created proposals only", () => {
     expect(NEW_PROPOSAL_V2_DEFAULTS.template_v2).toBe(true);
-    expect(NEW_PROPOSAL_V2_DEFAULTS.gallery_photos).toEqual(JENIFER_GALLERY_KEYS);
+    expect(NEW_PROPOSAL_V2_DEFAULTS.gallery_photos).toEqual(CELIA_GALLERY_KEYS);
     expect(NEW_PROPOSAL_V2_DEFAULTS.gallery_photos).not.toBe(V2_DEFAULT_GALLERY_KEYS);
+  });
+
+  it("uses Celia's list for new v2 event-type and copy paths without changing legacy selections", () => {
+    for (const template of Object.values(PROPOSAL_TEMPLATES)) {
+      const selected = galleryForNewProposal(true, template.gallery_photos);
+      expect(selected).toEqual(CELIA_GALLERY_KEYS);
+      expect(selected).not.toBe(V2_DEFAULT_GALLERY_KEYS);
+      expect(galleryForNewProposal(false, template.gallery_photos)).toBe(template.gallery_photos);
+    }
+
+    const copiedGallery = ["gallery-2", "gallery-5"];
+    expect(galleryForNewProposal(true, copiedGallery)).toEqual(CELIA_GALLERY_KEYS);
+    expect(galleryForNewProposal(false, copiedGallery)).toBe(copiedGallery);
+    expect(copiedGallery).toEqual(["gallery-2", "gallery-5"]);
   });
 });

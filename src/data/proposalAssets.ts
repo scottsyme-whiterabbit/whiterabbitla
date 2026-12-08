@@ -204,7 +204,7 @@ export const DEFAULT_GALLERY_KEYS = [
   "gallery-5",
 ];
 
-// Template v2 only: Jenifer Eddy's approved gallery, in its original order.
+// Template v2 only: Celia DuMary's approved gallery, in its original order.
 // A saved non-empty gallery_photos selection always takes precedence.
 export const V2_DEFAULT_GALLERY_KEYS = [
   "proposal-cards-detail",
@@ -220,8 +220,8 @@ export const V2_DEFAULT_GALLERY_KEYS = [
   "drive:1QFag_HC3lwF8ffHstaInV0YI8HatZErN",
   "drive:1y0YhYfmiVq_ETlxpJ7GKML5T3yhaAnop",
   "drive:10QLJN5tZhZKTI47kpoq4ApvhMJ-wzTlJ",
-  "drive:1m5AjR6j5luKZpSYOnXgaiK23XDfS84cQ",
-  "drive:1WvOqm5a5y6uPD-UeirWl8GxRl36dwo7z",
+  "parlor-stage",
+  "scott-cards",
 ];
 
 // ── EVENT-TYPE TEMPLATES ──
