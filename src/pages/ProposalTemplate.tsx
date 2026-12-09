@@ -8,7 +8,7 @@ import OrnamentalDivider from "@/components/OrnamentalDivider";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import threeStars from "@/assets/three-stars-gold.png";
-import { formatHoldMonthDay, v2TierDisplays } from "@/lib/proposalV2";
+import { formatHoldMonthDay, v2TierDisplays, v2TierItemDisplay, V2_INSURANCE_LINE } from "@/lib/proposalV2";
 import wrScriptLogo from "@/assets/wr-wordmark-cream.png";
 import { DEFAULT_GALLERY_KEYS, V2_DEFAULT_GALLERY_KEYS, photoKeyToSrc, reviewsForEventType, reviewsForProposal, type ProposalReview } from "@/data/proposalAssets";
 import { adminViewHeaders } from "@/lib/adminAuth";
@@ -382,7 +382,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
                         <div className="w-10 h-px bg-gold/60 mb-3" />
                         <ul className="space-y-2.5 text-sm text-forest-dark/85 leading-relaxed">
                           {signedTier.items.map((it, j) => (
-                            <li key={j} className="flex gap-2.5"><span className="text-gold mt-1 text-[10px]">✦</span><span>{it}</span></li>
+                            <li key={j} className="flex gap-2.5"><span className="text-gold mt-1 text-[10px]">✦</span><span>{isV2 ? v2TierItemDisplay(it) : it}</span></li>
                           ))}
                         </ul>
                       </div>
@@ -508,7 +508,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <div className="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-left max-w-2xl mx-auto">
             {[
               "Fully self-contained, I bring my own lighting, drapes and sound",
-              "W-9, COI and vendor forms returned same day",
+              isV2 ? V2_INSURANCE_LINE : "W-9, COI and vendor forms returned same day",
               "One pre-event call so your run of show is exact",
               ...(isV2 ? ["I wrap the moment your planner says, to the minute."] : []),
             ].map((line) => (

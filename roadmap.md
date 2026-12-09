@@ -22,6 +22,7 @@
   - [ ] No unique constraint yet
 
 ## Done
+- [x] Draft-only v2 insurance limits: planner bullet and exact stored tier item display show $1M per occurrence and $2M aggregate, including reserved packages; legacy wording and shared standard-line presets stay unchanged. Verified with local rendering tests only, without client proposal visits or external actions.
 - [x] Draft-only gallery default: Celia DuMary's exact 15-photo list replaces Jenifer's for new and empty-gallery v2 proposals; event-type, auto-draft, duplicate and deal/new flows use it, while custom and old-template galleries stay unchanged. 52 test files and 825 tests passed; typecheck and preview build clean. No proposal-page visits, database writes, email, acceptance, publication, or deployment.
 - [x] Draft-only follow-up: short-notice v2 pre-signing lines use shared pay-in-full wording; optional venue access label clarified; normal notice, old templates and stored FAQs unchanged.
 - [x] Draft-only proposal v2 polish: moved the On-Cue line into the v2 planner bullets, added Jenifer Eddy's 15-photo empty-gallery and new-proposal v2 default, preserved custom and legacy galleries, and verified all eight remote photos return JPEG data. 46 test files and 728 tests passed; typecheck and preview build clean. No proposal-page visits, database writes, email, publication, or deployment.

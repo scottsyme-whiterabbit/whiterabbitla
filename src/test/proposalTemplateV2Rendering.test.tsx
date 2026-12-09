@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { DEFAULT_PROPOSAL, ProposalView, type ProposalData } from "@/pages/ProposalTemplate";
+import { DEFAULT_PROPOSAL, ProposalView, type ProposalData, type ProposalReservation } from "@/pages/ProposalTemplate";
 import { NEW_PROPOSAL_V2_DEFAULTS, galleryForNewProposal } from "@/pages/AdminProposals";
 import {
   DEFAULT_GALLERY_KEYS,
@@ -41,11 +41,11 @@ const dataFor = (overrides: Partial<ProposalData> = {}): ProposalData => ({
   ...overrides,
 });
 
-const renderProposal = (overrides: Partial<ProposalData> = {}) => {
+const renderProposal = (overrides: Partial<ProposalData> = {}, reservation?: ProposalReservation) => {
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
-  act(() => root?.render(<ProposalView data={dataFor(overrides)} />));
+  act(() => root?.render(<ProposalView data={dataFor(overrides)} reservation={reservation} />));
   return container;
 };
 
@@ -101,6 +101,56 @@ describe("template v2 On-Cue placement", () => {
     ]) {
       expect(planners.textContent).toContain(line);
     }
+  });
+});
+
+describe("template v2 insurance limits", () => {
+  const insurance = "Fully insured: $1M per occurrence, $2M aggregate. A certificate of insurance for your venue, on request.";
+  const oldInsurance = "A certificate of insurance for your venue, on request.";
+  const legacyPlanner = "W-9, COI and vendor forms returned same day";
+  const tiers = () => [
+    { ...DEFAULT_PROPOSAL.tiers[0], items: [oldInsurance, "Custom insurance arrangements remain unchanged."] },
+    { ...DEFAULT_PROPOSAL.tiers[1], items: [oldInsurance] },
+  ];
+  const exactSpans = (element: Element, text: string) =>
+    Array.from(element.querySelectorAll("span")).filter((span) => span.textContent === text);
+
+  it("shows the exact limits once in planners and once in the v2 package lists without rewriting stored items", () => {
+    const storedTiers = tiers();
+    const original = structuredClone(storedTiers);
+    const rendered = renderProposal({ template_v2: true, tiers: storedTiers });
+    const planners = plannerSection();
+    const packages = findText("Your Accommodations")?.closest("section");
+    expect(packages).not.toBeNull();
+    if (!packages) throw new Error("Missing packages section");
+
+    expect(exactSpans(planners, insurance)).toHaveLength(1);
+    expect(exactSpans(packages, insurance)).toHaveLength(1);
+    expect(exactSpans(rendered, insurance)).toHaveLength(2);
+    expect(planners.textContent).not.toContain(legacyPlanner);
+    expect(exactSpans(packages, oldInsurance)).toHaveLength(0);
+    expect(packages.textContent).toContain("Custom insurance arrangements remain unchanged.");
+    expect(storedTiers).toEqual(original);
+  });
+
+  it.each([false, null, undefined])("preserves legacy planner and package wording when template_v2 is %s", (template_v2) => {
+    const rendered = renderProposal({ template_v2, tiers: tiers() });
+    expect(exactSpans(plannerSection(), legacyPlanner)).toHaveLength(1);
+    expect(exactSpans(rendered, oldInsurance)).toHaveLength(2);
+    expect(rendered.textContent).not.toContain(insurance);
+  });
+
+  it.each([true, false])("uses the same display-only rule for the reserved package when template_v2 is %s", (template_v2) => {
+    const storedTiers = tiers();
+    const rendered = renderProposal({ template_v2, tiers: storedTiers }, {
+      tier_name: storedTiers[0].name, start_time: null, deposit_paid: true,
+    });
+    const reserved = findText("Your date is reserved")?.closest("section");
+    expect(reserved).not.toBeNull();
+    if (!reserved) throw new Error("Missing reservation section");
+    expect(exactSpans(reserved, template_v2 ? insurance : oldInsurance)).toHaveLength(1);
+    expect(exactSpans(rendered, insurance)).toHaveLength(template_v2 ? 2 : 0);
+    expect(storedTiers[0].items[0]).toBe(oldInsurance);
   });
 });
 

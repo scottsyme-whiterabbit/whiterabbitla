@@ -1,6 +1,15 @@
 // Pure display helpers for proposals with template_v2 = true. Nothing here
 // runs for older proposals.
 
+export const V2_INSURANCE_LINE = "Fully insured: $1M per occurrence, $2M aggregate. A certificate of insurance for your venue, on request.";
+
+/** Display-only replacement; custom lines and stored tier items stay unchanged. */
+export function v2TierItemDisplay(item: string): string {
+  return item === "A certificate of insurance for your venue, on request."
+    ? V2_INSURANCE_LINE
+    : item;
+}
+
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
   "August", "September", "October", "November", "December"];
 
@@ -30,6 +39,6 @@ export function v2TierDisplays(tiers: Array<{ name: string; items: string[] }>):
     const items = i === 0 ? tier.items : tier.items.filter((it) => !seen.has(norm(it)));
     for (const it of tier.items) seen.add(norm(it));
     const prev = i > 0 ? tiers[i - 1].name.trim() : "";
-    return { lead: prev ? `Everything in ${prev}, plus:` : null, items };
+    return { lead: prev ? `Everything in ${prev}, plus:` : null, items: items.map(v2TierItemDisplay) };
   });
 }
