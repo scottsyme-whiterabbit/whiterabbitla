@@ -14,7 +14,6 @@ import sketchTopHat from "@/assets/sketches/sketch-top-hat.webp";
 import sketchCards from "@/assets/sketches/sketch-cards.webp";
 import sketchCandelabra from "@/assets/sketches/sketch-candelabra.webp";
 import sketchTelephone from "@/assets/sketches/sketch-telephone.webp";
-import sketchPointingHand from "@/assets/sketches/sketch-pointing-hand.webp";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import { Button } from "@/components/ui/button";
 import FAQSection from "@/components/FAQSection";
@@ -409,9 +408,9 @@ const Index = () => {
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-[62px] md:h-[72px] mb-5 max-md:mb-4" aria-hidden="true">
+                <div className="h-14 md:h-16 mb-5 max-md:mb-4 flex items-end" aria-hidden="true">
                   <span
-                    className="block h-full bg-accent opacity-[0.88]"
+                    className="block h-[62px] md:h-[72px] bg-accent opacity-[0.88]"
                     style={{
                       aspectRatio: "131 / 160",
                       maskImage: `url(${sketchCandelabra})`,
@@ -460,22 +459,6 @@ const Index = () => {
               </li>
             </EveningCardsRail>
             <div className="text-center mt-4 md:mt-16">
-              <div className="relative inline-block">
-                <span
-                  aria-hidden="true"
-                  className="absolute right-[calc(100%+8px)] md:right-[calc(100%+16px)] top-1/2 -translate-y-1/2 w-10 md:w-16 bg-accent opacity-[0.85]"
-                  style={{
-                    aspectRatio: "260 / 96",
-                    maskImage: `url(${sketchPointingHand})`,
-                    WebkitMaskImage: `url(${sketchPointingHand})`,
-                    maskSize: "contain",
-                    WebkitMaskSize: "contain",
-                    maskRepeat: "no-repeat",
-                    WebkitMaskRepeat: "no-repeat",
-                    maskPosition: "center",
-                    WebkitMaskPosition: "center",
-                  }}
-                />
               <Button
                 type="button"
                 variant="ghost"
@@ -488,7 +471,6 @@ const Index = () => {
               >
                 Check your date
               </Button>
-              </div>
             </div>
           </div>
         </section>
