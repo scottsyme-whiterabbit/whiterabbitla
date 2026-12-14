@@ -17,6 +17,7 @@ import {
 import { LostReasonField, useLostReasonPicker } from "@/components/admin/LostReasonPicker";
 import { lostReasonError } from "@/lib/lostReason";
 import { getAdminPassword } from "@/lib/adminAuth";
+import { downloadAgreementPdf } from "@/lib/downloadAgreementPdf";
 import PersonalReplyHelper from "@/components/admin/PersonalReplyHelper";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -588,16 +589,7 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
   const downloadPdf = async (a: Agreement) => {
     setPdfBusy(a.id);
     try {
-      const res = await callAdmin("agreement_pdf", { agreement_id: a.id });
-      const bin = atob(res.pdf_base64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = res.filename || "agreement.pdf";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      await downloadAgreementPdf(a.id);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not build the PDF");
     } finally {

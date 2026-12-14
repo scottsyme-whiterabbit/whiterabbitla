@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { ClientName } from "@/components/admin/ClientFileContext";
 import { toast } from "sonner";
-import { Copy, CheckCircle2, RefreshCw, Loader2 } from "lucide-react";
+import { Copy, CheckCircle2, RefreshCw, Loader2, FileText } from "lucide-react";
+import { downloadAgreementPdf } from "@/lib/downloadAgreementPdf";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const FN = `${SUPABASE_URL}/functions/v1/proposals-api`;
@@ -26,6 +27,7 @@ const SignedAgreementsTab = ({ password }: { password: string }) => {
   const [items, setItems] = useState<SignedAgreement[]>([]);
   const [loading, setLoading] = useState(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [pdfBusy, setPdfBusy] = useState<string | null>(null);
 
   const load = async () => {
     setLoading(true);
@@ -51,6 +53,17 @@ const SignedAgreementsTab = ({ password }: { password: string }) => {
     toast.success("Agreement copied, paste into the Square invoice notes.");
   };
 
+  const downloadPdf = async (id: string) => {
+    setPdfBusy(id);
+    try {
+      await downloadAgreementPdf(id);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not build the PDF");
+    } finally {
+      setPdfBusy(null);
+    }
+  };
+
   const markInvoiced = async (id: string) => {
     try {
       const res = await fetch(`${FN}?action=mark_invoiced`, {
@@ -71,7 +84,7 @@ const SignedAgreementsTab = ({ password }: { password: string }) => {
     <div>
       <div className="flex items-center justify-between mb-4">
         <p className="text-sm text-forest-dark/60">
-          Signed proposals. Click Copy Agreement, then paste into your Square invoice notes.
+          Signed proposals. Download the PDF, or copy the agreement into your Square invoice notes.
         </p>
         <button
           onClick={load}
@@ -120,6 +133,13 @@ const SignedAgreementsTab = ({ password }: { password: string }) => {
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={() => downloadPdf(a.id)}
+                      disabled={pdfBusy === a.id}
+                      className="inline-flex items-center gap-2 border border-forest-dark/25 px-4 py-2 text-xs tracking-wider uppercase hover:bg-white disabled:opacity-50"
+                    >
+                      {pdfBusy === a.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />} Download PDF
+                    </button>
                     <button
                       onClick={() => copy(a.agreement_text)}
                       className="inline-flex items-center gap-2 bg-forest-dark text-cream px-4 py-2 text-xs tracking-wider uppercase hover:opacity-90"
