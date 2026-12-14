@@ -241,13 +241,13 @@ const Index = () => {
         <div className="absolute inset-x-0 top-20 bottom-[18.75rem] max-md:[@media(min-height:720px)]:top-[112px] md:top-[120px] md:bottom-[16.5rem] md:[@media(min-height:800px)]:top-[128px] xl:!top-32 z-10 flex flex-col items-center [justify-content:safe_center] xl:![justify-content:flex-start] px-6 text-center">
           <motion.p
             {...enter(0.2)}
-            className="font-sans text-[10px] md:text-[11px] uppercase tracking-[0.42em] text-accent mb-4 max-md:mb-5 max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:mb-2 max-md:[@media(max-height:650px)]:!mb-1.5 md:mb-5 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="font-sans text-[11px] md:text-xs uppercase tracking-[0.42em] text-accent mb-4 max-md:mb-5 max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:mb-2 max-md:[@media(max-height:650px)]:!mb-1.5 md:mb-5 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
             By reservation only
           </motion.p>
           <motion.h1
             {...enter(0.35)}
-            className="relative font-serif font-medium text-6xl max-md:[@media(max-height:800px)]:text-[2.5rem] max-md:[@media(max-height:650px)]:!text-[2rem] md:text-[clamp(4.5rem,10.5vh,6rem)] lg:text-[clamp(5rem,11vh,8rem)] leading-[0.92] tracking-tight"
+            className="relative font-serif font-medium text-[clamp(3.5rem,16.5vw,4.5rem)] max-md:[@media(max-height:800px)]:text-[clamp(3rem,15vw,4rem)] max-md:[@media(max-height:650px)]:!text-[3rem] md:text-[clamp(5rem,12vh,7rem)] lg:text-[clamp(6rem,12.5vh,9rem)] leading-[0.92] tracking-tight"
             style={{ textShadow: "0 2px 20px rgba(0,0,0,0.6), 0 0 60px hsl(var(--accent) / 0.25)" }}
           >
             <span className="block text-cream">Magic.</span>{" "}
@@ -255,13 +255,13 @@ const Index = () => {
           </motion.h1>
           <motion.p
             {...enter(0.5)}
-            className="relative mx-auto mt-3 max-md:mt-2 max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:mt-1.5 md:mt-4 font-sans text-[13px] max-md:[@media(max-height:800px)]:text-[11px] md:text-sm tracking-[0.14em] text-accent [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mx-auto mt-3 max-md:mt-2 max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:mt-1.5 md:mt-4 font-sans text-[14px] max-md:[@media(max-height:800px)]:text-[12px] md:text-[15px] tracking-[0.14em] text-accent [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
             Scott Syme, Los Angeles magician
           </motion.p>
           <motion.p
             {...enter(0.6)}
-            className="relative mx-auto mt-3 max-md:mt-6 max-md:max-w-xs max-md:[text-wrap:balance] max-md:[@media(max-height:800px)]:mt-3 md:mt-4 max-w-xl font-sans text-[15px] max-md:[@media(max-height:800px)]:text-[12px] max-md:[@media(max-height:800px)]:leading-snug md:text-lg leading-relaxed tracking-[0.04em] md:tracking-[0.06em] text-cream/85 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mx-auto mt-3 max-md:mt-6 max-md:max-w-xs max-md:[text-wrap:balance] max-md:[@media(max-height:800px)]:mt-3 md:mt-4 max-w-xl font-sans text-base max-md:[@media(max-height:800px)]:text-[14px] max-md:[@media(max-height:800px)]:leading-snug md:text-xl leading-relaxed tracking-[0.04em] md:tracking-[0.06em] text-cream/85 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
             For the finest private parties, corporate events and weddings in Los Angeles <span className="max-md:whitespace-nowrap">and beyond.</span>
           </motion.p>
@@ -269,14 +269,14 @@ const Index = () => {
             <button
               type="button"
               onClick={() => { track("hero_cta_clicked", { label: "Check your date" }); openQuiz(); }}
-              className="inline-block font-sans text-sm md:text-[15px] tracking-[0.22em] uppercase border border-accent text-cream px-12 py-[1.125rem] max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:py-2.5 md:px-14 md:py-5 hover:bg-accent/15 hover:border-accent focus-visible:bg-accent/15 transition-colors duration-500"
+              className="inline-block font-sans text-[15px] md:text-base tracking-[0.22em] uppercase border border-accent text-cream px-12 py-[1.125rem] max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:py-2.5 md:px-14 md:py-5 hover:bg-accent/15 hover:border-accent focus-visible:bg-accent/15 transition-colors duration-500"
             >
               Check your date
             </button>
           </motion.div>
           <motion.p
             {...enter(1)}
-            className="relative mt-4 max-md:mt-6 max-md:[@media(max-height:800px)]:mt-3 md:mt-5 font-sans text-[11px] max-md:tracking-[0.04em] max-md:text-cream/60 max-md:[@media(max-height:800px)]:text-[10px] md:text-xs tracking-[0.06em] leading-relaxed text-cream/70 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mt-4 max-md:mt-6 max-md:[@media(max-height:800px)]:mt-3 md:mt-5 font-sans text-xs max-md:tracking-[0.04em] max-md:text-cream/60 max-md:[@media(max-height:800px)]:text-[11px] md:text-[13px] tracking-[0.06em] leading-relaxed text-cream/70 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
             <span aria-hidden="true" className="mx-auto mb-3 block h-px w-10 bg-accent/40 max-md:[@media(max-height:800px)]:mb-2 md:hidden" />
             <span className="block max-md:whitespace-nowrap md:inline">
