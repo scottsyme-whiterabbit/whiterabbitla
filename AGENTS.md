@@ -39,4 +39,4 @@
 - v2 payment: choice in `_shared/payment-choice.ts` (invoice `deposit_percent`); wording and FAQ default from `V2_PAYMENT_TIMING` in `agreement-terms.ts`; invoice emails use read-only `_shared/invoice-template.ts`.
 - v2 short notice: `isShortNoticeEvent` on the stored date, server side (sign and send).
 - Signing day-of answers: `_shared/day-of-logistics.ts`; fill only EMPTY deal fields.
-- Every write of `deals.stage` to booked or completed passes the pure `stageGate` in `_shared/booking-gate.ts` (newsletter-admin `checkStageGate`); other functions never set those stages directly and instead call `update_deal_stage`, passing `system_caller` when a refusal should flag the deal rather than fail, so one rule decides what counts as a booking.
+- Booked/completed stage writes go only through newsletter-admin `checkStageGate` (`_shared/booking-gate.ts`); other functions call `update_deal_stage`.
