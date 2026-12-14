@@ -392,7 +392,7 @@ const Index = () => {
                   trackCTAClick("Check your date", "evening_awaits");
                   openQuiz();
                 }}
-                className="inline-block h-auto rounded-none font-normal font-sans text-sm tracking-[0.2em] uppercase border border-accent text-accent px-10 py-4 hover:bg-accent hover:text-accent-foreground transition-colors"
+                className="inline-block h-auto rounded-none font-normal font-sans text-sm tracking-[0.2em] uppercase border border-accent bg-accent text-forest-dark px-10 py-4 hover:bg-accent/90 hover:text-forest-dark transition-colors"
               >
                 Check your date
               </Button>
