@@ -11,6 +11,12 @@ import ServicesFooterBlock from "@/components/ServicesFooterBlock";
 
 const reviews = [
 {
+  name: "Markos B.",
+  role: "Film Studio Holiday Party, West Hollywood",
+  text: "Highly Recommend Scott! He's a total professional and was the star of our corporate holiday party. He showed up on time, in a fancy tuxedo, and wowed guests the whole night (many guests continued to talk about his performance highly the next week at work). 10/10",
+  rating: 5
+},
+{
   name: "Veronica N.",
   role: "Private Show Host, Palm Springs, CA",
   text: "Scott’s magic show did not disappoint. It was a great experience for our whole group. He engaged all members during the show. He was very professional and had great communication.",
