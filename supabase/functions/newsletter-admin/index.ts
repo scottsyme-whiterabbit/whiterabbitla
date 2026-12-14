@@ -6,6 +6,7 @@ import { clockArrival } from "../_shared/day-of-logistics.ts";
 import { safeErrorPayload } from "../_shared/safe-error.ts";
 import { lostReasonError } from "../_shared/lost-reason.ts";
 import { isAdminRequest } from "../_shared/require-admin.ts";
+import { BOOKING_REFUSAL_CODE, NEEDS_CONFIRMATION_NOTE, bookingEvidence, dealIsOverridden, parseOverrideReason, stageGate } from "../_shared/booking-gate.ts";
 import { computeRevenueStats, dealsToAutoBook } from "./revenue-stats.ts";
 import { eventDateRangeError } from "./event-date-range.ts";
 import { sentEmails, upcomingEmails } from "./email-timeline.ts";
@@ -413,7 +414,66 @@ async function bookingPaymentContext(supabase: any, dealId: string) {
     supabase.from("event_invoices").select("id").eq("deal_id", dealId).not("status", "in", INACTIVE_INVOICE_STATUS_FILTER).limit(1),
   ]);
   if (signed.error || existing.error) throw signed.error || existing.error;
-  return { has_signed_agreement: !!signed.data?.length, has_active_invoice: !!existing.data?.length };
+  const evidence = await bookingEvidence(supabase, dealId);
+  return { has_signed_agreement: !!signed.data?.length, has_active_invoice: !!existing.data?.length, signed_and_paid: evidence.signed && evidence.paid };
+}
+
+// Booking gate for every write of deals.stage. Returns a refusal to send back,
+// or the extra columns to save with the stage (override fields, cleared flag).
+async function checkStageGate(supabase: any, dealId: string | null, toStage: unknown, payload: Record<string, any>) {
+  const pass = { refusal: null as null | { status: number; body: Record<string, unknown> }, fields: {} as Record<string, unknown>, overrideReason: null as string | null };
+  if (toStage !== "booked" && toStage !== "completed") return pass;
+  const parsed = parseOverrideReason(payload?.override_reason ?? payload?.payment?.override_reason);
+  if (parsed.error) return { ...pass, refusal: { status: 400, body: { error: parsed.error } } };
+  let current: any = null;
+  if (dealId) {
+    const { data, error } = await supabase.from("deals").select("stage, booking_override_reason").eq("id", dealId).single();
+    if (error) throw error;
+    current = data;
+  }
+  const from = current?.stage ?? null;
+  let bookable = false;
+  if (toStage === "booked" && from !== "booked") {
+    bookable = dealIsOverridden(current);
+    if (!bookable && dealId) {
+      const evidence = await bookingEvidence(supabase, dealId);
+      bookable = evidence.signed && evidence.paid;
+    }
+  }
+  const gate = stageGate({ from, to: toStage, bookable, hasOverrideReason: !!parsed.reason });
+  if (!gate.allowed) return { ...pass, refusal: { status: 409, body: { error: gate.error, code: BOOKING_REFUSAL_CODE } } };
+  if (gate.usesOverride) {
+    return { ...pass, overrideReason: parsed.reason, fields: { booking_override_reason: parsed.reason, booking_override_at: new Date().toISOString(), needs_confirmation: false } };
+  }
+  if (toStage === "booked" && from !== "booked") return { ...pass, fields: { needs_confirmation: false } };
+  return pass;
+}
+
+async function logBookingOverride(supabase: any, dealId: string | null | undefined, reason: string | null) {
+  if (!dealId || !reason) return;
+  const { error } = await supabase.from("deal_activity").insert({
+    deal_id: dealId,
+    type: "booking_override",
+    title: "Booked by Scott's override",
+    body: reason,
+    occurred_at: new Date().toISOString(),
+  });
+  if (error) console.error("[booking-gate] override activity failed:", error);
+}
+
+// A trusted system caller (payment received) that the gate refuses: leave the
+// stage alone and flag the deal for Scott. One note per flag, never an email.
+async function flagNeedsConfirmation(supabase: any, dealId: string) {
+  const { data, error } = await supabase.from("deals").update({ needs_confirmation: true })
+    .eq("id", dealId).eq("needs_confirmation", false).select("id");
+  if (error) { console.error("[booking-gate] needs_confirmation failed:", error); return; }
+  if (!data?.length) return;
+  await supabase.from("deal_activity").insert({
+    deal_id: dealId,
+    type: "note",
+    title: NEEDS_CONFIRMATION_NOTE,
+    occurred_at: new Date().toISOString(),
+  });
 }
 
 // Validate before any deal write. Only a transition into Booked is eligible.
@@ -471,8 +531,8 @@ async function ensureBookedClientEmails(supabase: any, dealId: string, payment: 
 }
 
 
-// Read-time auto-stage, display safe: an open deal with a signed agreement or
-// money received is moved to booked. This never calls ensureBookedClientEmails
+// Read-time auto-stage, display safe: an open deal with a signed agreement AND
+// a paid deposit is moved to booked. This never calls ensureBookedClientEmails
 // or the calendar sync, so no email or invite can come from it. Each change is
 // written to deal_activity (type auto_stage). Booked deals whose date passed
 // are only flagged, never auto-completed.
@@ -494,7 +554,7 @@ async function autoBookPaidDeals(supabase: any, inputs?: Awaited<ReturnType<type
     const changed: string[] = [];
     for (const id of ids) {
       const before = deals.find((d: any) => d.id === id)?.stage;
-      const { data } = await supabase.from("deals").update({ stage: "booked" })
+      const { data } = await supabase.from("deals").update({ stage: "booked", needs_confirmation: false })
         .eq("id", id).in("stage", ["new", "contacted", "proposal_sent", "negotiating"]).select("id");
       if (!data?.length) continue;
       changed.push(id);
@@ -504,8 +564,8 @@ async function autoBookPaidDeals(supabase: any, inputs?: Awaited<ReturnType<type
         deal_id: id,
         type: "auto_stage",
         title: "Moved to Booked automatically",
-        body: `Was ${before}. This deal has a signed agreement or a payment on record.`,
-        metadata: { from: before, to: "booked", rule: "signed_or_paid" },
+        body: `Was ${before}. This deal has a signed agreement and a paid deposit on record.`,
+        metadata: { from: before, to: "booked", rule: "signed_and_paid" },
         occurred_at: new Date().toISOString(),
       });
     }
@@ -1052,10 +1112,13 @@ serve(async (req) => {
         if (createDateError) return new Response(JSON.stringify({ error: createDateError }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
         const reasonError = lostReasonError(deal?.stage, deal?.lost_reason);
         if (reasonError) return new Response(JSON.stringify({ error: reasonError }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        const gate = await checkStageGate(supabase, null, deal?.stage, payload);
+        if (gate.refusal) return new Response(JSON.stringify(gate.refusal.body), { status: gate.refusal.status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
         const bookingPayment = await prepareBookingPayment(supabase, null, deal?.stage, deal, payload.payment);
         const { data, error } = await supabase
           .from("deals")
           .insert({
+            ...gate.fields,
             contact_email: deal.contact_email,
             contact_name: deal.contact_name || null,
             company: deal.company || null,
@@ -1098,6 +1161,7 @@ serve(async (req) => {
           );
 
         if (data?.id) {
+          await logBookingOverride(supabase, data.id, gate.overrideReason);
           await syncDealToGoogleCalendar(supabase, data.id);
           await ensureBookedClientEmails(supabase, data.id, bookingPayment);
         }
@@ -1153,10 +1217,13 @@ serve(async (req) => {
             if (reasonError) return json({ error: reasonError }, 400);
           }
           if (Object.keys(update).length === 0) return json({ error: "No valid fields to update" }, 400);
+          const gate = "stage" in update ? await checkStageGate(supabase, dealId, update.stage, payload) : null;
+          if (gate?.refusal) return json(gate.refusal.body, gate.refusal.status);
           const bookingPayment = await prepareBookingPayment(supabase, dealId, update.stage, update, payload.payment);
-          const { data, error } = await supabase.from("deals").update(update).eq("id", dealId).select().single();
+          const { data, error } = await supabase.from("deals").update({ ...update, ...(gate?.fields || {}) }).eq("id", dealId).select().single();
           if (error) return fail(error, 400);
           if (data?.id) {
+            await logBookingOverride(supabase, data.id, gate?.overrideReason ?? null);
             await syncDealToGoogleCalendar(supabase, data.id);
             await ensureBookedClientEmails(supabase, data.id, bookingPayment);
           }
@@ -1167,10 +1234,13 @@ serve(async (req) => {
         if (updateDateError) return new Response(JSON.stringify({ error: updateDateError }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
         const reasonError = lostReasonError(deal?.stage, deal?.lost_reason);
         if (reasonError) return new Response(JSON.stringify({ error: reasonError }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        const gate = await checkStageGate(supabase, deal.id, deal.stage, payload);
+        if (gate.refusal) return new Response(JSON.stringify(gate.refusal.body), { status: gate.refusal.status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
         const bookingPayment = await prepareBookingPayment(supabase, deal.id, deal.stage, deal, payload.payment);
         const { data, error } = await supabase
           .from("deals")
           .update({
+            ...gate.fields,
             contact_email: deal.contact_email,
             contact_name: deal.contact_name || null,
             company: deal.company || null,
@@ -1197,6 +1267,7 @@ serve(async (req) => {
           .single();
         if (error) throw error;
         if (data?.id) {
+          await logBookingOverride(supabase, data.id, gate.overrideReason);
           await syncDealToGoogleCalendar(supabase, data.id);
           await ensureBookedClientEmails(supabase, data.id, bookingPayment);
         }
@@ -1301,12 +1372,26 @@ serve(async (req) => {
         }
         const reasonError = lostReasonError(stage, lost_reason);
         if (reasonError) return new Response(JSON.stringify({ error: reasonError }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        const gate = await checkStageGate(supabase, dealId, stage, payload);
+        if (gate.refusal) {
+          // Payment callers never get an error: the stage stays put, the deal is
+          // flagged for Scott, and the calendar entry is still refreshed.
+          if (gate.refusal.status === 409 && payload.system_caller) {
+            await flagNeedsConfirmation(supabase, dealId);
+            await syncDealToGoogleCalendar(supabase, dealId);
+            return new Response(JSON.stringify({ success: true, booked: false, needs_confirmation: true }), {
+              status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+            });
+          }
+          return new Response(JSON.stringify(gate.refusal.body), { status: gate.refusal.status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+        }
         const bookingPayment = await prepareBookingPayment(supabase, dealId, stage, {}, payload.payment);
         const { error } = await supabase
           .from("deals")
-          .update({ stage, ...(stage === "lost" ? { lost_reason: lost_reason.trim() } : {}) })
+          .update({ stage, ...gate.fields, ...(stage === "lost" ? { lost_reason: lost_reason.trim() } : {}) })
           .eq("id", dealId);
         if (error) throw error;
+        await logBookingOverride(supabase, dealId, gate.overrideReason);
         await syncDealToGoogleCalendar(supabase, dealId);
         await ensureBookedClientEmails(supabase, dealId, bookingPayment);
         return new Response(JSON.stringify({ success: true }), {
@@ -1713,6 +1798,13 @@ serve(async (req) => {
             status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
           });
         }
+        const closedOverride = parseOverrideReason(payload.override_reason);
+        if (closedOverride.error) {
+          return new Response(JSON.stringify({ error: closedOverride.error }), {
+            status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+        const closedReason = closedOverride.reason || "Logged by Scott as a closed deal";
         const { data, error } = await supabase.from("deals").insert({
           contact_name: contact_name as string,
           contact_email: (contact_email as string) || `${(contact_name as string).toLowerCase().replace(/\s+/g, '.')}@manual.entry`,
@@ -1724,8 +1816,12 @@ serve(async (req) => {
           location: location as string || null,
           notes: notes as string || null,
           stage: "completed",
+          // Scott logging a closed deal by hand is his explicit override.
+          booking_override_reason: closedReason,
+          booking_override_at: new Date().toISOString(),
         }).select().single();
         if (error) throw error;
+        await logBookingOverride(supabase, data?.id, closedReason);
         return new Response(JSON.stringify({ deal: data }), {
           status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });

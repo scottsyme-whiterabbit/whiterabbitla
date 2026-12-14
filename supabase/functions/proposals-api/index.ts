@@ -45,6 +45,7 @@ import {
 import { type HoldDisplay, publicProposal, publicReservation, publicSignResponse } from "./public-response.ts";
 import { hasCompetingHold } from "../_shared/date-conflicts.ts";
 import { INACTIVE_INVOICE_STATUS_FILTER } from "../_shared/invoice-status.ts";
+import { dealIsSignedAndPaid } from "../_shared/booking-gate.ts";
 import { proposalValueCents, shouldFillDealValue } from "./deal-value.ts";
 
 // Link a hand-built proposal to its existing deal (by email) and fill an empty
@@ -674,7 +675,6 @@ Deno.serve(async (req) => {
 
       // Runs only AFTER the real invoice exists, so newsletter-admin never
       // creates a placeholder "external paid" invoice for this deal.
-      // Auto-move linked deal to Booked so the Google Calendar sync fires
       // Give the deal the client's start time so the calendar sync below can
       // build a timed event. Only fills an empty time, never overwrites one
       // Scott set, and never blocks signing.
@@ -689,22 +689,22 @@ Deno.serve(async (req) => {
         } catch (e) { console.error("deal start time update failed", e); }
       }
 
+      // Booking gate: signing alone no longer books a deal. Booked needs the
+      // signed agreement AND a paid deposit, which payments-webhook supplies
+      // when the deposit lands. Until then the stage is left alone and only
+      // the calendar hold is refreshed.
       if (linkedDealId) {
         try {
-          await supabase.from("deals").update({ stage: "booked" }).eq("id", linkedDealId);
-          // Fire calendar sync via newsletter-admin (which owns the helper)
+          const alreadyPaid = await dealIsSignedAndPaid(supabase, linkedDealId);
           await fetch(`${SUPABASE_URL}/functions/v1/newsletter-admin`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${SERVICE_KEY}`,
             },
-            body: JSON.stringify({
-              action: "update_deal_stage",
-              adminPassword: ADMIN_PASSWORD,
-              dealId: linkedDealId,
-              stage: "booked",
-            }),
+            body: JSON.stringify(alreadyPaid
+              ? { action: "update_deal_stage", adminPassword: ADMIN_PASSWORD, dealId: linkedDealId, stage: "booked", system_caller: "proposals-api" }
+              : { action: "sync_deal_calendar", adminPassword: ADMIN_PASSWORD, dealId: linkedDealId }),
           }).catch(() => {});
         } catch (e) { console.error("auto-book failed", e); }
       }

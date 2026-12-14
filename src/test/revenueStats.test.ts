@@ -81,13 +81,19 @@ describe("get_revenue_stats", () => {
 });
 
 describe("auto-book", () => {
-  it("books open deals with a signed agreement or net paid, never on_hold or past-booked", () => {
+  it("books open deals only with a signed agreement AND a paid deposit, never on_hold", () => {
     const ids = dealsToAutoBook(
-      [deal({ id: "a", stage: "contacted" }), deal({ id: "b", stage: "negotiating" }), deal({ id: "c", stage: "on_hold" }), deal({ id: "d", stage: "new" })],
-      [{ deal_id: "b", status: "paid", amount_paid_cents: 100 }, { deal_id: "d", status: "void", amount_paid_cents: 100 }],
-      [{ deal_id: "a" }, { deal_id: "c" }],
+      [deal({ id: "a", stage: "contacted" }), deal({ id: "b", stage: "negotiating" }), deal({ id: "c", stage: "on_hold" }), deal({ id: "d", stage: "new" }), deal({ id: "e", stage: "proposal_sent" })],
+      [
+        { deal_id: "b", status: "paid", amount_paid_cents: 100 },
+        { deal_id: "c", status: "deposit_paid", amount_paid_cents: 100 },
+        { deal_id: "d", status: "void", amount_paid_cents: 100 },
+        { deal_id: "e", status: "deposit_paid", amount_paid_cents: 100 },
+      ],
+      [{ deal_id: "a" }, { deal_id: "c" }, { deal_id: "d" }, { deal_id: "e" }],
     );
-    expect(ids.sort()).toEqual(["a", "b"]);
+    // a is signed but unpaid, b is paid but unsigned, c is on hold, d's invoice is void.
+    expect(ids).toEqual(["e"]);
   });
 });
 

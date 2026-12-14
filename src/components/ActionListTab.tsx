@@ -317,7 +317,7 @@ const ActionListTab = ({ adminPassword, onBadgeCount }: ActionListTabProps) => {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${SUPABASE_KEY}` },
       body: JSON.stringify({ action, adminPassword, ...payload }),
     });
-    if (!res.ok) throw new Error((await res.json()).error || "Request failed");
+    if (!res.ok) { const err = await res.json(); throw Object.assign(new Error(err.error || "Request failed"), { code: err.code }); }
     return res.json();
   }, [adminPassword]);
 
@@ -611,7 +611,7 @@ const ActionListTab = ({ adminPassword, onBadgeCount }: ActionListTabProps) => {
   };
 
 
-  const { requestBookingPayment, bookingModal } = useBookingPayment(callAdmin);
+  const { requestBookingPayment, withBookingOverride, bookingModal } = useBookingPayment(callAdmin);
 
   const openLogModal = (item: ActionItem, actionType: string) => {
     setLogModal({ email: item.email, name: item.name, dealId: item.deal?.id, actionType });
@@ -640,7 +640,7 @@ const ActionListTab = ({ adminPassword, onBadgeCount }: ActionListTabProps) => {
 
       // Sync pipeline stage
       if (logForm.outcome === "booked" && logModal.dealId) {
-        await callAdmin("update_deal_stage", { dealId: logModal.dealId, stage: "booked", payment });
+        await withBookingOverride(payment, extra => callAdmin("update_deal_stage", { dealId: logModal.dealId, stage: "booked", payment, ...extra }));
       } else if (logForm.outcome === "not_interested" && logModal.dealId) {
         const lost_reason = await requestLostReason(deals.find(d => d.id === logModal.dealId)?.lost_reason || "");
         if (lost_reason !== null) await callAdmin("update_deal_stage", { dealId: logModal.dealId, stage: "lost", lost_reason });
@@ -853,7 +853,7 @@ const ActionListTab = ({ adminPassword, onBadgeCount }: ActionListTabProps) => {
                               }
                             });
                             if (newStatus === "booked") {
-                              await callAdmin("update_deal_stage", { dealId: item.deal.id, stage: "booked", payment });
+                              await withBookingOverride(payment, extra => callAdmin("update_deal_stage", { dealId: item.deal!.id, stage: "booked", payment, ...extra }));
                             } else if (newStatus === "not_interested") {
                               const lost_reason = await requestLostReason(item.deal.lost_reason || "");
                               if (lost_reason !== null) await callAdmin("update_deal_stage", { dealId: item.deal.id, stage: "lost", lost_reason });
@@ -1087,7 +1087,7 @@ const ActionListTab = ({ adminPassword, onBadgeCount }: ActionListTabProps) => {
                             }
                           });
                           if (newStatus === "booked" && item.deal) {
-                            await callAdmin("update_deal_stage", { dealId: item.deal.id, stage: "booked", payment });
+                            await withBookingOverride(payment, extra => callAdmin("update_deal_stage", { dealId: item.deal!.id, stage: "booked", payment, ...extra }));
                           } else if (newStatus === "not_interested" && item.deal) {
                             const lost_reason = await requestLostReason(item.deal.lost_reason || "");
                               if (lost_reason !== null) await callAdmin("update_deal_stage", { dealId: item.deal.id, stage: "lost", lost_reason });

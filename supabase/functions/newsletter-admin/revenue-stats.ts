@@ -1,6 +1,8 @@
 // Pure revenue / pipeline computation for get_revenue_stats. All amounts are
 // cents. Dates are compared as Los Angeles calendar dates (YYYY-MM-DD strings).
 
+import { invoiceHasPaidDeposit } from "../_shared/booking-gate.ts";
+
 export type StatsDeal = {
   id: string;
   contact_name: string | null;
@@ -16,6 +18,7 @@ export type StatsInvoice = {
   refunded_cents?: number | null;
   dispute_status?: string | null;
   dispute_amount_cents?: number | null;
+  deposit_paid_at?: string | null;
 };
 export type StatsAgreement = { deal_id: string | null };
 
@@ -122,13 +125,12 @@ export function computeRevenueStats(
 
 /** Open deals with a signed agreement or money received: safe to move to booked. */
 export function dealsToAutoBook(deals: StatsDeal[], invoices: StatsInvoice[], agreements: StatsAgreement[]): string[] {
-  const paid = new Map<string, number>();
+  const depositPaid = new Set<string>();
   for (const inv of invoices) {
-    if (!inv.deal_id || INACTIVE.has(String(inv.status || ""))) continue;
-    paid.set(inv.deal_id, (paid.get(inv.deal_id) || 0) + netPaid(inv));
+    if (inv.deal_id && invoiceHasPaidDeposit(inv)) depositPaid.add(inv.deal_id);
   }
   const signed = new Set(agreements.map((a) => a.deal_id).filter(Boolean) as string[]);
   return deals
-    .filter((d) => OPEN_STAGES.has(d.stage) && (signed.has(d.id) || (paid.get(d.id) || 0) > 0))
+    .filter((d) => OPEN_STAGES.has(d.stage) && signed.has(d.id) && depositPaid.has(d.id))
     .map((d) => d.id);
 }

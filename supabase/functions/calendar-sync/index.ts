@@ -2,6 +2,7 @@
 // mark hot signal for confirmed bookings, trigger post-show for finished events.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import { dealIsBookable } from "../_shared/booking-gate.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -87,14 +88,14 @@ serve(async (req) => {
       // Try to find an existing deal: by calendar_event_id, or by attendee email
       let { data: deal } = await supabase
         .from("deals")
-        .select("id, stage, contact_email, post_show_step, post_show_started_at, hot_signal, calendar_event_id, consultation_event_id")
+        .select("id, stage, contact_email, post_show_step, post_show_started_at, hot_signal, calendar_event_id, consultation_event_id, booking_override_reason")
         .eq("calendar_event_id", eventId)
         .maybeSingle();
 
       if (!deal && guestEmails.length) {
         const { data: byEmail } = await supabase
           .from("deals")
-          .select("id, stage, contact_email, post_show_step, post_show_started_at, hot_signal, calendar_event_id, consultation_event_id")
+          .select("id, stage, contact_email, post_show_step, post_show_started_at, hot_signal, calendar_event_id, consultation_event_id, booking_override_reason")
           .in("contact_email", guestEmails)
           .order("updated_at", { ascending: false })
           .limit(1);
@@ -141,12 +142,12 @@ serve(async (req) => {
         continue;
       }
 
-      // Link existing deal to event
+      // Link existing deal to event. A calendar entry never changes the stage:
+      // booked needs a signed agreement and paid deposit, or Scott's override.
       if (deal && !deal.hot_signal && !isPast) {
         await supabase.from("deals").update({
           calendar_event_id: eventId,
           event_date: startDate.toISOString().slice(0, 10),
-          stage: deal.stage === "new" || deal.stage === "contacted" ? "booked" : deal.stage,
           hot_signal: true,
           hot_reason: "Booked on calendar",
           last_calendar_sync_at: new Date().toISOString(),
@@ -170,18 +171,19 @@ serve(async (req) => {
           event_type: summary,
           event_date: startDate.toISOString().slice(0, 10),
           location,
-          stage: "booked",
+          stage: "contacted",
+          needs_confirmation: true,
           source: "google_calendar",
           calendar_event_id: eventId,
           hot_signal: true,
-          hot_reason: "Auto-created from calendar booking",
+          hot_reason: "Calendar invite, needs Scott's confirmation",
           last_calendar_sync_at: new Date().toISOString(),
         }).select().single();
         if (newDeal) {
           await supabase.from("deal_activity").insert({
             deal_id: newDeal.id,
             type: "calendar_event",
-            title: `Auto-created from calendar: ${summary}`,
+            title: `Calendar invite, needs Scott's confirmation: ${summary}`,
             body: location || undefined,
             metadata: { event_id: eventId, start, end },
           });
@@ -190,7 +192,9 @@ serve(async (req) => {
       }
 
       // Past event with linked deal → kick off post-show sequence if not already
-      if (deal && isPast && !deal.post_show_started_at && deal.stage !== "lost") {
+      // Only a real booked show (signed and paid, or Scott's override) is
+      // completed here. Meetings, calls and every other stage are left alone.
+      if (deal && isPast && !deal.post_show_started_at && deal.stage === "booked" && await dealIsBookable(supabase, deal)) {
         await supabase.from("deals").update({
           post_show_started_at: new Date().toISOString(),
           post_show_step: 0,

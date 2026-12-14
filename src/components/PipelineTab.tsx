@@ -164,12 +164,12 @@ const PipelineTab = ({ adminPassword }: PipelineTabProps) => {
     });
     if (!res.ok) {
       const err = await res.json();
-      throw new Error(err.error || "Request failed");
+      throw Object.assign(new Error(err.error || "Request failed"), { code: err.code });
     }
     return res.json();
   }, [adminPassword]);
 
-  const { requestBookingPayment, bookingModal } = useBookingPayment(callAdmin);
+  const { requestBookingPayment, withBookingOverride, bookingModal } = useBookingPayment(callAdmin);
   const [formPayment, setFormPayment] = useState<BookingPayment | null>(null);
 
   const loadDeals = useCallback(async () => {
@@ -232,7 +232,8 @@ const PipelineTab = ({ adminPassword }: PipelineTabProps) => {
         payment = await requestBookingPayment({ ...dealData, stage: editingDeal?.stage });
         if (payment === null) return;
       }
-      await callAdmin(editingDeal ? "update_deal" : "create_deal", { deal: dealData, ...(payment ? { payment } : {}) });
+      const saved = await withBookingOverride(payment, extra => callAdmin(editingDeal ? "update_deal" : "create_deal", { deal: dealData, ...(payment ? { payment } : {}), ...extra }));
+      if (saved === null) return;
       toast.success(editingDeal ? "Deal updated" : "Deal created");
       setShowForm(false);
       setEditingDeal(null);
@@ -250,7 +251,8 @@ const PipelineTab = ({ adminPassword }: PipelineTabProps) => {
       const deal = deals.find(d => d.id === dealId);
       const payment = newStage === "booked" ? await requestBookingPayment(deal ?? { id: dealId }) : undefined;
       if (payment === null) return;
-      await callAdmin("update_deal_stage", { dealId, stage: newStage, ...(payment ? { payment } : {}), ...(lost_reason !== undefined ? { lost_reason } : {}) });
+      const saved = await withBookingOverride(payment, extra => callAdmin("update_deal_stage", { dealId, stage: newStage, ...(payment ? { payment } : {}), ...(lost_reason !== undefined ? { lost_reason } : {}), ...extra }));
+      if (saved === null) return;
       setDeals(prev => prev.map(d => d.id === dealId ? { ...d, stage: newStage, ...(lost_reason !== undefined ? { lost_reason } : {}) } : d));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Update failed");

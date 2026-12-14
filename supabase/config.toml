@@ -138,3 +138,6 @@ verify_jwt = false
 
 [functions.check-date-availability]
 verify_jwt = false
+
+[functions.booking-audit]
+verify_jwt = false

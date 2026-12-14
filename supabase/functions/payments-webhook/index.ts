@@ -196,6 +196,9 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
             adminPassword: Deno.env.get("ADMIN_PASSWORD"),
             dealId,
             stage: targetStage,
+            // Booking gate: if this deal is not signed and paid, newsletter-admin
+            // leaves the stage alone and flags it for Scott instead of failing.
+            system_caller: "payments-webhook",
           }),
         });
         if (!res.ok) {

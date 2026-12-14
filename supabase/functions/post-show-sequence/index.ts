@@ -23,6 +23,7 @@ const OPEN_TRACK_URL = "https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/tr
 // Two step core. Step 0: 1 day after post_show_started_at.
 // Step 1: 21 days after post_show_last_sent_at (falls back to post_show_started_at).
 import { POST_SHOW_SCHEDULE, postShowDue } from "../_shared/email-schedule.ts";
+import { dealIsBookable } from "../_shared/booking-gate.ts";
 
 // Holiday copy is being rewritten; Phase 2 must not send until this is true.
 const HOLIDAY_PHASE_ENABLED = false;
@@ -379,7 +380,7 @@ serve(async (req) => {
     // Get all completed deals that still need post-show emails OR are eligible for holiday emails
     const { data: deals, error: fetchErr } = await supabase
       .from("deals")
-      .select("id, contact_email, contact_name, company, event_type, event_date, location, post_show_step, post_show_started_at, post_show_last_sent_at, review_completed_at")
+      .select("id, contact_email, contact_name, company, event_type, event_date, location, post_show_step, post_show_started_at, post_show_last_sent_at, review_completed_at, booking_override_reason")
       .eq("stage", "completed")
       .order("updated_at", { ascending: true });
 
@@ -419,6 +420,11 @@ serve(async (req) => {
           // Step 0 measures from the start; later steps measure from the previous send.
           // Shared pure rule, also used by the admin email schedule preview.
           if (!postShowDue({ ...deal, stage: "completed", post_show_started_at: startedAt.toISOString() }, now.getTime())) continue;
+          // Booking gate: only a real show (signed and paid, or Scott's override) gets post-show email.
+          if (!(await dealIsBookable(supabase, deal))) {
+            console.log(`Skipping post-show for deal ${deal.id}: not signed and paid, no override`);
+            continue;
+          }
 
           let subject: string;
           let html: string;
@@ -491,6 +497,10 @@ serve(async (req) => {
           .limit(1);
 
         if (alreadySent && alreadySent.length > 0) continue;
+        if (!(await dealIsBookable(supabase, deal))) {
+          console.log(`Skipping holiday email for deal ${deal.id}: not signed and paid, no override`);
+          continue;
+        }
 
         const holidayEmail = buildHolidayEmail(deal as Deal, upcomingHoliday);
 

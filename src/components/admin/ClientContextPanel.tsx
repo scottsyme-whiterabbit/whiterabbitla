@@ -309,7 +309,7 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
       body: JSON.stringify({ action, adminPassword: getAdminPassword(), ...payload }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "Request failed");
+    if (!res.ok) throw Object.assign(new Error(data.error || "Request failed"), { code: data.code });
     return data;
   }, []);
 
@@ -324,7 +324,7 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
     return () => { live = false; };
   }, [open, deal?.id, callAdmin]);
 
-  const { requestBookingPayment, bookingModal } = useBookingPayment(callAdmin);
+  const { requestBookingPayment, withBookingOverride, bookingModal } = useBookingPayment(callAdmin);
   const [editPayment, setEditPayment] = useState<BookingPayment | null>(null);
 
   const callInvoice = useCallback(async (action: string, body: Record<string, unknown>) => {
@@ -403,7 +403,8 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
         payment = await requestBookingPayment({ id: deal.id, stage: deal.stage, deal_value: Math.round(Number(editForm.deal_value || 0) * 100) });
         if (payment === null) return;
       }
-      const res = await callAdmin("update_deal", { deal_id: deal.id, fields: changed, ...(payment ? { payment } : {}) });
+      const res = await withBookingOverride(payment, extra => callAdmin("update_deal", { deal_id: deal.id, fields: changed, ...(payment ? { payment } : {}), ...extra }));
+      if (res === null) return;
       if (res.deal) setDealOverride({ ...deal, ...res.deal });
       onDealUpdated?.();
       toast.success("Deal saved");
