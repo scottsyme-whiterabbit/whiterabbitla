@@ -12,11 +12,11 @@ const cities = afterLogos.split("{/* Cities */}")[1]?.split("{/* The Experience 
 const experience = afterLogos.split("{/* The Experience Teaser */}")[0] ?? "";
 const eyebrowClass = 'className="text-center font-sans text-[11px] tracking-[0.4em] uppercase text-gold mb-10"';
 
-describe("homepage three reasons and cities band", () => {
-  it("places the three reasons after the logo strip and before the cities band", () => {
+describe("homepage evening awaits and cities band", () => {
+  it("places the evening section after the logo strip and before the cities band", () => {
     expect(afterLogos).toContain("{/* Three reasons */}");
     expect(reasons).toContain('id="wr-reasons-heading"');
-    expect(reasons).toContain("grid grid-cols-1 md:grid-cols-3");
+    expect(reasons).toContain("grid grid-cols-1 md:grid-cols-2");
     const reasonsAt = afterLogos.indexOf("{/* Three reasons */}");
     const citiesAt = afterLogos.indexOf("{/* Cities */}");
     const essayAt = afterLogos.indexOf("{/* The Experience Teaser */}");
@@ -25,28 +25,37 @@ describe("homepage three reasons and cities band", () => {
     expect(essayAt).toBeGreaterThan(citiesAt);
   });
 
-  it("adds a RIGHT THIS WAY eyebrow styled like IN GOOD COMPANY", () => {
-    const logos = homepage.split("{/* Client Logos")[1]?.split("{/* Three reasons */}")[0] ?? "";
-    expect(logos).toContain(eyebrowClass);
-    expect(reasons).toContain(eyebrowClass);
-    expect(reasons).toContain("RIGHT THIS WAY");
-    expect(reasons.indexOf("RIGHT THIS WAY")).toBeGreaterThan(reasons.indexOf('id="wr-reasons-heading"'));
-    expect(reasons.indexOf("RIGHT THIS WAY")).toBeLessThan(reasons.indexOf("Close-up and Parlor Magic."));
+  it("shows the new heading and keeps exactly one unchanged sr-only h2", () => {
+    expect(reasons).toContain("Your evening awaits");
+    expect(reasons).not.toContain("RIGHT THIS WAY");
+    expect(reasons).toMatch(/<h2 id="wr-reasons-heading" className="sr-only">\s*Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond\s*<\/h2>/);
+    expect(reasons.match(/<h2\b/g)).toHaveLength(1);
+    expect(reasons).toMatch(/<p className="font-serif text-4xl md:text-5xl[^"\n]*">\s*Your evening awaits\s*<\/p>/);
   });
 
-  it("uses Scott's approved three-reasons copy", () => {
-    expect(reasons).toContain("Close-up and Parlor Magic.");
-    expect(reasons).toContain("Close-up magic happens in the midst of your guests, typically during a cocktail hour. Parlor magic is the seated show after dinner. We dim the lights, draw the curtains, and turn your living room, ballroom or suite into a private theatre for the night.");
-    expect(reasons).toContain("For private parties, corporate events and weddings.");
-    expect(reasons).toContain("Every show is made for the room it's in. Guests put their phones down, then pull their friends over to see what just happened.");
-    expect(reasons).toContain("Magic for Los Angeles and beyond.");
-    expect(reasons).toContain("Scott Syme is based in Los Angeles and travels the country by reservation only. He's a Magic Castle member and belongs to the International Brotherhood of Magicians, so you're in very good hands with White Rabbit's world-class service.");
-    expect(reasons).not.toContain("world class");
+  it("uses Scott's exact four numbered items", () => {
+    const titles = [...reasons.matchAll(/<h3\b[^>]*>\s*([^<]*?)\s*<\/h3>/g)].map((match) => match[1].trim());
+    expect(titles).toEqual(["Check-in", "Room service", "Turndown", "Concierge"]);
+    const paragraphs = [...reasons.matchAll(/<p className="font-sans text-base[^>]*>\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
+    expect(paragraphs).toEqual([
+      "I arrive in a double-breasted suit with peak lapels, or a tuxedo when the evening calls for black tie. Always pressed. By the second round of drinks, word has gotten around that a magician is present.",
+      "During cocktails I work the room a few guests at a time, between the clink of glasses and the hum of good conversation. An object goes up in flames, a prediction lands, a thought is read before it is spoken. Your guests never leave their conversation. It simply becomes the best one in the room.",
+      "After dinner the lights dim, the music softens, and the room leans in. Parlor magic is the seated show, close enough to see every move and impossible all the same. A little mind reading, a lot of disbelief, and a finale your guests will retell for years.",
+      "One call, one clear agreement, and a quiet arrival on the night. You host. I'll take it from there.",
+    ]);
+    expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04"]);
     expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
     expect(reasons).not.toMatch(/<em\b|italic/);
     expect(reasons).not.toMatch(/\$\d/);
     // Apostrophes in this section match the rest of the homepage: straight, not curly.
     expect(reasons).not.toMatch(/[\u2018\u2019]/);
+  });
+
+  it("opens the booking quiz with the approved evening tracking", () => {
+    expect(reasons).toMatch(/<Button\b[\s\S]*?>\s*Check your date\s*<\/Button>/);
+    expect(reasons).toContain('track("hero_cta_clicked", { label: "Check your date evening awaits" });');
+    expect(reasons).toContain('trackCTAClick("Check your date", "evening_awaits");');
+    expect(reasons).toContain("openQuiz();");
   });
 
   it("gives the cities band a forest-dark background and keeps the city copy", () => {

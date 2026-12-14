@@ -338,37 +338,64 @@ const Index = () => {
             <h2 id="wr-reasons-heading" className="sr-only">
               Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond
             </h2>
-            <p className="text-center font-sans text-[11px] tracking-[0.4em] uppercase text-gold mb-10">
-              RIGHT THIS WAY
+            <p className="font-serif text-4xl md:text-5xl text-foreground text-center mb-12 md:mb-16">
+              Your evening awaits
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-14">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-16 md:gap-y-14">
               <div>
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3">01</p>
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
-                  Close-up and Parlor Magic.
+                  Check-in
                 </h3>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed">
-                  Close-up magic happens in the midst of your guests, typically during a cocktail hour. Parlor magic is the seated show after dinner. We dim the lights, draw the curtains, and turn your living room, ballroom or suite into a private theatre for the night.
+                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
+                  I arrive in a double-breasted suit with peak lapels, or a tuxedo when the evening calls for black tie. Always pressed. By the second round of drinks, word has gotten around that a magician is present.
                 </p>
               </div>
               <div>
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3">02</p>
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
-                  For private parties, corporate events and weddings.
+                  Room service
                 </h3>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed">
-                  Every show is made for the room it's in. Guests put their phones down, then pull their friends over to see what just happened.
+                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
+                  During cocktails I work the room a few guests at a time, between the clink of glasses and the hum of good conversation. An object goes up in flames, a prediction lands, a thought is read before it is spoken. Your guests never leave their conversation. It simply becomes the best one in the room.
                 </p>
               </div>
               <div>
                 <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3">03</p>
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
-                  Magic for Los Angeles and beyond.
+                  Turndown
                 </h3>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed">
-                  Scott Syme is based in Los Angeles and travels the country by reservation only. He's a Magic Castle member and belongs to the International Brotherhood of Magicians, so you're in very good hands with White Rabbit's world-class service.
+                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
+                  After dinner the lights dim, the music softens, and the room leans in. Parlor magic is the seated show, close enough to see every move and impossible all the same. A little mind reading, a lot of disbelief, and a finale your guests will retell for years.
                 </p>
               </div>
+              <div>
+                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3">04</p>
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+                  Concierge
+                </h3>
+                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
+                  One call, one clear agreement, and a quiet arrival on the night. You host. I'll take it from there.
+                </p>
+              </div>
+            </div>
+            <div className="text-center mt-12 md:mt-16">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  track("hero_cta_clicked", { label: "Check your date evening awaits" });
+                  trackCTAClick("Check your date", "evening_awaits");
+                  openQuiz();
+                }}
+                className="inline-block h-auto rounded-none font-normal font-sans text-sm tracking-[0.2em] uppercase border border-accent text-accent px-10 py-4 hover:bg-accent hover:text-accent-foreground transition-colors"
+              >
+                Check your date
+              </Button>
             </div>
           </div>
         </section>
