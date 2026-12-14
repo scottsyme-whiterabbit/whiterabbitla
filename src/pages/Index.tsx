@@ -363,7 +363,7 @@ const Index = () => {
                   <span
                     className="block h-full bg-accent opacity-[0.88]"
                     style={{
-                      aspectRatio: "163 / 160",
+                      aspectRatio: "212 / 160",
                       maskImage: `url(${sketchTopHat})`,
                       WebkitMaskImage: `url(${sketchTopHat})`,
                       maskSize: "contain",
