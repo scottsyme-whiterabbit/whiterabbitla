@@ -1,0 +1,1 @@
+- Booked/completed stage writes go only through newsletter-admin `checkStageGate` (`_shared/booking-gate.ts`); other functions call `update_deal_stage`.
