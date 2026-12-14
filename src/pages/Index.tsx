@@ -208,6 +208,11 @@ const Index = () => {
             aria-hidden="true"
             className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_28%,rgba(0,0,0,0.60)_0%,rgba(0,0,0,0.40)_62%,rgba(0,0,0,0)_100%)] pointer-events-none"
           />
+          {/* Extra mobile-only shade keeps the panel seams quiet behind the words. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(75%_65%_at_50%_28%,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.14)_60%,rgba(0,0,0,0.06)_100%)] pointer-events-none md:hidden"
+          />
           {/* Soft fade along the bottom edge into the next section */}
           <div className="absolute bottom-0 left-0 right-0 h-[30%] bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
           {/* Ambient warm glow behind hero text */}
@@ -229,16 +234,16 @@ const Index = () => {
             shorter windows the stack is already full and pushing it down would drop the proof line
             behind the cookie banner. From 1280px up the videos start right under the menu and the
             stack starts 48px below the top of the videos instead of being centred. */}
-        <div className="absolute inset-x-0 top-20 bottom-[18.75rem] max-md:[@media(min-height:640px)]:top-[112px] md:top-[120px] md:bottom-[16.5rem] md:[@media(min-height:800px)]:top-[128px] xl:!top-32 z-10 flex flex-col items-center [justify-content:safe_center] xl:![justify-content:flex-start] px-6 text-center">
+        <div className="absolute inset-x-0 top-20 bottom-[18.75rem] max-md:[@media(min-height:720px)]:top-[112px] md:top-[120px] md:bottom-[16.5rem] md:[@media(min-height:800px)]:top-[128px] xl:!top-32 z-10 flex flex-col items-center [justify-content:safe_center] xl:![justify-content:flex-start] px-6 text-center">
           <motion.p
             {...enter(0.2)}
-            className="font-sans text-[10px] md:text-[11px] uppercase tracking-[0.42em] text-accent mb-4 max-md:[@media(max-height:700px)]:mb-2.5 md:mb-5 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="font-sans text-[10px] md:text-[11px] uppercase tracking-[0.42em] text-accent mb-4 max-md:mb-5 max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:mb-2 max-md:[@media(max-height:650px)]:!mb-1.5 md:mb-5 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
             By reservation only
           </motion.p>
           <motion.h1
             {...enter(0.35)}
-            className="relative font-serif font-medium text-6xl max-md:[@media(max-height:700px)]:text-[2.5rem] md:text-[clamp(4.5rem,10.5vh,6rem)] lg:text-[clamp(5rem,11vh,8rem)] leading-[0.92] tracking-tight"
+            className="relative font-serif font-medium text-6xl max-md:[@media(max-height:800px)]:text-[2.5rem] max-md:[@media(max-height:650px)]:!text-[2rem] md:text-[clamp(4.5rem,10.5vh,6rem)] lg:text-[clamp(5rem,11vh,8rem)] leading-[0.92] tracking-tight"
             style={{ textShadow: "0 2px 20px rgba(0,0,0,0.6), 0 0 60px hsl(var(--accent) / 0.25)" }}
           >
             <span className="block text-cream">Magic.</span>{" "}
@@ -246,36 +251,37 @@ const Index = () => {
           </motion.h1>
           <motion.p
             {...enter(0.5)}
-            className="relative mx-auto mt-3 max-md:[@media(max-height:700px)]:mt-2 md:mt-4 font-sans text-[13px] max-md:[@media(max-height:700px)]:text-[12px] md:text-sm tracking-[0.14em] text-accent [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mx-auto mt-3 max-md:mt-2 max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:mt-1.5 md:mt-4 font-sans text-[13px] max-md:[@media(max-height:800px)]:text-[11px] md:text-sm tracking-[0.14em] text-accent [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
             Scott Syme, Los Angeles magician
           </motion.p>
           <motion.p
             {...enter(0.6)}
-            className="relative mx-auto mt-3 max-md:[@media(max-height:700px)]:mt-2 md:mt-4 max-w-xl font-sans text-[15px] max-md:[@media(max-height:700px)]:text-[13px] max-md:[@media(max-height:700px)]:leading-snug md:text-lg leading-relaxed tracking-[0.04em] md:tracking-[0.06em] text-cream/85 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mx-auto mt-3 max-md:mt-6 max-md:max-w-xs max-md:[text-wrap:balance] max-md:[@media(max-height:800px)]:mt-3 md:mt-4 max-w-xl font-sans text-[15px] max-md:[@media(max-height:800px)]:text-[12px] max-md:[@media(max-height:800px)]:leading-snug md:text-lg leading-relaxed tracking-[0.04em] md:tracking-[0.06em] text-cream/85 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
-            For the finest private parties, corporate events and weddings in Los Angeles and beyond.
+            For the finest private parties, corporate events and weddings in Los Angeles <span className="max-md:whitespace-nowrap">and beyond.</span>
           </motion.p>
-          <motion.div {...enter(0.85)} className="relative mt-6 max-md:[@media(max-height:700px)]:mt-4 md:mt-8">
+          <motion.div {...enter(0.85)} className="relative mt-6 max-md:mt-7 max-md:[@media(max-height:800px)]:mt-4 md:mt-8">
             <button
               type="button"
               onClick={() => { track("hero_cta_clicked", { label: "Check your date" }); openQuiz(); }}
-              className="inline-block font-sans text-sm md:text-[15px] tracking-[0.22em] uppercase border border-accent text-cream px-12 py-[1.125rem] max-md:[@media(max-height:700px)]:py-3 md:px-14 md:py-5 hover:bg-accent/15 hover:border-accent focus-visible:bg-accent/15 transition-colors duration-500"
+              className="inline-block font-sans text-sm md:text-[15px] tracking-[0.22em] uppercase border border-accent text-cream px-12 py-[1.125rem] max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:py-2.5 md:px-14 md:py-5 hover:bg-accent/15 hover:border-accent focus-visible:bg-accent/15 transition-colors duration-500"
             >
               Check your date
             </button>
           </motion.div>
           <motion.p
             {...enter(1)}
-            className="relative mt-4 max-md:[@media(max-height:700px)]:mt-3 md:mt-5 font-sans text-[11px] md:text-xs tracking-[0.06em] leading-relaxed text-cream/70 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mt-4 max-md:mt-6 max-md:[@media(max-height:800px)]:mt-3 md:mt-5 font-sans text-[11px] max-md:tracking-[0.04em] max-md:text-cream/60 max-md:[@media(max-height:800px)]:text-[10px] md:text-xs tracking-[0.06em] leading-relaxed text-cream/70 [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
-            <span className="block md:inline">
+            <span aria-hidden="true" className="mx-auto mb-3 block h-px w-10 bg-accent/40 max-md:[@media(max-height:800px)]:mb-2 md:hidden" />
+            <span className="block max-md:whitespace-nowrap md:inline">
               <a href="https://g.page/r/CXLCQWnGrGWrEAE" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-cream hover:underline transition-colors">5.0 on Google</a>
               <span aria-hidden="true" className="mx-2 text-accent">·</span>
               <Link to="/reviews" className="underline-offset-4 hover:text-cream hover:underline transition-colors">45+ five-star reviews</Link>
             </span>
             <span aria-hidden="true" className="hidden md:inline mx-2 text-accent">·</span>{" "}
-            <span className="block md:inline">
+            <span className="block max-md:whitespace-nowrap md:inline">
               Magic Castle® member
               <span aria-hidden="true" className="mx-2 text-accent">·</span>
               <Link to="/contact#wr-promise-heading" className="underline-offset-4 hover:text-cream hover:underline transition-colors">The White Rabbit Promise</Link>
