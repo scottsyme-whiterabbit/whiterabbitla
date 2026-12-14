@@ -9,6 +9,7 @@ import threeStars from "@/assets/three-stars-gold.png";
 import { motion, useReducedMotion } from "framer-motion";
 import HeroReviewMarquee from "@/components/HeroReviewMarquee";
 import AnimatedSection from "@/components/AnimatedSection";
+import EveningCardsRail from "@/components/EveningCardsRail";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import { Button } from "@/components/ui/button";
 import FAQSection from "@/components/FAQSection";
@@ -333,57 +334,61 @@ const Index = () => {
       </AnimatedSection>
       {/* Three reasons */}
       <AnimatedSection>
-        <section aria-labelledby="wr-reasons-heading" className="bg-background py-16 md:py-20">
+        <section aria-labelledby="wr-reasons-heading" className="bg-background py-8 md:py-20">
           <div className="max-w-6xl mx-auto px-6">
             <h2 id="wr-reasons-heading" className="sr-only">
               Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond
             </h2>
-            <p className="font-serif text-4xl md:text-5xl text-foreground text-center mb-12 md:mb-16">
+            <p className="font-serif text-4xl md:text-5xl text-foreground text-center mb-6 md:mb-16">
               Your evening awaits
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-16 md:gap-y-14">
-              <div>
-                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
-                <p className="font-sans text-xs text-accent mb-3">01</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+            <EveningCardsRail
+              label="Your evening awaits"
+              titles={["Check-in", "Room service", "Turndown", "Concierge"]}
+              className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-16 md:gap-y-14 max-md:flex max-md:-mx-6 max-md:px-6 max-md:scroll-px-6 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:snap-x max-md:snap-mandatory max-md:[-webkit-overflow-scrolling:touch] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
+            >
+              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
+                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">01</p>
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Check-in
                 </h3>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
                   I arrive in a double-breasted suit with peak lapels, or a tuxedo when the evening calls for black tie. Always pressed. By the second round of drinks, word has gotten around that a magician is present.
                 </p>
-              </div>
-              <div>
-                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
-                <p className="font-sans text-xs text-accent mb-3">02</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+              </li>
+              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
+                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">02</p>
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Room service
                 </h3>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
                   During cocktails I work the room a few guests at a time, between the clink of glasses and the hum of good conversation. An object goes up in flames, a prediction lands, a thought is read before it is spoken. Your guests never leave their conversation. It simply becomes the best one in the room.
                 </p>
-              </div>
-              <div>
-                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
-                <p className="font-sans text-xs text-accent mb-3">03</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+              </li>
+              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
+                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">03</p>
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Turndown
                 </h3>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
                   After dinner the lights dim, the music softens, and the room leans in. Parlor magic is the seated show, close enough to see every move and impossible all the same. A little mind reading, a lot of disbelief, and a finale your guests will retell for years.
                 </p>
-              </div>
-              <div>
-                <div className="w-8 h-px bg-accent mb-5" aria-hidden="true" />
-                <p className="font-sans text-xs text-accent mb-3">04</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 leading-tight">
+              </li>
+              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
+                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">04</p>
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Concierge
                 </h3>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
                   One call, one clear agreement, and a quiet arrival on the night. You host. I'll take it from there.
                 </p>
-              </div>
-            </div>
-            <div className="text-center mt-12 md:mt-16">
+              </li>
+            </EveningCardsRail>
+            <div className="text-center mt-4 md:mt-16">
               <Button
                 type="button"
                 variant="ghost"

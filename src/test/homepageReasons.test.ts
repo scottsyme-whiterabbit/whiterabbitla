@@ -43,12 +43,40 @@ describe("homepage evening awaits and cities band", () => {
       "After dinner the lights dim, the music softens, and the room leans in. Parlor magic is the seated show, close enough to see every move and impossible all the same. A little mind reading, a lot of disbelief, and a finale your guests will retell for years.",
       "One call, one clear agreement, and a quiet arrival on the night. You host. I'll take it from there.",
     ]);
-    expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04"]);
+    expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04"]);
     expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
     expect(reasons).not.toMatch(/<em\b|italic/);
     expect(reasons).not.toMatch(/\$\d/);
     // Apostrophes in this section match the rest of the homepage: straight, not curly.
     expect(reasons).not.toMatch(/[\u2018\u2019]/);
+  });
+
+  it("turns the four items into a swipe row on phones only, with all text kept visible", () => {
+    const rail = reasons.match(/<EveningCardsRail\b[\s\S]*?>/)?.[0] ?? "";
+    expect(rail).toContain('label="Your evening awaits"');
+    expect(rail).toContain('titles={["Check-in", "Room service", "Turndown", "Concierge"]}');
+    // Desktop keeps the same two column grid and gaps.
+    expect(rail).toContain("grid grid-cols-1 md:grid-cols-2");
+    expect(rail).toContain("md:gap-x-16 md:gap-y-14");
+    // Every swipe class is phone only.
+    for (const cls of ["flex", "overflow-x-auto", "snap-x", "snap-mandatory", "overscroll-x-contain", "-mx-6", "px-6"]) {
+      expect(rail).toContain(`max-md:${cls}`);
+    }
+    const cards = [...reasons.matchAll(/<li className="([^"]*)">/g)].map((match) => match[1]);
+    expect(cards).toHaveLength(4);
+    for (const card of cards) {
+      expect(card.split(" ").every((cls) => cls.startsWith("max-md:"))).toBe(true);
+      expect(card).toContain("max-md:w-[82vw]");
+      expect(card).toContain("max-md:snap-start");
+      expect(card).toContain("max-md:border-accent/25");
+    }
+    expect(reasons).not.toMatch(/line-clamp|truncate|display:\s*none/);
+    for (const card of cards) expect(card).not.toMatch(/hidden|invisible|opacity-0/);
+    expect(reasons).not.toMatch(/preventDefault|onTouch/);
+    const railSource = read("src/components/EveningCardsRail.tsx");
+    expect(railSource).not.toMatch(/preventDefault|onTouch|touchstart|touchmove/);
+    expect(railSource).toContain("{ passive: true }");
+    expect(railSource).toContain('"(prefers-reduced-motion: reduce)"');
   });
 
   it("opens the booking quiz with the approved evening tracking", () => {
