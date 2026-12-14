@@ -10,6 +10,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import HeroReviewMarquee from "@/components/HeroReviewMarquee";
 import AnimatedSection from "@/components/AnimatedSection";
 import EveningCardsRail from "@/components/EveningCardsRail";
+import sketchTopHat from "@/assets/sketches/sketch-top-hat.webp";
+import sketchChampagne from "@/assets/sketches/sketch-champagne.webp";
+import sketchCandelabra from "@/assets/sketches/sketch-candelabra.webp";
+import sketchTelephone from "@/assets/sketches/sketch-telephone.webp";
+import sketchPointingHand from "@/assets/sketches/sketch-pointing-hand.webp";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import { Button } from "@/components/ui/button";
 import FAQSection from "@/components/FAQSection";
@@ -354,7 +359,22 @@ const Index = () => {
               className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-16 md:gap-y-14 max-md:flex max-md:-mx-6 max-md:px-6 max-md:scroll-px-6 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:snap-x max-md:snap-mandatory max-md:[-webkit-overflow-scrolling:touch] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
             >
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
+                  <span
+                    className="block h-full bg-accent opacity-[0.88]"
+                    style={{
+                      aspectRatio: "163 / 160",
+                      maskImage: `url(${sketchTopHat})`,
+                      WebkitMaskImage: `url(${sketchTopHat})`,
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                    }}
+                  />
+                </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">01</p>
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Check-in
@@ -364,7 +384,22 @@ const Index = () => {
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
+                  <span
+                    className="block h-full bg-accent opacity-[0.88]"
+                    style={{
+                      aspectRatio: "53 / 160",
+                      maskImage: `url(${sketchChampagne})`,
+                      WebkitMaskImage: `url(${sketchChampagne})`,
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                    }}
+                  />
+                </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">02</p>
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Room service
@@ -374,7 +409,22 @@ const Index = () => {
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
+                  <span
+                    className="block h-full bg-accent opacity-[0.88]"
+                    style={{
+                      aspectRatio: "131 / 160",
+                      maskImage: `url(${sketchCandelabra})`,
+                      WebkitMaskImage: `url(${sketchCandelabra})`,
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                    }}
+                  />
+                </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">03</p>
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Turndown
@@ -384,7 +434,22 @@ const Index = () => {
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="w-8 h-px bg-accent mb-5 max-md:mb-4" aria-hidden="true" />
+                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
+                  <span
+                    className="block h-full bg-accent opacity-[0.88]"
+                    style={{
+                      aspectRatio: "193 / 160",
+                      maskImage: `url(${sketchTelephone})`,
+                      WebkitMaskImage: `url(${sketchTelephone})`,
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                    }}
+                  />
+                </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">04</p>
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
                   Concierge
@@ -395,6 +460,22 @@ const Index = () => {
               </li>
             </EveningCardsRail>
             <div className="text-center mt-4 md:mt-16">
+              <div className="relative inline-block">
+                <span
+                  aria-hidden="true"
+                  className="absolute right-[calc(100%+8px)] md:right-[calc(100%+16px)] top-1/2 -translate-y-1/2 w-10 md:w-16 bg-accent opacity-[0.85]"
+                  style={{
+                    aspectRatio: "260 / 96",
+                    maskImage: `url(${sketchPointingHand})`,
+                    WebkitMaskImage: `url(${sketchPointingHand})`,
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    WebkitMaskPosition: "center",
+                  }}
+                />
               <Button
                 type="button"
                 variant="ghost"
@@ -407,6 +488,7 @@ const Index = () => {
               >
                 Check your date
               </Button>
+              </div>
             </div>
           </div>
         </section>
