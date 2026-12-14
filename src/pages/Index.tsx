@@ -11,7 +11,7 @@ import HeroReviewMarquee from "@/components/HeroReviewMarquee";
 import AnimatedSection from "@/components/AnimatedSection";
 import EveningCardsRail from "@/components/EveningCardsRail";
 import sketchTopHat from "@/assets/sketches/sketch-top-hat.webp";
-import sketchChampagne from "@/assets/sketches/sketch-champagne.webp";
+import sketchCards from "@/assets/sketches/sketch-cards.webp";
 import sketchCandelabra from "@/assets/sketches/sketch-candelabra.webp";
 import sketchTelephone from "@/assets/sketches/sketch-telephone.webp";
 import sketchPointingHand from "@/assets/sketches/sketch-pointing-hand.webp";
@@ -384,13 +384,13 @@ const Index = () => {
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
+                <div className="h-14 md:h-16 mb-5 max-md:mb-4 flex items-end" aria-hidden="true">
                   <span
-                    className="block h-full bg-accent opacity-[0.88]"
+                    className="block w-[84px] md:w-24 bg-accent opacity-[0.88]"
                     style={{
-                      aspectRatio: "53 / 160",
-                      maskImage: `url(${sketchChampagne})`,
-                      WebkitMaskImage: `url(${sketchChampagne})`,
+                      aspectRatio: "240 / 127",
+                      maskImage: `url(${sketchCards})`,
+                      WebkitMaskImage: `url(${sketchCards})`,
                       maskSize: "contain",
                       WebkitMaskSize: "contain",
                       maskRepeat: "no-repeat",
@@ -409,7 +409,7 @@ const Index = () => {
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
+                <div className="h-[62px] md:h-[72px] mb-5 max-md:mb-4" aria-hidden="true">
                   <span
                     className="block h-full bg-accent opacity-[0.88]"
                     style={{
