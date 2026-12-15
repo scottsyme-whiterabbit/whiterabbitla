@@ -61,6 +61,7 @@ const TodayTab = ({ storedPassword }: { storedPassword: string; onOpenMoney?: ()
   const [waiting, setWaiting] = useState<WaitRow[]>([]);
   const [owed, setOwed] = useState<MoneyRow[]>([]);
   const [upcoming, setUpcoming] = useState<DealRow[]>([]);
+  const [pastShows, setPastShows] = useState<DealRow[]>([]);
   const [today, setToday] = useState("");
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [undo, setUndo] = useState<CallRow | null>(null);
@@ -125,6 +126,7 @@ const TodayTab = ({ storedPassword }: { storedPassword: string; onOpenMoney?: ()
     try {
       const j = await api("get_today");
       setCall(j.call || []); setWaiting(j.waiting || []); setOwed(j.money || []); setUpcoming(j.upcoming || []); setToday(j.today || "");
+      setPastShows(j.past_shows || []);
     } catch (e) { toast.error((e as Error).message); }
     setLoading(false);
   }, [api, unansweredApi, loadNeedsReply]);
@@ -324,6 +326,20 @@ const TodayTab = ({ storedPassword }: { storedPassword: string; onOpenMoney?: ()
           </div>
         ))}
       </Block>
+
+      {pastShows.length > 0 && (
+        <Block title="Past shows to mark complete" count={pastShows.length} empty="">
+          <p className="font-sans text-xs text-muted-foreground mb-3">These shows have passed but are still marked booked. Mark each one complete so the thank-you emails can start.</p>
+          {pastShows.map((d) => (
+            <div key={d.id} {...rowProps({ email: d.contact_email, name: d.contact_name, dealId: d.id, folder: null })} className="border border-border p-4 cursor-pointer hover:border-accent transition-colors">
+              <p className="font-sans text-base text-foreground">{d.contact_name || d.contact_email}</p>
+              <p className="font-sans text-xs text-muted-foreground mt-0.5">
+                {fmtDay(d.event_date)}{d.location ? ` · ${d.location}` : ""}
+              </p>
+            </div>
+          ))}
+        </Block>
+      )}
 
       <Block title="Coming up" count={upcoming.length} empty="Nothing in the next two weeks.">
         {upcoming.map((d) => (

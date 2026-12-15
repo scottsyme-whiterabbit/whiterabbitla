@@ -9,6 +9,7 @@ import { isAdminRequest } from "../_shared/require-admin.ts";
 import { BOOKING_REFUSAL_CODE, NEEDS_CONFIRMATION_NOTE, bookingEvidence, dealIsOverridden, parseOverrideReason, stageGate } from "../_shared/booking-gate.ts";
 import { computeRevenueStats, dealsToAutoBook } from "./revenue-stats.ts";
 import { eventDateRangeError } from "./event-date-range.ts";
+import { getPastBookedShows } from "./past-shows.ts";
 import { sentEmails, upcomingEmails } from "./email-timeline.ts";
 import { LADY_ACTIONS, handleLadyAction } from "./find-the-lady-admin.ts";
 import { BookingPaymentError, normalizeBookingPayment, manualInvoiceFields, type BookingPayment } from "./manual-booking.ts";
@@ -2351,7 +2352,7 @@ serve(async (req) => {
         const la = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
         const today = la.format(new Date(now));
         const in14 = la.format(new Date(now + 14 * 864e5));
-        const [callRes, propRes, sigRes, invRes, dealRes] = await Promise.all([
+        const [callRes, propRes, sigRes, invRes, dealRes, pastShows] = await Promise.all([
           supabase.from("contact_inquiries")
             .select("id, name, email, phone, event_type, date, message, created_at")
             .gte("created_at", since7).is("called_at", null)
@@ -2368,6 +2369,7 @@ serve(async (req) => {
             .select("id, contact_name, contact_email, event_type, event_date, event_time, location")
             .eq("stage", "booked").gte("event_date", today).lte("event_date", in14)
             .order("event_date", { ascending: true }),
+          getPastBookedShows(supabase, today),
         ]);
         const err = callRes.error || propRes.error || sigRes.error || invRes.error || dealRes.error;
         if (err) throw new Error(err.message);
@@ -2381,6 +2383,7 @@ serve(async (req) => {
           waiting,
           money: invRes.data || [],
           upcoming: dealRes.data || [],
+          past_shows: pastShows,
         }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
 
