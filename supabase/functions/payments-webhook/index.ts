@@ -4,6 +4,8 @@ import { type StripeEnv, stripeEnvironment, verifyWebhook } from "../_shared/str
 import { HANDLED_EVENTS, handleRefundOrDispute } from "./refund-dispute.ts";
 import { invoiceIsTemplateV2 } from "../_shared/invoice-template.ts";
 import { type Invoice, payUrl, paymentFailedEmail, receiptEmail, sendEmail } from "../_shared/invoice-email.ts";
+import { PAID_IN_FULL_INVOICE_EMAIL_ENABLED } from "../_shared/feature-flags.ts";
+import { paidInFullDeps, sendPaidInFullInvoices } from "./paid-in-full.ts";
 
 let _supabase: ReturnType<typeof createClient> | null = null;
 function getSupabase() {
@@ -210,6 +212,22 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
     }
   } catch (e) {
     console.error("calendar safety net error (ignored):", e);
+  }
+
+  // Paid in full: one follow-up email with a PAID invoice per payment. Runs
+  // last, behind its switch, and can never fail or change the payment above.
+  if (fullyPaid && PAID_IN_FULL_INVOICE_EMAIL_ENABLED) {
+    try {
+      await sendPaidInFullInvoices({
+        inv: updated,
+        priorPaymentIntentId: (data as any).stripe_payment_intent_id ?? null,
+        alreadyPaidCents: alreadyPaid,
+        finalPaymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : null,
+        finalPaidCents: paid,
+      }, paidInFullDeps(supabase));
+    } catch (e) {
+      console.error("paid in full invoices email error (ignored):", e);
+    }
   }
 }
 

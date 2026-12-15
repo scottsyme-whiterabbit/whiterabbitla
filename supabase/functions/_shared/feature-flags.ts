@@ -25,3 +25,12 @@ export function findTheQueenClosed(enabled: boolean = FIND_THE_QUEEN_ENABLED): {
  * false: that email is byte for byte what it is today.
  */
 export const SIGNING_INVOICE_PDF_ENABLED = false;
+
+/**
+ * Paid in full invoice email.
+ * true: the moment a booking's invoice becomes paid in full, the client gets
+ * ONE follow-up email with a PAID invoice PDF for each payment, each carrying
+ * a QR code to that payment's Stripe receipt.
+ * false: nothing is sent and Stripe is never read for it.
+ */
+export const PAID_IN_FULL_INVOICE_EMAIL_ENABLED = false;
