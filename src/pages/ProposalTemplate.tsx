@@ -8,6 +8,7 @@ import OrnamentalDivider from "@/components/OrnamentalDivider";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
+import { setupPiecesForTier, findSignedTier, hasAnySetupPiece, ALL_SETUP_PIECES, type SetupPieces } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
 import setupStage from "@/assets/proposal-setup/setup-stage.webp";
 import setupLights from "@/assets/proposal-setup/setup-lights.webp";
@@ -168,6 +169,12 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
   const signedTier = reservation
     ? data.tiers.find((t) => t.name.trim().toLowerCase() === reservation.tier_name.trim().toLowerCase()) ?? null
     : null;
+  // Setup pieces: signed proposals show only what the signed package includes.
+  // Unsigned proposals have no package selection on the page, so they show all three.
+  const setupPieces: SetupPieces = reservation
+    ? setupPiecesForTier(signedTier ?? findSignedTier(data.tiers, reservation.tier_name))
+    : ALL_SETUP_PIECES;
+  const showSetup = data.tiers.length > 0 && (!reservation || hasAnySetupPiece(setupPieces));
   const fullName = `${data.first_name} ${data.last_name}`.trim();
   const reserveLabel = "Sign & Reserve";
 
@@ -466,11 +473,12 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       }
-      {!reservation && data.tiers.length > 0 && (
+      {showSetup && (
         <ProposalSetupSection
           table={{ src: setupTable, width: 590, height: 1000 }}
           stage={{ src: setupStage, width: 1400, height: 1026 }}
           lights={{ src: setupLights, width: 1200, height: 1169 }}
+          pieces={setupPieces}
         />
       )}
       {/* WHAT HAPPENS NEXT */}
