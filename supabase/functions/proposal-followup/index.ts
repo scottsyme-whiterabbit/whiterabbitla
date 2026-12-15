@@ -170,7 +170,7 @@ function buildEmail(prop: Proposal, step: 1 | 2 | 3, now: number = Date.now()) {
 
   if (step === 1) {
     const sentDate = fmtDate(prop.sent_at);
-    const subject = `${name}, just wanted to make sure this found you`;
+    const subject = `${name}, about your event`;
     if (v2HoldLine) {
       const landed = `I sent your proposal over on ${sentDate}. Just making sure it landed, since email has a way of burying things.`;
       const adjust = "If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.";
@@ -258,7 +258,7 @@ whiterabbitla.com`;
       : `The hold on ${eventDate} has come off.`;
     const middle = v2Hold === "held"
       ? "Until a date is reserved, it remains open to other clients."
-      : "Not a push. It just means the date is open again, and if someone asks for it I will not be able to turn them down on your behalf.";
+      : "The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.";
     const closing = v2Hold === "held"
       ? ""
       : v2Hold === "ends_today"
@@ -284,7 +284,7 @@ whiterabbitla.com`,
   const html = shell(
     p(`${nameE},`) +
       p(`The hold on ${esc(eventDate)} comes off today.`) +
-      p("Not a push. It just means the date is open again, and if someone asks for it I will not be able to turn them down on your behalf.") +
+      p("The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.") +
       p("If you want me to keep holding it, say the word.") +
       button(url, "View your proposal") +
       signature(),
@@ -293,7 +293,7 @@ whiterabbitla.com`,
 
 The hold on ${eventDate} comes off today.
 
-Not a push. It just means the date is open again, and if someone asks for it I will not be able to turn them down on your behalf.
+The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.
 
 If you want me to keep holding it, say the word.
 
