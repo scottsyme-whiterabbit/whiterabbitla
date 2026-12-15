@@ -251,6 +251,72 @@ export function simulateProposal(p: ScheduleProposal, now: number, horizonDays =
   return out;
 }
 
+/* ---------------- proposal follow-up stops (reply, lost) ---------------- */
+
+/** Deal stages that end the automatic proposal check-ins. */
+export const FOLLOWUP_STOP_STAGES = ["lost"];
+
+export type FollowupStop = "replied" | "lost";
+export type FollowupStopProposal = { deal_id?: string | null; recipient_email: string | null; sent_at: string | null };
+export type FollowupStopDeal = {
+  id: string;
+  contact_email: string | null;
+  stage: string | null;
+  last_inbound_at: string | null;
+  created_at?: string | null;
+};
+export type FollowupInbound = { deal_id: string | null; from_email: string | null; subject?: string | null; sent_at: string };
+
+/** Bare lowercased address from "Name <a@b.com>" or "a@b.com". */
+export const bareEmail = (raw: string | null | undefined): string => {
+  const s = String(raw ?? "").trim().toLowerCase();
+  const m = s.match(/<([^<>\s]+)>/);
+  return m ? m[1] : s;
+};
+
+const AUTOMATED_SENDER = /^(mailer-daemon|postmaster|no-?reply|do-?not-?reply|bounces?|calendar-notification)([+.\-_][^@]*)?@/;
+const AUTOMATED_SUBJECT = /^\s*(automatic reply|auto[- ]?reply|auto[- ]?response|out of (the )?office|undeliverable|undelivered mail|delivery status notification|mail delivery (failed|failure|subsystem)|returned mail|failure notice)\b/i;
+
+/** Obvious bounces, system senders and out-of-office notes. Everything else counts as a reply. */
+export function isAutomatedInbound(m: { from_email?: string | null; subject?: string | null }): boolean {
+  return AUTOMATED_SENDER.test(bareEmail(m.from_email)) || AUTOMATED_SUBJECT.test(m.subject || "");
+}
+
+/** The proposal's linked deal, or the most recent deal with the same contact email. */
+export function followupDealFor(p: FollowupStopProposal, deals: FollowupStopDeal[]): FollowupStopDeal | null {
+  const linked = p.deal_id ? deals.find((d) => d.id === p.deal_id) : null;
+  if (linked) return linked;
+  const email = bareEmail(p.recipient_email);
+  if (!email) return null;
+  return deals
+    .filter((d) => bareEmail(d.contact_email) === email)
+    .sort((a, b) => Date.parse(b.created_at || "") - Date.parse(a.created_at || "") || 0)[0] || null;
+}
+
+/**
+ * Why the automatic check-ins for a sent proposal must stop, or null.
+ * "lost": the deal is lost. "replied": the client wrote back after the
+ * proposal went out. The reply is compared with the proposal's sent_at, never
+ * with the last check-in, so a check-in that already followed a reply cannot
+ * restart the ladder.
+ */
+export function proposalFollowupStop(
+  p: FollowupStopProposal, deals: FollowupStopDeal[], inbound: FollowupInbound[],
+): FollowupStop | null {
+  const deal = followupDealFor(p, deals);
+  if (deal && FOLLOWUP_STOP_STAGES.includes(String(deal.stage || "").toLowerCase())) return "lost";
+  const sent = Date.parse(p.sent_at || "");
+  if (!Number.isFinite(sent)) return null;
+  const email = bareEmail(p.recipient_email);
+  const mine = inbound.filter((m) => (!!deal && m.deal_id === deal.id) || (!!email && bareEmail(m.from_email) === email));
+  if (mine.some((m) => Date.parse(m.sent_at) > sent && !isAutomatedInbound(m))) return "replied";
+  // Backstop: the deal's own last inbound time, unless that message is a known automated one.
+  const last = Date.parse(deal?.last_inbound_at || "");
+  if (Number.isFinite(last) && last > sent
+    && !mine.some((m) => isAutomatedInbound(m) && Date.parse(m.sent_at) === last)) return "replied";
+  return null;
+}
+
 /* ------------------------------ post-show ------------------------------ */
 
 export const POST_SHOW_SCHEDULE = [1, 21];

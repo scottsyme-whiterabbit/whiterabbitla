@@ -9,6 +9,7 @@ import { eventDateForClient, parseEventDate as sharedParseEventDate } from "../_
 import { gatedSend } from "../_shared/send-gate.ts";
 import { followupHoldState, proposalFollowupDue, v2FollowupHoldLine, type FollowupHold } from "../_shared/email-schedule.ts";
 import { formatHoldDate } from "../_shared/proposal-send-email.ts";
+import { loadFollowupStops } from "../_shared/proposal-followup-stop.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -136,6 +137,7 @@ const shell = (inner: string) =>
 
 type Proposal = {
   id: string;
+  deal_id?: string | null;
   slug: string;
   first_name: string | null;
   last_name: string | null;
@@ -153,7 +155,7 @@ type Proposal = {
 };
 
 const PROPOSAL_COLS =
-  "id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, tiers, sent_at, followup_step, last_followup_at, followup_paused, hold_until";
+  "id, deal_id, slug, first_name, last_name, recipient_email, event_type, event_date, venue, tiers, sent_at, followup_step, last_followup_at, followup_paused, hold_until";
 
 function buildEmail(prop: Proposal, step: 1 | 2 | 3, now: number = Date.now()) {
   // Template v2 only. null keeps the original wording for every other proposal.
@@ -433,12 +435,25 @@ Deno.serve(async (req) => {
     );
     const recentlyViewed = new Set((views || []).map((v: any) => v.proposal_id));
 
+    // No more check-ins once the client has written back after the proposal
+    // went out, or once the deal is lost. If the lookup fails, send nothing
+    // this run rather than risk a check-in that should have stopped.
+    let stops: Awaited<ReturnType<typeof loadFollowupStops>>;
+    try {
+      stops = await loadFollowupStops(supabase, candidates);
+    } catch (e) {
+      console.error("proposal-followup reply/lost lookup failed", e);
+      return json({ error: `reply/lost lookup failed: ${(e as Error).message}` }, 500);
+    }
+
     for (const prop of candidates) {
       try {
         const email = (prop.recipient_email || "").toLowerCase();
         if (signedIds.has(prop.id)) { results.skipped++; continue; }
         if (blocked.has(email)) { results.skipped++; continue; }
         if (recentlyViewed.has(prop.id)) { results.skipped++; continue; }
+        // Skipped for this run only: followup_step is left as it is.
+        if (stops.has(prop.id)) { results.skipped++; continue; }
         // Shared pure rules: the admin email schedule preview uses the same check.
         const eventDate = parseEventDate(prop.event_date);
         const due = proposalFollowupDue({ ...prop, event_end_ms: eventDate ? eventDate.getTime() : null }, Date.now());

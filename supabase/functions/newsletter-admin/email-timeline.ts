@@ -3,6 +3,7 @@ import { parseEventDate } from "../_shared/event-date.ts";
 import {
   markDuplicates, simulateInvoice, simulatePostShow, simulateProposal, type UpcomingEmail,
 } from "../_shared/email-schedule.ts";
+import { loadFollowupStops } from "../_shared/proposal-followup-stop.ts";
 
 const lower = (s: unknown) => String(s ?? "").trim().toLowerCase();
 
@@ -68,11 +69,14 @@ export async function upcomingEmails(supabase: any, opts: { dealId?: string; hor
     ? await supabase.from("signed_agreements").select("proposal_id").in("proposal_id", props.map((p) => p.id))
     : { data: [] };
   const signedIds = new Set((signed || []).map((s: any) => s.proposal_id));
+  // Same reply and lost-deal stops the proposal-followup run applies. A failed
+  // lookup leaves the preview as it was; only the real run refuses to send.
+  const followupStops = await loadFollowupStops(supabase, props).catch(() => new Map<string, string>());
 
   const items: UpcomingEmail[] = [];
   for (const inv of (invoices || []) as any[]) items.push(...simulateInvoice(inv, now, horizon));
   for (const p of props) {
-    if (signedIds.has(p.id)) continue;
+    if (signedIds.has(p.id) || followupStops.has(p.id)) continue;
     items.push(...simulateProposal({ ...p, event_end_ms: proposalEventEnd(p.event_date) }, now, horizon));
   }
   for (const d of dealList) items.push(...simulatePostShow(d, now, horizon));

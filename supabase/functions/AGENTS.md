@@ -1,1 +1,2 @@
 - Booked/completed stage writes go only through newsletter-admin `checkStageGate` (`_shared/booking-gate.ts`); other functions call `update_deal_stage`.
+- Proposal check-in stops (client replied after `sent_at`, deal lost) are decided by the pure `proposalFollowupStop` in `_shared/email-schedule.ts` and read by `_shared/proposal-followup-stop.ts`; the send run and the schedule preview share it, and the run sends nothing if the lookup fails, so a check-in never follows a reply.
