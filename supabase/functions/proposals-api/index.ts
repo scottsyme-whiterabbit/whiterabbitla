@@ -19,6 +19,8 @@ import {
 } from "../_shared/invoice-email.ts";
 import { isAdminRequest } from "../_shared/require-admin.ts";
 import { buildAgreementPdf } from "../_shared/agreement-pdf.ts";
+import { buildInvoicePdf } from "../_shared/invoice-pdf.ts";
+import { SIGNING_INVOICE_PDF_ENABLED } from "../_shared/feature-flags.ts";
 import { applyAgreementTerms, applyV2PaymentWording } from "../_shared/agreement-terms.ts";
 import { resolveSelectedTier } from "./selected-tier.ts";
 import {
@@ -759,6 +761,16 @@ ${invoiceLink ? `Invoice sent automatically: ${invoiceLink}\nDaily reminders wil
                 filename: `White-Rabbit-Agreement-${fileSafe}.pdf`,
                 content: pdfB64,
               }];
+            }
+            if (SIGNING_INVOICE_PDF_ENABLED) {
+              try {
+                const invB64 = await buildInvoicePdf(createdInvoice);
+                if (invB64) {
+                  const list = Array.isArray(payload.attachments) ? payload.attachments as unknown[] : [];
+                  list.push({ filename: `White-Rabbit-Invoice-${fileSafe}.pdf`, content: invB64 });
+                  payload.attachments = list;
+                }
+              } catch (e) { console.error("invoice PDF attach failed", e); }
             }
             await gatedResendFetch("https://api.resend.com/emails", {
               method: "POST",

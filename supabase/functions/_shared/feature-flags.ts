@@ -17,3 +17,11 @@ export function findTheQueenClosed(enabled: boolean = FIND_THE_QUEEN_ENABLED): {
   if (enabled) return null;
   return { status: 503, body: { error: "This offer is not available right now.", code: "find_the_queen_disabled" } };
 }
+
+/**
+ * Invoice PDF on the signing email.
+ * true: the combined "Agreement & Reservation Invoice" email a client gets on
+ * signing also carries a branded invoice PDF next to the agreement PDF.
+ * false: that email is byte for byte what it is today.
+ */
+export const SIGNING_INVOICE_PDF_ENABLED = false;

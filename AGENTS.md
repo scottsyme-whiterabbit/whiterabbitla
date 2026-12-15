@@ -39,3 +39,4 @@
 - v2 payment: choice in `_shared/payment-choice.ts` (invoice `deposit_percent`); wording and FAQ default from `V2_PAYMENT_TIMING` in `agreement-terms.ts`; invoice emails use read-only `_shared/invoice-template.ts`.
 - v2 short notice: `isShortNoticeEvent` on the stored date, server side (sign and send).
 - Signing day-of answers: `_shared/day-of-logistics.ts`; fill only EMPTY deal fields.
+- Signing invoice PDF: content and rendering live only in `_shared/invoice-pdf.ts`; proposals-api attaches it to the existing combined signing email only behind `SIGNING_INVOICE_PDF_ENABLED`, and a failure never blocks that email.
