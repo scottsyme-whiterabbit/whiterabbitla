@@ -178,7 +178,7 @@ serve(async (req) => {
       ? "I will give you a call today from (424) 394-1850, and I will not keep you long. If you see that number come up, it is me."
       : "It is late here, so I will leave you be tonight. I will call you in the morning from (424) 394-1850.";
     const confirmationSubject = `Your note reached me, ${firstName}`;
-    const confirmationText = `${firstName}, your note has reached me, and I am glad it did.\n\nRather than send over a list of options, I would like to hear about it in your own words. What you are imagining, and how you want the room to feel. Then I will put together a proposal built around your event specifically, not a template.\n\n${callLine}\n\nPICK A TIME THAT SUITS YOU →\n${CALENDAR_URL}\n\nAnd if you would like a glimpse while you wait:\n\nSEE A NIGHT IN ACTION →\n${GALLERY_URL}\n\nYour guests do not watch the show, they become the show.\n\nScott Syme\nMagician · (424) 394-1850 · whiterabbitla.com`;
+    const confirmationText = `${firstName}, your note has reached me, and I am glad it did.\n\nRather than send over a list of options, I would like to hear about it in your own words. What you are imagining, and how you want the room to feel. Then I will put together a proposal built around your event.\n\n${callLine}\n\nPICK A TIME THAT SUITS YOU\n${CALENDAR_URL}\n\nAnd if you would like a glimpse while you wait:\n\nSEE A NIGHT IN ACTION\n${GALLERY_URL}\n\nYour guests do not watch the show, they become the show.\n\n-Scott`;
 
     const confirmationHtml = `
 <!DOCTYPE html>
@@ -212,7 +212,7 @@ serve(async (req) => {
              ${safeFirstName}, your note has reached me, and I am glad it did.
           </p>
           <p style="margin:0 0 20px;font-family:Georgia,serif;font-size:16px;line-height:1.8;color:rgba(245,240,232,0.85);">
-             Rather than send over a list of options, I would like to hear about it in your own words. What you are imagining, and how you want the room to feel. Then I will put together a proposal built around your event specifically, not a template.
+             Rather than send over a list of options, I would like to hear about it in your own words. What you are imagining, and how you want the room to feel. Then I will put together a proposal built around your event.
           </p>
           <p style="margin:0 0 20px;font-family:Georgia,serif;font-size:16px;line-height:1.8;color:rgba(245,240,232,0.85);">
              ${callLine}
@@ -221,7 +221,7 @@ serve(async (req) => {
           <!-- Calendar CTA Button -->
           <p style="margin:0 0 28px;text-align:center;">
              <a href="${CALENDAR_URL}" target="_blank" style="display:inline-block;font-family:Georgia,serif;font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#223D34;text-decoration:none;background-color:#C9A3A8;padding:14px 28px;border-radius:4px;">
-               PICK A TIME THAT SUITS YOU →
+               PICK A TIME THAT SUITS YOU
             </a>
           </p>
 
@@ -230,7 +230,7 @@ serve(async (req) => {
           </p>
           <p style="margin:0 0 28px;text-align:center;">
              <a href="${GALLERY_URL}" target="_blank" style="font-family:Georgia,serif;font-size:14px;letter-spacing:0.15em;text-transform:uppercase;color:#C9A3A8;text-decoration:none;border-bottom:1px solid rgba(201,163,168,0.3);padding-bottom:2px;">
-               SEE A NIGHT IN ACTION →
+               SEE A NIGHT IN ACTION
             </a>
           </p>
           <p style="margin:0 0 20px;font-family:Georgia,serif;font-size:16px;line-height:1.8;color:rgba(245,240,232,0.85);">
@@ -241,10 +241,7 @@ serve(async (req) => {
         <!-- Sign off -->
         <tr><td style="padding:32px 40px 0;">
           <p style="margin:0;font-family:Georgia,serif;font-size:15px;color:rgba(245,240,232,0.6);">
-            Scott Syme
-          </p>
-          <p style="margin:2px 0 0;font-family:Georgia,serif;font-size:13px;color:rgba(245,240,232,0.4);letter-spacing:0.1em;text-transform:uppercase;">
-            Magician · (424) 394-1850 · whiterabbitla.com
+            -Scott
           </p>
         </td></tr>
 
