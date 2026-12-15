@@ -1,2 +1,3 @@
 - Booked/completed stage writes go only through newsletter-admin `checkStageGate` (`_shared/booking-gate.ts`); other functions call `update_deal_stage`.
 - Proposal check-in stops (client replied after `sent_at`, deal lost) are decided by the pure `proposalFollowupStop` in `_shared/email-schedule.ts` and read by `_shared/proposal-followup-stop.ts`; the send run and the schedule preview share it, and the run sends nothing if the lookup fails, so a check-in never follows a reply.
+- Anticipation emails are chosen by the decision's bit, never by day count (`anticipationEmailDays` in `_shared/email-schedule.ts`); `isLateAnticipation` uses the real day count only to give the 2 to 7 day catch-up its own subject and opening without changing the schedule.

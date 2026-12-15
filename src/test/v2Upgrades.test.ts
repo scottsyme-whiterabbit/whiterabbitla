@@ -380,6 +380,34 @@ describe("item 2: optional day-of details at signing", () => {
     expect(anticipationEmail(inv, 1, full, { templateV2: true }).html).toBe(anticipationEmail(inv, 1, full).html);
   });
 
+  it("late booking catch-up uses the new subject and removes only the two weeks opening", () => {
+    const standard = anticipationEmail(inv, 7, full, { lateBooking: true });
+    expect(standard.subject).toBe("Your evening is almost here");
+    expect(standard.html).not.toMatch(/two weeks/i);
+    expect(standard.html).toContain(`<p>Hi Avery,</p>\n    <p>I'm looking forward to being there with you and your guests. When I'm in the room, my whole focus is on making people feel looked after, surprised, and completely present.</p>`);
+    expect(standard.html).toContain("December 22");
+    expect(standard.html).toContain("Tuesday, December 22 &nbsp;·&nbsp; 743 S Lucerne Blvd, Los Angeles");
+    expect(standard.html).toContain("I'll plan to arrive at 5:30 PM.");
+    expect(standard.html).toContain("Please let me know if there is anything I can do for you.");
+
+    const v2 = anticipationEmail(inv, 7, full, { templateV2: true, lateBooking: true });
+    expect(v2.subject).toBe("Your evening is almost here");
+    expect(v2.html).not.toMatch(/two weeks/i);
+    expect(v2.html).toContain("Here are the day-of details I have for your event:");
+    expect(v2.html).toContain("Could you reply to confirm these are right, or send me any corrections?");
+  });
+
+  it("the normal 14 day and day before emails keep their original subjects and openings", () => {
+    const normal = anticipationEmail(inv, 14, full);
+    expect(normal.subject).toBe("Two weeks to go");
+    expect(normal.html).toContain("<p>Your event is a little under two weeks away now, and I couldn't be more excited for it!</p>");
+    expect(anticipationEmail(inv, 14, full, { lateBooking: false }).html).toBe(normal.html);
+
+    const tomorrow = anticipationEmail(inv, 1, full);
+    expect(tomorrow.subject).toBe("See you tomorrow");
+    expect(tomorrow.html).toContain("<p>Tomorrow's the day, and I'm looking forward to it.</p>");
+  });
+
   it("any miss while checking the template keeps the original wording", async () => {
     const db = (agreementRow: unknown, proposalRow: unknown, agreementError: unknown = null) => ({
       from: (table: string) => ({

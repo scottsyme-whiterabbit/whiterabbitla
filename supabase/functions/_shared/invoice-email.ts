@@ -159,7 +159,7 @@ export type { DealLogistics } from "./day-of-logistics.ts";
 
 // `wording.templateV2` is true only for invoices that came from a template v2
 // proposal. Without it the email is word for word what it has always been.
-export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: DealLogistics | null, wording: InvoiceWording = {}) {
+export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: DealLogistics | null, wording: InvoiceWording & { lateBooking?: boolean } = {}) {
   const name = inv.client_name?.split(" ")[0] || "there";
   const whenDate = eventDateForClient(inv.event_date);
   const when = whenDate ? `<div style="font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin:22px 0;letter-spacing:.04em;">${esc(whenDate)}${inv.venue ? ` &nbsp;·&nbsp; ${esc(inv.venue)}` : ""}</div>` : "";
@@ -170,8 +170,9 @@ export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: Dea
     const twoWeeksWhen = whenDate
       ? `<div style="font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin:22px 0;letter-spacing:.04em;">${esc(whenDate)}${venue ? ` &nbsp;·&nbsp; ${esc(venue)}` : ""}</div>`
       : "";
-    const body = `<p>Hi ${esc(name)},</p>
-    <p>Your event is a little under two weeks away now, and I couldn't be more excited for it!</p>
+    const lateBooking = wording.lateBooking === true;
+    const opening = lateBooking ? "" : `\n    <p>Your event is a little under two weeks away now, and I couldn't be more excited for it!</p>`;
+    const body = `<p>Hi ${esc(name)},</p>${opening}
     <p>I'm looking forward to being there with you and your guests. When I'm in the room, my whole focus is on making people feel looked after, surprised, and completely present.</p>
     ${twoWeeksWhen}
     ${wording.templateV2 === true
@@ -179,7 +180,7 @@ export function anticipationEmail(inv: Invoice, daysOut: number, logistics?: Dea
       : `<p>${esc(twoWeeksLogisticsText(l))}</p>`}
     <p>Please let me know if there is anything I can do for you.</p>`;
     return {
-      subject: `Two weeks to go`,
+      subject: lateBooking ? `Your evening is almost here` : `Two weeks to go`,
       html: emailShell(body),
     };
   }

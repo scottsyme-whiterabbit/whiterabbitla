@@ -9,11 +9,13 @@
 // early (days - 1), so a send that would land on the holiday goes out today
 // instead. The "See you tomorrow" anticipation note and the day of balance
 // reminder are never shifted: that note reads "Tomorrow's the day", so shifting
-// it would send it two days early. Step counters and the 20 hour spacing
+// it would send it two days early. A booking made inside the 8 day mark gets
+// the day-of details note once on the next run, down to 2 days out; at 1 day
+// or less only "See you tomorrow" goes. Step counters and the 20 hour spacing
 // still stop the holiday-day run from sending again, and each run sends at
 // most one step per type.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { invoiceDecisions, isShiftHoliday, pacificYmd as pacificYmdAt } from "../_shared/email-schedule.ts";
+import { ANTICIPATION_FAR, anticipationEmailDays, invoiceDecisions, isLateAnticipation, isShiftHoliday, pacificYmd as pacificYmdAt } from "../_shared/email-schedule.ts";
 import { invoiceDayOfContext, invoiceIsTemplateV2 } from "../_shared/invoice-template.ts";
 import { mergeDayOfLogistics } from "../_shared/day-of-logistics.ts";
 import {
@@ -134,7 +136,10 @@ Deno.serve(async (req) => {
           if (!dryRun) {
             let logistics: DealLogistics | null = null;
             const dealId = (inv as unknown as { deal_id?: string | null }).deal_id;
-            if (d.days >= 7 && dealId) {
+            // The bit, not the day count, says which email this is: a late
+            // booking gets the two weeks email inside the 8 day mark.
+            const twoWeeks = d.bit === ANTICIPATION_FAR;
+            if (twoWeeks && dealId) {
               const { data: dl } = await supabase
                 .from("deals")
                 .select("arrival_time, on_site_contact_name, on_site_contact_phone, parking_access, venue_address, location")
@@ -145,13 +150,13 @@ Deno.serve(async (req) => {
             // Template v2 only: the two weeks email shows the day-of details
             // back (deal first, signing answers fill the gaps). Any miss keeps
             // the standard wording exactly.
-            const dayOfCtx = d.days >= 7
+            const dayOfCtx = twoWeeks
               ? await invoiceDayOfContext(supabase, inv.agreement_id)
               : { templateV2: false, dayOf: null };
             if (dayOfCtx.templateV2) {
               logistics = { ...mergeDayOfLogistics(logistics, dayOfCtx.dayOf), venueName: logistics?.venueName ?? inv.venue ?? null };
             }
-            const { subject, html } = anticipationEmail(inv, d.days, logistics, { templateV2: dayOfCtx.templateV2 });
+            const { subject, html } = anticipationEmail(inv, anticipationEmailDays(d), logistics, { templateV2: dayOfCtx.templateV2, lateBooking: isLateAnticipation(d) });
             const ok = await sendEmail(inv.client_email, subject, html);
             if (ok) {
               await supabase.from("event_invoices").update({

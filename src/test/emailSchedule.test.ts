@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { invoiceDecisions, simulateInvoice, simulateProposal, simulatePostShow, isShiftHoliday, markDuplicates, classifyEmail, proposalFollowupDue, followupHoldState, v2FollowupHoldLine } from "../../supabase/functions/_shared/email-schedule";
+import { invoiceDecisions, anticipationEmailDays, ANTICIPATION_FAR, ANTICIPATION_NEAR, isLateAnticipation, simulateInvoice, simulateProposal, simulatePostShow, isShiftHoliday, markDuplicates, classifyEmail, proposalFollowupDue, followupHoldState, v2FollowupHoldLine } from "../../supabase/functions/_shared/email-schedule";
 import { sentStatus } from "@/lib/emailTimeline";
 
 const NOW = Date.parse("2026-10-21T20:00:00Z");
@@ -25,6 +25,67 @@ describe("email schedule rules", () => {
   it("two weeks out sends once in the 8 to 14 day window", () => {
     const out = simulateInvoice(inv({ status: "paid", event_date: "2026-11-15" }), NOW, 30);
     expect(out.map(e => [e.type, e.planned_date_pt])).toEqual([["two_weeks_out", "2026-11-01"], ["see_you_tomorrow", "2026-11-14"]]);
+    expect(out[0].label).toBe("Two weeks to go");
+  });
+  describe("two weeks email catch-up for late bookings", () => {
+    // Paid in full on Dec 14 for an event on Dec 19, never had the two weeks email.
+    const late = (o: any = {}) => inv({ status: "paid", event_date: "2026-12-19", anticipation_sent: 0, ...o });
+    const run = (ymd: string) => Date.parse(`${ymd}T16:00:00Z`);
+    const far = (days: number) => [{ kind: "anticipation", bit: ANTICIPATION_FAR, days }];
+    const near = (days: number) => [{ kind: "anticipation", bit: ANTICIPATION_NEAR, days }];
+
+    it("5 days out: sends the two weeks email on that run", () => {
+      expect(invoiceDecisions(late(), run("2026-12-14"), false)).toEqual(far(5));
+      expect(invoiceDecisions(late({ status: "deposit_paid", balance_reminders_sent: 3 }), run("2026-12-14"), false)).toEqual(far(5));
+    });
+    it("2 days out: still sends the two weeks email", () => {
+      expect(invoiceDecisions(late(), run("2026-12-17"), false)).toEqual(far(2));
+      expect(invoiceDecisions(late(), run("2026-12-17"), true)).toEqual(far(2));
+    });
+    it("1 day out or less: never the two weeks email, only See you tomorrow", () => {
+      expect(invoiceDecisions(late(), run("2026-12-18"), false)).toEqual(near(1));
+      expect(invoiceDecisions(late(), run("2026-12-18"), true)).toEqual(near(1));
+      expect(invoiceDecisions(late(), run("2026-12-19"), false).map((d: any) => d.bit)).toEqual([ANTICIPATION_NEAR]); // show day
+      expect(invoiceDecisions(late({ anticipation_sent: ANTICIPATION_NEAR }), run("2026-12-18"), false)).toEqual([]);
+    });
+    it("already sent: never sends the two weeks email twice", () => {
+      for (const day of ["2026-12-12", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"]) {
+        expect(invoiceDecisions(late({ anticipation_sent: ANTICIPATION_FAR }), run(day), false)).toEqual([]);
+      }
+    });
+    it("keeps the 20 hour spacing", () => {
+      expect(invoiceDecisions(late({ last_anticipation_at: "2026-12-14T06:00:00Z" }), run("2026-12-14"), false)).toEqual([]);
+    });
+    it("normal 8 to 14 day window is unchanged, and 15 days out still waits", () => {
+      expect(invoiceDecisions(late(), run("2026-12-04"), false)).toEqual([]); // 15 out
+      expect(invoiceDecisions(late(), run("2026-12-05"), false)).toEqual(far(14));
+      expect(invoiceDecisions(late(), run("2026-12-11"), false)).toEqual(far(8));
+      expect(invoiceDecisions(late(), run("2026-12-12"), false)).toEqual(far(7)); // first run inside the mark
+    });
+    it("the schedule preview shows the catch-up once, then See you tomorrow a later day", () => {
+      const out = simulateInvoice(late(), Date.parse("2026-12-14T20:00:00Z"), 30);
+      expect(out.map(e => [e.type, e.planned_date_pt])).toEqual([["two_weeks_out", "2026-12-15"], ["see_you_tomorrow", "2026-12-18"]]);
+      expect(out[0].label).toBe("Your evening is almost here");
+      // Booked two days before: catch-up, then See you tomorrow on the next run, never both in one run.
+      const tight = simulateInvoice(late(), Date.parse("2026-12-16T20:00:00Z"), 30);
+      expect(tight.map(e => [e.type, e.planned_date_pt])).toEqual([["two_weeks_out", "2026-12-17"], ["see_you_tomorrow", "2026-12-18"]]);
+      expect(tight[0].label).toBe("Your evening is almost here");
+      // Booked the day before: only See you tomorrow.
+      expect(simulateInvoice(late(), Date.parse("2026-12-17T20:00:00Z"), 30).map(e => e.type)).toEqual(["see_you_tomorrow"]);
+    });
+    it("the sender picks the email by the bit and marks only 2 to 7 real days as late", () => {
+      expect(anticipationEmailDays({ bit: ANTICIPATION_FAR, days: 4 })).toBeGreaterThanOrEqual(7);
+      expect(anticipationEmailDays({ bit: ANTICIPATION_FAR, days: 12 })).toBe(12);
+      expect(anticipationEmailDays({ bit: ANTICIPATION_NEAR, days: 1 })).toBe(1);
+      expect(isLateAnticipation({ bit: ANTICIPATION_FAR, days: 2 })).toBe(true);
+      expect(isLateAnticipation({ bit: ANTICIPATION_FAR, days: 7 })).toBe(true);
+      expect(isLateAnticipation({ bit: ANTICIPATION_FAR, days: 8 })).toBe(false);
+      expect(isLateAnticipation({ bit: ANTICIPATION_NEAR, days: 1 })).toBe(false);
+      const src = readFileSync("supabase/functions/invoice-reminders/index.ts", "utf8");
+      expect(src).toContain("anticipationEmail(inv, anticipationEmailDays(d)");
+      expect(src).toContain("lateBooking: isLateAnticipation(d)");
+      expect(src).not.toContain("d.days >= 7");
+    });
   });
   it("proposal follow ups go out on day 2, 5 and 7", () => {
     const out = simulateProposal({ recipient_email: "p@x.com", sent_at: "2026-10-21T17:00:00Z", followup_step: 0, last_followup_at: null, hold_until: null, event_end_ms: null }, NOW, 30);
@@ -70,6 +131,7 @@ describe("email schedule rules", () => {
   });
   it("classifies and shows blocked sends", () => {
     expect(classifyEmail("invoice-email", "Two weeks to go")).toBe("two_weeks_out");
+    expect(classifyEmail("invoice-email", "Your evening is almost here")).toBe("two_weeks_out");
     expect(sentStatus({ status: "blocked", block_reason: "suppressed", delivery_status: null })).toBe("Blocked: suppressed");
   });
   it("email logging never throws and the cron jobs use the shared rules", () => {

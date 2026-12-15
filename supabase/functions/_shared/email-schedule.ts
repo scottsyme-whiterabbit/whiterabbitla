@@ -48,6 +48,8 @@ export const BALANCE_DAYS_OUT = [7, 2, 0];
 export const MIN_HOURS_BETWEEN = 20;
 export const ANTICIPATION_FAR = 1;
 export const ANTICIPATION_NEAR = 2;
+/** Fewest days out at which a late booking still gets the "Two weeks to go" email. */
+export const LATE_FAR_MIN_DAYS = 2;
 
 export type ScheduleInvoice = {
   id?: string;
@@ -96,6 +98,10 @@ export function invoiceDecisions(inv: ScheduleInvoice, now: number, holidayTomor
       let bit = 0;
       const eff = holidayTomorrow ? days - 1 : days;
       if (!(sent & ANTICIPATION_FAR) && eff >= 8 && eff <= 14) bit = ANTICIPATION_FAR;
+      // Late booking catch-up: the event is already inside the 8 day mark, so
+      // the day-of details email goes once on the next run, down to 2 days
+      // out. At 1 day or less only "See you tomorrow" goes.
+      else if (!(sent & ANTICIPATION_FAR) && eff < 8 && days >= LATE_FAR_MIN_DAYS) bit = ANTICIPATION_FAR;
       else if (!(sent & ANTICIPATION_NEAR) && days <= 1) bit = ANTICIPATION_NEAR;
       if (bit) out.push({ kind: "anticipation", bit, days });
     }
@@ -142,9 +148,25 @@ const upcoming = (type: string, label: string, t: number, recipient: string, sou
   type, label, planned_at: new Date(t).toISOString(), planned_date_pt: pacificYmd(t), recipient, source, source_id, ...extra,
 });
 
-export function anticipationType(bit: number) {
-  return bit === ANTICIPATION_FAR ? ["two_weeks_out", "Two weeks to go"] : ["see_you_tomorrow", "See you tomorrow"];
+/** True only for the day-of details catch-up sent 2 to 7 real days before the event. */
+export const isLateAnticipation = (d: { bit: number; days: number }) =>
+  d.bit === ANTICIPATION_FAR && d.days >= LATE_FAR_MIN_DAYS && d.days <= 7;
+
+export function anticipationType(bit: number, days?: number) {
+  const late = days !== undefined && isLateAnticipation({ bit, days });
+  return bit === ANTICIPATION_FAR
+    ? ["two_weeks_out", late ? "Your evening is almost here" : "Two weeks to go"]
+    : ["see_you_tomorrow", "See you tomorrow"];
 }
+
+/**
+ * Days value handed to anticipationEmail, which selects the day-of details
+ * template at 7 or more. The bit chooses the template, so a late catch-up
+ * still renders that email. The real day count separately selects its late
+ * booking subject and opening.
+ */
+export const anticipationEmailDays = (d: { bit: number; days: number }) =>
+  d.bit === ANTICIPATION_FAR ? Math.max(d.days, 7) : d.days;
 
 /** Replays future daily runs, assuming each send succeeds and nothing else changes. */
 export function simulateInvoice(inv: ScheduleInvoice, now: number, horizonDays = 30): UpcomingEmail[] {
@@ -159,7 +181,7 @@ export function simulateInvoice(inv: ScheduleInvoice, now: number, horizonDays =
         out.push(upcoming(`invoice_reminder_${d.n}`, `Unpaid invoice reminder ${d.n} of ${MAX_INITIAL_REMINDERS}`, t, to, "invoice", s.id));
         s.initial_reminders_sent = d.n; s.last_reminder_at = at;
       } else if (d.kind === "anticipation") {
-        const [type, label] = anticipationType(d.bit);
+        const [type, label] = anticipationType(d.bit, d.days);
         out.push(upcoming(type, label, t, to, "invoice", s.id));
         s.anticipation_sent = (s.anticipation_sent || 0) | d.bit; s.last_anticipation_at = at;
       } else {
@@ -379,7 +401,7 @@ export function simulatePostShow(d: SchedulePostShow, now: number, horizonDays =
 /** Email type from the send label and subject, for the admin timeline. */
 export function classifyEmail(label: string, subject: string): string {
   const s = subject.toLowerCase();
-  if (s === "two weeks to go") return "two_weeks_out";
+  if (s === "two weeks to go" || s === "your evening is almost here") return "two_weeks_out";
   if (s === "see you tomorrow") return "see_you_tomorrow";
   if (s.startsWith("invoice for")) return "invoice";
   if (s.startsWith("paid in full")) return "paid_in_full_receipt";
