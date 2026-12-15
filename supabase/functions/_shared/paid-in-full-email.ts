@@ -27,12 +27,10 @@ export function paidInFullInvoicesEmail(inv: Invoice, invoices: PaidInvoiceLine[
   const monthDay = d ? `${MONTH_NAMES[d.month - 1]} ${d.day}` : "";
   const monthDayYear = d ? `${monthDay}, ${d.year}` : "";
   const venue = (inv.venue || "").trim();
-  const eventType = (inv.event_type || "").trim();
-  const area = venue && venue.length <= 30 ? venue : eventType;
   const two = invoices.length > 1;
 
-  const subjectTail = [monthDay, area].filter(Boolean).join(" ");
-  const subject = `Your White Rabbit LA ${two ? "Invoices" : "Invoice"}${subjectTail ? `, ${subjectTail} Show` : ""}`;
+  // One subject for every case, one payment or two. Approved by Scott.
+  const subject = "Your receipts from White Rabbit";
 
   const firstName = (inv.client_name || "").trim().split(/\s+/)[0] || "there";
   const tier = (inv.tier_name || "").trim();
