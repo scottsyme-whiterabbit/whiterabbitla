@@ -30,7 +30,7 @@ export function paidInFullInvoicesEmail(inv: Invoice, invoices: PaidInvoiceLine[
   const two = invoices.length > 1;
 
   // One subject for every case, one payment or two. Approved by Scott.
-  const subject = "Your receipts from White Rabbit";
+  const subject = "Your confirmed reservation receipts from White Rabbit";
 
   const firstName = (inv.client_name || "").trim().split(/\s+/)[0] || "there";
   const tier = (inv.tier_name || "").trim();

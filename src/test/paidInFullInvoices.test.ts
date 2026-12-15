@@ -71,7 +71,7 @@ describe("paid in full invoice email: wording", () => {
       { number: "WR-2026-1006-ABCDEF-1", payment: payment(75000, "dep") },
       { number: "WR-2026-1006-ABCDEF-2", payment: payment(75000, "bal") },
     ]);
-    expect(e.subject).toBe("Your receipts from White Rabbit");
+    expect(e.subject).toBe("Your confirmed reservation receipts from White Rabbit");
     expect(e.text).toBe([
       "Hi Test,",
       "Attached are the invoices for the Cocktail Hour at Lucky Tiki Test Room on October 6, 2026, for your records.",
@@ -84,7 +84,7 @@ describe("paid in full invoice email: wording", () => {
 
   it("one payment, exact subject and body", () => {
     const e = paidInFullInvoicesEmail(invoice(), [{ number: "WR-2026-1006-ABCDEF-1", payment: payment(150000, "one") }]);
-    expect(e.subject).toBe("Your receipts from White Rabbit");
+    expect(e.subject).toBe("Your confirmed reservation receipts from White Rabbit");
     expect(e.text).toBe([
       "Hi Test,",
       "Attached is the invoice for the Cocktail Hour at Lucky Tiki Test Room on October 6, 2026, for your records.",
@@ -109,16 +109,16 @@ describe("paid in full invoice email: wording", () => {
   it("keeps the same subject whatever the venue, and drops the venue from the body when there is none", () => {
     const none = paidInFullInvoicesEmail(invoice({ venue: null }), [{ number: "N-1", payment: payment(150000, "one") }]);
     expect(none.text).toContain("Attached is the invoice for the Cocktail Hour on October 6, 2026, for your records.");
-    expect(none.subject).toBe("Your receipts from White Rabbit");
+    expect(none.subject).toBe("Your confirmed reservation receipts from White Rabbit");
     const long = paidInFullInvoicesEmail(invoice({ venue: "The Very Long Named Grand Ballroom Of Beverly Hills" }), [{ number: "N-1", payment: payment(150000, "one") }]);
-    expect(long.subject).toBe("Your receipts from White Rabbit");
+    expect(long.subject).toBe("Your confirmed reservation receipts from White Rabbit");
     const bare = paidInFullInvoicesEmail(invoice({ venue: null, event_type: null }), [{ number: "N-1", payment: payment(150000, "one") }]);
-    expect(bare.subject).toBe("Your receipts from White Rabbit");
+    expect(bare.subject).toBe("Your confirmed reservation receipts from White Rabbit");
   });
 
   it("never states a date it cannot read", () => {
     const e = paidInFullInvoicesEmail(invoice({ event_date: "june" }), [{ number: "N-1", payment: payment(150000, "one") }]);
-    expect(e.subject).toBe("Your receipts from White Rabbit");
+    expect(e.subject).toBe("Your confirmed reservation receipts from White Rabbit");
     expect(e.text).toContain("Attached is the invoice for the Cocktail Hour at Lucky Tiki Test Room, for your records.");
   });
 
@@ -192,7 +192,7 @@ describe("paid in full invoice email: sending rules", () => {
       "White-Rabbit-Invoice-WR-2026-1006-ABCDEF-1.pdf",
       "White-Rabbit-Invoice-WR-2026-1006-ABCDEF-2.pdf",
     ]);
-    expect(sent[0].email.subject).toBe("Your receipts from White Rabbit");
+    expect(sent[0].email.subject).toBe("Your confirmed reservation receipts from White Rabbit");
     expect(deps.readPaymentIntent.mock.calls.map((c: any[]) => c[0])).toEqual(["pi_dep", "pi_bal"]);
   });
 
@@ -212,7 +212,7 @@ describe("paid in full invoice email: sending rules", () => {
     const r = await sendPaidInFullInvoices({ inv: invoice(), priorPaymentIntentId: null, alreadyPaidCents: 0, finalPaymentIntentId: "pi_one", finalPaidCents: 150000 }, deps);
     expect(r.sent).toBe(true);
     expect(sent[0].attachments).toHaveLength(1);
-    expect(sent[0].email.subject).toBe("Your receipts from White Rabbit");
+    expect(sent[0].email.subject).toBe("Your confirmed reservation receipts from White Rabbit");
   });
 
   const skips = async (input: any, intents: any, over: any = {}) => {
