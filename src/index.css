@@ -357,6 +357,41 @@ html {
   outline-offset: 2px;
 }
 
+/* Quiet gold buttons: exact filled class tokens, public routes only. */
+body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"], [class~="bg-gold"]) {
+  transition-property: background-color, box-shadow, transform, border-color;
+  transition-duration: 260ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"], [class~="bg-gold"]):hover {
+    background-color: color-mix(in srgb, hsl(var(--accent)) 92%, hsl(var(--cream)));
+    box-shadow: 0 0 0 1px hsl(var(--accent) / 0.55), 0 6px 18px -10px hsl(var(--accent) / 0.45);
+    transform: none;
+  }
+}
+
+body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"], [class~="bg-gold"]):active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: 0 0 0 1px hsl(var(--accent) / 0.55), 0 2px 6px -4px hsl(var(--accent) / 0.3);
+  transition-duration: 120ms;
+}
+
+body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"], [class~="bg-gold"]):focus-visible {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px hsl(var(--forest-dark));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"], [class~="bg-gold"]),
+  body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"], [class~="bg-gold"]):is(:hover, :active) {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+}
+
 /* Accessibility: respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

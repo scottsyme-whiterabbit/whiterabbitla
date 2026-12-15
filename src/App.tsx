@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import RemovedRouteRedirect from "@/components/RemovedRouteRedirect";
 import { retiredCityRoutes } from "@/data/retiredCityRoutes";
 import Navbar from "@/components/Navbar";
@@ -56,6 +56,12 @@ const OfficialRules = lazy(() => import("./pages/OfficialRules"));
 const PageFallback = () => <div className="bg-background min-h-screen" />;
 
 const queryClient = new QueryClient();
+
+// Lets central public-site styles exclude every admin route, including portals.
+const RouteStyleScope = () => {
+  const { pathname } = useLocation();
+  return <span hidden data-route-scope={pathname === "/admin" || pathname.startsWith("/admin/") ? "admin" : "public"} />;
+};
 
 const AppContent = () => {
   usePageTracking();
@@ -123,6 +129,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <RouteStyleScope />
           <PostHogRouteSync />
           <Suspense fallback={<PageFallback />}>
           <Routes>
