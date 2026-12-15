@@ -10,8 +10,7 @@ interface SetupImage {
 interface ProposalSetupSectionProps {
   table: SetupImage;
   stage: SetupImage;
-  lights: SetupImage;
-  /** Which pieces to show. Defaults to all three. */
+  /** Which package pieces to show. Only the table and curtains have visuals. */
   pieces?: SetupPieces;
 }
 
@@ -23,7 +22,7 @@ interface SetupItemProps {
   imageAreaClassName: string;
 }
 
-type PieceKey = keyof SetupPieces;
+type PieceKey = Exclude<keyof SetupPieces, "lights">;
 
 const floorShadow = { filter: "drop-shadow(0 14px 18px rgba(0,0,0,0.35))" };
 
@@ -48,10 +47,10 @@ function SetupItem({ image, alt, label, caption, imageAreaClassName }: SetupItem
   );
 }
 
-export default function ProposalSetupSection({ table, stage, lights, pieces }: ProposalSetupSectionProps) {
+export default function ProposalSetupSection({ table, stage, pieces }: ProposalSetupSectionProps) {
   const show = pieces ?? { table: true, stage: true, lights: true };
-  // Desktop order is table, stage, lights.
-  const shown = (["table", "stage", "lights"] as PieceKey[]).filter((k) => show[k]);
+  // Lights-only packages have no visual setup section.
+  const shown = (["table", "stage"] as PieceKey[]).filter((k) => show[k]);
   const count = shown.length;
   if (count === 0) return null;
 
@@ -68,12 +67,6 @@ export default function ProposalSetupSection({ table, stage, lights, pieces }: P
       label: "THE STAGE",
       caption: "Emerald velvet curtains on a black frame.",
     },
-    lights: {
-      image: lights,
-      alt: "Two stage lights on stands and six uplights",
-      label: "THE LIGHT",
-      caption: "Two stage lights and six uplights.",
-    },
   };
 
   // Mobile: the curtains span the full width on top when shown; the others
@@ -83,21 +76,7 @@ export default function ProposalSetupSection({ table, stage, lights, pieces }: P
     k === "stage" && full ? "h-[168px] md:h-64 lg:h-72" : "h-44 md:h-64 lg:h-72";
 
   let grid: ReactNode;
-  if (count === 3) {
-    grid = (
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-8 md:items-start">
-        <div className="col-span-2 md:col-span-1 md:order-2">
-          <SetupItem {...items.stage} imageAreaClassName={area("stage", true)} />
-        </div>
-        <div className="md:order-1">
-          <SetupItem {...items.table} imageAreaClassName={area("table", false)} />
-        </div>
-        <div className="md:order-3">
-          <SetupItem {...items.lights} imageAreaClassName={area("lights", false)} />
-        </div>
-      </div>
-    );
-  } else if (count === 2) {
+  if (count === 2) {
     const stageOnTop = show.stage;
     grid = (
       <div

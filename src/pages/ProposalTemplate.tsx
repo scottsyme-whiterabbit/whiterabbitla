@@ -11,7 +11,6 @@ import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
 import { setupPiecesForTier, findSignedTier, hasAnySetupPiece, ALL_SETUP_PIECES, type SetupPieces } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
 import setupStage from "@/assets/proposal-setup/setup-stage.webp";
-import setupLights from "@/assets/proposal-setup/setup-lights.webp";
 import threeStars from "@/assets/three-stars-gold.png";
 import { formatHoldMonthDay, v2TierDisplays, v2TierItemDisplay, V2_INSURANCE_LINE } from "@/lib/proposalV2";
 import wrScriptLogo from "@/assets/wr-wordmark-cream.png";
@@ -477,7 +476,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <ProposalSetupSection
           table={{ src: setupTable, width: 590, height: 1000 }}
           stage={{ src: setupStage, width: 1400, height: 1026 }}
-          lights={{ src: setupLights, width: 1200, height: 1169 }}
           pieces={setupPieces}
         />
       )}
