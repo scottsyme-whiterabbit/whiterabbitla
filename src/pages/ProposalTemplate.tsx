@@ -7,6 +7,10 @@ import { Plus, Instagram, Linkedin } from "lucide-react";
 import OrnamentalDivider from "@/components/OrnamentalDivider";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
+import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
+import setupTable from "@/assets/proposal-setup/setup-table.webp";
+import setupStage from "@/assets/proposal-setup/setup-stage.webp";
+import setupLights from "@/assets/proposal-setup/setup-lights.webp";
 import threeStars from "@/assets/three-stars-gold.png";
 import { formatHoldMonthDay, v2TierDisplays, v2TierItemDisplay, V2_INSURANCE_LINE } from "@/lib/proposalV2";
 import wrScriptLogo from "@/assets/wr-wordmark-cream.png";
@@ -462,6 +466,13 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       }
+      {!reservation && data.tiers.length > 0 && (
+        <ProposalSetupSection
+          table={{ src: setupTable, width: 590, height: 1000 }}
+          stage={{ src: setupStage, width: 1400, height: 1026 }}
+          lights={{ src: setupLights, width: 1200, height: 1169 }}
+        />
+      )}
       {/* WHAT HAPPENS NEXT */}
       {!reservation && <section className="relative bg-cream py-14 md:py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
