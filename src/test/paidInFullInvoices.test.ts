@@ -127,11 +127,89 @@ describe("paid in full invoice email: wording", () => {
       { number: "N-1", payment: payment(75000, "dep") }, { number: "N-2", payment: payment(75000, "bal") },
     ]);
     expect(e.text + e.html + e.subject).not.toMatch(/[\u2013\u2014]/);
-    expect(e.html).not.toMatch(/<a\s|\/pay\//);
+    // No pay button: nothing links to the pay page and the button style is absent.
+    expect(e.html).not.toMatch(/\/pay\//);
+    expect(e.html).not.toContain("background:#C9A3A8");
+    expect(e.html).not.toMatch(/text-transform:uppercase;">[^<]*pay/i);
     expect(e.html).toContain("Georgia");
     expect(e.html).toContain("#223D34");
     expect(e.html).toContain("Best,<br/>- Scott");
     expect(e.html.match(/Best,/g)).toHaveLength(1);
+  });
+});
+
+describe("paid in full invoice email: branded shell", () => {
+  const shellPath = "../../supabase/functions/_shared/invoice-email.ts";
+  const two = () => paidInFullInvoicesEmail(invoice(), [
+    { number: "N-1", payment: payment(75000, "dep") }, { number: "N-2", payment: payment(75000, "bal") },
+  ]);
+
+  it("leaves the shared shell byte-identical when no footer is given", async () => {
+    const { emailShell }: any = await import(/* @vite-ignore */ shellPath);
+    const body = "<p>Test body</p>";
+    const plain = emailShell(body);
+    expect(emailShell(body, undefined, undefined, null)).toBe(plain);
+    expect(emailShell(body, undefined, undefined, undefined)).toBe(plain);
+    expect(plain).toContain("Scott Syme · White Rabbit LA<br/>");
+    expect(plain).toContain('(424) 394-1850 · <a href="mailto:scott.syme@whiterabbitla.com" style="color:#6c7a72;">scott.syme@whiterabbitla.com</a>');
+    // With a pay button too, as the signing email uses it.
+    const cta = emailShell(body, "https://whiterabbitla.com/pay/x", "View & pay invoice");
+    expect(emailShell(body, "https://whiterabbitla.com/pay/x", "View & pay invoice", null)).toBe(cta);
+    expect(cta).toContain("Scott Syme · White Rabbit LA");
+    // The exact footer the shell has always produced.
+    expect(plain.endsWith(`<div style="border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;">
+      Scott Syme · White Rabbit LA<br/>
+      (424) 394-1850 · <a href="mailto:scott.syme@whiterabbitla.com" style="color:#6c7a72;">scott.syme@whiterabbitla.com</a>
+    </div>
+  </div></body></html>`)).toBe(true);
+  });
+
+  it("a custom footer replaces only the inside of the footer div", async () => {
+    const { emailShell }: any = await import(/* @vite-ignore */ shellPath);
+    const body = "<p>Test body</p>";
+    const custom = emailShell(body, null, null, "CUSTOM FOOTER");
+    const [before, after] = emailShell(body).split(/Scott Syme · White Rabbit LA<br\/>\n.*<\/a>/);
+    expect(custom).toBe(`${before}CUSTOM FOOTER${after}`);
+  });
+
+  it("uses the signing email's look: logo, gold header, cream background, green text", () => {
+    const html = two().html;
+    expect(html).toContain('<img src="https://whiterabbitla.com/email-logo.png" alt="White Rabbit LA"');
+    expect(html).toContain('color:#D4A843;text-transform:uppercase;margin-top:12px;">White Rabbit LA</div>');
+    expect(html).toContain("background:#F8F5F0");
+    expect(html).toContain("color:#223D34");
+    expect(html).toContain("font-family:Georgia,'Times New Roman',serif");
+    expect(html).toContain("font-family:Montserrat,Arial,sans-serif");
+  });
+
+  it("has no pay button", () => {
+    const html = two().html;
+    expect(html).not.toContain("background:#C9A3A8");
+    expect(html).not.toMatch(/\/pay\//);
+    expect(html).not.toMatch(/pay invoice|pay balance|view &amp; pay/i);
+  });
+
+  it("carries all seven business lines in the footer, each on its own line, and not the default footer", () => {
+    const html = two().html;
+    const footer = html.slice(html.indexOf("border-top:1px solid #e3ddd3"));
+    const lines = footer.split("<br/>").map((l: string) => l.replace(/<[^>]+>/g, "").replace(/^[^>]*>/, "").trim());
+    expect(lines).toEqual([
+      "White Rabbit Entertainment Productions LLC",
+      "DBA White Rabbit LA",
+      "7393 W. Manchester Ave #209",
+      "Los Angeles, CA 90045",
+      "(424) 394-1850",
+      "scott.syme@whiterabbitla.com",
+      "whiterabbitla.com",
+    ]);
+    expect(html).not.toContain("Scott Syme · White Rabbit LA");
+  });
+
+  it("keeps the approved paragraphs and their markup inside the shell", () => {
+    const e = two();
+    for (const p of e.text.split("\n\n")) {
+      expect(e.html).toContain(`<p style="margin:0 0 18px;">${p.replace(/\n/g, "<br/>")}</p>`);
+    }
   });
 });
 

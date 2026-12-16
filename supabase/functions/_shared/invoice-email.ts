@@ -44,7 +44,9 @@ export { parsePriceToCents } from "./price-cents.ts";
 const esc = (s: unknown) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function emailShell(bodyHtml: string, ctaUrl?: string | null, ctaLabel?: string | null) {
+// `footerHtml` is optional: left out or null, the output is exactly what it
+// has always been; a string replaces only what sits inside the footer div.
+export function emailShell(bodyHtml: string, ctaUrl?: string | null, ctaLabel?: string | null, footerHtml?: string | null) {
   const cta = ctaUrl
     ? `<div style="text-align:center;margin:34px 0 30px;">
       <a href="${ctaUrl}" style="display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;">${esc(ctaLabel)}</a>
@@ -59,8 +61,8 @@ export function emailShell(bodyHtml: string, ctaUrl?: string | null, ctaLabel?: 
     ${bodyHtml}
     ${cta}
     <div style="border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;">
-      Scott Syme · White Rabbit LA<br/>
-      (424) 394-1850 · <a href="mailto:${REPLY_TO}" style="color:#6c7a72;">${REPLY_TO}</a>
+      ${typeof footerHtml === "string" ? footerHtml : `Scott Syme · White Rabbit LA<br/>
+      (424) 394-1850 · <a href="mailto:${REPLY_TO}" style="color:#6c7a72;">${REPLY_TO}</a>`}
     </div>
   </div></body></html>`;
 }

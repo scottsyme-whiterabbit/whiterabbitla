@@ -1,6 +1,6 @@
 import { gatedResendFetch } from "./send-gate.ts";
 import { parseEventDate } from "./event-date.ts";
-import { type Invoice } from "./invoice-email.ts";
+import { type Invoice, emailShell } from "./invoice-email.ts";
 import { type PaidPayment, invoiceMoney } from "./invoice-pdf.ts";
 
 // The one follow-up email a client gets when their invoice becomes paid in
@@ -21,7 +21,21 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 const esc = (s: unknown) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** Subject, plain text and matching simple HTML. Pure: no network, no database. */
+/**
+ * Footer for this email, placed inside the shared email shell's footer div:
+ * the full business block, one line each.
+ */
+export const paidInFullFooterHtml = [
+  "White Rabbit Entertainment Productions LLC",
+  "DBA White Rabbit LA",
+  "7393 W. Manchester Ave #209",
+  "Los Angeles, CA 90045",
+  `<a href="tel:+14243941850" style="color:#6c7a72;">(424) 394-1850</a>`,
+  `<a href="mailto:${PAID_IN_FULL_REPLY_TO}" style="color:#6c7a72;">${PAID_IN_FULL_REPLY_TO}</a>`,
+  `<a href="https://whiterabbitla.com" style="color:#6c7a72;">whiterabbitla.com</a>`,
+].join("<br/>\n      ");
+
+/** Subject, plain text and HTML in the shared branded shell, with no pay button. Pure: no network, no database. */
 export function paidInFullInvoicesEmail(inv: Invoice, invoices: PaidInvoiceLine[]): PaidInFullEmail {
   const d = parseEventDate(inv.event_date);
   const monthDay = d ? `${MONTH_NAMES[d.month - 1]} ${d.day}` : "";
@@ -59,9 +73,9 @@ export function paidInFullInvoicesEmail(inv: Invoice, invoices: PaidInvoiceLine[
   );
 
   const text = paragraphs.join("\n\n");
-  const html = `<!DOCTYPE html><html><body style="margin:0;padding:24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;">
-${paragraphs.map((p) => `<p style="margin:0 0 18px;">${esc(p).replace(/\n/g, "<br/>")}</p>`).join("\n")}
-</body></html>`;
+  const paragraphsHtml = paragraphs.map((p) => `<p style="margin:0 0 18px;">${esc(p).replace(/\n/g, "<br/>")}</p>`).join("\n");
+  // Same branded shell as the signing email, with no pay button and its own footer.
+  const html = emailShell(paragraphsHtml, null, null, paidInFullFooterHtml);
   return { subject, text, html };
 }
 
