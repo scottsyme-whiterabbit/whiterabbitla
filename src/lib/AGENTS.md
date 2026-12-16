@@ -1,0 +1,1 @@
+- Your Setup photo switches (`proposals.show_table`, `show_curtain`; null follows the package) resolve only through `resolveSetup` in `src/lib/proposalSetup.ts`; the public payload carries them for v2 only and only as booleans, so untouched proposals stay identical.

@@ -39,4 +39,3 @@
 - v2 payment: choice in `_shared/payment-choice.ts` (invoice `deposit_percent`); wording and FAQ default from `V2_PAYMENT_TIMING` in `agreement-terms.ts`; invoice emails use read-only `_shared/invoice-template.ts`.
 - v2 short notice: `isShortNoticeEvent` on the stored date, server side (sign and send).
 - Signing day-of answers: `_shared/day-of-logistics.ts`; fill only EMPTY deal fields.
-- Your Setup photo switches (`proposals.show_table`, `show_curtain`; null follows the package) resolve only through `resolveSetup` in `src/lib/proposalSetup.ts`; the public payload carries them for v2 only and only as booleans, so untouched proposals stay identical.
