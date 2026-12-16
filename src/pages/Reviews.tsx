@@ -11,6 +11,18 @@ import ServicesFooterBlock from "@/components/ServicesFooterBlock";
 
 const reviews = [
 {
+  name: "Charlene F.",
+  role: "Bayside Real Estate Partners Holiday Party, Manhattan Beach",
+  text: "Five stars for Scott Syme of White Rabbit LA! He performed during cocktail hour at our holiday party and absolutely blew us away. From the mentalism to the card tricks, we kept looking at each other in utter amazement. He made the night so much fun. If you’re looking for a magician for your next event, book Scotty. I’d hire him again in a heartbeat!",
+  rating: 5
+},
+{
+  name: "Stephanie D.",
+  role: "Bayside Real Estate Partners Holiday Party, Manhattan Beach",
+  text: "Unbelievable! Scott worked our Christmas party in Manhattan Beach, the magic was incredible and blew all of our minds. I am still stumped, it was incredibly entertaining and Scott is so engaging and funny! A+++ and will be hiring for many more parties! Cannot wait to see him again!",
+  rating: 5
+},
+{
   name: "Markos B.",
   role: "Film Studio Holiday Party, West Hollywood",
   text: "Highly Recommend Scott! He's a total professional and was the star of our corporate holiday party. He showed up on time, in a fancy tuxedo, and wowed guests the whole night (many guests continued to talk about his performance highly the next week at work). 10/10",
