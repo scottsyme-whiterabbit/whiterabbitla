@@ -64,3 +64,39 @@ export function findSignedTier<T extends { name: string }>(tiers: T[], tierName:
   // A renamed package on a one-package proposal can only be that package.
   return tiers.length === 1 ? tiers[0] : null;
 }
+
+// Per-proposal switches from the editor. null or undefined follows the
+// package; a boolean replaces that piece, signed or not.
+export interface SetupOverrides {
+  show_table?: boolean | null;
+  show_curtain?: boolean | null;
+}
+
+export const hasSetupOverride = (o: SetupOverrides | null | undefined) =>
+  typeof o?.show_table === "boolean" || typeof o?.show_curtain === "boolean";
+
+export function applySetupOverrides(pieces: SetupPieces, o: SetupOverrides | null | undefined): SetupPieces {
+  return {
+    ...pieces,
+    table: typeof o?.show_table === "boolean" ? o.show_table : pieces.table,
+    stage: typeof o?.show_curtain === "boolean" ? o.show_curtain : pieces.stage,
+  };
+}
+
+/**
+ * The pieces the page shows and whether the Your Setup section renders.
+ * With no switch set this is exactly the long-standing rule. Once a switch
+ * is set, the section hides when neither the table nor the curtain shows.
+ */
+export function resolveSetup(opts: {
+  tierCount: number;
+  signed: boolean;
+  basePieces: SetupPieces;
+  overrides?: SetupOverrides | null;
+}): { pieces: SetupPieces; show: boolean } {
+  const pieces = applySetupOverrides(opts.basePieces, opts.overrides);
+  const show = opts.tierCount > 0 && (hasSetupOverride(opts.overrides)
+    ? pieces.table || pieces.stage
+    : !opts.signed || hasAnySetupPiece(pieces));
+  return { pieces, show };
+}

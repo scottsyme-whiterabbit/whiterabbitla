@@ -8,7 +8,7 @@ import OrnamentalDivider from "@/components/OrnamentalDivider";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
-import { setupPiecesForTier, findSignedTier, hasAnySetupPiece, ALL_SETUP_PIECES, type SetupPieces } from "@/lib/proposalSetup";
+import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
 import setupStage from "@/assets/proposal-setup/setup-stage.webp";
 import threeStars from "@/assets/three-stars-gold.png";
@@ -99,6 +99,9 @@ export interface ProposalData {
   // Template v2 only. Absent or false on every older proposal.
   template_v2?: boolean | null;
   castle_invitation?: boolean | null;
+  // Your Setup photo switches. null or absent follows the package.
+  show_curtain?: boolean | null;
+  show_table?: boolean | null;
   hold_until?: string | null;
   hold_display?: "standard" | "competing" | null;
   hold_mode?: "auto" | "standard" | "competing" | "off" | null; // editor only, never in the public payload
@@ -170,10 +173,15 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
     : null;
   // Setup pieces: signed proposals show only what the signed package includes.
   // Unsigned proposals have no package selection on the page, so they show all three.
-  const setupPieces: SetupPieces = reservation
-    ? setupPiecesForTier(signedTier ?? findSignedTier(data.tiers, reservation.tier_name))
-    : ALL_SETUP_PIECES;
-  const showSetup = data.tiers.length > 0 && (!reservation || hasAnySetupPiece(setupPieces));
+  // The editor's switches (show_table, show_curtain) then replace a piece when set.
+  const { pieces: setupPieces, show: showSetup } = resolveSetup({
+    tierCount: data.tiers.length,
+    signed: !!reservation,
+    basePieces: reservation
+      ? setupPiecesForTier(signedTier ?? findSignedTier(data.tiers, reservation.tier_name))
+      : ALL_SETUP_PIECES,
+    overrides: data,
+  });
   const fullName = `${data.first_name} ${data.last_name}`.trim();
   const reserveLabel = "Sign & Reserve";
 

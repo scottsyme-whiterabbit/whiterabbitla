@@ -31,6 +31,11 @@ export function publicProposal(row: Record<string, unknown>, holdDisplay: HoldDi
       ? row.hold_until
       : null;
     result.hold_display = holdDisplay === "standard" || holdDisplay === "competing" ? holdDisplay : null;
+    // Your Setup photo switches. Only a real true or false travels; null or a
+    // column that does not exist yet adds no key, so those payloads stay identical.
+    for (const key of ["show_curtain", "show_table"] as const) {
+      if (typeof row[key] === "boolean") result[key] = row[key];
+    }
   }
   return result;
 }

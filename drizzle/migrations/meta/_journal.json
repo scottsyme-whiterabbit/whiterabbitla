@@ -148,6 +148,13 @@
       "when": 1797209555601,
       "tag": "0020_booking_gate_deal_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797447165812,
+      "tag": "0021_proposals_setup_photo_switches",
+      "breakpoints": true
     }
   ]
 }

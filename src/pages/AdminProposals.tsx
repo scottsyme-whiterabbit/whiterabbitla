@@ -15,6 +15,7 @@ import { DrivePhotoBank } from "@/components/DrivePhotoBank";
 import { ExpandableField } from "@/components/admin/MobileTextEditor";
 import { useAdminAuth } from "@/contexts/AdminAuthContext";
 import AdminGate, { AdminSignOutButton } from "@/components/admin/AdminGate";
+import { Switch } from "@/components/ui/switch";
 import ResidencyAdmin from "@/components/admin/ResidencyAdmin";
 import SignedAgreementsTab from "@/components/admin/SignedAgreementsTab";
 import PaymentsTab from "@/components/admin/PaymentsTab";
@@ -880,6 +881,7 @@ const ProposalEditor = ({
 
   const inputCls = "w-full min-h-[44px] border border-forest-dark/20 px-3 py-2 bg-white text-base";
   const labelCls = "block text-xs uppercase tracking-wider text-forest-dark/60 mb-1";
+  const showSwitchCls = "data-[state=checked]:bg-forest-dark data-[state=unchecked]:bg-forest-dark/20";
   const sectionCls = "bg-white border border-forest-dark/10 p-6 mb-6";
 
   return (
@@ -1234,6 +1236,49 @@ const ProposalEditor = ({
           {proposal.tiers.map((tier, i) => (
             <TierEditor key={i} eventType={proposal.event_type} tier={tier} onChange={(patch) => updateTier(i, patch)} onAddStandardLines={(lines) => update({ tiers: addLinesCascading(proposal.tiers, i, lines) })} onRemove={() => removeTier(i)} index={i} />
           ))}
+        </div>
+
+        {/* What shows on the proposal */}
+        <div className={sectionCls}>
+          <h2 className="font-serif text-xl text-forest-dark mb-4">What shows on the proposal</h2>
+          {([
+            ["show_curtain", "Curtain photo (Your Setup)"],
+            ["show_table", "Cocktail table photo (Your Setup)"],
+          ] as const).map(([field, label]) => {
+            const override = proposal[field];
+            const isSet = typeof override === "boolean";
+            return (
+              <div key={field} className="flex items-center gap-3 min-h-[44px]">
+                <Switch
+                  aria-label={label}
+                  className={showSwitchCls}
+                  // No override: an unsent or unsigned proposal shows every setup photo today.
+                  checked={isSet ? override : true}
+                  onCheckedChange={(on) => update({ [field]: on })}
+                />
+                <span className="text-base text-forest-dark">{label}</span>
+                {isSet && (
+                  <button
+                    type="button"
+                    onClick={() => update({ [field]: null })}
+                    className="ml-auto text-xs text-forest-dark/60 underline hover:text-forest-dark"
+                  >
+                    Reset to package
+                  </button>
+                )}
+              </div>
+            );
+          })}
+          <div className="flex items-center gap-3 min-h-[44px]">
+            <Switch
+              aria-label="Magic Castle invitation badge"
+              className={showSwitchCls}
+              checked={proposal.castle_invitation === true}
+              onCheckedChange={(on) => update({ castle_invitation: on })}
+            />
+            <span className="text-base text-forest-dark">Magic Castle invitation badge</span>
+          </div>
+          <p className="text-xs text-forest-dark/60 mt-2">Follows the package until you change it.</p>
         </div>
 
         </EditorSection>
