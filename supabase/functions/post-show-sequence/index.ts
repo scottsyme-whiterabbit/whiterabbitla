@@ -269,7 +269,7 @@ function email1ThankYou(deal: Deal): { subject: string; preheader: string; html:
     ? "A wedding at its best feels like being let in on something, and yours did."
     : type.includes("corporate")
       ? "What I hope you are left with are shared moments your guests talk about long after the evening ends."
-      : "Your guests did not watch the show, they became the show, and that was down to the room you built before I ever opened a case.";
+      : "You put together a great room, and your guests made the night a joy to perform for.";
 
   const innerHtml = `<!-- Headline -->
 <tr><td style="padding: 0 40px 0; text-align:center;" class="padding-mobile">
@@ -287,8 +287,8 @@ Thank You, ${name}
 <p style="margin:0 0 18px;">Thank you for letting me into your evening.</p>
 <p style="margin:0 0 18px;">${typeLine}</p>
 <p style="margin:0 0 18px;">Nights like that one are the reason I do this.</p>
-<p style="margin:0 0 18px;">If anything stood out to you, I would love to hear it. And if you have a minute to put a few words down about the evening, it is how other hosts find their way to me.</p>
-${trackedCTA(`${SITE_URL}/review?cid=${contactId}`, "Share A Few Words", contactId, 0)}
+<p style="margin:0 0 18px;">If you have a moment, writing a quick review helps my business more than you know. Honest reviews from hosts like you are the main way new clients find White Rabbit.</p>
+${trackedCTA(`${SITE_URL}/review?cid=${contactId}`, "Leave a Review", contactId, 0)}
 <p style="margin:24px 0 18px;">Either way, thank you for trusting me with your night. My number is (424) 394-1850 whenever you need it.</p>
 ${signoff()}
 </td></tr>`;

@@ -264,7 +264,7 @@ describe("switch on: post-show emails use the dark stationery", () => {
 
   it("the button is champagne gold with deep green lettering", () => {
     const html = render(postShowCases[0]).html;
-    expect(html).toMatch(new RegExp(`color:${C.card}; background-color:${C.gold}; text-decoration:none; font-weight:bold; border-radius:2px;">Share A Few Words</a>`));
+    expect(html).toMatch(new RegExp(`color:${C.card}; background-color:${C.gold}; text-decoration:none; font-weight:bold; border-radius:2px;">Leave a Review</a>`));
   });
 });
 
