@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { newsletterClickDecision, statusAfterNewsletterOpen } from "../_shared/engagement-rules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -208,7 +209,7 @@ serve(async (req) => {
           await supabase.from("action_log").insert({
             action_type: "email_opened",
             contact_email: recipientEmail,
-            contact_name: contact?.name || coldContact?.contact_name || null,
+            contact_name: (contact as any)?.name || (coldContact as any)?.contact_name || null,
             summary: `${recipientEmail} opened an email`,
             metadata: { source: contact ? "newsletter" : "cold", user_agent: body.data?.user_agent || null },
           });
@@ -223,18 +224,14 @@ serve(async (req) => {
 
           const totalOpens = openCount || 1;
 
-          if (totalOpens >= 5 && contact.engagement_status !== "hot") {
+          // Opens never make a contact hot; see _shared/engagement-rules.ts.
+          const nextStatus = statusAfterNewsletterOpen(contact.engagement_status, totalOpens);
+          if (nextStatus) {
             await supabase
               .from("newsletter_contacts")
-              .update({ engagement_status: "hot" })
+              .update({ engagement_status: nextStatus })
               .eq("id", contact.id);
-            console.log(`Contact ${recipientEmail} upgraded to hot (${totalOpens} opens)`);
-          } else if (totalOpens >= 1 && contact.engagement_status === "new") {
-            await supabase
-              .from("newsletter_contacts")
-              .update({ engagement_status: "warm" })
-              .eq("id", contact.id);
-            console.log(`Contact ${recipientEmail} upgraded to warm (opened)`);
+            console.log(`Contact ${recipientEmail} upgraded to ${nextStatus} (${totalOpens} opens)`);
           }
         }
       }
@@ -245,8 +242,13 @@ serve(async (req) => {
       const recipientEmail = parseEmail(body.data?.to?.[0]) ?? parseEmail(body.data?.email);
       if (recipientEmail) {
         const contact = await getContactByEmail(recipientEmail);
+        const clickRule = newsletterClickDecision(body.data?.click?.link);
 
-        if (contact) {
+        if (contact && !clickRule.log) {
+          console.log(`Contact ${recipientEmail} clicked the unsubscribe link: not logged, not marked hot, no alert`);
+        }
+
+        if (contact && clickRule.log) {
           // Persist click row for newsletter contact
           await supabase.from("newsletter_clicks").insert({
             contact_id: contact.id,
@@ -258,7 +260,7 @@ serve(async (req) => {
           await supabase.from("action_log").insert({
             action_type: "email_clicked",
             contact_email: recipientEmail,
-            contact_name: contact.name || null,
+            contact_name: (contact as any).name || null,
             summary: `${recipientEmail} clicked a link`,
             metadata: { link: body.data?.click?.link || null, source: "newsletter" },
           });
@@ -303,7 +305,7 @@ serve(async (req) => {
           await supabase.from("action_log").insert({
             action_type: "email_clicked",
             contact_email: recipientEmail,
-            contact_name: coldContact.contact_name || null,
+            contact_name: (coldContact as any).contact_name || null,
             summary: `${recipientEmail} clicked a link`,
             metadata: { link: _clickedLinkAll, source: "cold" },
           });

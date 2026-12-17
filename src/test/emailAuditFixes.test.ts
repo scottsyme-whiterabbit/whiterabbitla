@@ -184,11 +184,37 @@ describe("commercial footer", () => {
       "White Rabbit Entertainment Productions LLC, DBA White Rabbit LA",
       "7393 W Manchester Ave #209, Los Angeles, CA 90045",
       "(424) 394-1850",
+      "https://www.whiterabbitla.com",
       `Unsubscribe: ${link}`,
       "You are receiving this because of your work in events. This is a promotional message from White Rabbit LA.",
     ]);
     expect(commercialFooterText({ email })).not.toContain("promotional");
     expect(text).not.toContain(EM_DASH);
+  });
+  it("the website link sits between the phone line and Unsubscribe, in every version", () => {
+    const site = '<a href="https://www.whiterabbitla.com"';
+    const plain = commercialFooterHtml({ email, variant: "plain" });
+    expect(plain).toContain(`(424) 394-1850<br>\n${site} style="color:#888;text-decoration:underline;">www.whiterabbitla.com</a><br>\n<a href="${link}"`);
+    const dark = commercialFooterHtml({ email, variant: "dark" });
+    expect(dark).toContain(`(424) 394-1850</a><br/>\n${site} style="color:rgba(245,240,232,0.55); text-decoration:underline;">www.whiterabbitla.com</a><br/>\n<a href="${link}"`);
+    for (const html of [plain, dark]) expect(html.match(/www\.whiterabbitla\.com<\/a>/g)).toHaveLength(1);
+    const lines = commercialFooterText({ email }).split("\n");
+    expect(lines.indexOf("https://www.whiterabbitla.com")).toBe(lines.indexOf("(424) 394-1850") + 1);
+    expect(lines.indexOf(`Unsubscribe: ${link}`)).toBe(lines.indexOf("https://www.whiterabbitla.com") + 1);
+  });
+  it("adText replaces the disclosure only when given, and only with adLine", () => {
+    const cold = "You are receiving this because of your work in events. This is a promotional message from White Rabbit LA.";
+    const own = "This is a promotional message from White Rabbit LA.";
+    for (const variant of ["dark", "plain"] as const) {
+      expect(commercialFooterHtml({ email, variant, adLine: true })).toContain(cold);
+      const custom = commercialFooterHtml({ email, variant, adLine: true, adText: own });
+      expect(custom).toContain(own);
+      expect(custom).not.toContain("your work in events");
+      expect(commercialFooterHtml({ email, variant, adText: own })).toBe(commercialFooterHtml({ email, variant }));
+    }
+    expect(commercialFooterText({ email, adLine: true }).split("\n").pop()).toBe(cold);
+    expect(commercialFooterText({ email, adLine: true, adText: own }).split("\n").pop()).toBe(own);
+    expect(commercialFooterText({ email, adText: own })).toBe(commercialFooterText({ email }));
   });
   it("newsletter HTML gets the footer once, before </body>, and only when it is missing", () => {
     const out = ensureCommercialFooter("<html><body><p>Hi</p></body></html>", email);

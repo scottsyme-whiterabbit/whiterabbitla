@@ -8,7 +8,7 @@
  * the only sender, behind SPHERE_DRIP_ENABLED in feature-flags.ts.
  */
 import { DAY_MS, isShiftHoliday, pacificYmd } from "./email-schedule.ts";
-import { commercialFooterHtml, commercialFooterText } from "./email-footer.ts";
+import { commercialFooterHtml, commercialFooterText, FOOTER_WEBSITE_URL } from "./email-footer.ts";
 import { renderSeasonPlaceholders } from "./season.ts";
 import {
   STATIONERY_COLORS, STATIONERY_STRIP_LINE, STATIONERY_TAGLINE, escapeHtml, renderStationeryShell,
@@ -179,11 +179,15 @@ export function sphereGreeting(firstName?: string | null): string {
   return first ? `Hi ${first},` : "Hi there,";
 }
 
+/** The promotional disclosure for this list (not the cold-outreach wording). */
+export const SPHERE_AD_TEXT = "This is a promotional message from White Rabbit LA.";
+
 /** The commercial footer's lines, without its wrapper, recolored for the dark card. */
 function footerLines(email: string): string {
-  return commercialFooterHtml({ email, variant: "plain" })
+  return commercialFooterHtml({ email, variant: "plain", adLine: true, adText: SPHERE_AD_TEXT })
     .replace(/^<div[^>]*>\s*/, "")
     .replace(/\s*<\/div>\s*$/, "")
+    .replace(`<a href="${FOOTER_WEBSITE_URL}" style="color:#888;`, `<a href="${FOOTER_WEBSITE_URL}" class="lnk" style="color:${C.goldBright};`)
     .replace(/color:#888/g, `color:${C.muted}`);
 }
 
@@ -237,7 +241,7 @@ export function renderSphereEmail(
     "Best,\n- Scott",
     `${t.ctaLabel}: ${t.ctaUrl}`,
     `${STATIONERY_STRIP_LINE}\n(424) 394-1850 | ${SPHERE_REPLY_TO}\n${STATIONERY_TAGLINE}`,
-    commercialFooterText({ email: opts.email }),
+    commercialFooterText({ email: opts.email, adLine: true, adText: SPHERE_AD_TEXT }),
   ].join("\n\n");
 
   return { subject, preheader, html, text };

@@ -162,6 +162,29 @@ describe("sphere drip emails", () => {
   });
 });
 
+describe("sphere drip footer", () => {
+  const AD = "This is a promotional message from White Rabbit LA.";
+  for (const step of STEPS) {
+    it(`email ${step + 1}: website link in gold, own disclosure, unsubscribe link unchanged`, () => {
+      const m = mail(step);
+      expect(m.html).toContain('(424) 394-1850<br>\n<a href="https://www.whiterabbitla.com" class="lnk" style="color:#D4AF6A;text-decoration:underline;">www.whiterabbitla.com</a><br>\n<a href="https://whiterabbitla.com/unsubscribe?email=dana%40example.com" style="color:#C7C1B5;text-decoration:underline;">Unsubscribe</a><br>\n' + AD);
+      expect(m.html).not.toContain("#888");
+      const lines = m.text.split("\n");
+      expect(lines.slice(-4)).toEqual([
+        "(424) 394-1850",
+        "https://www.whiterabbitla.com",
+        "Unsubscribe: https://whiterabbitla.com/unsubscribe?email=dana%40example.com",
+        AD,
+      ]);
+      for (const part of [m.html, m.text]) {
+        expect(part.split(AD)).toHaveLength(2);
+        expect(part).not.toContain("your work in events");
+        expect(part).not.toContain("You are receiving this");
+      }
+    });
+  }
+});
+
 describe("wave 1", () => {
   const row = (over: Record<string, unknown> = {}) =>
     ({ email: "host@example.com", source: "csv", subscribed: true, drip_campaign: "welcome", ...over });
