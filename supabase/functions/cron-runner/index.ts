@@ -18,7 +18,9 @@ serve(async (req) => {
     if (req.method === "GET") {
       const url = new URL(req.url);
       const key = url.searchParams.get("key") || "";
-      authorized = key === "wr-cron-2026-xK9mP4vL";
+      // The key lives in the CRON_RUNNER_KEY secret. Missing or empty: GET is refused.
+      const expected = Deno.env.get("CRON_RUNNER_KEY") || "";
+      authorized = expected.length > 0 && key === expected;
     } else {
       const body = await req.json().catch(() => ({}));
       const password = body.adminPassword || "";

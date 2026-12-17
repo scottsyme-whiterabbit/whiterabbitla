@@ -1,3 +1,5 @@
+import { welcomeForPayment } from "../_shared/welcome-confirmation.ts";
+import { welcomeDeps } from "./welcome.ts";
 import { isInactiveInvoice, INACTIVE_INVOICE_STATUS_FILTER } from "../_shared/invoice-status.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { type StripeEnv, stripeEnvironment, verifyWebhook } from "../_shared/stripe.ts";
@@ -157,7 +159,21 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
 
   const updated: Invoice = { ...inv, amount_paid_cents: newPaid };
   const templateV2 = fullyPaid ? false : await invoiceIsTemplateV2(supabase, inv.agreement_id);
-  if (inv.client_email) {
+  // LWRC-69: while STATIONERY_EMAILS_ENABLED is true, the first payment on a
+  // signed proposal sends ONE welcome confirmation instead of this receipt.
+  // Switch off, or anything missing or unsure: the receipt below goes out
+  // exactly as it always has.
+  const welcome = await welcomeForPayment({
+    inv: updated,
+    alreadyPaidCents: alreadyPaid,
+    hadEarlierPayment: !!(inv.deposit_paid_at || (data as any).paid_in_full_at || (data as any).stripe_session_id),
+    paidCents: paid,
+    fullyPaid,
+    paymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : null,
+  }, () => welcomeDeps(supabase));
+  if (welcome.sent) {
+    console.log(`welcome confirmation sent for invoice ${inv.id}; separate receipt not sent`);
+  } else if (inv.client_email) {
     const { subject, html } = receiptEmail(updated, paid, fullyPaid, { templateV2 });
     await sendEmail(inv.client_email, subject, html);
   }
@@ -216,6 +232,9 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
 
   // Paid in full: one follow-up email with a PAID invoice per payment. Runs
   // last, behind its switch, and can never fail or change the payment above.
+  // LWRC-69: not sent when the welcome confirmation already carried this
+  // payment's receipt. Nothing else follows in this handler.
+  if (welcome.sent) return;
   if (fullyPaid && PAID_IN_FULL_INVOICE_EMAIL_ENABLED) {
     try {
       await sendPaidInFullInvoices({

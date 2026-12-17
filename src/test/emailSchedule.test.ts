@@ -112,7 +112,8 @@ describe("email schedule rules", () => {
     expect(followupHoldState("2026-12-09", Date.parse("2026-12-10T05:00:00Z"))).toBe("ends_today");
 
     expect(v2FollowupHoldLine("December 9")).toBe("Your date is held until December 9. If you need a little more time, call or email me and I'm happy to extend it.");
-    const fn = readFileSync("supabase/functions/proposal-followup/index.ts", "utf8");
+    // The three emails moved, unchanged, from index.ts into templates.ts (LWRC-69).
+    const fn = readFileSync("supabase/functions/proposal-followup/index.ts", "utf8") + readFileSync("supabase/functions/proposal-followup/templates.ts", "utf8");
     // The hold line is only built while the hold is running, and only for v2.
     expect(fn).toContain('prop.template_v2 === true ? followupHoldState(prop.hold_until, now) : null');
     expect(fn).toContain('v2Hold === "held" || v2Hold === "ends_today"');

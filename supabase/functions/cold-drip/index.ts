@@ -1,5 +1,10 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { COLD_DRIP_ENABLED, emailDisabledBody } from "../_shared/feature-flags.ts";
+import { commercialFooterHtml } from "../_shared/email-footer.ts";
+import { GUARD_ERROR_LIMIT, markColdRowReplied, shouldStopEmailing } from "../_shared/stop-guard.ts";
+import { renderSeasonPlaceholders } from "../_shared/season.ts";
+import { COLD_FROM, COLD_REPLY_TO, LOCKED_COLD_STEPS, isLockedColdBucket, renderLockedColdEmail } from "../_shared/cold-locked-sequences.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -103,21 +108,7 @@ body { margin: 0; padding: 0; width: 100% !important; background-color: #335747;
 ${innerHtml}
 
 <!-- Footer -->
-<tr><td style="padding: 0 40px;" class="padding-mobile">
-<hr style="border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;" />
-</td></tr>
-<tr><td style="padding: 0 40px 12px; text-align:center;" class="padding-mobile">
-<p style="margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);">
-White Rabbit · Los Angeles<br/>
-7393 W. Manchester Ave #209, Los Angeles, CA 90045<br/>
-<a href="mailto:events@whiterabbitla.com" style="color:#C9A3A8; text-decoration:none;">events@whiterabbitla.com</a> · <a href="tel:+14243941850" style="color:rgba(248,245,240,0.4); text-decoration:none;">(424) 394-1850</a>
-</p>
-</td></tr>
-<tr><td style="padding: 0 40px 32px; text-align:center;" class="padding-mobile">
-<p style="margin:0; font-family:Georgia,serif; font-size:11px; color:rgba(245,240,232,0.25);">
-<a href="${SITE_URL}/unsubscribe?email=${encodeURIComponent(email)}" style="color:rgba(245,240,232,0.3); text-decoration:underline;">Unsubscribe</a>
-</p>
-</td></tr>
+${commercialFooterHtml({ email, variant: "dark", adLine: true })}
 
 </table>
 </td></tr></table>
@@ -141,14 +132,16 @@ ${html}
 // Keeps the open-tracking pixel + List-Unsubscribe header (set in send call).
 
 const PLAIN_FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`;
-const CALENDAR_PUBLIC_URL = "https://whiterabbitla.com/book";
+// Scott's real 15 minute call booking page (the old /book page now redirects to /contact).
+const CALENDAR_PUBLIC_URL = "https://calendar.app.google/58WjggPt3RFAcJjq8";
 
 function plainCalendarSentence(contactId: string, step: number, campaign: string): string {
-  // Tracked link rendered as plain inline text — no button, no border, no color chrome.
+  // Tracked link rendered as plain inline text: no button, no border, no color chrome.
+  // The visible link is the tracked URL itself, so the text and the href match.
   const sep = CALENDAR_PUBLIC_URL.includes("?") ? "&" : "?";
   const tagged = `${CALENDAR_PUBLIC_URL}${sep}utm_source=email&utm_medium=cold-drip&utm_campaign=${encodeURIComponent(campaign)}&utm_content=step-${step}`;
   const tracking = `${TRACK_URL}?cid=${contactId}&step=${step}&r=${encodeURIComponent(tagged)}`;
-  return `Happy to jump on a quick call — here's my calendar: <a href="${tracking}">${CALENDAR_PUBLIC_URL}</a>`;
+  return `Happy to jump on a quick call. Here is my calendar: <a href="${tracking}">${tracking.replace(/&/g, "&amp;")}</a>`;
 }
 
 function plainSignature(): string {
@@ -166,7 +159,6 @@ function plainBody(paragraphs: string[]): string {
 
 function wrapPlainEmail(preheader: string, innerHtml: string, email: string, contactId: string, step: number): string {
   const openPixel = `<img src="${OPEN_TRACK_URL}?cid=${contactId}&step=${step}" width="1" height="1" style="display:block;width:1px;height:1px;border:0;" alt="" />`;
-  const unsubUrl = `${SITE_URL}/unsubscribe?email=${encodeURIComponent(email)}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,10 +180,7 @@ a.plain{color:#000;text-decoration:none}
 <div class="preheader">${preheader}</div>
 <div class="wrap">
 ${innerHtml}
-<div class="legal">
-White Rabbit LA · 7393 W. Manchester Ave #209, Los Angeles, CA 90045<br>
-<a href="${unsubUrl}">Unsubscribe</a>
-</div>
+${commercialFooterHtml({ email, variant: "plain", adLine: true })}
 </div>
 ${openPixel}
 </body></html>`;
@@ -210,6 +199,17 @@ function bookCallCTA(contactId: string, step: number, campaign: string): string 
   return `<p style="margin:24px 0 0; text-align:center;">
 <a href="${trackingUrl}" target="_blank" style="display:inline-block; padding:12px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#C9A3A8; text-decoration:none; font-weight:bold; border:1px solid #C9A3A8; border-radius:2px;">Book a Call</a>
 </p>`;
+}
+
+// "Grab a time here." in the locked cold copy: a tracked link to Scott's
+// booking page. Email 1 (step 0) is the plain personal layout, so its link has
+// no color or border chrome; later steps use the trackedLink style.
+function grabTimeLink(contactId: string, step: number, campaign: string): string {
+  if (step !== 0) return trackedLink(CALENDAR_URL, "Grab a time here.", contactId, step, campaign);
+  const sep = CALENDAR_URL.includes("?") ? "&" : "?";
+  const taggedUrl = `${CALENDAR_URL}${sep}utm_source=email&utm_medium=cold-drip&utm_campaign=${encodeURIComponent(campaign)}&utm_content=step-${step}`;
+  const trackingUrl = `${TRACK_URL}?cid=${contactId}&step=${step}&r=${encodeURIComponent(taggedUrl)}`;
+  return `<a href="${trackingUrl}">Grab a time here.</a>`;
 }
 
 // Merge field helpers with graceful null fallbacks.
@@ -237,10 +237,26 @@ function getCampaignEmail(
   tournamentCourse: string | null = null,
 ): { subject: string; preheader: string; innerHtml: string } {
   const firstName = extractFirstName(name);
+
+  // Locked copy (LWRC-69): the eight locked buckets send Scott's approved
+  // three emails from _shared/cold-locked-sequences.ts. The older templates
+  // for those buckets stay below, unused, so a rollback is one revert.
+  if (isLockedColdBucket(category)) {
+    const locked = renderLockedColdEmail(category, step, firstName, company, grabTimeLink(contactId, step, category), step === 0 ? "plain" : "dark");
+    // A step outside 0..2 has no locked email: an empty subject makes the caller skip the row.
+    if (!locked) return { subject: "", preheader: "", innerHtml: "" };
+    const sendDate = new Date();
+    return {
+      subject: renderSeasonPlaceholders(locked.subject, sendDate),
+      preheader: renderSeasonPlaceholders(locked.preheader, sendDate),
+      innerHtml: renderSeasonPlaceholders(locked.innerHtml, sendDate),
+    };
+  }
+
   const companyClause = mergeCompanyClause(company);
   const cityPhrase = mergeCityPhrase(city);
   const tournamentLabel = (tournamentName && tournamentName.trim()) || "your tournament";
-  const link = trackedLink(`${SITE_URL}/experience`, "whiterabbitla.com/event-magician", contactId, step, category);
+  const link = trackedLink(`${SITE_URL}/experience`, "whiterabbitla.com/experience", contactId, step, category);
   const siteLink = trackedLink(SITE_URL, "whiterabbitla.com", contactId, step, category);
   const deckLink = trackedLink(`${SITE_URL}/deck`, "digital lookbook", contactId, step, category);
   const quizLink = trackedLink(`${SITE_URL}/quiz`, "35-second quiz", contactId, step, category);
@@ -251,23 +267,23 @@ function getCampaignEmail(
   const articleLinks = {
     corporate_planner: {
       a1: trackedLink(`${SITE_URL}/blog/west-hollywood-holiday-party-magician`, "How to Choose the Perfect Corporate Event Entertainment", contactId, step, category),
-      a2: trackedLink(`${SITE_URL}/event-magician`, "See What a White Rabbit Event Looks Like", contactId, step, category),
+      a2: trackedLink(`${SITE_URL}/experience`, "See What a White Rabbit Event Looks Like", contactId, step, category),
     },
     wedding_planner: {
       a1: trackedLink(`${SITE_URL}/blog/entertainment-gap-planners-dont-know`, "The Entertainment Gap Piece", contactId, step, category),
       a2: trackedLink(`${SITE_URL}/blog/entertainment-gap-planners-dont-know`, "The Entertainment Gap Piece", contactId, step, category),
     },
     country_club: {
-      a1: trackedLink(`${SITE_URL}/event-magician`, "See What a White Rabbit Event Looks Like", contactId, step, category),
-      a2: trackedLink(`${SITE_URL}/event-magician`, "See What a White Rabbit Event Looks Like", contactId, step, category),
+      a1: trackedLink(`${SITE_URL}/experience`, "See What a White Rabbit Event Looks Like", contactId, step, category),
+      a2: trackedLink(`${SITE_URL}/experience`, "See What a White Rabbit Event Looks Like", contactId, step, category),
     },
     pr_agency: {
       a1: trackedLink(`${SITE_URL}/blog/best-magic-experiences-los-angeles`, "Why Magic Is the Perfect Experiential Element for Your Next Event", contactId, step, category),
       a2: trackedLink(`${SITE_URL}/blog/best-magic-experiences-los-angeles`, "Why Magic Is the Perfect Experiential Element for Your Next Event", contactId, step, category),
     },
     nonprofit: {
-      a1: trackedLink(`${SITE_URL}/event-magician`, "See How White Rabbit Transforms Events", contactId, step, category),
-      a2: trackedLink(`${SITE_URL}/event-magician`, "See How White Rabbit Transforms Events", contactId, step, category),
+      a1: trackedLink(`${SITE_URL}/experience`, "See How White Rabbit Transforms Events", contactId, step, category),
+      a2: trackedLink(`${SITE_URL}/experience`, "See How White Rabbit Transforms Events", contactId, step, category),
     },
     restaurant: {
       a1: trackedLink(`${SITE_URL}/blog/best-magic-experiences-los-angeles`, "Why Restaurants Are Adding Table-Side Magic to Their Programming", contactId, step, category),
@@ -275,7 +291,7 @@ function getCampaignEmail(
     },
     spirits: {
       a1: trackedLink(`${SITE_URL}/blog/magic-for-spirits-brands-activations`, "Why Spirits Brands Are Adding Live Magic to Their Activations", contactId, step, category),
-      a2: trackedLink(`${SITE_URL}/event-magician`, "See What a White Rabbit Brand Activation Looks Like", contactId, step, category),
+      a2: trackedLink(`${SITE_URL}/experience`, "See What a White Rabbit Brand Activation Looks Like", contactId, step, category),
     },
   };
   const arts = articleLinks[category] ?? articleLinks.corporate_planner;
@@ -751,7 +767,15 @@ ${signoffFull()}`),
   if (!templates || step < 0 || step >= templates.length) {
     return { subject: "", preheader: "", innerHtml: "" };
   }
-  return templates[step];
+  // Any {{upcoming_...}} season placeholder is filled in for today's date in
+  // Los Angeles, so the dry run, the admin preview and the send read the same.
+  const t = templates[step];
+  const now = new Date();
+  return {
+    subject: renderSeasonPlaceholders(t.subject, now),
+    preheader: renderSeasonPlaceholders(t.preheader, now),
+    innerHtml: renderSeasonPlaceholders(t.innerHtml, now),
+  };
 }
 
 // ═══════════════════════════════════════════════
@@ -765,8 +789,9 @@ serve(async (req) => {
 
   try {
     // Handle preview requests
+    let body: Record<string, any> = {};
     if (req.method === "POST") {
-      const body = await req.json();
+      body = (await req.json().catch(() => ({}))) || {};
       if (body.action === "preview") {
         const { category, step } = body;
         if (!category || step === undefined) {
@@ -809,9 +834,30 @@ serve(async (req) => {
     }
 
 
+    // Dry run: POST { dryRun: true, statuses?: string[], ids?: string[] }.
+    // Applies the same caps, timing and stop guard as a real run, sends
+    // nothing and writes nothing. It ignores the Tue-Thu window and the
+    // COLD_DRIP_ENABLED switch, so paused rows can be previewed.
+    const dryRun = body?.dryRun === true;
+    const KNOWN_STATUSES = ["active", "paused", "replied", "completed", "bounced", "unsubscribed", "scrubbed_zerobounce", "paused_catch_all", "suppressed", "paused_by_watchdog"];
+    const dryStatuses: string[] = dryRun && Array.isArray(body?.statuses)
+      ? body.statuses.filter((v: unknown) => typeof v === "string" && KNOWN_STATUSES.includes(v))
+      : [];
+    const statuses = dryStatuses.length ? dryStatuses : ["active"];
+    const dryIds: string[] = dryRun && Array.isArray(body?.ids)
+      ? [...new Set<string>(body.ids.filter((v: unknown) => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v as string)))].slice(0, 2000)
+      : [];
+
+    // Kill switch: a real run stops here, before any data is read.
+    if (!dryRun && !COLD_DRIP_ENABLED) {
+      return new Response(JSON.stringify(emailDisabledBody("COLD_DRIP_ENABLED")), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Send window guard: only send on Tue/Wed/Thu Pacific
     const pacificDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short" }).format(new Date());
-    if (!["Tue", "Wed", "Thu"].includes(pacificDay)) {
+    if (!dryRun && !["Tue", "Wed", "Thu"].includes(pacificDay)) {
       return new Response(JSON.stringify({ sent: 0, skipped: 0, completed: 0, message: `Skipped: ${pacificDay} is outside the Tue-Thu send window` }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -843,13 +889,35 @@ serve(async (req) => {
     // contacts (which have no started_at yet) drain first, oldest imports
     // first within step-0 — preventing the in-flight tail from monopolizing
     // the daily cap.
-    const { data: campaignsRaw, error: fetchErr } = await supabase
-      .from("cold_email_campaigns")
-      .select("*")
-      .eq("status", "active")
-      .lt("current_step", 5)
-      .order("started_at", { ascending: true, nullsFirst: true })
-      .order("created_at", { ascending: true });
+    const loadCampaigns = (ids?: string[]) => {
+      let q = supabase
+        .from("cold_email_campaigns")
+        .select("*")
+        .in("status", statuses)
+        .lt("current_step", 5);
+      if (ids) q = q.in("id", ids);
+      return q
+        .order("started_at", { ascending: true, nullsFirst: true })
+        .order("created_at", { ascending: true });
+    };
+    let campaignsRaw: any[] | null = null;
+    let fetchErr: unknown = null;
+    if (dryIds.length) {
+      // Dry run preview of chosen rows, read in small groups to keep each request short.
+      campaignsRaw = [];
+      for (let i = 0; i < dryIds.length && !fetchErr; i += 100) {
+        const { data, error } = await loadCampaigns(dryIds.slice(i, i + 100));
+        if (error) fetchErr = error;
+        else campaignsRaw.push(...(data || []));
+      }
+      campaignsRaw.sort((a, b) => {
+        const as = a.started_at ? Date.parse(a.started_at) : -Infinity;
+        const bs = b.started_at ? Date.parse(b.started_at) : -Infinity;
+        return as - bs || Date.parse(a.created_at) - Date.parse(b.created_at);
+      });
+    } else {
+      ({ data: campaignsRaw, error: fetchErr } = await loadCampaigns());
+    }
 
     // Priority categories drain first within their order group (small,
     // time-sensitive lists like charity_golf shouldn't get crowded out by
@@ -865,24 +933,32 @@ serve(async (req) => {
 
     if (fetchErr) throw fetchErr;
     if (!campaigns || campaigns.length === 0) {
-      return new Response(JSON.stringify({ sent: 0, skipped: 0, completed: 0, message: "No active campaigns" }), {
+      return new Response(JSON.stringify(dryRun ? { dryRun: true, wouldSend: [], skipped: [] } : { sent: 0, skipped: 0, completed: 0, message: "No active campaigns" }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
     // Per-category counters (sends + skip reasons) for fairness + observability
     const perCategorySent = new Map<string, number>();
-    const perCategorySkipped = new Map<string, { cap: number; timing: number; crash: number; other: number }>();
-    const bumpSkip = (cat: string, kind: "cap" | "timing" | "crash" | "other") => {
-      const cur = perCategorySkipped.get(cat) ?? { cap: 0, timing: 0, crash: 0, other: 0 };
+    const perCategorySkipped = new Map<string, { cap: number; timing: number; crash: number; other: number; guard: number }>();
+    const bumpSkip = (cat: string, kind: "cap" | "timing" | "crash" | "other" | "guard") => {
+      const cur = perCategorySkipped.get(cat) ?? { cap: 0, timing: 0, crash: 0, other: 0, guard: 0 };
       cur[kind]++;
       perCategorySkipped.set(cat, cur);
     };
+    // Stop guard skips by reason, and the dry run report.
+    const guardSkips: Record<string, number> = {};
+    let guardErrors = 0;
+    const wouldSend: unknown[] = [];
+    const skippedList: unknown[] = [];
+    const drySkip = (c: ColdCampaign, reason: string) => {
+      if (dryRun) skippedList.push({ id: c.id, email: c.email, category: c.campaign_category, step: c.current_step, reason });
+    };
 
     for (const campaign of campaigns as ColdCampaign[]) {
-      const cat = campaign.campaign_category;
+      const cat: string = campaign.campaign_category;
       try {
-        const maxSteps = cat === "spirits" ? 5 : cat === "charity_golf" ? 3 : 4;
+        const maxSteps = isLockedColdBucket(cat) ? LOCKED_COLD_STEPS : cat === "spirits" ? 5 : cat === "charity_golf" ? 3 : 4;
         const step = campaign.current_step;
         const lastSent = campaign.last_email_sent_at ? new Date(campaign.last_email_sent_at) : null;
         const started = campaign.started_at ? new Date(campaign.started_at) : null;
@@ -892,19 +968,23 @@ serve(async (req) => {
           // First email — send now
         } else if (step >= maxSteps) {
           // Completed
+          if (dryRun) { drySkip(campaign, "sequence_complete"); continue; }
           await supabase.from("cold_email_campaigns").update({ status: "completed" }).eq("id", campaign.id);
           completed++;
           continue;
         } else {
           // Check timing for next email
-          if (!lastSent) { skipped++; bumpSkip(cat, "timing"); continue; }
+          if (!lastSent) { skipped++; bumpSkip(cat, "timing"); drySkip(campaign, "timing"); continue; }
           const daysSinceLast = (now.getTime() - lastSent.getTime()) / (1000 * 60 * 60 * 24);
           // Spirits:         0, 3, 7, 14, 21 → intervals 3, 4, 7, 7
           // Wedding planner: 0, 3, 7, 14     → intervals 3, 4, 7
           // Charity golf:    0, 4, 9         → intervals 4, 5
           // Others:          0, 3, 10, 24    → intervals 3, 7, 14
+          // Locked buckets:  0, 3, 10        → intervals 3, 7 (three emails)
           let requiredDays: number;
-          if (cat === "spirits") {
+          if (isLockedColdBucket(cat)) {
+            requiredDays = step === 1 ? 3 : step === 2 ? 7 : 999;
+          } else if (cat === "spirits") {
             requiredDays = step === 1 ? 3 : step === 2 ? 4 : step === 3 ? 7 : step === 4 ? 7 : 999;
           } else if (cat === "wedding_planner") {
             requiredDays = step === 1 ? 3 : step === 2 ? 4 : step === 3 ? 7 : 999;
@@ -916,6 +996,7 @@ serve(async (req) => {
           if (daysSinceLast < requiredDays) {
             skipped++;
             bumpSkip(cat, "timing");
+            drySkip(campaign, "timing");
             continue;
           }
         }
@@ -925,6 +1006,7 @@ serve(async (req) => {
         if (catSentToday >= PER_CATEGORY_DAILY_CAP) {
           backlogged++;
           bumpSkip(cat, "cap");
+          drySkip(campaign, "category_daily_cap");
           continue;
         }
 
@@ -933,6 +1015,7 @@ serve(async (req) => {
           dailyCapReached = true;
           backlogged++;
           bumpSkip(cat, "cap");
+          drySkip(campaign, "daily_cap");
           continue;
         }
 
@@ -940,7 +1023,28 @@ serve(async (req) => {
         const firstName = extractFirstName(campaign.name);
         const template = getCampaignEmail(cat as CampaignCategory, step, firstName, campaign.id, campaign.company, campaign.city, campaign.tournament_name, campaign.tournament_date, campaign.tournament_course);
 
-        if (!template.subject) { skipped++; bumpSkip(cat, "other"); continue; }
+        if (!template.subject) { skipped++; bumpSkip(cat, "other"); drySkip(campaign, "no_template"); continue; }
+
+        // Shared stop guard, checked right before the send.
+        if (guardErrors >= GUARD_ERROR_LIMIT) { skipped++; bumpSkip(cat, "guard"); drySkip(campaign, "guard_error:too_many_errors"); continue; }
+        const guard = await shouldStopEmailing(supabase, campaign.email, { context: "cold" });
+        if (guard.stop) {
+          skipped++;
+          bumpSkip(cat, "guard");
+          guardSkips[guard.reason] = (guardSkips[guard.reason] || 0) + 1;
+          if (guard.reason.startsWith("guard_error")) guardErrors++;
+          drySkip(campaign, guard.reason);
+          // A contact who engaged leaves cold outreach for good. Never in a dry run.
+          if (!dryRun) await markColdRowReplied(supabase, campaign.id, guard.reason);
+          continue;
+        }
+
+        if (dryRun) {
+          wouldSend.push({ id: campaign.id, email: campaign.email, category: cat, step, subject: template.subject, reason: null });
+          sent++;
+          perCategorySent.set(cat, catSentToday + 1);
+          continue;
+        }
 
         const html = step === 0
           ? wrapPlainEmail(template.preheader, template.innerHtml, campaign.email, campaign.id, step)
@@ -948,46 +1052,79 @@ serve(async (req) => {
 
         const oneClickUrl = `https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/unsubscribe-oneclick?email=${encodeURIComponent(campaign.email)}`;
 
-        // Send via Resend
-        const emailRes = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${RESEND_KEY}`,
-          },
-          body: JSON.stringify({
-            from: "Scott Syme <scott.syme@whiterabbitla.com>",
-            reply_to: "scott.syme@whiterabbitla.com",
-            to: campaign.email,
-            subject: template.subject,
-            html,
-            headers: {
-              "List-Unsubscribe": `<mailto:unsubscribe@whiterabbitla.com?subject=unsubscribe>, <${oneClickUrl}>`,
-              "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-            },
-          }),
-        });
+        // Claim the row before sending: only the run whose conditional update
+        // returns a row sends, so two overlapping runs can never both send.
+        const nextStep = step + 1;
+        const claim: Record<string, unknown> = {
+          current_step: nextStep,
+          last_email_sent_at: now.toISOString(),
+          updated_at: now.toISOString(),
+        };
+        if (step === 0) claim.started_at = now.toISOString();
+        if (nextStep >= maxSteps) claim.status = "completed";
+        const { data: claimed, error: claimErr } = await supabase
+          .from("cold_email_campaigns")
+          .update(claim)
+          .eq("id", campaign.id)
+          .eq("current_step", step)
+          .eq("status", "active")
+          .select("id");
+        if (claimErr || !claimed?.length) {
+          if (claimErr) console.error(`Cold drip: claim failed for ${campaign.id}: ${claimErr.message}`);
+          skipped++;
+          bumpSkip(cat, "other");
+          continue;
+        }
 
-        if (emailRes.ok) {
-          const nextStep = step + 1;
-          const updates: Record<string, unknown> = {
-            current_step: nextStep,
-            last_email_sent_at: now.toISOString(),
-            updated_at: now.toISOString(),
-          };
-          if (step === 0) {
-            updates.started_at = now.toISOString();
-          }
-          if (nextStep >= maxSteps) {
-            updates.status = "completed";
-            completed++;
-          }
-          await supabase.from("cold_email_campaigns").update(updates).eq("id", campaign.id);
+        // Send via Resend. The Idempotency-Key makes a repeated request for
+        // the same contact and step a no-op at the provider.
+        let sendOk = false;
+        let errBody = "";
+        try {
+          const emailRes = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${RESEND_KEY}`,
+              "Idempotency-Key": `cold-${campaign.id}-step-${step}`,
+            },
+            body: JSON.stringify({
+              // Cold outreach only: sent from scott@hello.whiterabbitla.com, replies go to Scott's main inbox.
+              from: COLD_FROM,
+              reply_to: COLD_REPLY_TO,
+              to: campaign.email,
+              subject: template.subject,
+              html,
+              headers: {
+                "List-Unsubscribe": `<mailto:unsubscribe@whiterabbitla.com?subject=unsubscribe>, <${oneClickUrl}>`,
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+              },
+            }),
+          });
+          sendOk = emailRes.ok;
+          if (!sendOk) errBody = await emailRes.text();
+        } catch (sendErr) {
+          errBody = sendErr instanceof Error ? sendErr.message : String(sendErr);
+        }
+
+        if (sendOk) {
+          if (nextStep >= maxSteps) completed++;
           sent++;
           perCategorySent.set(cat, catSentToday + 1);
           console.log(`Cold drip: sent step ${step} to ${campaign.email} (${cat})`);
         } else {
-          const errBody = await emailRes.text();
+          // Provider failure: give the claim back so the step is retried on a later run.
+          await supabase
+            .from("cold_email_campaigns")
+            .update({
+              current_step: step,
+              last_email_sent_at: campaign.last_email_sent_at,
+              started_at: campaign.started_at,
+              status: "active",
+              updated_at: new Date().toISOString(),
+            })
+            .eq("id", campaign.id)
+            .eq("current_step", nextStep);
           console.error(`Cold drip: failed to send to ${campaign.email}: ${errBody}`);
           skipped++;
           bumpSkip(cat, "other");
@@ -997,24 +1134,31 @@ serve(async (req) => {
         console.error(`Cold drip: row crash id=${campaign.id} category=${cat} step=${campaign.current_step}:`, rowErr instanceof Error ? rowErr.message : rowErr);
         skipped++;
         bumpSkip(cat, "crash");
+        drySkip(campaign, "row_error");
         continue;
       }
     }
 
-    const perCategoryBreakdown: Record<string, { sent: number; skipped: { cap: number; timing: number; crash: number; other: number } }> = {};
+    if (dryRun) {
+      return new Response(JSON.stringify({ dryRun: true, wouldSend, skipped: skippedList }), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const perCategoryBreakdown: Record<string, { sent: number; skipped: { cap: number; timing: number; crash: number; other: number; guard: number } }> = {};
     const allCats = new Set<string>([...perCategorySent.keys(), ...perCategorySkipped.keys()]);
     for (const c of allCats) {
       perCategoryBreakdown[c] = {
         sent: perCategorySent.get(c) ?? 0,
-        skipped: perCategorySkipped.get(c) ?? { cap: 0, timing: 0, crash: 0, other: 0 },
+        skipped: perCategorySkipped.get(c) ?? { cap: 0, timing: 0, crash: 0, other: 0, guard: 0 },
       };
     }
 
     console.log(
-      `Cold drip summary: processed ${campaigns.length} rows, sent ${sent} emails, skipped ${skipped} (cap+timing+crash+other), completed ${completed}, backlogged ${backlogged}, sentTodayBefore ${sentToday}, dailyCapReached ${dailyCapReached}, per-category: ${JSON.stringify(perCategoryBreakdown)}`
+      `Cold drip summary: processed ${campaigns.length} rows, sent ${sent} emails, skipped ${skipped} (cap+timing+crash+other), completed ${completed}, backlogged ${backlogged}, sentTodayBefore ${sentToday}, dailyCapReached ${dailyCapReached}, guard skips: ${JSON.stringify(guardSkips)}, per-category: ${JSON.stringify(perCategoryBreakdown)}`
     );
 
-    return new Response(JSON.stringify({ sent, skipped, completed, backlogged, dailyCapReached, sentToday, processed: campaigns.length, perCategoryBreakdown }), {
+    return new Response(JSON.stringify({ sent, skipped, completed, backlogged, dailyCapReached, sentToday, processed: campaigns.length, guardSkips, perCategoryBreakdown }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {

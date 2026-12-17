@@ -11,6 +11,9 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { commercialFooterHtml } from "../_shared/email-footer.ts";
+import { GUARD_ERROR_LIMIT, markColdRowReplied, shouldStopEmailing } from "../_shared/stop-guard.ts";
+import { renderSeasonPlaceholders } from "../_shared/season.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -33,7 +36,9 @@ function extractFirstName(name: string | null | undefined): string {
 }
 
 function renderMerge(text: string, first: string, company: string | null): string {
-  return text
+  // Season placeholders in the stored copy are filled in for the send date in
+  // Los Angeles; the seasonal_campaign_copy rows themselves are never changed.
+  return renderSeasonPlaceholders(text, new Date())
     .replaceAll("{{first}}", first)
     .replaceAll("{{company}}", (company || "").trim());
 }
@@ -76,20 +81,7 @@ body{margin:0;padding:0;width:100% !important;background-color:#335747}
 <tr><td style="padding:0 40px 28px;font-family:Georgia,serif;font-size:15px;line-height:1.8;color:rgba(245,240,232,0.75)" class="padding-mobile">
 ${innerHtml}
 </td></tr>
-<tr><td style="padding:0 40px" class="padding-mobile">
-<hr style="border:none;border-top:1px solid rgba(201,163,168,0.15);margin:0 0 24px" />
-</td></tr>
-<tr><td style="padding:0 40px 12px;text-align:center" class="padding-mobile">
-<p style="margin:0;font-family:Georgia,serif;font-size:12px;color:rgba(245,240,232,0.4)">
-White Rabbit · Los Angeles<br/>7393 W. Manchester Ave #209, Los Angeles, CA 90045<br/>
-<a href="mailto:scott.syme@whiterabbitla.com" style="color:#C9A3A8;text-decoration:none">scott.syme@whiterabbitla.com</a> · <a href="tel:+14243941850" style="color:rgba(248,245,240,0.4);text-decoration:none">(424) 394-1850</a>
-</p>
-</td></tr>
-<tr><td style="padding:0 40px 32px;text-align:center" class="padding-mobile">
-<p style="margin:0;font-family:Georgia,serif;font-size:11px;color:rgba(245,240,232,0.25)">
-<a href="${SITE_URL}/unsubscribe?email=${encodeURIComponent(email)}" style="color:rgba(245,240,232,0.3);text-decoration:underline">Unsubscribe</a>
-</p>
-</td></tr>
+${commercialFooterHtml({ email, variant: "dark", adLine: true })}
 </table></td></tr></table></center>
 ${openPixel}
 </body></html>`;
@@ -352,11 +344,24 @@ serve(async (req) => {
       }
 
       const budget = Math.min(requestedLimit, globalRemaining);
-      const toSend = budget > 0 ? eligible.slice(0, budget) : [];
-      let sent = 0, failed = 0;
+      let sent = 0, failed = 0, attempted = 0, guardErrors = 0;
+      const guardSkips: Record<string, number> = {};
       const errors: string[] = [];
 
-      for (const c of toSend) {
+      // Walk the eligible list until the budget is used. A contact the stop
+      // guard holds back does not use up a slot, so held contacts at the top
+      // of the list can never starve the campaign.
+      for (const c of eligible) {
+        if (attempted >= budget || guardErrors >= GUARD_ERROR_LIMIT) break;
+        // Shared stop guard, checked right before the send.
+        const guard = await shouldStopEmailing(supabase, c.email, { context: "seasonal" });
+        if (guard.stop) {
+          guardSkips[guard.reason] = (guardSkips[guard.reason] || 0) + 1;
+          if (guard.reason.startsWith("guard_error")) guardErrors++;
+          await markColdRowReplied(supabase, c.id, guard.reason);
+          continue;
+        }
+        attempted++;
         const copy = copyByCategory.get(c.campaign_category)!;
         const first = extractFirstName(c.name);
         const subject = renderMerge(copy.subject, first, c.company);
@@ -369,7 +374,11 @@ serve(async (req) => {
 
         const res = await fetch("https://api.resend.com/emails", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_KEY}` },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${RESEND_KEY}`,
+            "Idempotency-Key": `seasonal-${c.id}-${key}`,
+          },
           body: JSON.stringify({
             from: "Scott Syme <scott.syme@whiterabbitla.com>",
             reply_to: "scott.syme@whiterabbitla.com",
@@ -409,7 +418,8 @@ serve(async (req) => {
       }
 
       perCampaign[key] = {
-        sent, failed, candidates: eligible.length, attempted: toSend.length,
+        sent, failed, candidates: eligible.length, attempted,
+        guard_skipped: guardSkips,
         by_category: byCategory, errors: errors.slice(0, 10),
       };
     }

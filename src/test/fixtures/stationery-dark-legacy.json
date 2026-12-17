@@ -1,0 +1,1077 @@
+{
+ "generatedFrom": "commit e8a2db5b, before the dark stationery work; never regenerate to make a test pass",
+ "invoice": [
+  {
+   "key": "invoice, deposit",
+   "fn": "invoiceEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    }
+   ],
+   "out": {
+    "subject": "Invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Your agreement is signed and your date is being held. Below is the invoice. You can secure it with the 50% deposit of <strong>$1,500</strong>, or settle the full <strong>$3,000</strong> now and be done with it.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Payment takes about a minute. Once it lands, the date is locked and I take it from there.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View &amp; pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "invoice, pay in full",
+   "fn": "invoiceEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 100,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    }
+   ],
+   "out": {
+    "subject": "Invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Your agreement is signed and your date is being held. Below is the invoice for the full <strong>$3,000</strong>, as you chose when you signed.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Payment takes about a minute. Once it lands, the date is locked and I take it from there.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View &amp; pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "invoice, sparse",
+   "fn": "invoiceEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": null,
+     "client_email": "alexandra@example.com",
+     "event_type": null,
+     "event_date": "june",
+     "venue": null,
+     "tier_name": null,
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    }
+   ],
+   "out": {
+    "subject": "Invoice for your White Rabbit LA evening",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>there,</p>\n  <p>Your agreement is signed and your date is being held. Below is the invoice. You can secure it with the 50% deposit of <strong>$1,500</strong>, or settle the full <strong>$3,000</strong> now and be done with it.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Total:</strong> $3,000\n  </div>\n  <p>Payment takes about a minute. Once it lands, the date is locked and I take it from there.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View &amp; pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 1, deposit",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    1
+   ],
+   "out": {
+    "subject": "Reminder: invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Just making sure the invoice reached you. The date is held until the deposit lands.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Deposit: <strong>$1,500</strong> &nbsp;·&nbsp; Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 1, pay in full",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 100,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    1
+   ],
+   "out": {
+    "subject": "Reminder: invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Just making sure the invoice reached you. The date is held until payment lands.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 2, deposit",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    2
+   ],
+   "out": {
+    "subject": "Reminder: invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Following up on the invoice for your evening. Either the 50% deposit or payment in full will lock the date.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Deposit: <strong>$1,500</strong> &nbsp;·&nbsp; Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 2, pay in full",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 100,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    2
+   ],
+   "out": {
+    "subject": "Reminder: invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Following up on the invoice for your evening. Payment in full will lock the date.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 3, deposit",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    3
+   ],
+   "out": {
+    "subject": "Reminder: invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Your date is still being held, though I can only hold it so long. The invoice is one click away.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Deposit: <strong>$1,500</strong> &nbsp;·&nbsp; Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 3, pay in full",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 100,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    3
+   ],
+   "out": {
+    "subject": "Reminder: invoice for The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Your date is still being held, though I can only hold it so long. The invoice is one click away.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 4, deposit",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    4
+   ],
+   "out": {
+    "subject": "Closing the loop on The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Last note from me on this one. If the timing has changed, tell me and I'll release the date with no hard feelings.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Deposit: <strong>$1,500</strong> &nbsp;·&nbsp; Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "reminder 4, pay in full",
+   "fn": "reminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 100,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    4
+   ],
+   "out": {
+    "subject": "Closing the loop on The Cocktail Hour",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Last note from me on this one. If the timing has changed, tell me and I'll release the date with no hard feelings.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Pay in full: <strong>$3,000</strong></p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "balance reminder 7",
+   "fn": "balanceReminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    7
+   ],
+   "out": {
+    "subject": "Balance due for Saturday, January 23",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>We're 7 days out. The remaining balance of <strong>$1,500</strong> is due before the performance.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Paid to date: $1,500. Everything else is handled on my end.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay balance</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "balance reminder 7, v2",
+   "fn": "balanceReminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    7,
+    {
+     "templateV2": true
+    }
+   ],
+   "out": {
+    "subject": "Balance due for Saturday, January 23",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>We're 7 days out. The remaining balance of <strong>$1,500</strong> is due the day before the performance.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Paid to date: $1,500. Everything else is handled on my end.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay balance</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "balance reminder 1",
+   "fn": "balanceReminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    1
+   ],
+   "out": {
+    "subject": "Balance due for Saturday, January 23",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>We're 1 day out. The remaining balance of <strong>$1,500</strong> is due before the performance.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Paid to date: $1,500. Everything else is handled on my end.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay balance</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "balance reminder 1, v2",
+   "fn": "balanceReminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    1,
+    {
+     "templateV2": true
+    }
+   ],
+   "out": {
+    "subject": "Balance due for Saturday, January 23",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>We're 1 day out. The remaining balance of <strong>$1,500</strong> is due the day before the performance.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Paid to date: $1,500. Everything else is handled on my end.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay balance</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "balance reminder 0",
+   "fn": "balanceReminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    0
+   ],
+   "out": {
+    "subject": "A gentle reminder for this evening",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>A gentle reminder that the remaining balance of <strong>$1,500</strong> is due before this evening's performance.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Paid to date: $1,500. Everything else is handled on my end.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay balance</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "balance reminder 0, v2",
+   "fn": "balanceReminderEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    0,
+    {
+     "templateV2": true
+    }
+   ],
+   "out": {
+    "subject": "A gentle reminder for this evening",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Your remaining balance of <strong>$1,500</strong> was due yesterday. Please take care of it before this evening's performance using the link below.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Paid to date: $1,500. Everything else is handled on my end.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Pay balance</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "anticipation two weeks",
+   "fn": "anticipationEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    14,
+    {
+     "venueName": "Sunset Tower Hotel"
+    }
+   ],
+   "out": {
+    "subject": "Two weeks to go",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Hi Alexandra,</p>\n    <p>Your event is a little under two weeks away now, and I couldn't be more excited for it!</p>\n    <p>I'm looking forward to being there with you and your guests. When I'm in the room, my whole focus is on making people feel looked after, surprised, and completely present.</p>\n    <div style=\"font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin:22px 0;letter-spacing:.04em;\">Saturday, January 23 &nbsp;·&nbsp; Sunset Tower Hotel</div>\n    <p>I'll head to Sunset Tower Hotel. Could you send me what time I should arrive, who my contact on site will be that evening (name and phone), and any notes on parking or load-in?</p>\n    <p>Please let me know if there is anything I can do for you.</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "anticipation two weeks, v2",
+   "fn": "anticipationEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    14,
+    {
+     "venueName": "Sunset Tower Hotel"
+    },
+    {
+     "templateV2": true
+    }
+   ],
+   "out": {
+    "subject": "Two weeks to go",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Hi Alexandra,</p>\n    <p>Your event is a little under two weeks away now, and I couldn't be more excited for it!</p>\n    <p>I'm looking forward to being there with you and your guests. When I'm in the room, my whole focus is on making people feel looked after, surprised, and completely present.</p>\n    <div style=\"font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin:22px 0;letter-spacing:.04em;\">Saturday, January 23 &nbsp;·&nbsp; Sunset Tower Hotel</div>\n    <p>To make the evening seamless, could you reply with a few day-of details: your arrival or load-in time, the name and phone number of my on-site contact, and any parking or load-in notes?</p>\n    <p>Please let me know if there is anything I can do for you.</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "anticipation two weeks, late booking",
+   "fn": "anticipationEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    8,
+    null,
+    {
+     "lateBooking": true
+    }
+   ],
+   "out": {
+    "subject": "Your evening is almost here",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Hi Alexandra,</p>\n    <p>I'm looking forward to being there with you and your guests. When I'm in the room, my whole focus is on making people feel looked after, surprised, and completely present.</p>\n    <div style=\"font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin:22px 0;letter-spacing:.04em;\">Saturday, January 23 &nbsp;·&nbsp; Sunset Tower Hotel</div>\n    <p>I'll head to Sunset Tower Hotel. Could you send me what time I should arrive, who my contact on site will be that evening (name and phone), and any notes on parking or load-in?</p>\n    <p>Please let me know if there is anything I can do for you.</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "anticipation tomorrow",
+   "fn": "anticipationEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    1
+   ],
+   "out": {
+    "subject": "See you tomorrow",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Tomorrow's the day, and I'm looking forward to it.</p>\n  <p>I'll arrive early and get everything set before your guests do, so that by the time you're all together the room is ready and so am I. All you have to do is enjoy it.</p>\n  <div style=\"font-family:Montserrat,Arial,sans-serif;font-size:13px;color:#6c7a72;margin:22px 0;letter-spacing:.04em;\">Saturday, January 23 &nbsp;·&nbsp; Sunset Tower Hotel</div>\n  <p>Nothing is needed from you between now and then. Rest easy, I have every detail handled. See you tomorrow.</p>\n  <p style=\"margin-top:26px;\">Scott</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "anticipation tomorrow, no date",
+   "fn": "anticipationEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": null,
+     "client_email": "alexandra@example.com",
+     "event_type": null,
+     "event_date": "june",
+     "venue": null,
+     "tier_name": null,
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    },
+    1
+   ],
+   "out": {
+    "subject": "See you tomorrow",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>there,</p>\n  <p>Tomorrow's the day, and I'm looking forward to it.</p>\n  <p>I'll arrive early and get everything set before your guests do, so that by the time you're all together the room is ready and so am I. All you have to do is enjoy it.</p>\n  \n  <p>Nothing is needed from you between now and then. Rest easy, I have every detail handled. See you tomorrow.</p>\n  <p style=\"margin-top:26px;\">Scott</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "receipt, deposit",
+   "fn": "receiptEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    150000,
+    false,
+    {
+     "templateV2": false
+    }
+   ],
+   "out": {
+    "subject": "Deposit received, your date is confirmed",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Received, and thank you. $1,500 is in, leaving a balance of <strong>$1,500</strong> due before the event.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Your date is confirmed. I'll be in touch closer to the evening with timing.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "receipt, deposit, v2",
+   "fn": "receiptEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 150000,
+     "status": "deposit_paid",
+     "agreement_id": "agr-1"
+    },
+    150000,
+    false,
+    {
+     "templateV2": true
+    }
+   ],
+   "out": {
+    "subject": "Deposit received, your date is confirmed",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Received, and thank you. $1,500 is in, leaving a balance of <strong>$1,500</strong> due the day before the show.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Your date is confirmed. I'll be in touch closer to the evening with timing.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "receipt, paid in full",
+   "fn": "receiptEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 300000,
+     "status": "paid",
+     "agreement_id": "agr-1"
+    },
+    300000,
+    true
+   ],
+   "out": {
+    "subject": "Paid in full. Thank you.",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Received, and thank you. $3,000 is in and you are paid in full.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Your date is confirmed. I'll be in touch closer to the evening with timing.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "payment failed",
+   "fn": "paymentFailedEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 0,
+     "status": "sent",
+     "agreement_id": "agr-1"
+    }
+   ],
+   "out": {
+    "subject": "Your payment did not go through",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>A quick note: your bank payment did not go through. Nothing is wrong on your end that a second attempt will not fix, and your invoice is open again whenever you are ready.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Sunset Tower Hotel<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>If anything looks off, reply here and I'll sort it out with you.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">Try payment again</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "paid in full, two payments",
+   "fn": "paidInFullInvoicesEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 300000,
+     "status": "paid",
+     "agreement_id": "agr-1"
+    },
+    [
+     {
+      "number": "WR-1001-1",
+      "payment": {
+       "paymentIntentId": "pi_dep",
+       "chargeId": "ch_dep",
+       "amountCents": 150000,
+       "paidAtIso": "2026-12-20T21:15:00Z",
+       "receiptUrl": "https://pay.stripe.com/receipts/dep",
+       "methodType": "card",
+       "cardBrand": "visa",
+       "cardLast4": "4242"
+      }
+     },
+     {
+      "number": "WR-1001-2",
+      "payment": {
+       "paymentIntentId": "pi_bal",
+       "chargeId": "ch_bal",
+       "amountCents": 150000,
+       "paidAtIso": "2026-12-20T21:15:00Z",
+       "receiptUrl": "https://pay.stripe.com/receipts/bal",
+       "methodType": "card",
+       "cardBrand": "visa",
+       "cardLast4": "4242"
+      }
+     }
+    ]
+   ],
+   "out": {
+    "subject": "Your confirmed reservation receipts from White Rabbit",
+    "text": "Hi Alexandra,\n\nAttached are the invoices for the Cocktail Hour at Sunset Tower Hotel on January 23, 2027, for your records.\n\nInvoice WR-1001-1 covers the $1,500.00 deposit, and Invoice WR-1001-2 covers the $1,500.00 balance, for a total of $3,000.00. Both payments were received by card, and both invoices are marked paid. The QR code on each invoice links to the Stripe receipt for that payment.\n\nThank you again for having me.\n\nPlease let me know if there is anything I can do for you.\n\nBest,\n- Scott",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p style=\"margin:0 0 18px;\">Hi Alexandra,</p>\n<p style=\"margin:0 0 18px;\">Attached are the invoices for the Cocktail Hour at Sunset Tower Hotel on January 23, 2027, for your records.</p>\n<p style=\"margin:0 0 18px;\">Invoice WR-1001-1 covers the $1,500.00 deposit, and Invoice WR-1001-2 covers the $1,500.00 balance, for a total of $3,000.00. Both payments were received by card, and both invoices are marked paid. The QR code on each invoice links to the Stripe receipt for that payment.</p>\n<p style=\"margin:0 0 18px;\">Thank you again for having me.</p>\n<p style=\"margin:0 0 18px;\">Please let me know if there is anything I can do for you.</p>\n<p style=\"margin:0 0 18px;\">Best,<br/>- Scott</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      White Rabbit Entertainment Productions LLC<br/>\n      DBA White Rabbit LA<br/>\n      7393 W. Manchester Ave #209<br/>\n      Los Angeles, CA 90045<br/>\n      <a href=\"tel:+14243941850\" style=\"color:#6c7a72;\">(424) 394-1850</a><br/>\n      <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a><br/>\n      <a href=\"https://whiterabbitla.com\" style=\"color:#6c7a72;\">whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "paid in full, one payment",
+   "fn": "paidInFullInvoicesEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": "Alexandra Reed",
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "2027-01-23",
+     "venue": "Sunset Tower Hotel",
+     "tier_name": "The Cocktail Hour",
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 300000,
+     "status": "paid",
+     "agreement_id": "agr-1"
+    },
+    [
+     {
+      "number": "WR-1001",
+      "payment": {
+       "paymentIntentId": "pi_all",
+       "chargeId": "ch_all",
+       "amountCents": 300000,
+       "paidAtIso": "2026-12-20T21:15:00Z",
+       "receiptUrl": "https://pay.stripe.com/receipts/all",
+       "methodType": "card",
+       "cardBrand": "visa",
+       "cardLast4": "4242"
+      }
+     }
+    ]
+   ],
+   "out": {
+    "subject": "Your confirmed reservation receipts from White Rabbit",
+    "text": "Hi Alexandra,\n\nAttached is the invoice for the Cocktail Hour at Sunset Tower Hotel on January 23, 2027, for your records.\n\nInvoice WR-1001 covers the $3,000.00 payment in full. The payment was received by card, and the invoice is marked paid. The QR code on the invoice links to the Stripe receipt for that payment.\n\nThank you again for having me.\n\nPlease let me know if there is anything I can do for you.\n\nBest,\n- Scott",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p style=\"margin:0 0 18px;\">Hi Alexandra,</p>\n<p style=\"margin:0 0 18px;\">Attached is the invoice for the Cocktail Hour at Sunset Tower Hotel on January 23, 2027, for your records.</p>\n<p style=\"margin:0 0 18px;\">Invoice WR-1001 covers the $3,000.00 payment in full. The payment was received by card, and the invoice is marked paid. The QR code on the invoice links to the Stripe receipt for that payment.</p>\n<p style=\"margin:0 0 18px;\">Thank you again for having me.</p>\n<p style=\"margin:0 0 18px;\">Please let me know if there is anything I can do for you.</p>\n<p style=\"margin:0 0 18px;\">Best,<br/>- Scott</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      White Rabbit Entertainment Productions LLC<br/>\n      DBA White Rabbit LA<br/>\n      7393 W. Manchester Ave #209<br/>\n      Los Angeles, CA 90045<br/>\n      <a href=\"tel:+14243941850\" style=\"color:#6c7a72;\">(424) 394-1850</a><br/>\n      <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a><br/>\n      <a href=\"https://whiterabbitla.com\" style=\"color:#6c7a72;\">whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "key": "paid in full, bank, sparse",
+   "fn": "paidInFullInvoicesEmail",
+   "args": [
+    {
+     "id": "inv-1",
+     "pay_token": "abcdef1234567890",
+     "client_name": null,
+     "client_email": "alexandra@example.com",
+     "event_type": "Corporate Reception",
+     "event_date": "june",
+     "venue": null,
+     "tier_name": null,
+     "total_cents": 300000,
+     "deposit_percent": 50,
+     "amount_paid_cents": 300000,
+     "status": "paid",
+     "agreement_id": "agr-1"
+    },
+    [
+     {
+      "number": "WR-1002",
+      "payment": {
+       "paymentIntentId": "pi_ach",
+       "chargeId": "ch_ach",
+       "amountCents": 300000,
+       "paidAtIso": "2026-12-20T21:15:00Z",
+       "receiptUrl": "https://pay.stripe.com/receipts/ach",
+       "methodType": "us_bank_account",
+       "cardBrand": "visa",
+       "cardLast4": "4242"
+      }
+     }
+    ]
+   ],
+   "out": {
+    "subject": "Your confirmed reservation receipts from White Rabbit",
+    "text": "Hi there,\n\nAttached is the invoice for your White Rabbit LA evening, for your records.\n\nInvoice WR-1002 covers the $3,000.00 payment in full. The payment was received through Stripe, and the invoice is marked paid. The QR code on the invoice links to the Stripe receipt for that payment.\n\nThank you again for having me.\n\nPlease let me know if there is anything I can do for you.\n\nBest,\n- Scott",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p style=\"margin:0 0 18px;\">Hi there,</p>\n<p style=\"margin:0 0 18px;\">Attached is the invoice for your White Rabbit LA evening, for your records.</p>\n<p style=\"margin:0 0 18px;\">Invoice WR-1002 covers the $3,000.00 payment in full. The payment was received through Stripe, and the invoice is marked paid. The QR code on the invoice links to the Stripe receipt for that payment.</p>\n<p style=\"margin:0 0 18px;\">Thank you again for having me.</p>\n<p style=\"margin:0 0 18px;\">Please let me know if there is anything I can do for you.</p>\n<p style=\"margin:0 0 18px;\">Best,<br/>- Scott</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      White Rabbit Entertainment Productions LLC<br/>\n      DBA White Rabbit LA<br/>\n      7393 W. Manchester Ave #209<br/>\n      Los Angeles, CA 90045<br/>\n      <a href=\"tel:+14243941850\" style=\"color:#6c7a72;\">(424) 394-1850</a><br/>\n      <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a><br/>\n      <a href=\"https://whiterabbitla.com\" style=\"color:#6c7a72;\">whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  }
+ ],
+ "shells": [
+  {
+   "args": [
+    "<p>Body</p>"
+   ],
+   "out": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Body</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+  },
+  {
+   "args": [
+    "<p>Body</p>",
+    "https://whiterabbitla.com/pay/x",
+    "View & pay invoice"
+   ],
+   "out": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Body</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/x\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View &amp; pay invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme · White Rabbit LA<br/>\n      (424) 394-1850 · <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+  },
+  {
+   "args": [
+    "<p>Body</p>",
+    null,
+    null,
+    "CUSTOM FOOTER"
+   ],
+   "out": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Body</p>\n    \n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      CUSTOM FOOTER\n    </div>\n  </div></body></html>"
+  }
+ ],
+ "postShow": [
+  {
+   "key": "thank you, corporate",
+   "fn": "email1ThankYou",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Alexandra Reed",
+    "company": "Reed & Co",
+    "event_type": "Corporate Event",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Thank you for having me, Alexandra",
+    "preheader": "It was a genuine pleasure. Thank you.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">It was a genuine pleasure. Thank you.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<!-- Headline -->\n<tr><td style=\"padding: 0 40px 0; text-align:center;\" class=\"padding-mobile\">\n<h1 style=\"margin:0; font-family:Georgia,serif; font-size:26px; font-weight:normal; color:#F5F0E8; letter-spacing:0.02em; line-height:1.3;\">\nThank You, Alexandra\n</h1>\n</td></tr>\n\n<!-- Divider -->\n<tr><td style=\"padding: 20px 40px 0; text-align:center;\" class=\"padding-mobile\">\n<div style=\"width:40px; height:1px; background-color:#C9A3A8; margin:0 auto;\"></div>\n</td></tr>\n\n<tr><td style=\"padding: 20px 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Thank you for letting me into your evening.</p>\n<p style=\"margin:0 0 18px;\">What I hope you are left with are shared moments your guests talk about long after the evening ends.</p>\n<p style=\"margin:0 0 18px;\">Nights like that one are the reason I do this.</p>\n<p style=\"margin:0 0 18px;\">If anything stood out to you, I would love to hear it. And if you have a minute to put a few words down about the evening, it is how other hosts find their way to me.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=0&r=https%3A%2F%2Fwhiterabbitla.com%2Freview%3Fcid%3D11111111-2222-3333-4444-555555555555%26utm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-0-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Share A Few Words</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Either way, thank you for trusting me with your night. My number is (424) 394-1850 whenever you need it.</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=0\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "thank you, wedding",
+   "fn": "email1ThankYou",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Ana and Ben",
+    "company": "Reed & Co",
+    "event_type": "Wedding",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Thank you for having me, Ana and Ben",
+    "preheader": "It was a genuine pleasure. Thank you.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">It was a genuine pleasure. Thank you.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<!-- Headline -->\n<tr><td style=\"padding: 0 40px 0; text-align:center;\" class=\"padding-mobile\">\n<h1 style=\"margin:0; font-family:Georgia,serif; font-size:26px; font-weight:normal; color:#F5F0E8; letter-spacing:0.02em; line-height:1.3;\">\nThank You, Ana and Ben\n</h1>\n</td></tr>\n\n<!-- Divider -->\n<tr><td style=\"padding: 20px 40px 0; text-align:center;\" class=\"padding-mobile\">\n<div style=\"width:40px; height:1px; background-color:#C9A3A8; margin:0 auto;\"></div>\n</td></tr>\n\n<tr><td style=\"padding: 20px 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Thank you for letting me into your evening.</p>\n<p style=\"margin:0 0 18px;\">A wedding at its best feels like being let in on something, and yours did.</p>\n<p style=\"margin:0 0 18px;\">Nights like that one are the reason I do this.</p>\n<p style=\"margin:0 0 18px;\">If anything stood out to you, I would love to hear it. And if you have a minute to put a few words down about the evening, it is how other hosts find their way to me.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=0&r=https%3A%2F%2Fwhiterabbitla.com%2Freview%3Fcid%3D11111111-2222-3333-4444-555555555555%26utm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-0-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Share A Few Words</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Either way, thank you for trusting me with your night. My number is (424) 394-1850 whenever you need it.</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=0\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "thank you, other",
+   "fn": "email1ThankYou",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": null,
+    "company": "Reed & Co",
+    "event_type": null,
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Thank you for having me, there",
+    "preheader": "It was a genuine pleasure. Thank you.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">It was a genuine pleasure. Thank you.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<!-- Headline -->\n<tr><td style=\"padding: 0 40px 0; text-align:center;\" class=\"padding-mobile\">\n<h1 style=\"margin:0; font-family:Georgia,serif; font-size:26px; font-weight:normal; color:#F5F0E8; letter-spacing:0.02em; line-height:1.3;\">\nThank You, there\n</h1>\n</td></tr>\n\n<!-- Divider -->\n<tr><td style=\"padding: 20px 40px 0; text-align:center;\" class=\"padding-mobile\">\n<div style=\"width:40px; height:1px; background-color:#C9A3A8; margin:0 auto;\"></div>\n</td></tr>\n\n<tr><td style=\"padding: 20px 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Thank you for letting me into your evening.</p>\n<p style=\"margin:0 0 18px;\">Your guests did not watch the show, they became the show, and that was down to the room you built before I ever opened a case.</p>\n<p style=\"margin:0 0 18px;\">Nights like that one are the reason I do this.</p>\n<p style=\"margin:0 0 18px;\">If anything stood out to you, I would love to hear it. And if you have a minute to put a few words down about the evening, it is how other hosts find their way to me.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=0&r=https%3A%2F%2Fwhiterabbitla.com%2Freview%3Fcid%3D11111111-2222-3333-4444-555555555555%26utm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-0-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Share A Few Words</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Either way, thank you for trusting me with your night. My number is (424) 394-1850 whenever you need it.</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=0\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "referral",
+   "fn": "email2Referral",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Alexandra Reed",
+    "company": "Reed & Co",
+    "event_type": "Corporate Event",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Alexandra, your evening still comes up",
+    "preheader": "Word of mouth from hosts like you is everything.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Word of mouth from hosts like you is everything.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Hi Alexandra,</p>\n<p style=\"margin:0 0 18px;\">A few weeks on and your evening still comes up when people ask me what a good night looks like.</p>\n<p style=\"margin:0 0 18px;\">If anyone in your world is planning something, a wedding, a birthday, a company evening, I would be glad to be the first name you pass along. Nearly everything I do comes from one host telling someone else.</p>\n<p style=\"margin:0 0 18px;\">No rush at all. My number is (424) 394-1850 whenever you need it.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=1&r=https%3A%2F%2Fwhiterabbitla.com%2Frefer%3Futm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-1-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Pass Along White Rabbit</a>\n</p>\n<p style=\"margin:24px 0 0;\"></p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=1\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "holiday valentines",
+   "fn": "buildHolidayEmail",
+   "holiday": "valentines",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Alexandra Reed",
+    "company": "Reed & Co",
+    "event_type": "Corporate Event",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Valentine's season is coming, Alexandra",
+    "preheader": "Surprise your guests with something unforgettable.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Surprise your guests with something unforgettable.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Hey Alexandra,</p>\n<p style=\"margin:0 0 18px;\">Valentine's Day is just around the corner, and it's one of the most creative nights of the year for private events. Whether it's a couples' dinner party, a Galentine's celebration, or a restaurant looking to surprise guests — magic transforms the evening into something truly unforgettable.</p>\n<p style=\"margin:0 0 18px;\">I've done Valentine's shows at intimate home dinners, rooftop cocktail parties, and high-end restaurants — and the reactions are always incredible. There's something about that night that makes people especially open to wonder.</p>\n<p style=\"margin:0 0 18px;\">If you're planning anything special, I'd love to be part of it. The best Valentine's dates go fast.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=100&r=https%3A%2F%2Fcalendar.app.google%2F58WjggPt3RFAcJjq8%3Futm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-100-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Book a Call</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Hope you've been well.</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=100\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "holiday july4th",
+   "fn": "buildHolidayEmail",
+   "holiday": "july4th",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Alexandra Reed",
+    "company": "Reed & Co",
+    "event_type": "Corporate Event",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Planning a 4th of July celebration, Alexandra?",
+    "preheader": "Make your summer event the one everyone talks about.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Make your summer event the one everyone talks about.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Hey Alexandra,</p>\n<p style=\"margin:0 0 18px;\">The 4th of July is one of the best nights of the year for a backyard party, rooftop gathering, or company summer bash — and close-up magic is the perfect addition between the BBQ and the fireworks.</p>\n<p style=\"margin:0 0 18px;\">I've performed at pool parties, estate celebrations, and corporate summer outings where guests are relaxed, drinks are flowing, and people are ready to be amazed. It's the ideal energy for what I do.</p>\n<p style=\"margin:0 0 18px;\">If you're hosting anything this summer, let's chat — July weekends fill up fast.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=101&r=https%3A%2F%2Fcalendar.app.google%2F58WjggPt3RFAcJjq8%3Futm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-101-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Book a Call</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Cheers,</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=101\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "holiday halloween",
+   "fn": "buildHolidayEmail",
+   "holiday": "halloween",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Alexandra Reed",
+    "company": "Reed & Co",
+    "event_type": "Corporate Event",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Something wicked this way comes, Alexandra",
+    "preheader": "Halloween parties deserve real magic.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Halloween parties deserve real magic.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Hey Alexandra,</p>\n<p style=\"margin:0 0 18px;\">Halloween is hands down one of the most fun nights I perform all year. People are in costume, the energy is wild, and magic fits the vibe perfectly — it's the one night of the year where the impossible feels like it belongs.</p>\n<p style=\"margin:0 0 18px;\">I've done everything from haunted mansion parties to elegant masquerade galas, and the crowd reactions are always next level. Close-up mentalism especially hits different when everyone's already in that spooky, curious mood.</p>\n<p style=\"margin:0 0 18px;\">If you're throwing a Halloween party this year — or know someone who is — I'd love to be involved. These dates book out fast, so the earlier the better.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=102&r=https%3A%2F%2Fcalendar.app.google%2F58WjggPt3RFAcJjq8%3Futm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-102-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Lock In Your Date</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Let's make it spooky.</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=102\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "holiday thanksgiving",
+   "fn": "buildHolidayEmail",
+   "holiday": "thanksgiving",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Alexandra Reed",
+    "company": "Reed & Co",
+    "event_type": "Corporate Event",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Thanksgiving gathering this year, Alexandra?",
+    "preheader": "Turn your Thanksgiving into an experience they'll never forget.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Turn your Thanksgiving into an experience they'll never forget.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Hey Alexandra,</p>\n<p style=\"margin:0 0 18px;\">Thanksgiving is one of those rare nights where the whole family is together, everyone's in a great mood, and the evening needs something special between dinner and dessert. That's exactly where I come in.</p>\n<p style=\"margin:0 0 18px;\">I've performed at Thanksgiving dinners where three generations are watching, kids are screaming with delight, and grandparents are shaking their heads in disbelief. It's pure magic in the best sense.</p>\n<p style=\"margin:0 0 18px;\">If you're hosting a larger gathering this year — or a company Friendsgiving — I'd love to make it memorable. November fills up quickly with holiday season events.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=103&r=https%3A%2F%2Fcalendar.app.google%2F58WjggPt3RFAcJjq8%3Futm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-103-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Book a Call</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Grateful for you,</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=103\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  },
+  {
+   "key": "holiday christmas",
+   "fn": "buildHolidayEmail",
+   "holiday": "christmas",
+   "deal": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "contact_email": "alexandra+reed@example.com",
+    "contact_name": "Alexandra Reed",
+    "company": "Reed & Co",
+    "event_type": "Corporate Event",
+    "event_date": "2026-12-10",
+    "location": "Los Angeles",
+    "post_show_step": 0,
+    "post_show_started_at": "2026-12-11T18:00:00Z",
+    "post_show_last_sent_at": null,
+    "review_completed_at": null
+   },
+   "out": {
+    "subject": "Holiday party season is here, Alexandra",
+    "preheader": "The best holiday parties have one thing in common.",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">The best holiday parties have one thing in common.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<!-- Logo -->\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0 0 18px;\">Hey Alexandra,</p>\n<p style=\"margin:0 0 18px;\">The holiday season is my Super Bowl. Corporate holiday parties, New Year's Eve galas, intimate Christmas dinners, Hanukkah celebrations — December is when hosts go all out, and magic is the entertainment that elevates everything.</p>\n<p style=\"margin:0 0 18px;\">Last year I performed at over a dozen holiday events, from black-tie corporate galas to cozy family gatherings. The common thread? Hosts who wanted their guests to experience something they'd never forget — not just another party with a playlist.</p>\n<p style=\"margin:0 0 18px;\">December dates are the first to go every year. If you're planning a holiday event — or your company is — let's lock in a date while there's still availability.</p>\n<p style=\"margin:24px 0 0; text-align:center;\">\n<a href=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-click?cid=11111111-2222-3333-4444-555555555555&step=104&r=https%3A%2F%2Fcalendar.app.google%2F58WjggPt3RFAcJjq8%3Futm_source%3Demail%26utm_medium%3Ddrip%26utm_campaign%3Dpost-show%26utm_content%3Dstep-104-cta\" target=\"_blank\" style=\"display:inline-block; padding:14px 32px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#1e352c; background-color:#C9A3A8; text-decoration:none; font-weight:bold; border-radius:2px;\">Reserve Your Date</a>\n</p>\n<p style=\"margin:24px 0 18px;\">Happy holidays,</p>\n\n<p style=\"margin:0; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\">\nScott Syme<br/>\n<span style=\"font-size:13px; color:rgba(245,240,232,0.5);\">Magician</span><br/>\n<span style=\"font-size:12px; color:rgba(245,240,232,0.35);\"><a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">(424) 394-1850</a></span><br/>\n<span style=\"font-size:12px;\"><a href=\"https://whiterabbitla.com\" style=\"color:rgba(245,240,232,0.35); text-decoration:none;\">whiterabbitla.com</a></span>\n</p>\n</td></tr>\n\n<!-- Footer -->\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;\" />\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; line-height:1.7; color:rgba(245,240,232,0.4);\">\nWhite Rabbit Entertainment Productions LLC, DBA White Rabbit LA<br/>\n7393 W Manchester Ave #209, Los Angeles, CA 90045<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(245,240,232,0.4); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"https://whiterabbitla.com/unsubscribe?email=alexandra%2Breed%40example.com\" style=\"color:rgba(245,240,232,0.55); text-decoration:underline;\">Unsubscribe</a>\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open?cid=11111111-2222-3333-4444-555555555555&step=104\" width=\"1\" height=\"1\" style=\"display:block;width:1px;height:1px;border:0;\" alt=\"\" />\n</body></html>"
+   }
+  }
+ ],
+ "postShowSourceSha": "3964fa6f5f15b1a21f329404eff90e32de5300cb26ded4a4e4bc59ac05bedf41",
+ "invoiceEmailSourceSha": "94fd48096b56f23a9949de97de165e7b626f5ec4bde4657813645fddce1a0526",
+ "paidInFullSourceSha": "ca87a40e268c4248b150ad0080f12987b7bb42913c09c685047153a3cffb3a39"
+}

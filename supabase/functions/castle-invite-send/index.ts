@@ -5,6 +5,9 @@
 // - Sets castle_invite_status='invited', logs per-tier daily counts
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { CASTLE_INVITE_SEND_ENABLED, emailDisabledBody } from "../_shared/feature-flags.ts";
+import { commercialFooterHtml, commercialFooterText } from "../_shared/email-footer.ts";
+import { buildTemplate, TIER_ORDER } from "./templates.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -12,8 +15,6 @@ const corsHeaders = {
 };
 
 const DAILY_CAP = 30;
-const TIER_ORDER = ["newsletter", "paused", "active", "completed"] as const;
-type Tier = typeof TIER_ORDER[number];
 
 const OPEN_TRACK_URL = "https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/track-open";
 const PLAIN_FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif`;
@@ -41,72 +42,6 @@ export function extractFirstName(name: string | null | undefined, email?: string
   return first;
 }
 
-function buildTemplate(tier: Tier, firstName: string): { subject: string; preheader: string; paragraphs: string[] } {
-  const castleNight = [
-    `You arrive. I meet you at the door, tour you through The Magic Castle — the bars, the Parlour of Prestidigitation, the Palace. Then I'll perform a highlight version of my show for you in the Museum Theater (small, intimate, close-up at conversation distance). We'll catch other shows around the Castle for a few hours and connect along the way.`,
-  ];
-  const accessTerms = `You and up to one guest come on my pass — no $45 door fee, no required dinner reservations, no pressure to spend a dollar inside. The Castle is members-only, so this is the cleanest way to get in.`;
-
-  if (tier === "newsletter") {
-    return {
-      subject: `${firstName} — the Castle on me this summer?`,
-      preheader: `A real evening with me at the Magic Castle.`,
-      paragraphs: [
-        `${firstName},`,
-        `Wanted to extend you a real invitation. A few nights a month I host guests — usually planners, agents, PR folks, fundraisers, people who work in the same world you do — at the Magic Castle in Hollywood. Yes, this is partly business; if we hit it off and an event comes up, I'd hope to be on your shortlist. But the night itself has zero strings. The point is a real evening together, some magic, and meeting other people doing interesting work in the city.`,
-        accessTerms,
-        `Here's the night:`,
-        ...castleNight,
-        `If a Castle night sounds like a fit, send me two or three weekday evenings that work for you this summer and I'll lock one of them in.`,
-      ],
-    };
-  }
-  if (tier === "paused") {
-    return {
-      subject: `${firstName} — better way to talk than email`,
-      preheader: `The Castle on me, this summer.`,
-      paragraphs: [
-        `${firstName},`,
-        `You clicked through to my booking page at some point and we never connected — which is on me, not you. Inbox traffic happens.`,
-        `Different approach: a few nights a month I host event professionals — planners, agents, PR folks, fundraisers — at the Magic Castle in Hollywood. Yes, this is partly business; you already know I'd love to work with you on an event. But the night itself has zero strings, and it's a much better way to see if there's a real fit than another email exchange.`,
-        accessTerms,
-        `Here's the night:`,
-        ...castleNight,
-        `Send me two or three weekday evenings that work for you this summer and I'll lock one of them in.`,
-      ],
-    };
-  }
-  if (tier === "active") {
-    return {
-      subject: `${firstName} — skip the rest of my emails?`,
-      preheader: `The Castle on me this summer instead.`,
-      paragraphs: [
-        `${firstName},`,
-        `Quick one. You're a few emails into one of my sequences and I'd rather not let it just play out.`,
-        `A few nights a month I host event professionals — planners, agents, PR folks, fundraisers — at the Magic Castle in Hollywood. Yes, this is partly business; if there's a fit, I'd love to work on an event with you. But the night itself has zero strings, and it skips past every other email I was going to send.`,
-        accessTerms,
-        `Here's the night:`,
-        ...castleNight,
-        `Send me two or three weekday evenings that work for you this summer and I'll lock one of them in.`,
-      ],
-    };
-  }
-  // completed
-  return {
-    subject: `${firstName} — different ask`,
-    preheader: `The Castle on me, this summer.`,
-    paragraphs: [
-      `${firstName},`,
-      `You've seen a few notes from me over the past months. Quiet from your side, which is fine — most of mine fall into the same category in other people's inboxes.`,
-      `One different ask before I file this away. A few nights a month I host event professionals — planners, agents, PR folks, fundraisers — at the Magic Castle in Hollywood. Yes, this is partly business; I'd love to find the right event to work on with you. But the night itself has zero strings, and it'll tell you more in three hours than three more emails ever will.`,
-      accessTerms,
-      `Here's the night:`,
-      ...castleNight,
-      `Send me two or three weekday evenings that work for you this summer and I'll lock one of them in.`,
-    ],
-  };
-}
-
 function renderPlainHtml(preheader: string, paragraphs: string[], email: string, contactId: string): string {
   const openPixel = `<img src="${OPEN_TRACK_URL}?cid=${contactId}&step=castle" width="1" height="1" style="display:block;width:1px;height:1px;border:0;" alt="" />`;
   const body = paragraphs.map((p) => `<p>${p}</p>`).join("\n");
@@ -116,10 +51,7 @@ Magician<br>
 <a href="tel:+14243941850" class="plain">(424) 394-1850</a><br>
 <a href="https://whiterabbitla.com" class="plain">whiterabbitla.com</a>
 </p>`;
-  const legal = `<div class="legal">
-White Rabbit LA · 7393 W. Manchester Ave #209, Los Angeles, CA 90045<br>
-<a href="${SITE_URL}/unsubscribe?email=${encodeURIComponent(email)}">Unsubscribe</a>
-</div>`;
+  const legal = commercialFooterHtml({ email, variant: "plain", adLine: true });
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
@@ -144,8 +76,9 @@ ${openPixel}
 </body></html>`;
 }
 
-function renderPlainText(paragraphs: string[]): string {
-  return paragraphs.join("\n\n") + `\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com`;
+function renderPlainText(paragraphs: string[], email: string): string {
+  return paragraphs.join("\n\n") + `\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com`
+    + `\n\n${commercialFooterText({ email, adLine: true })}`;
 }
 
 serve(async (req) => {
@@ -172,6 +105,13 @@ serve(async (req) => {
     if (!adminOk && !cronOk) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Kill switch: no Castle invitations go out. Nothing is read or sent.
+    if (!CASTLE_INVITE_SEND_ENABLED) {
+      return new Response(JSON.stringify(emailDisabledBody("CASTLE_INVITE_SEND_ENABLED")), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -233,7 +173,7 @@ serve(async (req) => {
         const firstName = (rawFirst && rawFirst.length > 0) ? rawFirst : extractFirstName(row.name, row.email);
         const tpl = buildTemplate(tier, firstName);
         const html = renderPlainHtml(tpl.preheader, tpl.paragraphs, row.email, row.id);
-        const text = renderPlainText(tpl.paragraphs);
+        const text = renderPlainText(tpl.paragraphs, row.email);
         const oneClickUrl = `https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/unsubscribe-oneclick?email=${encodeURIComponent(row.email)}`;
 
         if (dryRun) {
@@ -244,7 +184,11 @@ serve(async (req) => {
 
         const res = await fetch("https://api.resend.com/emails", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_KEY}` },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${RESEND_KEY}`,
+            "Idempotency-Key": `castle-${row.id}-castle_invite_la`,
+          },
           body: JSON.stringify({
             from: "Scott Syme <scott.syme@whiterabbitla.com>",
             reply_to: "scott.syme@whiterabbitla.com",

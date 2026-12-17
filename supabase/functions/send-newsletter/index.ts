@@ -1,6 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { isAdminRequest } from "../_shared/require-admin.ts";
+import { NEWSLETTER_SCHEDULED_SEND_ENABLED, emailDisabledBody } from "../_shared/feature-flags.ts";
+import { ensureCommercialFooter } from "../_shared/email-footer.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -56,6 +58,14 @@ serve(async (req) => {
       });
     }
 
+    // Kill switch: only the scheduled (cron) path is refused, before any data
+    // is read. Admin sends and admin test sends still work.
+    if (isCron && !isAdmin && !NEWSLETTER_SCHEDULED_SEND_ENABLED) {
+      return new Response(JSON.stringify(emailDisabledBody("NEWSLETTER_SCHEDULED_SEND_ENABLED")), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // A scheduled run must never fire a test email or an unsegmented blast.
     if (isCron && !isAdmin) {
       if (testEmail) {
@@ -107,6 +117,8 @@ serve(async (req) => {
       let testHtml = campaign.body_html
         .replace(/\{\{NAME\}\}/g, "Scott")
         .replace(/\{\{UNSUBSCRIBE_LINK\}\}/g, `https://whiterabbitla.com/unsubscribe?email=${encodeURIComponent(testEmail)}`);
+      // Campaign HTML without the legal footer gets the shared one before </body>.
+      testHtml = ensureCommercialFooter(testHtml, testEmail);
 
       const campaignSlug = (campaign.campaign_type || "newsletter").replace(/\s+/g, "-").toLowerCase();
       testHtml = testHtml.replace(
@@ -236,6 +248,8 @@ serve(async (req) => {
           let html = campaign.body_html
             .replace(/\{\{NAME\}\}/g, greetingFor(contact.name))
             .replace(/\{\{UNSUBSCRIBE_LINK\}\}/g, `https://whiterabbitla.com/unsubscribe?email=${encodeURIComponent(contact.email)}`);
+          // Campaign HTML without the legal footer gets the shared one before </body>.
+          html = ensureCommercialFooter(html, contact.email);
 
           // Inject UTM params into all whiterabbitla.com links for GA4 attribution
           const campaignSlug = (campaign.campaign_type || "newsletter").replace(/\s+/g, "-").toLowerCase();

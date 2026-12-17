@@ -8,6 +8,8 @@
  * covers the wording and checks that the send action still uses this module.
  */
 import { formatEventDate, parseEventDate, todayPacific, type EventDate } from "./event-date.ts";
+import { STATIONERY_EMAILS_ENABLED } from "./feature-flags.ts";
+import { renderStationeryProposalSend, renderStationeryProposalSendText } from "./stationery-email.ts";
 
 const TZ = "America/Los_Angeles";
 
@@ -163,7 +165,13 @@ export interface ProposalSendRenderInput {
   link: string;
 }
 
-export function renderProposalSendEmailHtml(input: ProposalSendRenderInput): string {
+/**
+ * `stationery` defaults to STATIONERY_EMAILS_ENABLED (LWRC-69). false: the
+ * email below, exactly as it has always been. true: the stationery layout.
+ * The subject is the same either way; the plain text part switches with it.
+ */
+export function renderProposalSendEmailHtml(input: ProposalSendRenderInput, stationery: boolean = STATIONERY_EMAILS_ENABLED): string {
+  if (stationery) return renderStationeryProposalSend(input);
   const LOGO_URL = PROPOSAL_SEND_LOGO_URL;
   const link = input.link;
   const safeGreeting = proposalSendGreeting(input.firstName).replace(/</g, "&lt;");
@@ -248,7 +256,9 @@ You're receiving this because you requested a proposal from White Rabbit LA.
 </body></html>`;
 }
 
-export function renderProposalSendEmailText(input: ProposalSendRenderInput): string {
+/** Plain text part. `stationery` works as in renderProposalSendEmailHtml. */
+export function renderProposalSendEmailText(input: ProposalSendRenderInput, stationery: boolean = STATIONERY_EMAILS_ENABLED): string {
+  if (stationery) return renderStationeryProposalSendText(input);
   return `${proposalSendGreeting(input.firstName)}
 
 ${input.message}

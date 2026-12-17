@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { blockReason } from "../_shared/send-gate.ts";
+import { shouldStopEmailing } from "../_shared/stop-guard.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { CALENDAR_URL, inquiryFirstName, withinPacificSendHours } from "../_shared/inquiry-email.ts";
 
@@ -62,6 +63,7 @@ serve(async (req) => {
     const errors: string[] = [];
     const wouldSend: unknown[] = [];
     const skippedList: unknown[] = [];
+    const guardSkips: Record<string, number> = {};
     const now = Date.now();
     for (const inquiry of (inquiries || []) as Inquiry[]) {
       const email = inquiry.email.trim().toLowerCase();
@@ -95,6 +97,10 @@ serve(async (req) => {
           const automatedIds = new Set((automated || []).map((row) => row.gmail_message_id));
           if (outboundIds.some((id) => !automatedIds.has(id))) { skip("scott_already_replied"); continue; }
         }
+
+        // Shared stop guard, checked right before the send (and in a dry run).
+        const guard = await shouldStopEmailing(supabase, email, { context: "inquiry", since: inquiry.created_at });
+        if (guard.stop) { guardSkips[guard.reason] = (guardSkips[guard.reason] || 0) + 1; skip(guard.reason); continue; }
 
         const firstName = inquiryFirstName(inquiry.name);
         const threadId = inquiry.gmail_thread_id || null;
@@ -144,7 +150,7 @@ serve(async (req) => {
     }
 
     if (dryRun) return json({ dryRun: true, would_send: wouldSend, skipped: skippedList, errors });
-    return json({ sent, skipped, errors });
+    return json({ sent, skipped, guardSkips, errors });
   } catch (error) {
     console.error("inquiry-followup error", error);
     return json({ error: error instanceof Error ? error.message : String(error) }, 500);

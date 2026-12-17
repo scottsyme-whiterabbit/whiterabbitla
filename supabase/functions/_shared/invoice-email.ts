@@ -3,6 +3,8 @@ import { eventDateForClient } from "./event-date.ts";
 import { isFullPaymentPercent } from "./payment-choice.ts";
 import { type InvoiceWording, balanceReminderDuePhrase, receiptBalanceDuePhrase } from "./invoice-template.ts";
 import { confirmableVenue, twoWeeksDayOfParagraphsV2, twoWeeksLogisticsText, type DealLogistics } from "./day-of-logistics.ts";
+import { STATIONERY_EMAILS_ENABLED } from "./feature-flags.ts";
+import { renderStationeryShell } from "./stationery-email.ts";
 // Shared helpers for White Rabbit LA event invoices: money math, brand-styled
 // email templates, and Resend delivery.
 
@@ -47,6 +49,16 @@ const esc = (s: unknown) =>
 // `footerHtml` is optional: left out or null, the output is exactly what it
 // has always been; a string replaces only what sits inside the footer div.
 export function emailShell(bodyHtml: string, ctaUrl?: string | null, ctaLabel?: string | null, footerHtml?: string | null) {
+  // stationery:start. Dark stationery shell, only while the switch is on; if it
+  // cannot be built the existing shell below is used. Words, links and amounts are the same.
+  if (STATIONERY_EMAILS_ENABLED) {
+    try {
+      return renderStationeryShell({ bodyHtml, ctaUrl, ctaLabel, footerHtml });
+    } catch (e) {
+      console.error("stationery invoice shell failed, using the existing shell", e);
+    }
+  }
+  // stationery:end
   const cta = ctaUrl
     ? `<div style="text-align:center;margin:34px 0 30px;">
       <a href="${ctaUrl}" style="display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;">${esc(ctaLabel)}</a>

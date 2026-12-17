@@ -1,5 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { PLANNER_DRIP_ENABLED, emailDisabledBody } from "../_shared/feature-flags.ts";
+import { commercialFooterHtml } from "../_shared/email-footer.ts";
 import { isAdminRequest } from "../_shared/require-admin.ts";
 
 const corsHeaders = {
@@ -77,21 +79,7 @@ body { margin: 0; padding: 0; width: 100% !important; background-color: #335747;
 ${innerHtml}
 
 <!-- Footer -->
-<tr><td style="padding: 0 40px;" class="padding-mobile">
-<hr style="border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;" />
-</td></tr>
-<tr><td style="padding: 0 40px 12px; text-align:center;" class="padding-mobile">
-<p style="margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);">
-White Rabbit · Los Angeles<br/>
-7393 W. Manchester Ave #209, Los Angeles, CA 90045<br/>
-<a href="mailto:events@whiterabbitla.com" style="color:#C9A3A8; text-decoration:none;">events@whiterabbitla.com</a> · <a href="tel:+14243941850" style="color:rgba(248,245,240,0.4); text-decoration:none;">(424) 394-1850</a>
-</p>
-</td></tr>
-<tr><td style="padding: 0 40px 32px; text-align:center;" class="padding-mobile">
-<p style="margin:0; font-family:Georgia,serif; font-size:11px; color:rgba(245,240,232,0.25);">
-<a href="${SITE_URL}/unsubscribe?email=${encodeURIComponent("{{EMAIL}}")}" style="color:rgba(245,240,232,0.3); text-decoration:underline;">Unsubscribe</a>
-</p>
-</td></tr>
+${commercialFooterHtml({ email, variant: "dark" })}
 
 </table>
 </td></tr></table>
@@ -683,6 +671,12 @@ serve(async (req) => {
 
     // ── Action: process ── Send due drip emails (called by cron)
     if (action === "process") {
+      // Kill switch: scheduled planner sends are off. Nothing is read or sent.
+      if (!PLANNER_DRIP_ENABLED) {
+        return new Response(JSON.stringify(emailDisabledBody("PLANNER_DRIP_ENABLED")), {
+          status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       // Send window guard: only send on Tue/Wed/Thu Pacific
       const pacificDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short" }).format(new Date());
       if (!["Tue", "Wed", "Thu"].includes(pacificDay)) {

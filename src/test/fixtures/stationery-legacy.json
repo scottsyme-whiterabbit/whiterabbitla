@@ -1,0 +1,748 @@
+{
+ "generatedFrom": "Captured from the code before LWRC-69 part 5 (draft commit c4eb0da7; signing block as in the app at cdf703b8). Do not regenerate to make a test pass.",
+ "nudges": [
+  {
+   "key": "v1_wedding_show",
+   "step": 1,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about your event",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">I sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">No rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nI sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.\n\nNo rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_wedding_show",
+   "step": 2,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "What your guests will actually remember",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Nothing needed here. I wanted to tell you the part that does not fit in a proposal.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">For your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">You are the one building that evening. I am there to help your guests feel alive inside it.</p><p style=\"margin:0 0 18px;font-family:'Playfair Display', Georgia, serif;font-style:italic;font-size:19px;line-height:1.6;color:#DDCEB1;\">It feels like being let in on something.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Whenever you are ready.</p><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nNothing needed here. I wanted to tell you the part that does not fit in a proposal.\n\nThe magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.\n\nFor your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.\n\nYou are the one building that evening. I am there to help your guests feel alive inside it.\n\nIt feels like being let in on something.\n\nWhenever you are ready.\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_wedding_show",
+   "step": 3,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about Saturday, January 23",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The hold on Saturday, January 23 comes off today.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">If you want me to keep holding it, say the word.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nThe hold on Saturday, January 23 comes off today.\n\nThe date is open again, and if someone asks for it I will not be able to turn them down on your behalf.\n\nIf you want me to keep holding it, say the word.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_corporate_plain",
+   "step": 1,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Corporate holiday party",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about your event",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">I sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">No rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nI sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.\n\nNo rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_corporate_plain",
+   "step": 2,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Corporate holiday party",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "What your guests will actually remember",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Nothing needed here. I wanted to tell you the part that does not fit in a proposal.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">You are the one building that evening. I am there to help your guests feel alive inside it.</p><p style=\"margin:0 0 18px;font-family:'Playfair Display', Georgia, serif;font-style:italic;font-size:19px;line-height:1.6;color:#DDCEB1;\">Shared moments your guests talk about long after the evening ends.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Whenever you are ready.</p><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nNothing needed here. I wanted to tell you the part that does not fit in a proposal.\n\nThe magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.\n\nYou are the one building that evening. I am there to help your guests feel alive inside it.\n\nShared moments your guests talk about long after the evening ends.\n\nWhenever you are ready.\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_corporate_plain",
+   "step": 3,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Corporate holiday party",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about Saturday, January 23",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The hold on Saturday, January 23 comes off today.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">If you want me to keep holding it, say the word.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nThe hold on Saturday, January 23 comes off today.\n\nThe date is open again, and if someone asks for it I will not be able to turn them down on your behalf.\n\nIf you want me to keep holding it, say the word.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_odd_name",
+   "step": 1,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Ana <b>&\"Co\"",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": null,
+    "event_date": "june",
+    "venue": "The Ebell",
+    "tiers": null,
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Ana, about your event",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Ana,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">I sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">No rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Ana,\n\nI sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.\n\nNo rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_odd_name",
+   "step": 2,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Ana <b>&\"Co\"",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": null,
+    "event_date": "june",
+    "venue": "The Ebell",
+    "tiers": null,
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "What your guests will actually remember",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Ana,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Nothing needed here. I wanted to tell you the part that does not fit in a proposal.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">You are the one building that evening. I am there to help your guests feel alive inside it.</p><p style=\"margin:0 0 18px;font-family:'Playfair Display', Georgia, serif;font-style:italic;font-size:19px;line-height:1.6;color:#DDCEB1;\">Your guests do not watch the show, they become the show.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Whenever you are ready.</p><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Ana,\n\nNothing needed here. I wanted to tell you the part that does not fit in a proposal.\n\nThe magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.\n\nYou are the one building that evening. I am there to help your guests feel alive inside it.\n\nYour guests do not watch the show, they become the show.\n\nWhenever you are ready.\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v1_odd_name",
+   "step": 3,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Ana <b>&\"Co\"",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": null,
+    "event_date": "june",
+    "venue": "The Ebell",
+    "tiers": null,
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": null,
+    "template_v2": false
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Ana, about your date",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Ana,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The hold on your date comes off today.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">If you want me to keep holding it, say the word.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Ana,\n\nThe hold on your date comes off today.\n\nThe date is open again, and if someone asks for it I will not be able to turn them down on your behalf.\n\nIf you want me to keep holding it, say the word.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_held",
+   "step": 1,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-18",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about your event",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">I sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Your date is held until December 18. If you need a little more time, call or email me and I'm happy to extend it.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nI sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.\n\nYour date is held until December 18. If you need a little more time, call or email me and I'm happy to extend it.\n\nIf anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_held",
+   "step": 2,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-18",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "What your guests will actually remember",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Nothing needed here. I wanted to tell you the part that does not fit in a proposal.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">For your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">You are the one building that evening. I am there to help your guests feel alive inside it.</p><p style=\"margin:0 0 18px;font-family:'Playfair Display', Georgia, serif;font-style:italic;font-size:19px;line-height:1.6;color:#DDCEB1;\">It feels like being let in on something.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Whenever you are ready.</p><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nNothing needed here. I wanted to tell you the part that does not fit in a proposal.\n\nThe magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.\n\nFor your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.\n\nYou are the one building that evening. I am there to help your guests feel alive inside it.\n\nIt feels like being let in on something.\n\nWhenever you are ready.\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_held",
+   "step": 3,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-18",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about Saturday, January 23",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Your date is held until December 18. If you need a little more time, call or email me and I'm happy to extend it.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Until a date is reserved, it remains open to other clients.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nYour date is held until December 18. If you need a little more time, call or email me and I'm happy to extend it.\n\nUntil a date is reserved, it remains open to other clients.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_ends_today",
+   "step": 1,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-16",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about your event",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">I sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Your date is held until December 16. If you need a little more time, call or email me and I'm happy to extend it.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nI sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.\n\nYour date is held until December 16. If you need a little more time, call or email me and I'm happy to extend it.\n\nIf anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_ends_today",
+   "step": 2,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-16",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "What your guests will actually remember",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Nothing needed here. I wanted to tell you the part that does not fit in a proposal.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">For your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">You are the one building that evening. I am there to help your guests feel alive inside it.</p><p style=\"margin:0 0 18px;font-family:'Playfair Display', Georgia, serif;font-style:italic;font-size:19px;line-height:1.6;color:#DDCEB1;\">It feels like being let in on something.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Whenever you are ready.</p><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nNothing needed here. I wanted to tell you the part that does not fit in a proposal.\n\nThe magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.\n\nFor your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.\n\nYou are the one building that evening. I am there to help your guests feel alive inside it.\n\nIt feels like being let in on something.\n\nWhenever you are ready.\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_ends_today",
+   "step": 3,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-16",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about Saturday, January 23",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The hold on Saturday, January 23 comes off today.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">If you need a little more time, call or email me and I'm happy to extend it.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nThe hold on Saturday, January 23 comes off today.\n\nThe date is open again, and if someone asks for it I will not be able to turn them down on your behalf.\n\nIf you need a little more time, call or email me and I'm happy to extend it.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_lapsed",
+   "step": 1,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-10",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about your event",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">I sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">No rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nI sent your proposal over on December 14. Just making sure it landed, since email has a way of burying things.\n\nNo rush on it. If anything in there needs adjusting, or you want to talk a detail through before you decide, call me anytime.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_lapsed",
+   "step": 2,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-10",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "What your guests will actually remember",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Nothing needed here. I wanted to tell you the part that does not fit in a proposal.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">For your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">You are the one building that evening. I am there to help your guests feel alive inside it.</p><p style=\"margin:0 0 18px;font-family:'Playfair Display', Georgia, serif;font-style:italic;font-size:19px;line-height:1.6;color:#DDCEB1;\">It feels like being let in on something.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Whenever you are ready.</p><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nNothing needed here. I wanted to tell you the part that does not fit in a proposal.\n\nThe magic happens close. Inches away, in your guests' own hands. A card they are holding. A ring they just took off. Their own phone. Close enough that there is nowhere for it to hide.\n\nFor your evening there is also the show itself, which I build in before your first guest arrives. The drapes, the lighting and the soundtrack all travel with me.\n\nYou are the one building that evening. I am there to help your guests feel alive inside it.\n\nIt feels like being let in on something.\n\nWhenever you are ready.\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  },
+  {
+   "key": "v2_lapsed",
+   "step": 3,
+   "prop": {
+    "id": "p1",
+    "deal_id": null,
+    "slug": "sample",
+    "first_name": "Alexandra",
+    "last_name": "Reed",
+    "recipient_email": "alexandra@example.com",
+    "event_type": "Wedding",
+    "event_date": "2027-01-23",
+    "venue": "The Ebell",
+    "tiers": [
+     {
+      "name": "Parlor Show",
+      "recommended": true,
+      "items": [
+       "Seated parlor show"
+      ]
+     }
+    ],
+    "sent_at": "2026-12-14T18:00:00Z",
+    "followup_step": 0,
+    "last_followup_at": null,
+    "followup_paused": false,
+    "hold_until": "2026-12-10",
+    "template_v2": true
+   },
+   "now": 1797451200000,
+   "out": {
+    "subject": "Alexandra, about Saturday, January 23",
+    "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head>\n<body style=\"margin:0;padding:0;background:#283932;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#283932;\">\n    <tr><td align=\"center\" style=\"padding:32px 12px;\">\n      <table role=\"presentation\" width=\"560\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:560px;max-width:100%;background:#283932;\">\n        <tr><td style=\"padding:24px 40px 28px;text-align:center;\">\n          <img src=\"https://whiterabbitla.com/email-assets/wr-logo-stars.png\" alt=\"White Rabbit LA\" width=\"150\" style=\"width:150px;max-width:60%;height:auto;display:block;margin:0 auto;border:0;outline:none;text-decoration:none;\" />\n        </td></tr>\n        <tr><td style=\"padding:0 40px 36px;\"><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">Alexandra,</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The hold on Saturday, January 23 has come off.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">The date is open again, and if someone asks for it I will not be able to turn them down on your behalf.</p><p style=\"margin:0 0 18px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:15px;line-height:1.75;color:#F8F6F1;\">If you would like me to hold it again, call or email me and I'm happy to do that.</p><div style=\"text-align:center;margin:30px 0 26px;\"><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"display:inline-block;background:#C79A54;color:#283932;text-decoration:none;padding:15px 32px;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;\">View your proposal</a></div><div style=\"margin:30px 0 0;font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:14px;line-height:1.7;color:#EDE9E1;\">\n    Scott Syme<br/>\n    Magician<br/>\n    (424) 394-1850<br/>\n    <a href=\"https://whiterabbitla.com\" style=\"color:#DDCEB1;text-decoration:none;\">whiterabbitla.com</a>\n  </div></td></tr>\n        <tr><td style=\"padding:0 40px 36px;text-align:center;\">\n          <div style=\"height:1px;background:#C79A54;opacity:.5;margin:0 0 16px;\"></div>\n          <div style=\"font-family:'Montserrat', Helvetica, Arial, sans-serif;font-size:11px;color:#7E9188;line-height:1.6;\">\n            White Rabbit LA &middot; Los Angeles, CA<br/>\n            7393 W. Manchester Ave #209, Los Angeles, CA 90045\n          </div>\n        </td></tr>\n      </table>\n    </td></tr>\n  </table>\n</body></html>",
+    "text": "Alexandra,\n\nThe hold on Saturday, January 23 has come off.\n\nThe date is open again, and if someone asks for it I will not be able to turn them down on your behalf.\n\nIf you would like me to hold it again, call or email me and I'm happy to do that.\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nScott Syme\nMagician\n(424) 394-1850\nwhiterabbitla.com"
+   }
+  }
+ ],
+ "proposalSend": [
+  {
+   "input": {
+    "firstName": "Alexandra",
+    "message": "Thank you so much for thinking of White Rabbit for your corporate event! I've put together a proposal for Saturday, January 23. Feel free to share it with anyone helping you plan.\n\nThis date is held for you until December 18. If you'd like to talk anything through, I'm happy to hop on a call.\n\nPlease let me know if there is anything I can do for you.\n\nBest,\n-Scott",
+    "link": "https://whiterabbitla.com/proposal/sample"
+   },
+   "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Your White Rabbit LA proposal is ready to view.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 20px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">Hi Alexandra,</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">Thank you so much for thinking of White Rabbit for your corporate event! I've put together a proposal for Saturday, January 23. Feel free to share it with anyone helping you plan.<br/><br/>This date is held for you until December 18. If you'd like to talk anything through, I'm happy to hop on a call.<br/><br/>Please let me know if there is anything I can do for you.<br/><br/>Best,<br/>-Scott</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<a href=\"https://whiterabbitla.com/proposal/sample\" target=\"_blank\" style=\"display:inline-block; padding:14px 36px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#C79A54; text-decoration:none; font-weight:bold; border:1px solid #C79A54; border-radius:2px;\">View Your Proposal</a>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);\">Or open in your browser:<br/><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"color:rgba(199,154,84,0.7); word-break:break-all; text-decoration:none;\">https://whiterabbitla.com/proposal/sample</a></p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(199,154,84,0.15); margin:0 0 24px;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:13px; line-height:1.7; color:rgba(245,240,232,0.55);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">\n<span style=\"color:rgba(245,240,232,0.85);\">Scott Syme</span><br/>\nWhite Rabbit LA, Luxury Magic &amp; Entertainment<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">scott.syme@whiterabbitla.com</a> \u00b7 <a href=\"https://whiterabbitla.com\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">whiterabbitla.com</a>\n</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 12px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);\">\nWhite Rabbit \u00b7 Los Angeles<br/>\n7393 W. Manchester Ave #209, Los Angeles, CA 90045\n</p>\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:11px; color:rgba(245,240,232,0.25);\">\nYou're receiving this because you requested a proposal from White Rabbit LA.\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n</body></html>",
+   "text": "Hi Alexandra,\n\nThank you so much for thinking of White Rabbit for your corporate event! I've put together a proposal for Saturday, January 23. Feel free to share it with anyone helping you plan.\n\nThis date is held for you until December 18. If you'd like to talk anything through, I'm happy to hop on a call.\n\nPlease let me know if there is anything I can do for you.\n\nBest,\n-Scott\n\nScott Syme\nWhite Rabbit LA, Luxury Magic & Entertainment\n(424) 394-1850\nscott.syme@whiterabbitla.com \u00b7 https://whiterabbitla.com\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nWhite Rabbit LA \u00b7 7393 W. Manchester Ave #209, Los Angeles, CA 90045"
+  },
+  {
+   "input": {
+    "firstName": "Alexandra",
+    "message": "Thank you so much for thinking of White Rabbit for your wedding! I've put together a proposal for you. Feel free to share it with anyone helping you plan.\n\nYour date is held for seven days, through December 23. If you'd like to talk anything through, I'm happy to hop on a call.\n\nPlease let me know if there is anything I can do for you.\n\nBest,\n-Scott",
+    "link": "https://whiterabbitla.com/proposal/sample"
+   },
+   "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Your White Rabbit LA proposal is ready to view.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 20px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">Hi Alexandra,</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">Thank you so much for thinking of White Rabbit for your wedding! I've put together a proposal for you. Feel free to share it with anyone helping you plan.<br/><br/>Your date is held for seven days, through December 23. If you'd like to talk anything through, I'm happy to hop on a call.<br/><br/>Please let me know if there is anything I can do for you.<br/><br/>Best,<br/>-Scott</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<a href=\"https://whiterabbitla.com/proposal/sample\" target=\"_blank\" style=\"display:inline-block; padding:14px 36px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#C79A54; text-decoration:none; font-weight:bold; border:1px solid #C79A54; border-radius:2px;\">View Your Proposal</a>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);\">Or open in your browser:<br/><a href=\"https://whiterabbitla.com/proposal/sample\" style=\"color:rgba(199,154,84,0.7); word-break:break-all; text-decoration:none;\">https://whiterabbitla.com/proposal/sample</a></p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(199,154,84,0.15); margin:0 0 24px;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:13px; line-height:1.7; color:rgba(245,240,232,0.55);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">\n<span style=\"color:rgba(245,240,232,0.85);\">Scott Syme</span><br/>\nWhite Rabbit LA, Luxury Magic &amp; Entertainment<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">scott.syme@whiterabbitla.com</a> \u00b7 <a href=\"https://whiterabbitla.com\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">whiterabbitla.com</a>\n</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 12px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);\">\nWhite Rabbit \u00b7 Los Angeles<br/>\n7393 W. Manchester Ave #209, Los Angeles, CA 90045\n</p>\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:11px; color:rgba(245,240,232,0.25);\">\nYou're receiving this because you requested a proposal from White Rabbit LA.\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n</body></html>",
+   "text": "Hi Alexandra,\n\nThank you so much for thinking of White Rabbit for your wedding! I've put together a proposal for you. Feel free to share it with anyone helping you plan.\n\nYour date is held for seven days, through December 23. If you'd like to talk anything through, I'm happy to hop on a call.\n\nPlease let me know if there is anything I can do for you.\n\nBest,\n-Scott\n\nScott Syme\nWhite Rabbit LA, Luxury Magic & Entertainment\n(424) 394-1850\nscott.syme@whiterabbitla.com \u00b7 https://whiterabbitla.com\n\nView your proposal: https://whiterabbitla.com/proposal/sample\n\nWhite Rabbit LA \u00b7 7393 W. Manchester Ave #209, Los Angeles, CA 90045"
+  },
+  {
+   "input": {
+    "firstName": "",
+    "message": "A custom <note> & more.\nSecond line.\n\nThanks,\nScott",
+    "link": "https://whiterabbitla.com/proposal/abc-1"
+   },
+   "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<style>\nbody, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\ntable, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\nimg { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }\nbody { margin: 0; padding: 0; width: 100% !important; background-color: #335747; }\n@media screen and (max-width: 600px) {\n  .email-container { width: 100% !important; }\n  .padding-mobile { padding-left: 20px !important; padding-right: 20px !important; }\n}\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#335747;\">\n<div style=\"display:none; max-height:0; overflow:hidden; font-size:1px; line-height:1px; color:#335747;\">Your White Rabbit LA proposal is ready to view.</div>\n<center style=\"width:100%; background-color:#335747;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"100%\" style=\"background-color:#335747;\">\n<tr><td style=\"padding: 30px 0;\">\n<table role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" width=\"560\" align=\"center\" class=\"email-container\" style=\"max-width:560px; margin:auto; background-color:#223D34; border-radius:4px;\">\n\n<tr><td style=\"padding: 40px 40px 24px; text-align:center;\" class=\"padding-mobile\">\n<img src=\"https://pgjyzayvkyrftcksvncj.supabase.co/storage/v1/object/public/email-assets/wr-email-logo.png\" alt=\"White Rabbit\" width=\"90\" style=\"width:90px; height:auto; display:block; margin:0 auto;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 20px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">Hi,</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">A custom &lt;note&gt; &amp; more.<br/>Second line.<br/><br/>Thanks,<br/>Scott</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<a href=\"https://whiterabbitla.com/proposal/abc-1\" target=\"_blank\" style=\"display:inline-block; padding:14px 36px; font-family:Georgia,serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#C79A54; text-decoration:none; font-weight:bold; border:1px solid #C79A54; border-radius:2px;\">View Your Proposal</a>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);\">Or open in your browser:<br/><a href=\"https://whiterabbitla.com/proposal/abc-1\" style=\"color:rgba(199,154,84,0.7); word-break:break-all; text-decoration:none;\">https://whiterabbitla.com/proposal/abc-1</a></p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px;\" class=\"padding-mobile\">\n<hr style=\"border:none; border-top:1px solid rgba(199,154,84,0.15); margin:0 0 24px;\" />\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 28px; font-family:Georgia,serif; font-size:13px; line-height:1.7; color:rgba(245,240,232,0.55);\" class=\"padding-mobile\">\n<p style=\"margin:0;\">\n<span style=\"color:rgba(245,240,232,0.85);\">Scott Syme</span><br/>\nWhite Rabbit LA, Luxury Magic &amp; Entertainment<br/>\n<a href=\"tel:+14243941850\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">(424) 394-1850</a><br/>\n<a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">scott.syme@whiterabbitla.com</a> \u00b7 <a href=\"https://whiterabbitla.com\" style=\"color:rgba(199,154,84,0.85); text-decoration:none;\">whiterabbitla.com</a>\n</p>\n</td></tr>\n\n<tr><td style=\"padding: 0 40px 12px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);\">\nWhite Rabbit \u00b7 Los Angeles<br/>\n7393 W. Manchester Ave #209, Los Angeles, CA 90045\n</p>\n</td></tr>\n<tr><td style=\"padding: 0 40px 32px; text-align:center;\" class=\"padding-mobile\">\n<p style=\"margin:0; font-family:Georgia,serif; font-size:11px; color:rgba(245,240,232,0.25);\">\nYou're receiving this because you requested a proposal from White Rabbit LA.\n</p>\n</td></tr>\n\n</table>\n</td></tr></table>\n</center>\n</body></html>",
+   "text": "Hi,\n\nA custom <note> & more.\nSecond line.\n\nThanks,\nScott\n\nScott Syme\nWhite Rabbit LA, Luxury Magic & Entertainment\n(424) 394-1850\nscott.syme@whiterabbitla.com \u00b7 https://whiterabbitla.com\n\nView your proposal: https://whiterabbitla.com/proposal/abc-1\n\nWhite Rabbit LA \u00b7 7393 W. Manchester Ave #209, Los Angeles, CA 90045"
+  }
+ ],
+ "receipts": [
+  {
+   "inv": {
+    "id": "inv-1",
+    "pay_token": "abcdef1234567890",
+    "client_name": "Alexandra Reed",
+    "client_email": "alexandra@example.com",
+    "event_type": "Corporate Reception",
+    "event_date": "2027-01-23",
+    "venue": "Los Angeles",
+    "tier_name": "The Cocktail Hour",
+    "total_cents": 300000,
+    "deposit_percent": 50,
+    "amount_paid_cents": 150000,
+    "status": "deposit_paid",
+    "agreement_id": "agr-1"
+   },
+   "paid": 150000,
+   "fullyPaid": false,
+   "wording": {
+    "templateV2": false
+   },
+   "out": {
+    "subject": "Deposit received, your date is confirmed",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Received, and thank you. $1,500 is in, leaving a balance of <strong>$1,500</strong> due before the event.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Los Angeles<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Your date is confirmed. I'll be in touch closer to the evening with timing.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme \u00b7 White Rabbit LA<br/>\n      (424) 394-1850 \u00b7 <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "inv": {
+    "id": "inv-1",
+    "pay_token": "abcdef1234567890",
+    "client_name": "Alexandra Reed",
+    "client_email": "alexandra@example.com",
+    "event_type": "Corporate Reception",
+    "event_date": "2027-01-23",
+    "venue": "Los Angeles",
+    "tier_name": "The Cocktail Hour",
+    "total_cents": 300000,
+    "deposit_percent": 50,
+    "amount_paid_cents": 150000,
+    "status": "deposit_paid",
+    "agreement_id": "agr-1"
+   },
+   "paid": 150000,
+   "fullyPaid": false,
+   "wording": {
+    "templateV2": true
+   },
+   "out": {
+    "subject": "Deposit received, your date is confirmed",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Received, and thank you. $1,500 is in, leaving a balance of <strong>$1,500</strong> due the day before the show.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Los Angeles<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Your date is confirmed. I'll be in touch closer to the evening with timing.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme \u00b7 White Rabbit LA<br/>\n      (424) 394-1850 \u00b7 <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  },
+  {
+   "inv": {
+    "id": "inv-1",
+    "pay_token": "abcdef1234567890",
+    "client_name": "Alexandra Reed",
+    "client_email": "alexandra@example.com",
+    "event_type": "Corporate Reception",
+    "event_date": "2027-01-23",
+    "venue": "Los Angeles",
+    "tier_name": "The Cocktail Hour",
+    "total_cents": 300000,
+    "deposit_percent": 50,
+    "amount_paid_cents": 300000,
+    "status": "paid",
+    "agreement_id": "agr-1"
+   },
+   "paid": 300000,
+   "fullyPaid": true,
+   "wording": {
+    "templateV2": false
+   },
+   "out": {
+    "subject": "Paid in full. Thank you.",
+    "html": "<!DOCTYPE html><html><body style=\"margin:0;padding:0;background:#F8F5F0;\">\n  <div style=\"max-width:600px;margin:0 auto;padding:40px 24px;font-family:Georgia,'Times New Roman',serif;color:#223D34;font-size:16px;line-height:1.7;\">\n    <div style=\"text-align:center;margin-bottom:24px;\">\n      <img src=\"https://whiterabbitla.com/email-logo.png\" alt=\"White Rabbit LA\" width=\"46\" height=\"64\" style=\"display:inline-block;width:46px;height:64px;border:0;outline:none;text-decoration:none;\" />\n      <div style=\"letter-spacing:.28em;font-size:12px;color:#D4A843;text-transform:uppercase;margin-top:12px;\">White Rabbit LA</div>\n    </div>\n    <p>Alexandra,</p>\n  <p>Received, and thank you. $3,000 is in and you are paid in full.</p>\n  <div style=\"background:#ffffff;border:1px solid #e3ddd3;padding:20px 22px;margin:24px 0;font-family:Montserrat,Arial,sans-serif;font-size:14px;line-height:1.9;\">\n    <strong>Experience:</strong> The Cocktail Hour<br/><strong>Occasion:</strong> Corporate Reception<br/><strong>Date:</strong> Saturday, January 23<br/><strong>Venue:</strong> Los Angeles<br/><strong>Total:</strong> $3,000\n  </div>\n  <p>Your date is confirmed. I'll be in touch closer to the evening with timing.</p>\n    <div style=\"text-align:center;margin:34px 0 30px;\">\n      <a href=\"https://whiterabbitla.com/pay/abcdef1234567890\" style=\"display:inline-block;background:#C9A3A8;color:#223D34;text-decoration:none;padding:15px 34px;border-radius:2px;font-family:Montserrat,Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;\">View invoice</a>\n    </div>\n    <div style=\"border-top:1px solid #e3ddd3;padding-top:18px;font-family:Montserrat,Arial,sans-serif;font-size:12px;color:#6c7a72;line-height:1.6;\">\n      Scott Syme \u00b7 White Rabbit LA<br/>\n      (424) 394-1850 \u00b7 <a href=\"mailto:scott.syme@whiterabbitla.com\" style=\"color:#6c7a72;\">scott.syme@whiterabbitla.com</a>\n    </div>\n  </div></body></html>"
+   }
+  }
+ ],
+ "signing": {
+  "agreementInvoiceEmailSha": "50f6da79bba6e48a6fd54cbeff1e21b364bc21039912605e672d68f9f73b86ec",
+  "clientBlockSha": "1a187afb3e6f4deae1122b8386be387ddcdaaab6c8cd92061eb0db9f4de2f58f"
+ },
+ "assets": {
+  "wr-welcome-desert-hero-vignette.jpg": {
+   "bytes": 102668,
+   "sha256": "4a8f2de537454d435b65b5e17803494fc8c875a3e71247c690ef12ba6720fe7f"
+  },
+  "wr-wordmark-ivory-gold.png": {
+   "bytes": 12983,
+   "sha256": "24e00b1c22fb8d20c5cb82b4bfd775670fe835e4fb8ccb700c15fb8726f83273"
+  },
+  "wr-welcome-desert-hero.jpg": {
+   "bytes": 100606,
+   "sha256": "55de8d904f9657ff3b26aa49a2d04948e06409483d4fa9419521a89dbd8fe523"
+  },
+  "wr-masthead-damask.jpg": {
+   "bytes": 63927,
+   "sha256": "dcb3c932e961c4812d8d9bc879313382dd5f19d629d2975c9d9c80f796ede0fe"
+  },
+  "wr-signature-scott.png": {
+   "bytes": 17340,
+   "sha256": "af57beaf91b8db150c46373df8ca817b15e2075230ed5f659697852e0499793c"
+  },
+  "wr-wordmark-green-gold.png": {
+   "bytes": 27037,
+   "sha256": "4db0a61665f103de35d85ce9a8b49a0ff87c4f44a7ed4fd465d8e88b5e3209d1"
+  },
+  "wr-flourish-gold.png": {
+   "bytes": 30312,
+   "sha256": "ff438a599049b5560b96934241e96298880c572b078a3640a96177ee1ef7037a"
+  }
+ }
+}

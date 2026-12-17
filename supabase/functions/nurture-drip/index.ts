@@ -1,6 +1,10 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { NURTURE_DRIP_ENABLED, emailDisabledBody } from "../_shared/feature-flags.ts";
+import { commercialFooterHtml } from "../_shared/email-footer.ts";
+import { GUARD_ERROR_LIMIT, markColdRowReplied, shouldStopEmailing } from "../_shared/stop-guard.ts";
 import { isAdminRequest } from "../_shared/require-admin.ts";
+import { renderSeasonPlaceholders } from "../_shared/season.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -122,21 +126,7 @@ body { margin: 0; padding: 0; width: 100% !important; background-color: #335747;
 ${innerHtml}
 
 <!-- Footer -->
-<tr><td style="padding: 0 40px;" class="padding-mobile">
-<hr style="border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;" />
-</td></tr>
-<tr><td style="padding: 0 40px 12px; text-align:center;" class="padding-mobile">
-<p style="margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);">
-White Rabbit · Los Angeles<br/>
-7393 W. Manchester Ave #209, Los Angeles, CA 90045<br/>
-<a href="mailto:events@whiterabbitla.com" style="color:#C9A3A8; text-decoration:none;">events@whiterabbitla.com</a> · <a href="tel:+14243941850" style="color:rgba(248,245,240,0.4); text-decoration:none;">(424) 394-1850</a>
-</p>
-</td></tr>
-<tr><td style="padding: 0 40px 32px; text-align:center;" class="padding-mobile">
-<p style="margin:0; font-family:Georgia,serif; font-size:11px; color:rgba(245,240,232,0.25);">
-<a href="${SITE_URL}/unsubscribe?email=${encodeURIComponent(email)}" style="color:rgba(245,240,232,0.3); text-decoration:underline;">Unsubscribe</a>
-</p>
-</td></tr>
+${commercialFooterHtml({ email, variant: "dark" })}
 
 </table>
 </td></tr></table>
@@ -179,10 +169,10 @@ ${cta}
 ${signoffFull()}`),
       },
       {
-        subject: "Your Q4 dates are going fast",
-        preheader: "Holiday parties, galas, client dinners — best dates book early.",
+        subject: "Your {{upcoming_quarter}} dates are going fast",
+        preheader: "Client events, {{upcoming_season_adj}} gatherings, team dinners. Best dates book early.",
         innerHtml: bodyCell(`<p style="margin:0 0 18px;">${firstName},</p>
-<p style="margin:0 0 18px;">My calendar is filling up for the fall. Holiday parties, year-end galas, and client dinners all tend to cluster between October and December, and the best dates go fast.</p>
+<p style="margin:0 0 18px;">My calendar is filling up for {{upcoming_quarter}}. Client events, {{upcoming_season_adj}} gatherings, and team dinners all tend to cluster in {{upcoming_months}}, and the best dates go fast.</p>
 <p style="margin:0 0 18px;">Rivian booked months in advance, which gave us time to tailor the experience to their audience and event flow. Even if your event is still a maybe — it is worth a 15-minute call to hold a date and talk through the format, audience, and style so there are no surprises.</p>
 ${ctaGrab}
 <p style="margin:18px 0 0;">${trackedLink(`${SITE_URL}/blog/corporate-entertainment-trends-2026`, "Corporate Entertainment Trends Worth Knowing", contactId, step, `nurture-${category}`)}</p>
@@ -196,7 +186,6 @@ ${signoff()}`),
 <p style="margin:0 0 18px;"><strong style="color:rgba(245,240,232,0.9);">1. Wrong time slot.</strong> Transitions work 10x better than a standalone entertainment block. Cocktail hour, between courses, during a reception — those natural pauses are when magic hits hardest.</p>
 <p style="margin:0 0 18px;"><strong style="color:rgba(245,240,232,0.9);">2. Stage when it should be close-up.</strong> Under 200 guests, tables and small groups create connection. A stage creates distance. The intimacy is the whole point.</p>
 <p style="margin:0 0 18px;"><strong style="color:rgba(245,240,232,0.9);">3. Treating entertainment as decoration.</strong> The real value is not what happens during the performance — it is what happens after. Eight people who just saw something impossible together now have something to talk about.</p>
-<p style="margin:0 0 18px;">I put together a guide called the ${trackedLink(`${SITE_URL}/hosts-playbook`, "Host's Playbook", contactId, step, `nurture-${category}`)} that covers more of this.</p>
 ${cta}
 <p style="margin:18px 0 0;">${trackedLink(`${SITE_URL}/blog/entertainment-gap-planners-dont-know`, "The Entertainment Gap Planners Don't Know They Have", contactId, step, `nurture-${category}`)}</p>
 ${signoffFull()}`),
@@ -533,9 +522,9 @@ ${signoffFull()}`),
       },
       {
         subject: "Your private dining room is underbooked",
-        preheader: "Holiday season is the biggest opportunity.",
+        preheader: "{{upcoming_quarter}} is the biggest opportunity.",
         innerHtml: bodyCell(`<p style="margin:0 0 18px;">${firstName},</p>
-<p style="margin:0 0 18px;">Holiday season is your biggest opportunity. Three packages that fill private dining rooms and drive revenue:</p>
+<p style="margin:0 0 18px;">{{upcoming_quarter}} is your biggest opportunity. Three packages that fill private dining rooms and drive revenue:</p>
 <p style="margin:0 0 18px;"><strong style="color:rgba(245,240,232,0.9);">Holiday Magic Dinner</strong> — prix fixe menu paired with table-side magic. A ticketed experience night that books out fast.</p>
 <p style="margin:0 0 18px;"><strong style="color:rgba(245,240,232,0.9);">Corporate Buyouts</strong> — companies looking for team dinner entertainment. One call, one vendor, done.</p>
 <p style="margin:0 0 18px;"><strong style="color:rgba(245,240,232,0.9);">Gift an Experience</strong> — certificates for a magic dinner night. Perfect for regulars looking for a unique gift.</p>
@@ -574,7 +563,15 @@ ${signoffFull()}`),
   if (!templates || step < 0 || step >= templates.length) {
     return { subject: "", preheader: "", innerHtml: "" };
   }
-  return templates[step];
+  // Season placeholders ({{upcoming_quarter}} and friends) are filled in for
+  // today's date in Los Angeles, so sends and admin previews read the same.
+  const t = templates[step];
+  const now = new Date();
+  return {
+    subject: renderSeasonPlaceholders(t.subject, now),
+    preheader: renderSeasonPlaceholders(t.preheader, now),
+    innerHtml: renderSeasonPlaceholders(t.innerHtml, now),
+  };
 }
 
 // ═══════════════════════════════════════════════
@@ -630,6 +627,13 @@ serve(async (req) => {
     }
 
 
+    // Kill switch: the nurture sequence is retired. Nothing is read, enrolled or sent.
+    if (!NURTURE_DRIP_ENABLED) {
+      return new Response(JSON.stringify(emailDisabledBody("NURTURE_DRIP_ENABLED")), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Send window guard: only send on Tue/Wed/Thu Pacific
     const pacificDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short" }).format(new Date());
     if (!["Tue", "Wed", "Thu"].includes(pacificDay)) {
@@ -651,6 +655,8 @@ serve(async (req) => {
     let backlogged = 0;
     let enrolled = 0;
     let dailyCapReached = false;
+    const guardSkips: Record<string, number> = {};
+    let guardErrors = 0;
 
     // Count nurture emails already sent today (Pacific time)
     const todayPacific = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(now);
@@ -736,6 +742,17 @@ serve(async (req) => {
         continue;
       }
 
+      // Shared stop guard, checked right before the send.
+      if (guardErrors >= GUARD_ERROR_LIMIT) { skipped++; continue; }
+      const guard = await shouldStopEmailing(supabase, campaign.email, { context: "nurture" });
+      if (guard.stop) {
+        skipped++;
+        guardSkips[guard.reason] = (guardSkips[guard.reason] || 0) + 1;
+        if (guard.reason.startsWith("guard_error")) guardErrors++;
+        await markColdRowReplied(supabase, campaign.id, guard.reason);
+        continue;
+      }
+
       const html = wrapEmail(template.preheader, template.innerHtml, campaign.email, campaign.id, step);
 
       const oneClickUrl = `https://pgjyzayvkyrftcksvncj.supabase.co/functions/v1/unsubscribe-oneclick?email=${encodeURIComponent(campaign.email)}`;
@@ -746,6 +763,7 @@ serve(async (req) => {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${RESEND_KEY}`,
+          "Idempotency-Key": `nurture-${campaign.id}-step-${step}`,
         },
         body: JSON.stringify({
           from: "Scott Syme <scott.syme@whiterabbitla.com>",
@@ -781,7 +799,7 @@ serve(async (req) => {
       }
     }
 
-    return new Response(JSON.stringify({ sent, skipped, completed, enrolled, backlogged, dailyCapReached, sentToday }), {
+    return new Response(JSON.stringify({ sent, skipped, completed, enrolled, backlogged, dailyCapReached, sentToday, guardSkips }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {

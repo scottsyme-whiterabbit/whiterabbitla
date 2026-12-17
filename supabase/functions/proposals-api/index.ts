@@ -1,3 +1,4 @@
+import { holdSigningClientEmail } from "../_shared/welcome-confirmation.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { gatedResendFetch } from "../_shared/send-gate.ts";
 import { eventDateForAlert, eventDateForClient, eventDateIso, isShortNoticeEvent, parseEventDate } from "../_shared/event-date.ts";
@@ -741,7 +742,12 @@ ${invoiceLink ? `Invoice sent automatically: ${invoiceLink}\nDaily reminders wil
             }),
           }, "resend", true);
         } catch {}
-        if (client_email && createdInvoice) {
+        if (holdSigningClientEmail({ clientEmail: client_email, hasInvoice: !!createdInvoice })) {
+          // LWRC-69, only while STATIONERY_EMAILS_ENABLED is true: nothing goes
+          // to the client at signing. The welcome confirmation carries the
+          // signed agreement once the first payment lands (payments-webhook).
+          console.log("stationery: signing email held, welcome confirmation follows the first payment");
+        } else if (client_email && createdInvoice) {
           // ONE combined "White Rabbit Agreement & Reservation Invoice" email,
           // with the signed agreement attached as a PDF (best-effort).
           try {
