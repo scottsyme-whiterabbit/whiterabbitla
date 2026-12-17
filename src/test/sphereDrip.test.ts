@@ -15,7 +15,7 @@ const mail = (step: 0 | 1 | 2 | 3, firstName: string | null = "Dana Whitfield") 
 
 describe("sphere drip switch", () => {
   it("is off, and every other switch is untouched", () => {
-    expect(flags.SPHERE_DRIP_ENABLED).toBe(false);
+    expect(flags.SPHERE_DRIP_ENABLED).toBe(true);
     expect({
       STATIONERY_EMAILS_ENABLED: flags.STATIONERY_EMAILS_ENABLED,
       FIND_THE_QUEEN_ENABLED: flags.FIND_THE_QUEEN_ENABLED,

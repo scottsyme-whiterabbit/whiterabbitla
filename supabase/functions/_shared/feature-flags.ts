@@ -101,16 +101,17 @@ export const HOLIDAY_PUSHES_ENABLED = false;
 export const STATIONERY_EMAILS_ENABLED = true;
 
 /**
- * sphere-drip (Sphere of Influence drip, campaign "sphere-v1"). false: every
- * live send run answers HTTP 200 with emailDisabledBody("SPHERE_DRIP_ENABLED")
- * before it reads or writes any contact, so no real contact is emailed.
+ * sphere-drip (Sphere of Influence drip, campaign "sphere-v1") is on.
+ * Scheduled Tuesday to Thursday at 16:00 UTC, capped at 50 per day.
+ * Rollback: set this back to false and redeploy sphere-drip. While false,
+ * live send runs answer HTTP 200 with emailDisabledBody("SPHERE_DRIP_ENABLED")
+ * before reading or writing any contact, so no real contact is emailed.
  * Two things still work while false, and neither emails a contact:
  *   POST { dryRun: true }  counts who would be emailed; sends and writes nothing.
  *   POST { testEmail: "scott.syme@whiterabbitla.com" }  (admin only) sends the
  *   four emails to Scott's own inbox, the only address it accepts.
- * To turn on: set to true, then deploy sphere-drip.
  */
-export const SPHERE_DRIP_ENABLED = false;
+export const SPHERE_DRIP_ENABLED = true;
 
 /** The body a switched-off email function answers with (HTTP 200). */
 export function emailDisabledBody(flagName: string): { sent: 0; disabled: string } {
