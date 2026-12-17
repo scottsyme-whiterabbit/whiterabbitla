@@ -141,3 +141,6 @@ verify_jwt = false
 
 [functions.booking-audit]
 verify_jwt = false
+
+[functions.sphere-drip]
+verify_jwt = false

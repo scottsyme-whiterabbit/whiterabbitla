@@ -202,6 +202,8 @@ export interface StationeryShellInput {
   ctaLabel?: string | null;
   /** The email's own footer lines, when it has them (paid in full). */
   footerHtml?: string | null;
+  /** Hidden inbox preview line. Optional; left out, the shell is unchanged. */
+  preheader?: string | null;
 }
 
 /**
@@ -223,7 +225,7 @@ ${signatureBlock()}
 ${goldRule()}
 <p class="sans mut" style="margin:18px 0 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};text-align:center;">${darkenInvoiceFragment(custom)}</p>
 </td></tr>` : ""}`;
-  return stationeryDocument({ title: "White Rabbit LA", preheader: "", rows, topRule: true });
+  return stationeryDocument({ title: "White Rabbit LA", preheader: clean(input.preheader), rows, topRule: true });
 }
 
 /* ---------- post-show emails ---------- */

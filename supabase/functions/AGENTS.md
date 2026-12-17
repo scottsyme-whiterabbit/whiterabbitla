@@ -84,3 +84,8 @@ Owner emails are unchanged in every case: the "Signed: ..." alert at signing and
 3. Set `STATIONERY_EMAILS_ENABLED = true` and deploy `proposals-api`, `proposal-followup`, `payments-webhook`, `invoice-api`, `invoice-reminders` and `post-show-sequence` together.
 
 Roll back: set `STATIONERY_EMAILS_ENABLED = false` and deploy those six functions; every existing path is untouched. Or revert the commit. Tests: `src/test/stationeryEmails.test.ts`, with the emails as they were before this work in `src/test/fixtures/stationery-legacy.json` (never regenerate it to make a test pass).
+
+## Sphere of Influence drip (Dec 17, 2026)
+
+- `sphere-drip` is the only sender of campaign `sphere-v1`; who qualifies (Wave 1 sources, held addresses), the cadence, the daily cap and Scott's word-for-word copy live in the pure `_shared/sphere-drip-core.ts`, pinned by `src/test/sphereDrip.test.ts`. It writes only existing `newsletter_contacts` columns, claims the row with a conditional update before each send and gives it back on failure, and sends through the send gate so `email_log` records it.
+- `SPHERE_DRIP_ENABLED` is false: live runs answer the disabled body before any read. `{ dryRun: true }` (counts only) and the admin `{ testEmail }` to Scott's own address work while off. No cron job exists for it; creating one needs Scott's explicit request and a `scheduled_job_manifest` row. Turn on: set the switch to true and deploy `sphere-drip`. Roll back: set it to false and deploy.
