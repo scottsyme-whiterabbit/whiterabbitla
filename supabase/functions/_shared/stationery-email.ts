@@ -445,13 +445,13 @@ export interface WelcomeConfirmationInput {
 export interface WelcomeConfirmationEmail { subject: string; html: string; text: string }
 
 export const WELCOME_SUBJECT = "Welcome to White Rabbit LA: you're confirmed";
-const WELCOME_PREHEADER = "Your date is officially locked in. Your signed agreement and receipt are attached.";
+const WELCOME_PREHEADER = "Your date is officially in the books and reserved. Your signed agreement and receipt are attached.";
 const WELCOME_NEXT = "A week or two before your event, I will reach out to lock in the final timeline and on-site details.";
 
 const welcomeOpening = (paidInFull: boolean) =>
   paidInFull
-    ? "Your date is officially locked in. Thank you for signing and for taking care of payment in full. I am delighted to have you with us."
-    : "Your date is officially locked in. Thank you for signing and for your deposit. I am delighted to have you with us.";
+    ? "Your date is officially in the books and reserved. Thank you for signing and for taking care of payment in full. I am delighted to have you with us."
+    : "Your date is officially in the books and reserved. Thank you for signing and for your deposit. I am delighted to have you with us.";
 
 const welcomeStatus = (paidInFull: boolean) => (paidInFull ? "Paid in Full" : "Deposit Received");
 

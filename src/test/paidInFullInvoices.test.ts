@@ -5,6 +5,10 @@ import { PAID_IN_FULL_INVOICE_EMAIL_ENABLED, SIGNING_INVOICE_PDF_ENABLED } from 
 // The send gate imports the database client from a URL. Nothing under test
 // sends: every Stripe read, PDF build and send below is a local fake.
 vi.mock("../../supabase/functions/_shared/send-gate.ts", () => ({ gatedSend: vi.fn(), gatedResendFetch: vi.fn() }));
+// These tests pin the paid in full email as it is with the stationery switch
+// off, so the switch is held off here; its dark look is covered in
+// stationeryDark.test.ts.
+vi.mock("../../supabase/functions/_shared/feature-flags.ts", async (original) => ({ ...(await original<Record<string, unknown>>()), STATIONERY_EMAILS_ENABLED: false }));
 
 // Loaded by computed paths so the site type check does not pull server-only
 // files into its scope.

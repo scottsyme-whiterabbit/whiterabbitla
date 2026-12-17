@@ -98,7 +98,7 @@ export const HOLIDAY_PUSHES_ENABLED = false;
  * proposal-followup, payments-webhook, invoice-api, invoice-reminders and
  * post-show-sequence. Roll back: set this to false.
  */
-export const STATIONERY_EMAILS_ENABLED = false;
+export const STATIONERY_EMAILS_ENABLED = true;
 
 /** The body a switched-off email function answers with (HTTP 200). */
 export function emailDisabledBody(flagName: string): { sent: 0; disabled: string } {

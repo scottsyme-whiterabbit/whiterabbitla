@@ -45,7 +45,14 @@ import { PREVIEW_DIR, renderStationeryPreviews } from "../../scripts/render-stat
 vi.mock("../../supabase/functions/_shared/send-gate.ts", () => ({ gatedSend: vi.fn(), gatedResendFetch: vi.fn() }));
 const invoiceEmailPath = "../../supabase/functions/_shared/invoice-email.ts";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+// The switch is on, so the switch-off checks pass false themselves. The
+// receipt reads the switch inside invoice-email.ts, so that file is loaded
+// here with the switch held off.
+const flagsPath = "../../supabase/functions/_shared/feature-flags.ts";
+vi.resetModules();
+vi.doMock(flagsPath, async (original) => ({ ...(await original<Record<string, unknown>>()), STATIONERY_EMAILS_ENABLED: false }));
 const { receiptEmail }: any = await import(/* @vite-ignore */ invoiceEmailPath);
+vi.doUnmock(flagsPath);
 
 const read = (path: string) => readFileSync(path, "utf8");
 const sha = (s: string | Buffer) => createHash("sha256").update(s).digest("hex");
@@ -90,13 +97,13 @@ const flagOnEmails = (): Record<string, string> => {
 };
 
 describe("stationery switch", () => {
-  it("is off", () => {
-    expect(STATIONERY_EMAILS_ENABLED).toBe(false);
+  it("is on", () => {
+    expect(STATIONERY_EMAILS_ENABLED).toBe(true);
   });
 
   it("is documented with its rollback", () => {
     const src = read("supabase/functions/_shared/feature-flags.ts");
-    const comment = between(src, "LWRC-69 stationery emails", "export const STATIONERY_EMAILS_ENABLED = false;");
+    const comment = between(src, "LWRC-69 stationery emails", "export const STATIONERY_EMAILS_ENABLED = true;");
     expect(comment).toContain("Scott approves a test send");
     expect(comment).toContain("Roll back: set this to false");
   });
@@ -115,10 +122,8 @@ describe("switch off: every existing email is unchanged", () => {
   it("proposal email HTML and plain text", () => {
     expect(legacy.proposalSend.length).toBe(3);
     for (const c of legacy.proposalSend) {
-      expect(renderProposalSendEmailHtml(c.input)).toBe(c.html);
       expect(renderProposalSendEmailHtml(c.input, false)).toBe(c.html);
-      expect(previewRender(c.input)).toBe(c.html);
-      expect(renderProposalSendEmailText(c.input)).toBe(c.text);
+      expect(previewRender(c.input, false)).toBe(c.html);
       expect(renderProposalSendEmailText(c.input, false)).toBe(c.text);
     }
   });
@@ -126,8 +131,7 @@ describe("switch off: every existing email is unchanged", () => {
   it("proposal check-ins 1, 2 and 3, every wording", () => {
     expect(nudgeCases.length).toBe(18);
     for (const c of nudgeCases) {
-      expect(buildEmail(c.prop, c.step, c.now), `${c.key} step ${c.step}`).toEqual(c.out);
-      expect(buildEmail(c.prop, c.step, c.now, false)).toEqual(c.out);
+      expect(buildEmail(c.prop, c.step, c.now, false), `${c.key} step ${c.step}`).toEqual(c.out);
       expect(buildLegacyEmail(c.prop, c.step, c.now)).toEqual(c.out);
     }
   });
@@ -143,19 +147,19 @@ describe("switch off: every existing email is unchanged", () => {
     expect(sha(between(api, '          // ONE combined "White Rabbit Agreement & Reservation Invoice" email,', "        } else if (client_email) {")))
       .toBe(legacy.signing.clientBlockSha);
     expect(api).toContain("} else if (client_email && createdInvoice) {");
-    expect(holdSigningClientEmail({ clientEmail: "a@example.com", hasInvoice: true })).toBe(false);
+    expect(holdSigningClientEmail({ clientEmail: "a@example.com", hasInvoice: true }, false)).toBe(false);
   });
 
   it("a payment sends the existing receipt and never looks at the welcome", async () => {
     const deps = vi.fn();
     const receipt = vi.fn(async () => true);
-    const result = await notifyClientOfPayment(payment(), deps as any, receipt);
+    const result = await notifyClientOfPayment(payment(), deps as any, receipt, false);
     expect(result).toEqual({ sent: false, reason: "flag_off" });
     expect(deps).not.toHaveBeenCalled();
     expect(receipt).toHaveBeenCalledTimes(1);
 
     const { deps: d, calls } = fakes();
-    expect(await sendWelcomeConfirmation(payment(), d)).toEqual({ sent: false, reason: "flag_off" });
+    expect(await sendWelcomeConfirmation(payment(), d, false)).toEqual({ sent: false, reason: "flag_off" });
     expect(calls()).toBe(0);
   });
 
@@ -483,10 +487,10 @@ describe("welcome confirmation email", () => {
   });
 
   it("words the deposit and paid in full versions as approved", () => {
-    expect(deposit.html).toContain("Your date is officially locked in. Thank you for signing and for your deposit. I am delighted to have you with us.");
+    expect(deposit.html).toContain("Your date is officially in the books and reserved. Thank you for signing and for your deposit. I am delighted to have you with us.");
     expect(deposit.html).toContain("Confirmed</span> &nbsp;&middot;&nbsp; Deposit Received");
     expect(deposit.html).not.toContain("Paid in Full");
-    expect(paid.html).toContain("Your date is officially locked in. Thank you for signing and for taking care of payment in full. I am delighted to have you with us.");
+    expect(paid.html).toContain("Your date is officially in the books and reserved. Thank you for signing and for taking care of payment in full. I am delighted to have you with us.");
     expect(paid.html).toContain("Confirmed</span> &nbsp;&middot;&nbsp; Paid in Full");
     expect(paid.html).not.toContain("Deposit Received");
     expect(deposit.text).toContain("Status: Confirmed \u00B7 Deposit Received");

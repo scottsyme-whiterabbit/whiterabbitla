@@ -135,7 +135,7 @@ describe("proposal send message", () => {
   it("leaves a custom message intact", () => {
     const custom = "Great talking today.\n\nHere is the plan we sketched out. Call me with questions.\n\nScott";
     expect(resolveProposalSendMessage(`\n${custom}  `, { eventType: "Wedding", now: NOW })).toBe(custom);
-    const html = renderProposalSendEmailHtml({ firstName: "Ana", message: custom, link: LINK });
+    const html = renderProposalSendEmailHtml({ firstName: "Ana", message: custom, link: LINK }, false);
     expect(html).toContain("Great talking today.<br/><br/>Here is the plan we sketched out. Call me with questions.<br/><br/>Scott");
     expect(html).toContain(">Hi Ana,</p>");
   });
@@ -152,16 +152,16 @@ describe("proposal send link", () => {
   });
 
   it("puts the same link on the button, the browser line and the text version", () => {
-    const html = renderProposalSendEmailHtml({ firstName: "Ana", message: "x", link: LINK });
+    const html = renderProposalSendEmailHtml({ firstName: "Ana", message: "x", link: LINK }, false);
     expect(html.split(`href="${LINK}"`).length - 1).toBe(2);
     expect(html).toContain(`>${LINK}</a></p>`);
-    expect(renderProposalSendEmailText({ firstName: "Ana", message: "x", link: LINK })).toContain(`View your proposal: ${LINK}`);
+    expect(renderProposalSendEmailText({ firstName: "Ana", message: "x", link: LINK }, false)).toContain(`View your proposal: ${LINK}`);
   });
 });
 
 describe("proposal send template", () => {
-  const html = renderProposalSendEmailHtml({ firstName: "Ana", message: WEDDING_MARCH_14, link: LINK });
-  const text = renderProposalSendEmailText({ firstName: "Ana", message: WEDDING_MARCH_14, link: LINK });
+  const html = renderProposalSendEmailHtml({ firstName: "Ana", message: WEDDING_MARCH_14, link: LINK }, false);
+  const text = renderProposalSendEmailText({ firstName: "Ana", message: WEDDING_MARCH_14, link: LINK }, false);
 
   it("greets with Hi once, never Hello", () => {
     expect(html.split("Hi Ana,").length - 1).toBe(1);
@@ -169,12 +169,12 @@ describe("proposal send template", () => {
     expect(html).not.toContain("Hello");
     expect(text).not.toContain("Hello");
     expect(text.startsWith("Hi Ana,\n\nThank you so much for thinking of White Rabbit for your wedding!")).toBe(true);
-    expect(renderProposalSendEmailHtml({ firstName: "  ", message: "x", link: LINK })).toContain(">Hi,</p>");
-    expect(renderProposalSendEmailText({ firstName: null, message: "x", link: LINK }).startsWith("Hi,\n\nx")).toBe(true);
+    expect(renderProposalSendEmailHtml({ firstName: "  ", message: "x", link: LINK }, false)).toContain(">Hi,</p>");
+    expect(renderProposalSendEmailText({ firstName: null, message: "x", link: LINK }, false).startsWith("Hi,\n\nx")).toBe(true);
   });
 
   it("escapes the greeting and message", () => {
-    const h = renderProposalSendEmailHtml({ firstName: "<b>Ana", message: "a & <b>\nnext", link: LINK });
+    const h = renderProposalSendEmailHtml({ firstName: "<b>Ana", message: "a & <b>\nnext", link: LINK }, false);
     expect(h).toContain(">Hi &lt;b>Ana,</p>");
     expect(h).toContain("a &amp; &lt;b&gt;<br/>next");
   });

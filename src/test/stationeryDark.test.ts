@@ -102,13 +102,23 @@ function expectDark(html: string, label: string) {
 }
 
 describe("switch off: invoice, paid-in-full and post-show emails are unchanged", () => {
-  it("the switch is off", () => {
-    expect(STATIONERY_EMAILS_ENABLED).toBe(false);
+  // The switch is on now, so this block holds it off itself.
+  let invoice: any;
+  let paidInFull: any;
+
+  beforeAll(async () => {
+    vi.resetModules();
+    vi.doMock(flagsPath, async (original) => ({ ...(await original<Record<string, unknown>>()), STATIONERY_EMAILS_ENABLED: false }));
+    invoice = await import(/* @vite-ignore */ invoicePath);
+    paidInFull = await import(/* @vite-ignore */ paidInFullPath);
+    vi.doUnmock(flagsPath);
   });
 
-  it("every invoice, reminder, receipt, payment failed and paid-in-full email", async () => {
-    const invoice: any = await import(/* @vite-ignore */ invoicePath);
-    const paidInFull: any = await import(/* @vite-ignore */ paidInFullPath);
+  it("the switch itself is on", () => {
+    expect(STATIONERY_EMAILS_ENABLED).toBe(true);
+  });
+
+  it("every invoice, reminder, receipt, payment failed and paid-in-full email", () => {
     expect(invoiceCases.length).toBe(29);
     for (const c of invoiceCases) {
       const fn = c.fn === "paidInFullInvoicesEmail" ? paidInFull[c.fn] : invoice[c.fn];

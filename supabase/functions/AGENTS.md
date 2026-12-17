@@ -29,7 +29,7 @@ Built in a draft. Nothing was deployed, sent, migrated or scheduled. Roll back a
 
 ## LWRC-69 stationery emails (Dec 16, 2026)
 
-Built in a draft. Nothing was published, deployed, sent or migrated. The switch is `STATIONERY_EMAILS_ENABLED` in `_shared/feature-flags.ts`, and it is false.
+Built in a draft. Nothing was published, deployed, sent or migrated. The switch is `STATIONERY_EMAILS_ENABLED` in `_shared/feature-flags.ts`; Scott turned it on in source on Dec 17, 2026 (not deployed by the agent).
 
 - Templates: `_shared/stationery-email.ts` (pure). Shared pieces for every template: ivory wordmark with the gold flourish, the "Suspend Everything" tagline, the "Best," / "-Scott" sign-off, the handwritten signature image, the three-line contact strip ("SCOTT SYME | WHITE RABBIT LA", "FOUNDER & MAGICIAN", then phone and email) and the legal footer. At 480px and below, only the phone/email line uses 8px type, no letter spacing and nowrap so it stays on one line down to 320px; desktop is unchanged. `renderStationeryProposalSend`, `renderStationeryNudge` and `renderWelcomeConfirmation` escape all client text. No template may contain "Luxury Magic" or "From the desk".
 - Images: `public/email-assets/stationery-v1/` (six files, byte for byte as Scott supplied them: the five originals plus `wr-wordmark-ivory-gold.png` for the dark card; the cream `wr-wordmark-green-gold.png` stays in the folder unused), read by emails from `STATIONERY_ASSET_BASE` (https://whiterabbitla.com/email-assets/stationery-v1). They only load after the site is published with those files.
