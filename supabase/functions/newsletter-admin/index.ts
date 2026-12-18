@@ -763,6 +763,7 @@ serve(async (req) => {
           .select("id, email, name, company, city, source, subscribed, drip_campaign, drip_step, engagement_status, reply_detected, last_emailed_at, created_at")
           .order("created_at", { ascending: false });
         if (error) throw error;
+        await addColdEmailStatus(supabase, data || [], { useSuppressionList: true });
         return new Response(JSON.stringify({ contacts: data }), {
           status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
@@ -1519,6 +1520,7 @@ serve(async (req) => {
             current_step: 0,
             created_at: c.created_at,
           }));
+          await addColdEmailStatus(supabase, mapped);
           return new Response(JSON.stringify({ campaigns: mapped }), {
             status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
           });
@@ -1539,6 +1541,7 @@ serve(async (req) => {
           current_step: c.drip_step || 0,
           created_at: c.created_at,
         }));
+        await addColdEmailStatus(supabase, spiritsData);
         const allCampaigns = [...(coldRes.data || []), ...spiritsData];
         return new Response(JSON.stringify({ campaigns: allCampaigns }), {
           status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -2570,3 +2573,49 @@ serve(async (req) => {
     return fail(error);
   }
 });
+
+// ── Email verification badges (read-only) ──────────────────────────────
+// Adds email_status to rows for the admin CRM badges. Only SELECTs; it never
+// writes, and any failure leaves the rows unchanged so the request still works.
+// Both tables are read in pages of 1000 because one response is capped there.
+// deno-lint-ignore no-explicit-any
+async function addColdEmailStatus(client: any, rows: any[], opts: { useSuppressionList?: boolean } = {}): Promise<void> {
+  if (!rows.length) return;
+  const PAGE = 1000;
+  const key = (e: unknown) => String(e ?? "").trim().toLowerCase();
+  try {
+    const statusByEmail = new Map<string, string | null>();
+    for (let from = 0; ; from += PAGE) {
+      const { data, error } = await client
+        .from("cold_email_campaigns")
+        .select("id, email, email_status")
+        .order("id", { ascending: true })
+        .range(from, from + PAGE - 1);
+      if (error) throw error;
+      for (const r of data || []) statusByEmail.set(key(r.email), r.email_status ?? null);
+      if (!data || data.length < PAGE) break;
+    }
+    const invalid = new Set<string>();
+    if (opts.useSuppressionList) {
+      for (let from = 0; ; from += PAGE) {
+        const { data, error } = await client
+          .from("email_suppression_list")
+          .select("id, email")
+          .ilike("notes", "%MillionVerifier%")
+          .ilike("notes", "%invalid%")
+          .order("id", { ascending: true })
+          .range(from, from + PAGE - 1);
+        if (error) throw error;
+        for (const r of data || []) invalid.add(key(r.email));
+        if (!data || data.length < PAGE) break;
+      }
+    }
+    const resolved = rows.map((row) => {
+      const k = key(row.email);
+      return statusByEmail.get(k) ?? (invalid.has(k) ? "invalid" : null);
+    });
+    rows.forEach((row, i) => { row.email_status = resolved[i]; });
+  } catch (err) {
+    console.error("email_status enrichment failed, returning rows unchanged:", err);
+  }
+}

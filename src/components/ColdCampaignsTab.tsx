@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { toast } from "sonner";
 import { Plus, Pause, Play, MessageSquare, Users, ChevronDown, Trash2 } from "lucide-react";
+import EmailVerificationBadge from "@/components/admin/EmailVerificationBadge";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -29,6 +30,7 @@ const STATUS_COLORS: Record<string, string> = {
 interface ColdCampaign {
   id: string;
   email: string;
+  email_status?: string | null;
   name: string | null;
   company: string | null;
   phone: string | null;
@@ -225,7 +227,7 @@ const ColdCampaignsTab = ({ adminPassword }: ColdCampaignsTabProps) => {
                 <div key={c.id} className="grid grid-cols-[1.2fr_1fr_120px_100px_120px_140px] gap-3 px-4 py-3 border-b border-border items-center hover:bg-muted/10 transition-colors">
                   <div className="min-w-0">
                     <p className="font-sans text-sm text-foreground font-medium truncate">{c.name || c.email.split("@")[0]}</p>
-                    <p className="text-[11px] text-muted-foreground truncate">{c.email}</p>
+                    <p className="text-[11px] text-muted-foreground inline-flex items-center gap-1.5 max-w-full"><span className="truncate">{c.email}</span><EmailVerificationBadge status={c.email_status} /></p>
                     {c.company && <p className="text-[10px] text-muted-foreground">{c.company}</p>}
                   </div>
                   <div className="text-[11px] text-muted-foreground">
@@ -281,7 +283,7 @@ const ColdCampaignsTab = ({ adminPassword }: ColdCampaignsTabProps) => {
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="font-sans text-sm text-foreground font-medium">{c.name || c.email.split("@")[0]}</p>
-                      <p className="text-[11px] text-muted-foreground">{c.email}</p>
+                      <p className="text-[11px] text-muted-foreground inline-flex flex-wrap items-center gap-1.5"><span className="break-all">{c.email}</span><EmailVerificationBadge status={c.email_status} /></p>
                       {c.company && <p className="text-[10px] text-muted-foreground">{c.company}</p>}
                     </div>
                     <span className={`text-[10px] px-2 py-0.5 border ${STATUS_COLORS[c.status] || ""} font-sans tracking-wider uppercase shrink-0`}>

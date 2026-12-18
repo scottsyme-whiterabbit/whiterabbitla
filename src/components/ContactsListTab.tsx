@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import EmailVerificationBadge from "@/components/admin/EmailVerificationBadge";
 import { ClientName } from "@/components/admin/ClientFileContext";
 import { Search, Users, Flame, ThermometerSun, Snowflake, UserX, ChevronDown, ChevronUp, MousePointerClick, Eye, Trash2 } from "lucide-react";
 import {
@@ -12,6 +13,7 @@ const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 interface Contact {
   id: string;
   email: string;
+  email_status?: string | null;
   name: string | null;
   company: string | null;
   city: string | null;
@@ -382,7 +384,7 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
                     <td className="p-3 text-muted-foreground">
                       {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </td>
-                    <td className="p-3 text-foreground font-mono text-xs">{c.email}</td>
+                    <td className="p-3 text-foreground font-mono text-xs"><span className="inline-flex flex-wrap items-center gap-1.5"><span>{c.email}</span><EmailVerificationBadge status={c.email_status} /></span></td>
                     <td className="p-3 text-muted-foreground"><ClientName email={c.email} name={c.name}>{c.name || "Open file"}</ClientName></td>
                     <td className="p-3 text-muted-foreground">{c.company || ""}</td>
                     <td className="p-3 text-muted-foreground text-xs">{c.city || ""}</td>
