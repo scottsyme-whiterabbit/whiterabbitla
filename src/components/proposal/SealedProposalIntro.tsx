@@ -4,7 +4,11 @@ import threeStars from "@/assets/three-stars-gold.png";
 // Frontend-only opening for the client proposal page. It makes no network
 // calls and logs nothing: the only thing it stores is a per-session marker.
 
-const SEAL_MS = 500;
+// The opening plays in strict order so nothing shows through anything else:
+// the seal and wording leave, then the envelope, then a beat, then the curtains.
+const SEAL_MS = 450;
+const ENVELOPE_MS = 400;
+const HOLD_MS = 250;
 const CURTAIN_MS = 1400;
 const storageKey = (slug: string) => `wr-proposal-opened:${slug}`;
 
@@ -92,7 +96,7 @@ interface SealedProposalIntroProps {
   onDone: () => void;
 }
 
-type Stage = "sealed" | "lifting" | "parting";
+type Stage = "sealed" | "lifting" | "revealing" | "parting";
 
 const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
   const [stage, setStage] = useState<Stage>("sealed");
@@ -114,11 +118,15 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
   const open = () => {
     if (stage !== "sealed") return;
     setStage("lifting");
-    timers.current.push(window.setTimeout(() => setStage("parting"), SEAL_MS));
-    timers.current.push(window.setTimeout(onDone, SEAL_MS + CURTAIN_MS + 60));
+    const reveal = SEAL_MS + 40; // the seal and wording are fully gone before the envelope moves
+    const part = reveal + ENVELOPE_MS + HOLD_MS;
+    timers.current.push(window.setTimeout(() => setStage("revealing"), reveal));
+    timers.current.push(window.setTimeout(() => setStage("parting"), part));
+    timers.current.push(window.setTimeout(onDone, part + CURTAIN_MS + 60));
   };
 
   const opened = stage !== "sealed";
+  const revealed = stage === "revealing" || stage === "parting";
   const parting = stage === "parting";
   const curtain = "absolute top-0 bottom-0 w-[51%] proposal-velvet transition-transform ease-[cubic-bezier(0.65,0,0.2,1)]";
 
@@ -132,16 +140,16 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
     >
       {/* Emerald velvet curtains, waiting behind the envelope. */}
       <div aria-hidden="true" className={`${curtain} left-0 ${parting ? "-translate-x-full" : ""}`} style={{ transitionDuration: `${CURTAIN_MS}ms` }}>
-        <span className="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black/35 to-transparent" />
+        <span className="absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-black/45 to-transparent" />
       </div>
       <div aria-hidden="true" className={`${curtain} right-0 ${parting ? "translate-x-full" : ""}`} style={{ transitionDuration: `${CURTAIN_MS}ms` }}>
-        <span className="absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-black/35 to-transparent" />
+        <span className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-black/45 to-transparent" />
       </div>
 
       {/* The envelope. */}
       <div
-        className={`absolute inset-0 bg-forest-dark transition-opacity ease-out ${opened ? "opacity-0" : "opacity-100"}`}
-        style={{ transitionDuration: `${SEAL_MS}ms` }}
+        className={`absolute inset-0 bg-forest-dark transition-opacity ease-out ${revealed ? "opacity-0" : "opacity-100"}`}
+        style={{ transitionDuration: `${ENVELOPE_MS}ms` }}
       >
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full text-gold">
           <polygon points="0,0 50,46 100,0" fill="black" opacity="0.10" />
@@ -161,7 +169,7 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
         type="button"
         onClick={open}
         aria-label="Open your proposal"
-        className="absolute inset-0 w-full h-full cursor-pointer focus:outline-none"
+        className={`absolute inset-0 w-full h-full cursor-pointer focus:outline-none ${revealed ? "invisible" : ""}`}
       >
         <span
           className={`absolute left-1/2 top-[46%] -translate-x-1/2 transition-all ease-out ${opened ? "-translate-y-[130%] opacity-0" : "-translate-y-1/2 opacity-100"}`}
@@ -175,14 +183,14 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
         >
           <span className="font-sans text-[10px] md:text-xs tracking-[0.42em] uppercase text-gold">A Proposal Prepared For</span>
           {name && <span className="font-serif font-light text-cream text-4xl md:text-6xl leading-tight tracking-tight mt-4 md:mt-5">{name}</span>}
-          <span className="font-sans text-[10px] md:text-[11px] tracking-[0.4em] uppercase text-cream/70 mt-8 md:mt-10 animate-[proposal-prompt_2.8s_ease-in-out_infinite]">Tap to open</span>
+          <span className={`font-sans text-[10px] md:text-[11px] tracking-[0.4em] uppercase text-cream/70 mt-8 md:mt-10 ${opened ? "" : "animate-[proposal-prompt_2.8s_ease-in-out_infinite]"}`}>Tap to open</span>
         </span>
       </button>
 
       <button
         type="button"
         onClick={onDone}
-        className={`absolute top-7 right-8 md:top-10 md:right-12 font-sans text-[10px] md:text-[11px] tracking-[0.35em] uppercase text-cream/50 hover:text-gold transition-opacity ${opened ? "opacity-0" : "opacity-100"}`}
+        className={`absolute top-7 right-8 md:top-10 md:right-12 font-sans text-[10px] md:text-[11px] tracking-[0.35em] uppercase text-cream/50 hover:text-gold transition-opacity ${opened ? "opacity-0" : "opacity-100"} ${revealed ? "invisible" : ""}`}
         style={{ transitionDuration: `${SEAL_MS}ms` }}
       >
         Skip

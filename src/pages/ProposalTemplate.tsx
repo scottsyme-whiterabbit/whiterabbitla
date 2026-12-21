@@ -292,7 +292,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       )}
 
       {/* LETTER */}
-      <section className="relative bg-cream py-20 md:py-28 px-6">
+      <section className="relative bg-forest-dark py-20 md:py-28 px-6">
         <Flourishes size="sm" />
         <PaperCard cornerMarks className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
           <OrnamentalDivider />
@@ -315,7 +315,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       {/* YOUR RESERVATION */}
-      <section className="relative bg-cream py-20 md:py-28 px-6">
+      <section className="relative bg-forest-dark py-20 md:py-28 px-6">
         <PaperCard cornerMarks className="max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-20">
           <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Your Reservation</p>
           <OrnamentalDivider />
@@ -326,8 +326,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
       {/* TIMELINE */}
       {data.timeline.length > 0 && (
-        <section className="relative bg-cream pb-16 md:pb-24 px-6">
-          <PaperCard className="max-w-2xl mx-auto px-8 pt-14 pb-40 md:px-16 md:pt-20 md:pb-32">
+        <section className="relative bg-forest-dark pb-16 md:pb-24 px-6">
+          <PaperCard className="max-w-2xl mx-auto px-8 pt-14 pb-48 md:px-16 md:pt-20 md:pb-40">
             <div className="text-center mb-10">
               <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">The Itinerary</p>
               <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">Your Event, Hour by Hour</h2>
@@ -342,8 +342,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               ))}
             </div>
             <p className="font-sans text-center text-forest-dark/55 mt-8 text-xs tracking-[0.2em] uppercase">Times shift to fit your night</p>
-            <PalmArt className="absolute left-5 bottom-5 h-32 md:h-36 w-auto text-forest opacity-[0.35]" />
-            <PalmArt mirrored className="absolute right-5 bottom-5 h-32 md:h-36 w-auto text-forest opacity-[0.35]" />
+            <PalmArt className="absolute left-5 bottom-5 h-40 md:h-44 w-auto text-forest opacity-[0.45]" />
+            <PalmArt mirrored className="absolute right-5 bottom-5 h-40 md:h-44 w-auto text-forest opacity-[0.45]" />
           </PaperCard>
         </section>
       )}
@@ -434,8 +434,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       )}
 
       {/* TIERS */}
-      {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream py-20 md:py-32 px-6 overflow-hidden">
+      {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
         <Flourishes tone="cream" size="md" />
+        {/* Palms frame the offer cards from the padding beneath them, so they never sit behind a card. */}
+        <PalmArt className="absolute left-4 md:left-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.35]" />
+        <PalmArt mirrored className="absolute right-4 md:right-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.35]" />
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
             <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">{data.tiers.length === 1 ? "Your Option" : data.tiers.length === 2 ? "Two Options" : "Three Options"}</p>
