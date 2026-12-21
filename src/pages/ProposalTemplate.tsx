@@ -11,6 +11,7 @@ import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
 import PaperCard from "@/components/proposal/PaperCard";
 import PalmArt from "@/components/proposal/PalmArt";
 import LedgerOrnament from "@/components/proposal/LedgerOrnament";
+import GalleryPlate from "@/components/proposal/GalleryPlate";
 import SealedProposalIntro, { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/components/proposal/SealedProposalIntro";
 import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
@@ -296,14 +297,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       <section className="relative bg-forest-dark py-20 md:py-28 px-6">
         <Flourishes size="sm" />
         <PaperCard cornerMarks className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
-          {/* Blind three star watermark behind the header, and a faint palm tucked into one corner. */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-12 md:top-[4.5rem] w-44 h-28 md:w-56 md:h-36 bg-forest-dark opacity-[0.06]"
-            style={{ WebkitMaskImage: `url(${threeStars})`, maskImage: `url(${threeStars})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" }}
-          />
-          {/* A botanical touch sweeping in from the right edge, cropped cleanly there. */}
-          <PalmArt mirrored className="absolute -right-[26%] md:-right-[13%] -bottom-[10%] h-[78%] md:h-[88%] w-auto text-forest opacity-[0.15]" />
+          {/* Curated hotel chandelier plate washed softly behind the note, with a lush palm sweeping in from the right edge. */}
+          <GalleryPlate variant="chandelier" className="absolute left-1/2 -translate-x-1/2 top-[34%] md:top-[30%] w-[56%] md:w-[40%] opacity-[0.09]" />
+          <PalmArt variant="cascading" tone="forest" mirrored className="absolute -right-[30%] md:-right-[14%] -bottom-[10%] h-[82%] md:h-[92%] w-auto opacity-[0.12]" />
           <div className="relative">
           <div className="text-center mb-8 md:mb-10">
             <LedgerOrnament variant="urn" className="w-44 md:w-56 opacity-90 mb-5" />
@@ -336,6 +332,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* YOUR RESERVATION */}
       <section className="relative bg-forest-dark py-20 md:py-28 px-6">
         <PaperCard cornerMarks className="max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-20">
+          {/* Classic Italianate estate villa engraving washed softly behind the reservation note. */}
+          <GalleryPlate variant="villa" className="absolute left-1/2 -translate-x-1/2 bottom-[4%] w-[86%] md:w-[76%] opacity-[0.11]" />
+          <div className="relative">
           <LedgerOrnament variant="acanthus" className="w-44 md:w-56 opacity-90 mb-5" />
           <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-4">No. II<span className="mx-2 text-gold/60">&#183;</span>Your Reservation</p>
           <h2 className="font-serif font-light text-4xl md:text-5xl text-forest-dark mb-6">An Evening, Composed</h2>
@@ -345,6 +344,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             <span className="w-10 h-px bg-gold/50" />
           </div>
           <p className="font-sans text-base md:text-lg leading-relaxed text-forest-dark/85 whitespace-pre-wrap text-left">{data.intro_paragraph}</p>
+          </div>
         </PaperCard>
       </section>
 
@@ -352,9 +352,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {data.timeline.length > 0 && (
         <section className="relative bg-forest-dark pb-16 md:pb-24 px-6">
           <PaperCard className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
-            {/* Palms sweep in from the left and right edges behind the timeline, cropped cleanly at the sheet edge. */}
-            <PalmArt className="absolute -left-[54%] md:-left-[18%] top-[12%] h-[80%] w-auto text-forest opacity-[0.16]" />
-            <PalmArt mirrored className="absolute -right-[54%] md:-right-[18%] top-[12%] h-[80%] w-auto text-forest opacity-[0.16]" />
+            {/* Lush Century Library copperplate palms sweep in from both edges behind the timeline, cropped cleanly at the sheet border. */}
+            <PalmArt variant="tropical" tone="forest" className="absolute -left-[52%] md:-left-[28%] top-[16%] h-[78%] md:h-[82%] w-auto opacity-[0.12]" />
+            <PalmArt variant="cascading" tone="forest" mirrored className="absolute -right-[52%] md:-right-[28%] top-[14%] h-[80%] md:h-[84%] w-auto opacity-[0.12]" />
             <div className="relative">
             <div className="text-center mb-10">
               <LedgerOrnament variant="acanthus" className="w-44 md:w-56 opacity-90 mb-5" />
@@ -469,9 +469,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* TIERS */}
       {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
         <Flourishes tone="cream" size="md" />
-        {/* Gold palms sweep in from the left and right edges of the room, cropped at the section edges, behind the offer cards. */}
-        <PalmArt className="absolute -left-[40%] md:-left-[14%] lg:-left-[9%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto text-gold opacity-[0.16]" />
-        <PalmArt mirrored className="absolute -right-[40%] md:-right-[14%] lg:-right-[9%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto text-gold opacity-[0.16]" />
+        {/* Lush burnished-gold Century Library palms sweep in from both margins behind the menu cards. */}
+        <PalmArt variant="tropical" tone="gold" className="absolute -left-[36%] md:-left-[14%] lg:-left-[8%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto opacity-[0.18]" />
+        <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[36%] md:-right-[14%] lg:-right-[8%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto opacity-[0.18]" />
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
             <LedgerOrnament variant="swans" className="w-48 md:w-60 opacity-80 mb-6" />
@@ -488,8 +488,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               const rec = tier.recommended;
               return (
                 <PaperCard key={i} emphasis={!!rec} className={`flex flex-col text-center px-8 pt-9 pb-10 md:px-9 md:pt-10 md:pb-11 transition-all ${rec ? "md:-translate-y-3" : ""}`}>
-                  {/* A whisper of palm frond peeking in from the outer edge of each menu card. */}
-                  <PalmArt mirrored={i === 0} className={`absolute ${i === 0 ? "-left-[34%]" : "-right-[34%]"} -bottom-[6%] h-[70%] w-auto text-forest opacity-[0.16]`} />
+                  {/* Curated vintage copperplate gallery plate washed softly behind each supper-club menu card. */}
+                  {i === 0 && <GalleryPlate variant="wine" className="absolute left-1/2 -translate-x-1/2 top-[28%] w-[80%] opacity-[0.11]" />}
+                  {i === 1 && <GalleryPlate variant="chandelier" className="absolute left-1/2 -translate-x-1/2 top-[26%] w-[82%] opacity-[0.11]" />}
+                  {i === 2 && <GalleryPlate variant="fountain" className="absolute left-1/2 -translate-x-1/2 top-[22%] h-[66%] w-auto opacity-[0.11]" />}
+                  {i > 2 && <GalleryPlate variant="villa" className="absolute left-1/2 -translate-x-1/2 bottom-[8%] w-[84%] opacity-[0.11]" />}
                   <div className="relative flex flex-col flex-1">
                   <LedgerOrnament variant="urn" className="w-24 md:w-28 opacity-80 mb-4" />
                   <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
