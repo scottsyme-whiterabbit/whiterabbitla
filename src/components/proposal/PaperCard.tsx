@@ -10,17 +10,18 @@ interface PaperCardProps {
 }
 
 /**
- * An ivory cotton paper sheet with a faint cardstock tooth: double gold
- * hairline rule set in from the edge, a whisper of letterpress at the edges
- * and a soft shadow, so it reads as stationery resting on the page.
- * Artwork placed absolutely inside sits behind content wrapped in `relative`.
+ * An ivory cotton paper sheet from an old hotel ledger: a faint cardstock
+ * tooth, a crisp engraved double gold rule set in from the edge with fine
+ * gold corner ticks, a whisper of letterpress at the edges and a soft shadow.
+ * Artwork placed absolutely inside sits behind content wrapped in a relative
+ * layer and is cropped cleanly at the sheet edge.
  */
-const PaperCard = ({ children, className = "", emphasis = false, cornerMarks = false }: PaperCardProps) => (
+const PaperCard = ({ children, className = "", emphasis = false, cornerMarks = true }: PaperCardProps) => (
   <div
-    className={`relative proposal-paper text-forest-dark ${className}`}
+    className={"relative overflow-hidden proposal-paper text-forest-dark " + className}
   >
-    <span aria-hidden="true" className={`pointer-events-none absolute inset-[7px] border ${emphasis ? "border-gold" : "border-gold/60"}`} />
-    <span aria-hidden="true" className={`pointer-events-none absolute inset-[11px] border ${emphasis ? "border-gold/60" : "border-gold/30"}`} />
+    <span aria-hidden="true" className={"pointer-events-none absolute inset-[7px] border " + (emphasis ? "border-gold" : "border-gold/60")} />
+    <span aria-hidden="true" className={"pointer-events-none absolute inset-[11px] border " + (emphasis ? "border-gold/60" : "border-gold/30")} />
     {cornerMarks && (
       <span aria-hidden="true" className="pointer-events-none absolute inset-[17px]">
         <span className="absolute top-0 left-0 w-3 h-3 border-t border-l border-gold/70" />

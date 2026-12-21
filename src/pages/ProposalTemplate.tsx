@@ -10,6 +10,7 @@ import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
 import PaperCard from "@/components/proposal/PaperCard";
 import PalmArt from "@/components/proposal/PalmArt";
+import LedgerOrnament from "@/components/proposal/LedgerOrnament";
 import SealedProposalIntro, { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/components/proposal/SealedProposalIntro";
 import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
@@ -301,9 +302,18 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-12 md:top-[4.5rem] w-44 h-28 md:w-56 md:h-36 bg-forest-dark opacity-[0.06]"
             style={{ WebkitMaskImage: `url(${threeStars})`, maskImage: `url(${threeStars})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" }}
           />
-          <PalmArt mirrored className="absolute right-[14px] bottom-[13px] h-44 md:h-56 w-auto text-forest opacity-[0.13]" />
+          {/* A botanical touch sweeping in from the right edge, cropped cleanly there. */}
+          <PalmArt mirrored className="absolute -right-[26%] md:-right-[13%] -bottom-[10%] h-[78%] md:h-[88%] w-auto text-forest opacity-[0.15]" />
           <div className="relative">
-          <OrnamentalDivider />
+          <div className="text-center mb-8 md:mb-10">
+            <LedgerOrnament variant="urn" className="w-44 md:w-56 opacity-90 mb-5" />
+            <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold">No. I<span className="mx-2 text-gold/60">&#183;</span>A Note from Scott</p>
+            <div className="flex items-center justify-center gap-3 mt-4">
+              <span className="w-10 h-px bg-gold/50" />
+              <span className="w-1 h-1 rotate-45 border border-gold/70" />
+              <span className="w-10 h-px bg-gold/50" />
+            </div>
+          </div>
           <div className="font-sans text-base md:text-lg leading-relaxed text-forest-dark space-y-5 mt-8">
             <p className="font-serif text-xl md:text-2xl text-forest">{data.first_name},</p>
             {data.letter_intro && <p className="whitespace-pre-wrap">{data.letter_intro}</p>}
@@ -326,9 +336,14 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* YOUR RESERVATION */}
       <section className="relative bg-forest-dark py-20 md:py-28 px-6">
         <PaperCard cornerMarks className="max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-20">
-          <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Your Reservation</p>
-          <OrnamentalDivider />
-          <h2 className="font-serif font-light text-4xl md:text-5xl text-forest-dark mt-6 mb-8">An Evening, Composed</h2>
+          <LedgerOrnament variant="acanthus" className="w-44 md:w-56 opacity-90 mb-5" />
+          <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-4">No. II<span className="mx-2 text-gold/60">&#183;</span>Your Reservation</p>
+          <h2 className="font-serif font-light text-4xl md:text-5xl text-forest-dark mb-6">An Evening, Composed</h2>
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <span className="w-10 h-px bg-gold/50" />
+            <span className="w-1 h-1 rotate-45 border border-gold/70" />
+            <span className="w-10 h-px bg-gold/50" />
+          </div>
           <p className="font-sans text-base md:text-lg leading-relaxed text-forest-dark/85 whitespace-pre-wrap text-left">{data.intro_paragraph}</p>
         </PaperCard>
       </section>
@@ -337,13 +352,19 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {data.timeline.length > 0 && (
         <section className="relative bg-forest-dark pb-16 md:pb-24 px-6">
           <PaperCard className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
-            {/* Palms rise from the bottom corners behind the text, like etchings on stationery. */}
-            <PalmArt className="absolute left-[14px] bottom-[13px] h-52 md:h-80 w-auto text-forest opacity-[0.17]" />
-            <PalmArt mirrored className="absolute right-[14px] bottom-[13px] h-52 md:h-80 w-auto text-forest opacity-[0.17]" />
+            {/* Palms sweep in from the left and right edges behind the timeline, cropped cleanly at the sheet edge. */}
+            <PalmArt className="absolute -left-[54%] md:-left-[18%] top-[12%] h-[80%] w-auto text-forest opacity-[0.16]" />
+            <PalmArt mirrored className="absolute -right-[54%] md:-right-[18%] top-[12%] h-[80%] w-auto text-forest opacity-[0.16]" />
             <div className="relative">
             <div className="text-center mb-10">
-              <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">The Itinerary</p>
+              <LedgerOrnament variant="acanthus" className="w-44 md:w-56 opacity-90 mb-5" />
+              <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-3">No. III<span className="mx-2 text-gold/60">&#183;</span>The Itinerary</p>
               <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">Your Event, Hour by Hour</h2>
+              <div className="flex items-center justify-center gap-3 mt-5">
+                <span className="w-10 h-px bg-gold/50" />
+                <span className="w-1 h-1 rotate-45 border border-gold/70" />
+                <span className="w-10 h-px bg-gold/50" />
+              </div>
             </div>
             <div className="relative pl-8 border-l border-gold/40">
               {data.timeline.map((t, i) => (
@@ -448,16 +469,17 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* TIERS */}
       {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
         <Flourishes tone="cream" size="md" />
-        {/* Palms frame the offer cards from the padding beneath them, so they never sit behind a card. */}
-        <PalmArt className="absolute left-4 md:left-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.22]" />
-        <PalmArt mirrored className="absolute right-4 md:right-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.22]" />
+        {/* Gold palms sweep in from the left and right edges of the room, cropped at the section edges, behind the offer cards. */}
+        <PalmArt className="absolute -left-[40%] md:-left-[14%] lg:-left-[9%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto text-gold opacity-[0.16]" />
+        <PalmArt mirrored className="absolute -right-[40%] md:-right-[14%] lg:-right-[9%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto text-gold opacity-[0.16]" />
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
-            <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">{data.tiers.length === 1 ? "Your Option" : data.tiers.length === 2 ? "Two Options" : "Three Options"}</p>
+            <LedgerOrnament variant="swans" className="w-48 md:w-60 opacity-80 mb-6" />
+            <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-4">No. IV<span className="mx-2 text-gold/60">&#183;</span>{data.tiers.length === 1 ? "Your Option" : data.tiers.length === 2 ? "Two Options" : "Three Options"}</p>
             <h2 className="font-serif font-light text-4xl md:text-5xl text-cream mb-3">Your Accommodations</h2>
             <div className="flex items-center justify-center gap-3 mt-4">
               <span className="w-8 h-px bg-gold/50" />
-              <span className="text-gold text-xs">✦</span>
+              <span className="w-1 h-1 rotate-45 border border-gold/70" />
               <span className="w-8 h-px bg-gold/50" />
             </div>
           </div>
@@ -465,17 +487,28 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             {data.tiers.map((tier, i) => {
               const rec = tier.recommended;
               return (
-                <PaperCard key={i} emphasis={!!rec} className={`flex flex-col px-8 py-10 md:px-9 md:py-11 transition-all ${rec ? "md:-translate-y-3" : ""}`}>
-                  {rec && <p className="text-xs uppercase tracking-wider text-gold mb-3">Recommended</p>}
+                <PaperCard key={i} emphasis={!!rec} className={`flex flex-col text-center px-8 pt-9 pb-10 md:px-9 md:pt-10 md:pb-11 transition-all ${rec ? "md:-translate-y-3" : ""}`}>
+                  {/* A whisper of palm frond peeking in from the outer edge of each menu card. */}
+                  <PalmArt mirrored={i === 0} className={`absolute ${i === 0 ? "-left-[34%]" : "-right-[34%]"} -bottom-[6%] h-[70%] w-auto text-forest opacity-[0.16]`} />
+                  <div className="relative flex flex-col flex-1">
+                  <LedgerOrnament variant="urn" className="w-24 md:w-28 opacity-80 mb-4" />
+                  <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
+                    {["I", "II", "III", "IV"][i] ?? String(i + 1)}{rec ? <><span className="mx-2 text-gold/60">&#183;</span>Recommended</> : null}
+                  </p>
                   <h3 className="font-serif font-light text-2xl md:text-3xl leading-tight mb-2">{tier.name}</h3>
                   <p className="font-sans text-forest-dark/65 mb-5 text-sm">{tier.tagline}</p>
-                  <div className="w-10 h-px bg-gold/60 mb-5" />
+                  <div className="flex items-center justify-center gap-3 mb-5">
+                    <span className="w-8 h-px bg-gold/50" />
+                    <span className="w-1 h-1 rotate-45 border border-gold/70" />
+                    <span className="w-8 h-px bg-gold/50" />
+                  </div>
                   {v2Tiers?.[i]?.lead && <p className="font-sans text-sm text-forest-dark mb-3">{v2Tiers[i].lead}</p>}
-                  <ul className="space-y-2.5 flex-1 mb-6 text-sm text-forest-dark/85 leading-relaxed">
+                  <ul className="flex-1 mb-6 text-sm text-forest-dark/85 leading-relaxed text-left">
                     {(v2Tiers ? v2Tiers[i].items : tier.items).map((it, j) => (
-                      <li key={j} className="flex gap-2.5"><span className="text-gold mt-1 text-[10px]">✦</span><span>{it}</span></li>
+                      <li key={j} className="flex gap-2.5 py-2.5 border-b border-dotted border-gold/40 last:border-b-0"><span className="text-gold mt-1 text-[9px]">&#10022;</span><span>{it}</span></li>
                     ))}
                   </ul>
+                  <div className="w-12 h-px bg-gold/50 mx-auto mb-4" />
                   <div className="font-serif text-4xl md:text-5xl font-light mb-5">{tier.price}</div>
                   <button
                     type="button"
@@ -484,6 +517,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
                   >
                     {reserveLabel}
                   </button>
+                  </div>
                 </PaperCard>
               );
             })}
