@@ -299,7 +299,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <PaperCard cornerMarks className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
           {/* Curated hotel chandelier plate washed softly behind the note, with a lush palm sweeping in from the right edge. */}
           <GalleryPlate variant="chandelier" className="absolute left-1/2 -translate-x-1/2 top-[34%] md:top-[30%] w-[56%] md:w-[40%] opacity-[0.09]" />
-          <PalmArt variant="cascading" tone="forest" mirrored className="absolute -right-[30%] md:-right-[14%] -bottom-[10%] h-[82%] md:h-[92%] w-auto opacity-[0.12]" />
           <div className="relative">
           <div className="text-center mb-8 md:mb-10">
             <LedgerOrnament variant="urn" className="w-44 md:w-56 opacity-90 mb-5" />
@@ -469,9 +468,21 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* TIERS */}
       {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
         <Flourishes tone="cream" size="md" />
-        {/* Lush burnished-gold Century Library palms sweep in from both margins behind the menu cards. */}
-        <PalmArt variant="tropical" tone="gold" className="absolute -left-[36%] md:-left-[14%] lg:-left-[8%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto opacity-[0.18]" />
-        <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[36%] md:-right-[14%] lg:-right-[8%] bottom-[-4%] h-[34rem] md:h-[46rem] w-auto opacity-[0.18]" />
+        {/* A lush Beverly Hills conservatory canopy: layered Century Library copperplate palms and foliage in burnished gold and warm sage-gold, cropped at the section edges behind and around the menu cards. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {/* Back layer in warm sage-gold, set deeper in the room */}
+          <PalmArt variant="date" tone="sage" className="absolute -left-[30%] md:-left-[6%] lg:-left-[2%] -top-[6%] h-[26rem] md:h-[36rem] w-auto opacity-[0.12] rotate-[18deg]" />
+          <PalmArt variant="feathery" tone="sage" mirrored className="absolute -right-[30%] md:-right-[6%] lg:-right-[2%] -top-[7%] h-[27rem] md:h-[38rem] w-auto opacity-[0.12] -rotate-[16deg]" />
+          <PalmArt variant="feathery" tone="sage" className="absolute left-[22%] -bottom-[10%] h-[24rem] md:h-[30rem] w-auto opacity-[0.10]" />
+          <PalmArt variant="date" tone="sage" mirrored className="absolute right-[20%] -bottom-[12%] h-[24rem] md:h-[30rem] w-auto opacity-[0.10]" />
+          {/* Front layer in burnished gold, framing the sides and lower edges */}
+          <PalmArt variant="cascading" tone="gold" className="absolute -left-[52%] md:-left-[18%] lg:-left-[12%] top-[4%] h-[30rem] md:h-[40rem] w-auto opacity-[0.17] rotate-[150deg]" />
+          <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[52%] md:-right-[18%] lg:-right-[12%] top-[3%] h-[30rem] md:h-[40rem] w-auto opacity-[0.17] -rotate-[150deg]" />
+          <PalmArt variant="tropical" tone="gold" className="absolute -left-[40%] md:-left-[12%] lg:-left-[6%] bottom-[-6%] h-[34rem] md:h-[46rem] w-auto opacity-[0.19]" />
+          <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[40%] md:-right-[12%] lg:-right-[6%] bottom-[-6%] h-[34rem] md:h-[46rem] w-auto opacity-[0.19]" />
+          <PalmArt variant="feathery" tone="gold" mirrored className="absolute -left-[18%] md:-left-[2%] bottom-[-14%] h-[20rem] md:h-[26rem] w-auto opacity-[0.15] rotate-[24deg]" />
+          <PalmArt variant="date" tone="gold" className="absolute -right-[18%] md:-right-[2%] bottom-[-14%] h-[20rem] md:h-[26rem] w-auto opacity-[0.15] -rotate-[24deg]" />
+        </div>
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
             <LedgerOrnament variant="swans" className="w-48 md:w-60 opacity-80 mb-6" />
