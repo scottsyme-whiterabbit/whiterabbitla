@@ -1,5 +1,6 @@
-// Original pen-and-ink feather palm line art, generated in code for the
-// proposal's paper pieces: a tall and a shorter palm on a few ground strokes.
+// Original pen-and-ink California palm line art, generated in code for the
+// proposal's paper pieces: a tall slender palm with one companion. The fronds
+// rise from the crown and fan up and out, with only the tips arching over.
 
 const r = (n: number) => Math.round(n * 10) / 10;
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -23,72 +24,47 @@ const bez = (p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt => {
   };
 };
 
-const bezTan = (p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt => {
-  const u = 1 - t;
-  const x = 3 * u * u * (p1.x - p0.x) + 6 * u * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x);
-  const y = 3 * u * u * (p1.y - p0.y) + 6 * u * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y);
-  const m = Math.hypot(x, y) || 1;
-  return { x: x / m, y: y / m };
-};
-
-interface FrondOptions {
-  /** Leaflet length at its longest. */
-  leaf: number;
-  /** A dried frond: hangs by the trunk with fewer, shorter leaflets. */
-  dry?: boolean;
-}
-
 /**
- * One feather frond: a rib that arches out of the crown and droops at the tip,
- * carrying a row of fine separate leaflets down each side.
+ * One feather frond. `lean` is its starting direction in degrees from straight
+ * up (negative to the left). The rib climbs, opens outward, and only its tip
+ * arches over by `arch` degrees. Fine separate leaflets sweep forward along it.
  */
-function frond(c: Pt, angle: number, len: number, w: () => number, { leaf, dry = false }: FrondOptions): string[] {
-  const a = rad(angle);
-  const dx = Math.cos(a), dy = Math.sin(a);
-  const sideways = Math.abs(dx);
-  const droop = dry ? 0.5 : 0.04 + 0.56 * sideways;
-  const p0 = c;
-  const p1 = { x: c.x + dx * len * 0.42, y: c.y + dy * len * 0.5 - len * (dry ? 0 : 0.2) };
-  const p2 = { x: c.x + dx * len * (dry ? 0.75 : 0.86), y: c.y + dy * len * 0.66 - len * (dry ? -0.2 : 0.12) };
-  // Upright ribs keep climbing and lean over to one side instead of folding back on themselves.
-  const up = dry ? 0 : 1 - sideways;
-  const over = (dx >= 0 ? 1 : -1) * len * 0.3 * up;
-  const p3 = { x: c.x + dx * len * (dry ? 0.8 : 1) + over, y: c.y + dy * len * (0.55 + 0.3 * up) + len * droop };
-  const out = [`M${r(p0.x)} ${r(p0.y)}C${r(p1.x)} ${r(p1.y)} ${r(p2.x)} ${r(p2.y)} ${r(p3.x)} ${r(p3.y)}`];
+function frond(c: Pt, lean: number, len: number, arch: number, leaf: number, w: () => number): string[] {
+  const side = lean >= 0 ? 1 : -1;
+  const steps = 22;
+  const pts: { p: Pt; h: number }[] = [];
+  let p = { ...c };
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const h = rad(lean + side * arch * Math.pow(t, 1.7));
+    pts.push({ p: { ...p }, h });
+    p = { x: p.x + Math.sin(h) * (len / steps), y: p.y - Math.cos(h) * (len / steps) };
+  }
+  const out = ["M" + pts.map(({ p }) => `${r(p.x)} ${r(p.y)}`).join("L")];
 
-  const count = Math.round(len / (dry ? 3.8 : 2.5));
-  for (let i = 1; i <= count; i++) {
-    const t = 0.1 + (0.9 * i) / count;
-    const p = bez(p0, p1, p2, p3, t);
-    const tan = bezTan(p0, p1, p2, p3, t);
-    const nor = { x: -tan.y, y: tan.x };
-    // Leaflets fan out herringbone where the rib climbs and hang where it levels off.
-    const pull = dry ? 1.6 : 0.2 + 0.95 * Math.abs(tan.x);
-    const size = leaf * (dry ? 0.5 : 0.62 + 0.38 * sideways) * (0.3 + 0.7 * Math.sin(Math.PI * Math.pow(t, 1.25)));
-    for (const side of [-1, 1]) {
-      const l = size * (1 + w() * 0.22);
-      let vx = tan.x * 0.4 + nor.x * side * 0.5;
-      let vy = tan.y * 0.4 + nor.y * side * 0.5 + pull;
-      const m = Math.hypot(vx, vy) || 1;
-      vx /= m; vy /= m;
-      // Leave the rib sideways, then let the tip fall.
-      const q = { x: p.x + (nor.x * side * 0.55 + tan.x * 0.35) * l * 0.5, y: p.y + (nor.y * side * 0.55 + tan.y * 0.35) * l * 0.5 + l * 0.08 };
-      const e = { x: p.x + vx * l, y: p.y + vy * l };
-      out.push(`M${r(p.x)} ${r(p.y)}Q${r(q.x)} ${r(q.y)} ${r(e.x)} ${r(e.y)}`);
+  for (let i = 3; i <= steps; i += 2) {
+    const t = i / steps;
+    const { p: at, h } = pts[i];
+    const size = leaf * (0.4 + 0.6 * Math.sin(Math.PI * Math.pow(t, 0.85))) * (1 + w() * 0.16);
+    for (const s of [-1, 1]) {
+      // Swept forward off the rib, with the lower row hanging a touch more.
+      const a = h + s * rad(32 + w() * 7);
+      const e = { x: at.x + Math.sin(a) * size, y: at.y - Math.cos(a) * size + size * 0.2 };
+      const q = { x: at.x + Math.sin(a) * size * 0.55, y: at.y - Math.cos(a) * size * 0.55 - size * 0.02 };
+      out.push(`M${r(at.x)} ${r(at.y)}Q${r(q.x)} ${r(q.y)} ${r(e.x)} ${r(e.y)}`);
     }
   }
   return out;
 }
 
-/** A tall slender trunk with fine ring marks, a feather crown and a couple of dried fronds beneath it. */
+/** A tall, slender, slightly curved trunk with sparse ring marks and an open, rising crown. */
 function palm(base: Pt, height: number, lean: number, scale: number, seed: number): string {
   const w = wobbler(seed);
   const top = { x: base.x + lean, y: base.y - height };
-  const c1 = { x: base.x + lean * 0.02, y: base.y - height * 0.38 };
-  const c2 = { x: base.x + lean * 0.5, y: base.y - height * 0.74 };
+  const c1 = { x: base.x - lean * 0.25, y: base.y - height * 0.4 };
+  const c2 = { x: base.x + lean * 0.45, y: base.y - height * 0.78 };
   const at = (t: number) => bez(base, c1, c2, top, t);
-  // Slight flare at the foot, slender through the middle, a little fuller under the crown.
-  const half = (t: number) => (1.55 + 1.5 * Math.pow(1 - t, 5) + 0.55 * Math.pow(t, 6)) * scale;
+  const half = (t: number) => (1.0 + 1.2 * Math.pow(1 - t, 6) + 0.3 * Math.pow(t, 8)) * scale;
   const paths: string[] = [];
 
   for (const side of [-1, 1]) {
@@ -101,51 +77,35 @@ function palm(base: Pt, height: number, lean: number, scale: number, seed: numbe
     paths.push(d);
   }
 
-  // Ring texture: fine, slightly bowed marks, some of them only part of the way across.
-  const rings = Math.round(height / (2.5 * scale));
+  // Sparse ring marks, most of them only part of the way across.
+  const rings = Math.round(height / (7 * scale));
   for (let i = 1; i < rings; i++) {
     const t = i / rings;
     const p = at(t);
     const hw = half(t);
-    const tilt = w() * 0.9;
-    if (i % 3 === 0) {
-      const from = w() > 0 ? -hw : -hw * 0.1;
-      paths.push(`M${r(p.x + from)} ${r(p.y)}Q${r(p.x + from + hw * 0.5)} ${r(p.y + 0.8)} ${r(p.x + from + hw * 1.1)} ${r(p.y + tilt * 0.4)}`);
-    } else {
-      paths.push(`M${r(p.x - hw)} ${r(p.y)}Q${r(p.x)} ${r(p.y + 1.1 * scale)} ${r(p.x + hw)} ${r(p.y + tilt * 0.5)}`);
-    }
+    const from = i % 2 === 0 ? -hw : -hw * 0.2;
+    const to = i % 2 === 0 ? hw * 0.3 : hw;
+    paths.push(`M${r(p.x + from)} ${r(p.y)}Q${r(p.x + (from + to) / 2)} ${r(p.y + 0.9 * scale)} ${r(p.x + to)} ${r(p.y + w() * 0.4)}`);
   }
 
-  // Old leaf bases crossing just under the crown.
-  for (let i = 0; i < 5; i++) {
-    const p = at(0.93 + i * 0.016);
-    const hw = half(0.95) * 1.25;
-    paths.push(`M${r(p.x - hw)} ${r(p.y + 1.6 * scale)}L${r(p.x + hw * 0.3)} ${r(p.y - 1.4 * scale)}M${r(p.x + hw)} ${r(p.y + 1.6 * scale)}L${r(p.x - hw * 0.3)} ${r(p.y - 1.4 * scale)}`);
-  }
-
-  // Dried fronds hanging beside the trunk.
-  for (const [angle, len] of [[112, 30], [70, 26], [96, 20]] as const) {
-    paths.push(...frond(top, angle + w() * 6, len * scale, w, { leaf: 9 * scale, dry: true }));
-  }
-
-  // The living crown: arching feather fronds all the way round.
-  const crown: [number, number][] = [
-    [-190, 46], [-165, 55], [-140, 51], [-113, 47], [-77, 41],
-    [-58, 49], [-35, 53], [-12, 55], [10, 44],
+  // The crown: [lean from vertical, length, how far the tip arches over].
+  const crown: [number, number, number][] = [
+    [-80, 46, 40], [-56, 60, 56], [-32, 68, 62], [-10, 60, 44],
+    [12, 62, 48], [34, 68, 62], [58, 58, 54], [82, 44, 38],
   ];
-  for (const [angle, len] of crown) {
-    paths.push(...frond(top, angle + w() * 7, len * scale * (1 + w() * 0.1), w, { leaf: 11 * scale }));
+  for (const [a, len, arch] of crown) {
+    paths.push(...frond(top, a + w() * 6, len * scale * (1 + w() * 0.1), arch, 13 * scale, w));
   }
   return paths.join("");
 }
 
-export const PALM_VIEWBOX = "0 0 150 222";
+export const PALM_VIEWBOX = "0 0 170 262";
 
 export const PALM_INK = [
-  palm({ x: 58, y: 212 }, 152, 12, 1, 7),
-  palm({ x: 108, y: 212 }, 96, -9, 0.74, 31),
+  palm({ x: 62, y: 254 }, 180, 16, 1, 7),
+  palm({ x: 116, y: 254 }, 112, -10, 0.7, 31),
   // A few delicate ground strokes and grass tufts.
-  "M20 212.5Q62 210.5 134 212.5M32 216L66 215.4M80 216.2L122 215.6M46 219.2L70 218.8",
-  "M48 212Q46 204 41 201M50 212Q50 203 53 199M52 212Q55 206 60 205M66 212Q68 207 72 206",
-  "M100 212Q98 206 94 204M102 212Q102 205 105 202M116 212Q118 207 122 206M114 212Q113 207 110 206",
+  "M24 254.5Q70 252.5 148 254.5M40 258L74 257.4M92 258.2L130 257.6",
+  "M54 254Q52 247 48 244M57 254Q57 246 60 242M68 254Q70 249 74 248",
+  "M110 254Q108 249 105 247M121 254Q123 249 127 248",
 ].join("");

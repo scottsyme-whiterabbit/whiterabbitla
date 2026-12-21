@@ -148,7 +148,7 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
 
       {/* The envelope. */}
       <div
-        className={`absolute inset-0 bg-forest-dark transition-opacity ease-out ${revealed ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 bg-forest-dark proposal-cardstock transition-opacity ease-out ${revealed ? "opacity-0" : "opacity-100"}`}
         style={{ transitionDuration: `${ENVELOPE_MS}ms` }}
       >
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full text-gold">

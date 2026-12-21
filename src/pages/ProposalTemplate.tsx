@@ -295,11 +295,20 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       <section className="relative bg-forest-dark py-20 md:py-28 px-6">
         <Flourishes size="sm" />
         <PaperCard cornerMarks className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
+          {/* Blind three star watermark behind the header, and a faint palm tucked into one corner. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-12 md:top-[4.5rem] w-44 h-28 md:w-56 md:h-36 bg-forest-dark opacity-[0.06]"
+            style={{ WebkitMaskImage: `url(${threeStars})`, maskImage: `url(${threeStars})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" }}
+          />
+          <PalmArt mirrored className="absolute right-[14px] bottom-[13px] h-44 md:h-56 w-auto text-forest opacity-[0.13]" />
+          <div className="relative">
           <OrnamentalDivider />
           <div className="font-sans text-base md:text-lg leading-relaxed text-forest-dark space-y-5 mt-8">
             <p className="font-serif text-xl md:text-2xl text-forest">{data.first_name},</p>
             {data.letter_intro && <p className="whitespace-pre-wrap">{data.letter_intro}</p>}
             <p className="font-serif text-2xl pl-2 mb-0 text-forest">Scott</p>
+          </div>
           </div>
         </PaperCard>
       </section>
@@ -327,7 +336,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* TIMELINE */}
       {data.timeline.length > 0 && (
         <section className="relative bg-forest-dark pb-16 md:pb-24 px-6">
-          <PaperCard className="max-w-2xl mx-auto px-8 pt-14 pb-48 md:px-16 md:pt-20 md:pb-40">
+          <PaperCard className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
+            {/* Palms rise from the bottom corners behind the text, like etchings on stationery. */}
+            <PalmArt className="absolute left-[14px] bottom-[13px] h-52 md:h-80 w-auto text-forest opacity-[0.17]" />
+            <PalmArt mirrored className="absolute right-[14px] bottom-[13px] h-52 md:h-80 w-auto text-forest opacity-[0.17]" />
+            <div className="relative">
             <div className="text-center mb-10">
               <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">The Itinerary</p>
               <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">Your Event, Hour by Hour</h2>
@@ -342,8 +355,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               ))}
             </div>
             <p className="font-sans text-center text-forest-dark/55 mt-8 text-xs tracking-[0.2em] uppercase">Times shift to fit your night</p>
-            <PalmArt className="absolute left-5 bottom-5 h-40 md:h-44 w-auto text-forest opacity-[0.45]" />
-            <PalmArt mirrored className="absolute right-5 bottom-5 h-40 md:h-44 w-auto text-forest opacity-[0.45]" />
+            </div>
           </PaperCard>
         </section>
       )}
@@ -437,8 +449,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
         <Flourishes tone="cream" size="md" />
         {/* Palms frame the offer cards from the padding beneath them, so they never sit behind a card. */}
-        <PalmArt className="absolute left-4 md:left-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.35]" />
-        <PalmArt mirrored className="absolute right-4 md:right-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.35]" />
+        <PalmArt className="absolute left-4 md:left-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.22]" />
+        <PalmArt mirrored className="absolute right-4 md:right-10 bottom-6 md:bottom-8 h-40 md:h-48 w-auto text-gold opacity-[0.22]" />
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
             <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">{data.tiers.length === 1 ? "Your Option" : data.tiers.length === 2 ? "Two Options" : "Three Options"}</p>

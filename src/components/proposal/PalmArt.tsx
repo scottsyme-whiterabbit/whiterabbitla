@@ -16,7 +16,7 @@ const PalmArt = ({ className = "", mirrored = false }: PalmArtProps) => (
     focusable="false"
     fill="none"
     stroke="currentColor"
-    strokeWidth={0.8}
+    strokeWidth={0.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     className={`pointer-events-none select-none ${className}`}
