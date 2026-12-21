@@ -25,33 +25,34 @@ const bez = (p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt => {
 };
 
 /**
- * One feather frond. `lean` is its starting direction in degrees from straight
- * up (negative to the left). The rib climbs, opens outward, and only its tip
- * arches over by `arch` degrees. Fine separate leaflets sweep forward along it.
+ * One feather frond, as in a botanical engraving: a single long rib that
+ * leaves the crown going up and out (`lean` is degrees from straight up,
+ * negative to the left) and arcs over like a fountain by `arch` degrees, most
+ * of it near the tip. Short fine leaflets follow the rib on both sides,
+ * angled forward toward the tip and shortening as they reach it.
  */
 function frond(c: Pt, lean: number, len: number, arch: number, leaf: number, w: () => number): string[] {
   const side = lean >= 0 ? 1 : -1;
-  const steps = 22;
+  const steps = 40;
   const pts: { p: Pt; h: number }[] = [];
   let p = { ...c };
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
-    const h = rad(lean + side * arch * Math.pow(t, 1.7));
+    const h = rad(lean + side * arch * Math.pow(t, 1.5));
     pts.push({ p: { ...p }, h });
     p = { x: p.x + Math.sin(h) * (len / steps), y: p.y - Math.cos(h) * (len / steps) };
   }
   const out = ["M" + pts.map(({ p }) => `${r(p.x)} ${r(p.y)}`).join("L")];
 
-  for (let i = 3; i <= steps; i += 2) {
+  for (let i = 5; i <= steps; i++) {
     const t = i / steps;
     const { p: at, h } = pts[i];
-    const size = leaf * (0.4 + 0.6 * Math.sin(Math.PI * Math.pow(t, 0.85))) * (1 + w() * 0.16);
+    const size = leaf * Math.min(1, (t - 0.08) / 0.16) * (1 - 0.72 * t) * (1 + w() * 0.12);
     for (const s of [-1, 1]) {
-      // Swept forward off the rib, with the lower row hanging a touch more.
-      const a = h + s * rad(32 + w() * 7);
-      const e = { x: at.x + Math.sin(a) * size, y: at.y - Math.cos(a) * size + size * 0.2 };
-      const q = { x: at.x + Math.sin(a) * size * 0.55, y: at.y - Math.cos(a) * size * 0.55 - size * 0.02 };
-      out.push(`M${r(at.x)} ${r(at.y)}Q${r(q.x)} ${r(q.y)} ${r(e.x)} ${r(e.y)}`);
+      const a = h + s * rad(40 + w() * 5);
+      // A touch of weight so the strokes hang rather than bristle.
+      const e = { x: at.x + Math.sin(a) * size, y: at.y - Math.cos(a) * size + size * 0.22 };
+      out.push(`M${r(at.x)} ${r(at.y)}L${r(e.x)} ${r(e.y)}`);
     }
   }
   return out;
@@ -90,22 +91,22 @@ function palm(base: Pt, height: number, lean: number, scale: number, seed: numbe
 
   // The crown: [lean from vertical, length, how far the tip arches over].
   const crown: [number, number, number][] = [
-    [-80, 46, 40], [-56, 60, 56], [-32, 68, 62], [-10, 60, 44],
-    [12, 62, 48], [34, 68, 62], [58, 58, 54], [82, 44, 38],
+    [-66, 62, 78], [-44, 76, 84], [-24, 82, 70], [-7, 70, 40],
+    [9, 74, 46], [27, 82, 74], [47, 74, 86], [68, 60, 76],
   ];
   for (const [a, len, arch] of crown) {
-    paths.push(...frond(top, a + w() * 6, len * scale * (1 + w() * 0.1), arch, 13 * scale, w));
+    paths.push(...frond(top, a + w() * 5, len * scale * (1 + w() * 0.08), arch, 9 * scale, w));
   }
   return paths.join("");
 }
 
-export const PALM_VIEWBOX = "0 0 170 262";
+export const PALM_VIEWBOX = "0 0 190 284";
 
 export const PALM_INK = [
-  palm({ x: 62, y: 254 }, 180, 16, 1, 7),
-  palm({ x: 116, y: 254 }, 112, -10, 0.7, 31),
+  palm({ x: 72, y: 276 }, 186, 16, 1, 7),
+  palm({ x: 132, y: 276 }, 104, -9, 0.62, 31),
   // A few delicate ground strokes and grass tufts.
-  "M24 254.5Q70 252.5 148 254.5M40 258L74 257.4M92 258.2L130 257.6",
-  "M54 254Q52 247 48 244M57 254Q57 246 60 242M68 254Q70 249 74 248",
-  "M110 254Q108 249 105 247M121 254Q123 249 127 248",
+  "M30 276.5Q80 274.5 164 276.5M48 280L84 279.4M104 280.2L146 279.6",
+  "M64 276Q62 269 58 266M67 276Q67 268 70 264M78 276Q80 271 84 270",
+  "M126 276Q124 271 121 269M137 276Q139 271 143 270",
 ].join("");
