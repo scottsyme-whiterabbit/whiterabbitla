@@ -476,17 +476,17 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <PalmArt variant="feathery" tone="sage" className="absolute left-[22%] -bottom-[10%] h-[24rem] md:h-[30rem] w-auto opacity-[0.10]" />
           <PalmArt variant="date" tone="sage" mirrored className="absolute right-[20%] -bottom-[12%] h-[24rem] md:h-[30rem] w-auto opacity-[0.10]" />
           {/* Front layer in burnished gold, framing the sides and lower edges */}
-          <PalmArt variant="cascading" tone="gold" className="absolute -left-[52%] md:-left-[18%] lg:-left-[12%] top-[4%] h-[30rem] md:h-[40rem] w-auto opacity-[0.17] rotate-[150deg]" />
-          <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[52%] md:-right-[18%] lg:-right-[12%] top-[3%] h-[30rem] md:h-[40rem] w-auto opacity-[0.17] -rotate-[150deg]" />
+          <PalmArt variant="cascading" tone="gold" className="absolute -left-[46%] md:-left-[16%] lg:-left-[10%] -top-[4%] h-[30rem] md:h-[40rem] w-auto opacity-[0.16] rotate-[6deg]" />
+          <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[46%] md:-right-[16%] lg:-right-[10%] -top-[5%] h-[30rem] md:h-[40rem] w-auto opacity-[0.16] -rotate-[6deg]" />
           <PalmArt variant="tropical" tone="gold" className="absolute -left-[40%] md:-left-[12%] lg:-left-[6%] bottom-[-6%] h-[34rem] md:h-[46rem] w-auto opacity-[0.19]" />
           <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[40%] md:-right-[12%] lg:-right-[6%] bottom-[-6%] h-[34rem] md:h-[46rem] w-auto opacity-[0.19]" />
           <PalmArt variant="feathery" tone="gold" mirrored className="absolute -left-[18%] md:-left-[2%] bottom-[-14%] h-[20rem] md:h-[26rem] w-auto opacity-[0.15] rotate-[24deg]" />
           <PalmArt variant="date" tone="gold" className="absolute -right-[18%] md:-right-[2%] bottom-[-14%] h-[20rem] md:h-[26rem] w-auto opacity-[0.15] -rotate-[24deg]" />
           {/* Desktop only: a few more palms peppered softly into the open upper-middle and lower-middle, matching the phone version's balance. Hidden below md so the mobile layout stays exactly as before. */}
-          <PalmArt variant="feathery" tone="sage" mirrored className="hidden md:inline-block absolute left-[17%] lg:left-[21%] -top-[16%] h-[24rem] lg:h-[28rem] w-auto opacity-[0.09] rotate-[170deg]" />
-          <PalmArt variant="date" tone="sage" className="hidden md:inline-block absolute right-[16%] lg:right-[20%] -top-[18%] h-[24rem] lg:h-[28rem] w-auto opacity-[0.09] -rotate-[172deg]" />
-          <PalmArt variant="cascading" tone="sage" className="hidden md:inline-block absolute left-[30%] lg:left-[33%] top-[2%] h-[20rem] lg:h-[23rem] w-auto opacity-[0.07] rotate-[24deg]" />
-          <PalmArt variant="cascading" tone="sage" mirrored className="hidden md:inline-block absolute right-[30%] lg:right-[33%] top-[1%] h-[20rem] lg:h-[23rem] w-auto opacity-[0.07] -rotate-[24deg]" />
+          <PalmArt variant="feathery" tone="sage" mirrored className="hidden md:inline-block absolute -left-[4%] lg:left-[1%] -top-[14%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.11] rotate-[10deg]" />
+          <PalmArt variant="date" tone="sage" className="hidden md:inline-block absolute -right-[4%] lg:right-[1%] -top-[15%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.11] -rotate-[10deg]" />
+          <PalmArt variant="cascading" tone="sage" className="hidden md:inline-block absolute left-[14%] lg:left-[17%] -top-[10%] h-[22rem] lg:h-[25rem] w-auto opacity-[0.09] rotate-[14deg]" />
+          <PalmArt variant="cascading" tone="sage" mirrored className="hidden md:inline-block absolute right-[14%] lg:right-[17%] -top-[11%] h-[22rem] lg:h-[25rem] w-auto opacity-[0.09] -rotate-[14deg]" />
           <PalmArt variant="tropical" tone="sage" className="hidden md:inline-block absolute left-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11]" />
           <PalmArt variant="feathery" tone="gold" mirrored className="hidden md:inline-block absolute left-[44%] -bottom-[24%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.10] rotate-[8deg]" />
           <PalmArt variant="date" tone="gold" className="hidden md:inline-block absolute right-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11] -rotate-[6deg]" />
