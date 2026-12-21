@@ -64,6 +64,7 @@ export default {
           foreground: "hsl(var(--sage-foreground))",
         },
         cream: "hsl(var(--cream))",
+        paper: "hsl(var(--paper))",
         forest: {
           DEFAULT: "hsl(var(--forest))",
           dark: "hsl(var(--forest-dark))",

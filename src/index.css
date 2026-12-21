@@ -221,6 +221,8 @@
     --sage: 80 15% 70%;
     --sage-foreground: 160 25% 18%;
     --cream: 40 33% 96%;
+    /* Ivory cotton paper for the proposal's invitation cards. */
+    --paper: 42 43% 94%;
     --forest: 160 25% 27%;
     --forest-dark: 160 25% 18%;
     /* Playing-card hearts: a deeper rose so red pips read on cream card stock. */
@@ -497,4 +499,26 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
 /* PWA safe area padding for iOS */
 .safe-area-pb {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Sealed proposal opening: emerald velvet curtain with soft vertical folds. */
+.proposal-velvet {
+  background-color: hsl(var(--forest-dark));
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.28), transparent 18%, transparent 80%, rgba(0, 0, 0, 0.4)),
+    repeating-linear-gradient(
+      90deg,
+      hsl(var(--forest-dark)) 0,
+      hsl(var(--forest)) 18px,
+      color-mix(in srgb, hsl(var(--forest)) 82%, white) 30px,
+      hsl(var(--forest)) 42px,
+      color-mix(in srgb, hsl(var(--forest-dark)) 62%, black) 74px,
+      hsl(var(--forest-dark)) 96px
+    );
+  will-change: transform;
+}
+
+@keyframes proposal-prompt {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
 }

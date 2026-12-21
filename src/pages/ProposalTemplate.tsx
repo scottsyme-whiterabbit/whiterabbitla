@@ -8,6 +8,9 @@ import OrnamentalDivider from "@/components/OrnamentalDivider";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
+import PaperCard from "@/components/proposal/PaperCard";
+import PalmArt from "@/components/proposal/PalmArt";
+import SealedProposalIntro, { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/components/proposal/SealedProposalIntro";
 import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
 import setupStage from "@/assets/proposal-setup/setup-stage.webp";
@@ -291,14 +294,14 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* LETTER */}
       <section className="relative bg-cream py-20 md:py-28 px-6">
         <Flourishes size="sm" />
-        <div className="max-w-2xl mx-auto">
+        <PaperCard cornerMarks className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
           <OrnamentalDivider />
           <div className="font-sans text-base md:text-lg leading-relaxed text-forest-dark space-y-5 mt-8">
             <p className="font-serif text-xl md:text-2xl text-forest">{data.first_name},</p>
             {data.letter_intro && <p className="whitespace-pre-wrap">{data.letter_intro}</p>}
             <p className="font-serif text-2xl pl-2 mb-0 text-forest">Scott</p>
           </div>
-        </div>
+        </PaperCard>
       </section>
 
       {/* PHOTO BREAK 1 */}
@@ -313,18 +316,18 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
       {/* YOUR RESERVATION */}
       <section className="relative bg-cream py-20 md:py-28 px-6">
-        <div className="max-w-2xl mx-auto text-center">
+        <PaperCard cornerMarks className="max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-20">
           <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Your Reservation</p>
           <OrnamentalDivider />
           <h2 className="font-serif font-light text-4xl md:text-5xl text-forest-dark mt-6 mb-8">An Evening, Composed</h2>
           <p className="font-sans text-base md:text-lg leading-relaxed text-forest-dark/85 whitespace-pre-wrap text-left">{data.intro_paragraph}</p>
-        </div>
+        </PaperCard>
       </section>
 
       {/* TIMELINE */}
       {data.timeline.length > 0 && (
         <section className="relative bg-cream pb-16 md:pb-24 px-6">
-          <div className="max-w-2xl mx-auto">
+          <PaperCard className="max-w-2xl mx-auto px-8 pt-14 pb-40 md:px-16 md:pt-20 md:pb-32">
             <div className="text-center mb-10">
               <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">The Itinerary</p>
               <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">Your Event, Hour by Hour</h2>
@@ -332,14 +335,16 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             <div className="relative pl-8 border-l border-gold/40">
               {data.timeline.map((t, i) => (
                 <div key={i} className={i === data.timeline.length - 1 ? "" : "mb-8"}>
-                  <div className="absolute -left-[6px] w-3 h-3 rounded-full bg-gold mt-2 ring-4 ring-cream" />
+                  <div className="absolute -left-[6px] w-3 h-3 rounded-full bg-gold mt-2 ring-4 ring-paper" />
                   <div className="font-serif text-2xl md:text-3xl text-forest-dark mb-1">{t.time}</div>
                   <div className="text-base text-forest-dark/75 leading-relaxed">{t.desc}</div>
                 </div>
               ))}
             </div>
             <p className="font-sans text-center text-forest-dark/55 mt-8 text-xs tracking-[0.2em] uppercase">Times shift to fit your night</p>
-          </div>
+            <PalmArt className="absolute left-5 bottom-5 h-32 md:h-36 w-auto text-forest opacity-[0.35]" />
+            <PalmArt mirrored className="absolute right-5 bottom-5 h-32 md:h-36 w-auto text-forest opacity-[0.35]" />
+          </PaperCard>
         </section>
       )}
 
@@ -445,21 +450,13 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             {data.tiers.map((tier, i) => {
               const rec = tier.recommended;
               return (
-                <div key={i} className={`relative flex flex-col p-7 md:p-8 transition-all ${rec ? "bg-cream/[0.05] border border-gold md:-translate-y-3 shadow-xl shadow-black/30" : "border border-cream/15"}`}>
-                  <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
+                <PaperCard key={i} emphasis={!!rec} className={`flex flex-col px-8 py-10 md:px-9 md:py-11 transition-all ${rec ? "md:-translate-y-3" : ""}`}>
                   {rec && <p className="text-xs uppercase tracking-wider text-gold mb-3">Recommended</p>}
-                  <span className="absolute top-0 left-0 w-px h-4 bg-gold/70" />
-                  <span className="absolute top-0 right-0 w-4 h-px bg-gold/70" />
-                  <span className="absolute top-0 right-0 w-px h-4 bg-gold/70" />
-                  <span className="absolute bottom-0 left-0 w-4 h-px bg-gold/70" />
-                  <span className="absolute bottom-0 left-0 w-px h-4 bg-gold/70" />
-                  <span className="absolute bottom-0 right-0 w-4 h-px bg-gold/70" />
-                  <span className="absolute bottom-0 right-0 w-px h-4 bg-gold/70" />
                   <h3 className="font-serif font-light text-2xl md:text-3xl leading-tight mb-2">{tier.name}</h3>
-                  <p className="font-sans text-cream/65 mb-5 text-sm">{tier.tagline}</p>
+                  <p className="font-sans text-forest-dark/65 mb-5 text-sm">{tier.tagline}</p>
                   <div className="w-10 h-px bg-gold/60 mb-5" />
-                  {v2Tiers?.[i]?.lead && <p className="font-sans text-sm text-cream mb-3">{v2Tiers[i].lead}</p>}
-                  <ul className="space-y-2.5 flex-1 mb-6 text-sm text-cream/85 leading-relaxed">
+                  {v2Tiers?.[i]?.lead && <p className="font-sans text-sm text-forest-dark mb-3">{v2Tiers[i].lead}</p>}
+                  <ul className="space-y-2.5 flex-1 mb-6 text-sm text-forest-dark/85 leading-relaxed">
                     {(v2Tiers ? v2Tiers[i].items : tier.items).map((it, j) => (
                       <li key={j} className="flex gap-2.5"><span className="text-gold mt-1 text-[10px]">✦</span><span>{it}</span></li>
                     ))}
@@ -468,11 +465,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
                   <button
                     type="button"
                     onClick={() => setSignTier(tier)}
-                    className={`block w-full text-center py-3.5 px-6 text-xs tracking-[0.2em] uppercase font-medium transition-all hover:opacity-85 ${rec ? "bg-gold text-forest-dark" : "border border-cream/40 text-cream hover:border-gold hover:text-gold"}`}
+                    className={`block w-full text-center py-3.5 px-6 text-xs tracking-[0.2em] uppercase font-medium transition-all hover:opacity-85 ${rec ? "relative bg-gold text-forest-dark" : "relative border border-forest-dark/70 text-forest-dark hover:bg-forest-dark hover:text-paper"}`}
                   >
                     {reserveLabel}
                   </button>
-                </div>
+                </PaperCard>
               );
             })}
           </div>
@@ -805,6 +802,9 @@ const ProposalTemplate = ({ data: dataProp, preview }: Props) => {
   const [reservation, setReservation] = useState<ProposalReservation | null>(null);
   const [loading, setLoading] = useState(!dataProp && !preview);
   const [error, setError] = useState<string | null>(null);
+  const [sealed, setSealed] = useState(
+    () => !dataProp && !prefersReducedMotion() && !(slug && hasOpenedProposal(slug)),
+  );
 
   useEffect(() => {
     if (dataProp || preview) {
@@ -846,6 +846,34 @@ const ProposalTemplate = ({ data: dataProp, preview }: Props) => {
     }
   }, [data]);
 
+  // Sealed envelope opening. Client page: once per browser session per proposal.
+  // Sample template page: every load, with a replay button at the very bottom.
+  // The proposal editor's inline preview (dataProp) never shows it.
+  const isTemplatePage = !dataProp && !slug;
+  const finishOpening = () => {
+    if (slug) markProposalOpened(slug);
+    setSealed(false);
+  };
+  const withOpening = (view: JSX.Element) => (
+    <>
+      {view}
+      {isTemplatePage && (
+        <div className="bg-cream pb-10 text-center">
+          <button
+            type="button"
+            onClick={() => { window.scrollTo(0, 0); setSealed(true); }}
+            className="font-sans text-[10px] tracking-[0.3em] uppercase text-forest-dark/40 hover:text-forest-dark transition-colors"
+          >
+            Replay envelope
+          </button>
+        </div>
+      )}
+      {sealed && data && (
+        <SealedProposalIntro name={`${data.first_name} ${data.last_name}`.trim()} onDone={finishOpening} />
+      )}
+    </>
+  );
+
   if (loading) return <div className="min-h-screen bg-cream flex items-center justify-center text-forest-dark/60">Loading proposal…</div>;
   if (error || !data) return <div className="min-h-screen bg-cream flex items-center justify-center text-forest-dark">Proposal not found.</div>;
 
@@ -858,10 +886,10 @@ const ProposalTemplate = ({ data: dataProp, preview }: Props) => {
       start_time: "19:00",
       deposit_paid: searchParams.get("paid") === "1",
     };
-    return <ProposalView data={sample} reservation={sampleReservation} />;
+    return withOpening(<ProposalView data={sample} reservation={sampleReservation} />);
   }
 
-  return <ProposalView data={data} reservation={reservation} />;
+  return withOpening(<ProposalView data={data} reservation={reservation} />);
 };
 
 export default ProposalTemplate;
