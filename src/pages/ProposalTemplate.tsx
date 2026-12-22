@@ -490,11 +490,19 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <PalmArt variant="tropical" tone="sage" className="hidden md:inline-block absolute left-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11]" />
           <PalmArt variant="feathery" tone="gold" mirrored className="hidden md:inline-block absolute left-[44%] -bottom-[24%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.10] rotate-[8deg]" />
           <PalmArt variant="date" tone="gold" className="hidden md:inline-block absolute right-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11] -rotate-[6deg]" />
-          {/* Desktop/tablet only: soft upright palms rising from behind the top of the menu cards, their crowns arching gently across the upper-middle behind and beside the gold crest and heading. Hidden below md so mobile stays exactly as before. */}
-          <PalmArt variant="feathery" tone="sage" className="hidden md:inline-block absolute left-[27%] lg:left-[29%] top-[1%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.10] rotate-[8deg]" />
-          <PalmArt variant="date" tone="gold" mirrored className="hidden md:inline-block absolute left-[40%] lg:left-[41%] -top-[2%] h-[28rem] lg:h-[32rem] w-auto opacity-[0.09] -rotate-[5deg]" />
-          <PalmArt variant="feathery" tone="sage" mirrored className="hidden md:inline-block absolute left-[53%] lg:left-[54%] top-[0%] h-[27rem] lg:h-[31rem] w-auto opacity-[0.09] rotate-[6deg]" />
-          <PalmArt variant="date" tone="gold" className="hidden md:inline-block absolute left-[64%] lg:left-[65%] top-[2%] h-[25rem] lg:h-[29rem] w-auto opacity-[0.10] -rotate-[9deg]" />
+          {/* Desktop/tablet only: upper-middle canopy of lush fronds. Large upright palms whose crowns arch across the top; a soft vertical mask fades the layer out into the dark green above the menu cards, so only leafy fronds show and no bare trunk is ever visible. Hidden below md so mobile stays exactly as before. */}
+          <div
+            className="hidden md:block absolute inset-0"
+            style={{
+              WebkitMaskImage: "linear-gradient(to bottom, black 0px, black 230px, transparent 336px)",
+              maskImage: "linear-gradient(to bottom, black 0px, black 230px, transparent 336px)",
+            }}
+          >
+            <PalmArt variant="cascading" tone="sage" className="absolute left-[22%] lg:left-[24%] -top-[4%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] rotate-[6deg]" />
+            <PalmArt variant="tropical" tone="gold" mirrored className="absolute left-[35%] lg:left-[37%] -top-[6%] h-[40rem] lg:h-[46rem] w-auto opacity-[0.09] -rotate-[4deg]" />
+            <PalmArt variant="cascading" tone="sage" mirrored className="absolute left-[48%] lg:left-[50%] -top-[5%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.09] rotate-[5deg]" />
+            <PalmArt variant="tropical" tone="gold" className="absolute left-[60%] lg:left-[62%] -top-[3%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[7deg]" />
+          </div>
         </div>
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
