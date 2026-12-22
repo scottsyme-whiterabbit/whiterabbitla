@@ -375,11 +375,14 @@ const Index = () => {
                   />
                 </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">01</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Check-in
                 </h3>
+                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                  Dressed for the room
+                </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  I arrive in a double-breasted suit with peak lapels, or a tuxedo when the evening calls for black tie. Always pressed. By the second round of drinks, word has gotten around that a magician is present.
+                  I arrive in a tailored double-breasted suit or black tie and blend in like a well-traveled guest. Sharp, effortless, and built for a crowd that has already seen everything.
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
@@ -400,11 +403,14 @@ const Index = () => {
                   />
                 </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">02</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Room service
                 </h3>
+                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                  Effortless during cocktails
+                </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  During cocktails I work the room a few guests at a time, between the clink of glasses and the hum of good conversation. An object goes up in flames, a prediction lands, a thought is read before it is spoken. Your guests never leave their conversation. It simply becomes the best one in the room.
+                  During cocktails I move between small groups between pours, reading the room and never putting anyone on the spot. Polite small talk turns into the loudest laugh in the room, and by the second round of drinks, word is out.
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
@@ -425,11 +431,14 @@ const Index = () => {
                   />
                 </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">03</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Turndown
                 </h3>
+                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                  The room transforms itself
+                </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  After dinner the lights dim, the music softens, and the room leans in. Parlor magic is the seated show, close enough to see every move and impossible all the same. A little mind reading, a lot of disbelief, and a finale your guests will retell for years.
+                  When dinner wraps, the room gathers for a seated 45-minute parlor show. I arrive with everything needed to turn a living room, terrace, or private dining room into an intimate theater, with zero setup asked of you.
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
@@ -450,11 +459,14 @@ const Index = () => {
                   />
                 </div>
                 <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">04</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-4 max-md:mb-3 leading-tight">
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Concierge
                 </h3>
+                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                  Handled before I walk in
+                </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  One call, one clear agreement, and a quiet arrival on the night. You host. I'll take it from there.
+                  One brief call, one clear agreement, and W-9 or COI paperwork returned the same day. I arrive quietly before your guests do, run on your timeline, and let you enjoy your own party.
                 </p>
               </li>
             </EveningCardsRail>

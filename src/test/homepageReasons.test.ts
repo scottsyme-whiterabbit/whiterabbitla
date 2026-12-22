@@ -38,14 +38,18 @@ describe("homepage evening awaits and cities band", () => {
     expect(titles).toEqual(["Check-in", "Room service", "Turndown", "Concierge"]);
     const paragraphs = [...reasons.matchAll(/<p className="font-sans text-base[^>]*>\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
     expect(paragraphs).toEqual([
-      "I arrive in a double-breasted suit with peak lapels, or a tuxedo when the evening calls for black tie. Always pressed. By the second round of drinks, word has gotten around that a magician is present.",
-      "During cocktails I work the room a few guests at a time, between the clink of glasses and the hum of good conversation. An object goes up in flames, a prediction lands, a thought is read before it is spoken. Your guests never leave their conversation. It simply becomes the best one in the room.",
-      "After dinner the lights dim, the music softens, and the room leans in. Parlor magic is the seated show, close enough to see every move and impossible all the same. A little mind reading, a lot of disbelief, and a finale your guests will retell for years.",
-      "One call, one clear agreement, and a quiet arrival on the night. You host. I'll take it from there.",
+      "I arrive in a tailored double-breasted suit or black tie and blend in like a well-traveled guest. Sharp, effortless, and built for a crowd that has already seen everything.",
+      "During cocktails I move between small groups between pours, reading the room and never putting anyone on the spot. Polite small talk turns into the loudest laugh in the room, and by the second round of drinks, word is out.",
+      "When dinner wraps, the room gathers for a seated 45-minute parlor show. I arrive with everything needed to turn a living room, terrace, or private dining room into an intimate theater, with zero setup asked of you.",
+      "One brief call, one clear agreement, and W-9 or COI paperwork returned the same day. I arrive quietly before your guests do, run on your timeline, and let you enjoy your own party.",
     ]);
     expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04"]);
     expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
-    expect(reasons).not.toMatch(/<em\b|italic/);
+    // Each card carries one italic serif subtitle directly under its hotel title (approved Dec 22, 2026).
+    const subtitles = [...reasons.matchAll(/<p className="font-serif italic text-lg md:text-xl text-accent[^>]*">\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
+    expect(subtitles).toEqual(["Dressed for the room", "Effortless during cocktails", "The room transforms itself", "Handled before I walk in"]);
+    expect(reasons).not.toMatch(/<em\b/);
+    expect((reasons.match(/italic/g) ?? []).length).toBe(4);
     expect(reasons).not.toMatch(/\$\d/);
     // Apostrophes in this section match the rest of the homepage: straight, not curly.
     expect(reasons).not.toMatch(/[\u2018\u2019]/);
