@@ -12,6 +12,7 @@ import PaperCard from "@/components/proposal/PaperCard";
 import PalmArt from "@/components/proposal/PalmArt";
 import LedgerOrnament from "@/components/proposal/LedgerOrnament";
 import GalleryPlate from "@/components/proposal/GalleryPlate";
+import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
 import SealedProposalIntro, { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/components/proposal/SealedProposalIntro";
 import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
@@ -294,9 +295,10 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       )}
 
       {/* LETTER */}
-      <section className="relative bg-forest-dark py-20 md:py-28 px-6">
+      <section className="relative bg-forest-dark py-20 md:py-28 px-6 overflow-hidden">
+        <GreenBackdropArt room="letter" />
         <Flourishes size="sm" />
-        <PaperCard cornerMarks className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
+        <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
           {/* Curated hotel chandelier plate washed softly behind the note, with a lush palm sweeping in from the right edge. */}
           <GalleryPlate variant="chandelier" className="absolute left-1/2 -translate-x-1/2 top-[34%] md:top-[30%] w-[56%] md:w-[40%] opacity-[0.09]" />
           <div className="relative">
@@ -329,8 +331,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       {/* YOUR RESERVATION */}
-      <section className="relative bg-forest-dark py-20 md:py-28 px-6">
-        <PaperCard cornerMarks className="max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-20">
+      <section className="relative bg-forest-dark py-20 md:py-28 px-6 overflow-hidden">
+        <GreenBackdropArt room="evening" />
+        <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-20">
           {/* Classic Italianate estate villa engraving washed softly behind the reservation note. */}
           <GalleryPlate variant="villa" className="absolute left-1/2 -translate-x-1/2 bottom-[4%] w-[86%] md:w-[76%] opacity-[0.11]" />
           <div className="relative">
@@ -349,8 +352,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
       {/* TIMELINE */}
       {data.timeline.length > 0 && (
-        <section className="relative bg-forest-dark pb-16 md:pb-24 px-6">
-          <PaperCard className="max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
+        <section className="relative bg-forest-dark pb-16 md:pb-24 px-6 overflow-hidden">
+          <GreenBackdropArt room="itinerary" />
+          <PaperCard className="relative z-10 max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
             {/* Lush Century Library copperplate palms sweep in from both edges behind the timeline, cropped cleanly at the sheet border. */}
             <PalmArt variant="tropical" tone="forest" className="absolute -left-[52%] md:-left-[28%] top-[16%] h-[78%] md:h-[82%] w-auto opacity-[0.12]" />
             <PalmArt variant="cascading" tone="forest" mirrored className="absolute -right-[52%] md:-right-[28%] top-[14%] h-[80%] md:h-[84%] w-auto opacity-[0.12]" />
