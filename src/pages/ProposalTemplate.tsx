@@ -12,13 +12,15 @@ import PaperCard from "@/components/proposal/PaperCard";
 import PalmArt from "@/components/proposal/PalmArt";
 import LedgerOrnament from "@/components/proposal/LedgerOrnament";
 import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
+import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
+import scottSymeSignature from "@/assets/proposal-ledger/scott-syme-signature.webp";
 import SealedProposalIntro, { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/components/proposal/SealedProposalIntro";
 import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
 import setupTable from "@/assets/proposal-setup/setup-table.webp";
 import setupStage from "@/assets/proposal-setup/setup-stage.webp";
 import threeStars from "@/assets/three-stars-gold.png";
 import { formatHoldMonthDay, v2TierDisplays, v2TierItemDisplay, V2_INSURANCE_LINE } from "@/lib/proposalV2";
-import wrScriptLogo from "@/assets/wr-wordmark-cream.png";
+import wrScriptLogo from "@/assets/proposal-ledger/wr-wordmark-cutout.png";
 import { DEFAULT_GALLERY_KEYS, V2_DEFAULT_GALLERY_KEYS, photoKeyToSrc, reviewsForEventType, reviewsForProposal, type ProposalReview } from "@/data/proposalAssets";
 import { adminViewHeaders } from "@/lib/adminAuth";
 import { normalizeTiers } from "@/lib/proposalTiers";
@@ -624,9 +626,12 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
 
       {/* PROOF */}
-      <section className="relative bg-cream py-16 md:py-20 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">In Good Company</p>
+      <section className="relative bg-forest-dark py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+        <LowerBackdropArt room="company" />
+        <PaperCard cornerMarks className="relative z-10 max-w-5xl mx-auto text-center px-6 py-12 sm:px-10 md:px-16 md:py-16">
+        <div className="relative">
+          <LedgerOrnament variant="urn" className="w-32 md:w-40 opacity-90 mb-5" />
+          <p className="text-[11px] tracking-[0.4em] uppercase text-[#856124] mb-4">In Good Company</p>
           <OrnamentalDivider />
           <p className="font-sans text-sm md:text-base text-forest-dark/65 mt-6 mb-10">A few of the rooms we've worked.</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-x-5 gap-y-8 sm:gap-x-8 sm:gap-y-10 md:gap-x-12 md:gap-y-12 items-center justify-items-center">
@@ -649,27 +654,22 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             ))}
           </div>
         </div>
+        </PaperCard>
       </section>
 
       {/* REVIEWS */}
-      <section className="relative bg-cream py-16 md:py-24 px-6">
-        <div className="max-w-5xl mx-auto">
+      <section className="relative bg-forest-dark py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+        <LowerBackdropArt room="guestbook" />
+        <div className="relative z-10 max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">The Guest Book</p>
             <OrnamentalDivider />
-            <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark mt-6">A Few Words From the Room</h2>
+            <h2 className="font-serif font-light text-3xl md:text-4xl text-cream mt-6">A Few Words From the Room</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5 md:gap-6">
             {reviewsForProposal(data.reviews, data.event_type).map((r, i) => (
-              <figure key={i} className="relative bg-cream border border-forest-dark/10 p-6 md:p-7 flex flex-col">
-                <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
-                <span className="absolute top-0 left-0 w-px h-4 bg-gold/70" />
-                <span className="absolute top-0 right-0 w-4 h-px bg-gold/70" />
-                <span className="absolute top-0 right-0 w-px h-4 bg-gold/70" />
-                <span className="absolute bottom-0 left-0 w-4 h-px bg-gold/70" />
-                <span className="absolute bottom-0 left-0 w-px h-4 bg-gold/70" />
-                <span className="absolute bottom-0 right-0 w-4 h-px bg-gold/70" />
-                <span className="absolute bottom-0 right-0 w-px h-4 bg-gold/70" />
+              <PaperCard key={i} cornerMarks className="px-7 pt-8 pb-7 md:px-8 md:pt-9 md:pb-8 flex flex-col">
+                <div className="relative flex flex-col flex-1">
                 <div className="text-gold text-sm tracking-[0.3em] mb-3">★ ★ ★ ★ ★</div>
                 <blockquote className="font-serif text-lg md:text-xl leading-relaxed text-forest-dark/90 flex-1">
                   "{r.text}"
@@ -678,7 +678,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
                   <div className="font-sans text-sm font-medium text-forest-dark">{r.name}</div>
                   <div className="font-sans text-xs text-forest-dark/60 tracking-wide">{r.role}</div>
                 </figcaption>
-              </figure>
+                </div>
+              </PaperCard>
             ))}
           </div>
           <div className="text-center mt-10">
@@ -686,7 +687,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               href="https://whiterabbitla.com/reviews"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block py-3.5 px-8 text-xs tracking-[0.2em] uppercase font-medium border border-forest-dark/40 text-forest-dark hover:bg-forest-dark hover:text-cream transition-colors"
+              className="inline-block py-3.5 px-8 text-xs tracking-[0.2em] uppercase font-medium border border-gold/70 text-cream hover:bg-gold hover:text-forest-dark transition-colors"
             >
               Read All Reviews
             </a>
@@ -702,13 +703,16 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
       {/* FAQ */}
       {data.faqs.length > 0 && (
-        <section className="relative bg-cream py-16 md:py-20 px-6">
-          <div className="max-w-3xl mx-auto">
+        <section className="relative bg-forest-dark py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+          <LowerBackdropArt room="housekeeping" />
+          <PaperCard cornerMarks className="relative z-10 max-w-3xl mx-auto px-6 py-12 sm:px-10 md:px-16 md:py-16">
+          <div className="relative">
             <div className="text-center mb-10">
+              <LedgerOrnament variant="acanthus" className="w-32 md:w-40 opacity-90 mb-5" />
               <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">Before You Decide</p>
               <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">A Few Things of Housekeeping</h2>
             </div>
-            <div className="divide-y divide-gold/25 border-t border-b border-gold/25">
+            <div className="divide-y divide-gold/40 border-t border-b border-gold/50">
               {data.faqs.map((f, i) => {
                 const open = openFaq === i;
                 return (
@@ -723,12 +727,16 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               })}
             </div>
           </div>
+          </PaperCard>
         </section>
       )}
 
       {/* PAST WORK VIDEOS */}
-      <section className="relative bg-cream text-forest-dark py-16 md:py-20 px-6">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="relative bg-forest-dark py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+        <LowerBackdropArt room="evenings" />
+        <PaperCard cornerMarks className="relative z-10 max-w-3xl mx-auto text-center text-forest-dark px-6 py-12 sm:px-10 md:px-16 md:py-16">
+        <div className="relative">
+          <LedgerOrnament variant="swans" className="w-32 md:w-40 opacity-90 mb-5" />
           <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Curious What It Looks Like?</p>
           <h2 className="font-serif font-light text-3xl md:text-4xl mb-4">Past Evenings</h2>
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -753,20 +761,23 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 py-3 px-4 text-xs tracking-[0.15em] uppercase border border-forest-dark/30 text-forest-dark hover:bg-forest-dark hover:text-cream transition-colors"
+                className="group relative inline-flex items-center justify-center gap-2 py-3.5 px-4 text-xs tracking-[0.22em] uppercase border border-gold/60 text-forest-dark bg-gold/[0.04] hover:bg-forest-dark hover:border-forest-dark hover:text-cream transition-colors"
               >
-                <Instagram className="w-4 h-4" />
-                Reel {i + 1}
+                <span aria-hidden="true" className="pointer-events-none absolute inset-[3px] border border-gold/30 transition-colors group-hover:border-cream/30" />
+                <Instagram className="relative w-4 h-4 text-gold transition-colors group-hover:text-cream" />
+                <span className="relative">Reel {i + 1}</span>
               </a>
             ))}
           </div>
         </div>
+        </PaperCard>
       </section>
 
       {/* RESERVE */}
       <section className="relative bg-forest-dark text-cream py-16 md:py-24 px-6 text-center overflow-hidden">
+        <LowerBackdropArt room="reserve" />
         <Flourishes tone="cream" size="md" />
-        <div className="max-w-3xl mx-auto relative">
+        <div className="max-w-3xl mx-auto relative z-10">
           <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Reserving the Date</p>
           <h2 className="font-serif font-light text-4xl md:text-5xl mb-3">Confirming Your Reservation</h2>
           <div className="flex items-center justify-center gap-3 mt-4 mb-8">
@@ -812,18 +823,25 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       {/* CLOSING */}
-      <section className="relative bg-cream text-center py-14 px-6">
+      <section className="relative bg-forest-dark text-center py-16 md:py-24 px-4 sm:px-6 overflow-hidden">
+        <LowerBackdropArt room="closing" />
+        <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto px-6 py-12 sm:px-10 md:px-16 md:py-16">
+        <div className="relative">
         <Flourishes size="sm" />
         <img src={threeStars} alt="" className="w-10 mx-auto mb-6 opacity-70" />
         <p className="font-serif text-2xl md:text-3xl text-forest-dark max-w-2xl mx-auto leading-relaxed">
           {data.closing_quote || "Thank you for trusting me with your evening."}
         </p>
-        <p
-          className="text-3xl md:text-4xl text-forest-dark/85 mt-8 leading-tight -rotate-2 inline-block"
-          style={{ fontFamily: "'Homemade Apple', cursive" }}
-        >
-          Scott Syme
-        </p>
+        {/* Scott's own signature, in the same forest-green ink as the card's type. */}
+        <img
+          src={scottSymeSignature}
+          alt="Scott Syme"
+          width={900}
+          height={212}
+          loading="lazy"
+          decoding="async"
+          className="block w-52 md:w-64 h-auto mx-auto mt-8 opacity-90"
+        />
         <div className="flex items-center justify-center gap-3 mt-8 mb-5">
           <span className="w-10 h-px bg-gold/60" />
           <span className="text-gold">✦</span>
@@ -850,13 +868,15 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <img
             src={wrScriptLogo}
             alt="White Rabbit Los Angeles"
-            width={1080}
-            height={675}
+            width={826}
+            height={486}
             loading="lazy"
             decoding="async"
             className="w-48 md:w-60 h-auto"
           />
         </div>
+        </div>
+        </PaperCard>
       </section>
       <SignAgreementModal
         open={!!signTier}
