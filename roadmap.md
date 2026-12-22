@@ -22,6 +22,7 @@
   - [ ] No unique constraint yet
 
 ## Done
+- [x] Draft-only hot-lead cleanup: newsletter click alert emails removed; CRM ranking uses scanner-adjusted clicks, opens and recency with hygiene flags. 70 test files and 1,423 tests passed; typecheck and changed-file lint passed; browser checks used mocked responses only. No deployment or data changes.
 - [x] Sphere of Influence drip (Dec 17): `sphere-drip` function built with `SPHERE_DRIP_ENABLED` false and deployed alone; four approved emails on days 0, 14, 35, 60 in the dark stationery; dry run and Scott-only test send work while off. No cron job, no migration, no contact emailed. Waiting on Scott: test send review, then the switch and a schedule.
 - [x] Draft-only Welcome stationery refinement (Dec 17): shared ivory wordmark replaces the damask banner; photo-free header leads directly into the greeting and booking panel; all image files preserved. Both variants checked at 390px and 700px; 66 test files and 1,367 tests passed, both type checks and production build passed. Switch remains false; no publication, deployment, sends or data changes.
 - [x] Draft-only email follow-up (Dec 16): Netflix exclusion removed from the stop guard at Scott's request; season wording now filled in at send time from the next calendar quarter in Los Angeles; holiday campaign calendar (Scott approved list with tiers, fixed push starts, Easter, Thanksgiving off) added as unused plumbing, switched off. 61 test files, 962 tests passed. Nothing deployed, sent or scheduled.

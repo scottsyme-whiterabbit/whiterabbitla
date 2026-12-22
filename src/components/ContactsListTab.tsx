@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import EmailVerificationBadge from "@/components/admin/EmailVerificationBadge";
+import { rankHotLeads, type HotLeadClick, type HotLeadOpen } from "@/lib/hotLeadRanking";
 import { ClientName } from "@/components/admin/ClientFileContext";
 import { Search, Users, Flame, ThermometerSun, Snowflake, UserX, ChevronDown, ChevronUp, MousePointerClick, Eye, Trash2 } from "lucide-react";
 import {
@@ -124,6 +125,11 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
   const [loadingActivity, setLoadingActivity] = useState<string | null>(null);
   const [activityTab, setActivityTab] = useState<"opens" | "clicks">("opens");
   const [openedContactIds, setOpenedContactIds] = useState<Set<string>>(new Set());
+  const [hotClicks, setHotClicks] = useState<HotLeadClick[]>([]);
+  const [hotOpens, setHotOpens] = useState<HotLeadOpen[]>([]);
+  const [hotActivityLoaded, setHotActivityLoaded] = useState(false);
+  const [hotActivityLoading, setHotActivityLoading] = useState(false);
+  const [hotActivityError, setHotActivityError] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Contact | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -173,6 +179,41 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
   useEffect(() => {
     if (initialCampaign) setCampaignFilter(initialCampaign);
   }, [initialCampaign]);
+
+  useEffect(() => {
+    if (filter !== "hot" || hotActivityLoaded) return;
+    let cancelled = false;
+    setHotActivityLoading(true);
+    setHotActivityError(false);
+
+    const loadLog = async (action: "get_clicks_log" | "get_opens_log") => {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/newsletter-admin`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${SUPABASE_KEY}` },
+        body: JSON.stringify({ action, adminPassword: storedPassword }),
+      });
+      if (!res.ok) throw new Error("Failed to load hot-lead activity");
+      return res.json();
+    };
+
+    Promise.all([loadLog("get_clicks_log"), loadLog("get_opens_log")])
+      .then(([clickData, openData]) => {
+        if (cancelled) return;
+        setHotClicks(clickData.clicks || []);
+        setHotOpens(openData.opens || []);
+        setHotActivityLoading(false);
+        setHotActivityLoaded(true);
+      })
+      .catch(error => {
+        if (cancelled) return;
+        console.error("Failed to load hot-lead activity:", error);
+        setHotActivityError(true);
+        setHotActivityLoading(false);
+        setHotActivityLoaded(true);
+      });
+
+    return () => { cancelled = true; };
+  }, [filter, hotActivityLoaded, storedPassword]);
 
   const toggleExpand = async (contactId: string) => {
     if (expandedId === contactId) {
@@ -225,6 +266,10 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
     }
   };
 
+  const hotRanking = useMemo(() => new Map(
+    rankHotLeads(contacts, hotClicks, hotOpens).map((contact, index) => [contact.id, { ...contact.hotLead, index }])
+  ), [contacts, hotClicks, hotOpens]);
+
   const filtered = contacts.filter(c => {
     // Campaign filter
     if (campaignFilter === "planner" && !c.drip_campaign.startsWith("planner")) return false;
@@ -254,6 +299,10 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
     }
     return true;
   });
+  if (filter === "hot") {
+    filtered.sort((a, b) => (hotRanking.get(a.id)?.index ?? 0) - (hotRanking.get(b.id)?.index ?? 0));
+  }
+  const columnCount = filter === "hot" ? 12 : 10;
 
   const counts = {
     all: contacts.filter(c => c.subscribed).length,
@@ -346,6 +395,8 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
       <p className="text-xs text-muted-foreground font-sans tracking-wider">
         {filtered.length} contact{filtered.length !== 1 ? "s" : ""} found
         {loading && " · Loading..."}
+        {filter === "hot" && hotActivityLoading && " · Ranking activity..."}
+        {filter === "hot" && hotActivityError && " · Activity unavailable"}
       </p>
 
       {/* Table */}
@@ -360,6 +411,10 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
               <th className="text-left p-3 font-sans text-xs tracking-wider uppercase text-muted-foreground">City</th>
               <th className="text-left p-3 font-sans text-xs tracking-wider uppercase text-muted-foreground">Tag</th>
               <th className="text-left p-3 font-sans text-xs tracking-wider uppercase text-muted-foreground">Status</th>
+              {filter === "hot" && <>
+                <th className="text-left p-3 font-sans text-xs tracking-wider uppercase text-muted-foreground">Clicks</th>
+                <th className="text-left p-3 font-sans text-xs tracking-wider uppercase text-muted-foreground">Opens</th>
+              </>}
               <th className="text-left p-3 font-sans text-xs tracking-wider uppercase text-muted-foreground min-w-[180px]">Drip Progress</th>
               <th className="text-left p-3 font-sans text-xs tracking-wider uppercase text-muted-foreground">Last Emailed</th>
               <th className="w-10 p-3"></th>
@@ -373,6 +428,7 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
               const clicks = clicksCache[c.id];
               const opens = opensCache[c.id];
               const isLoadingThis = loadingActivity === c.id;
+              const hotRank = filter === "hot" ? hotRanking.get(c.id) : undefined;
 
               return (
                 <>
@@ -404,7 +460,21 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
                         {c.reply_detected && "💬 "}
                         {config.label}
                       </span>
+                      {hotRank?.flags.map(flag => (
+                        <span key={flag} className="mt-1 block w-fit whitespace-nowrap text-[9px] px-1.5 py-0.5 bg-amber-900/30 text-amber-300 uppercase tracking-wider">
+                          {flag}
+                        </span>
+                      ))}
                     </td>
+                    {filter === "hot" && <>
+                      <td className="p-3 text-foreground text-xs">
+                        {hotRank?.realClicks ?? 0}
+                        {hotRank && hotRank.rawClicks !== hotRank.realClicks && (
+                          <span className="ml-1 text-muted-foreground" title={`${hotRank.rawClicks} raw clicks`}>({hotRank.rawClicks} raw)</span>
+                        )}
+                      </td>
+                      <td className="p-3 text-foreground text-xs">{hotRank?.opens ?? 0}</td>
+                    </>}
                     <td className="p-3">
                       <DripTimeline
                         currentStep={c.drip_step}
@@ -428,7 +498,7 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
                   </tr>
                   {isExpanded && (
                     <tr key={`${c.id}-activity`} className="border-b border-border/50">
-                      <td colSpan={10} className="p-0">
+                      <td colSpan={columnCount} className="p-0">
                         <div className="bg-accent/5 px-6 py-4">
                           {/* Activity tabs */}
                           <div className="flex gap-4 mb-3">
@@ -499,7 +569,7 @@ const ContactsListTab = ({ storedPassword, initialFilter, initialCampaign }: Con
             })}
             {!filtered.length && (
               <tr>
-                <td colSpan={10} className="p-8 text-center text-muted-foreground">
+                <td colSpan={columnCount} className="p-8 text-center text-muted-foreground">
                   {search ? "No contacts match your search." : "No contacts found."}
                 </td>
               </tr>

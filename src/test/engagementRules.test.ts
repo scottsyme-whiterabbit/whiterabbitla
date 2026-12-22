@@ -25,7 +25,7 @@ describe("newsletter clicks", () => {
     "https://whiterabbitla.com/experience?utm_content=unsubscribe",
   ];
   for (const link of REAL_LINKS) {
-    it(`any other click marks hot, is logged and alerts Scott: ${link}`, () => {
+    it(`any other click remains eligible for hot status and logging: ${link}`, () => {
       expect(newsletterClickDecision(link)).toEqual({ unsubscribe: false, log: true, markHot: true, alert: true });
     });
   }
@@ -64,7 +64,7 @@ describe("email-webhook uses the rules", () => {
     // The only place a newsletter contact becomes hot is the click branch.
     expect(src.match(/engagement_status: "hot"/g)).toHaveLength(1);
   });
-  it("the click row, the action log, the hot mark and the alert all sit behind the rule", () => {
+  it("logs clicks and marks only subscribed, non-bounced contacts hot without a newsletter alert", () => {
     const start = src.indexOf("if (contact && clickRule.log) {");
     const end = src.indexOf("// Cold contact: persist click row");
     expect(start).toBeGreaterThan(-1);
@@ -73,8 +73,11 @@ describe("email-webhook uses the rules", () => {
     expect(gated).toContain('from("newsletter_clicks").insert(');
     expect(gated).toContain('action_type: "email_clicked"');
     expect(gated).toContain('engagement_status: "hot"');
-    expect(gated).toContain("Hot Lead");
-    expect(src.match(/Hot Lead/g)).toHaveLength(1);
+    expect(gated).toContain('if (contact.subscribed && contact.engagement_status !== "bounced")');
+    expect(gated).not.toContain("api.resend.com");
+    expect(gated).not.toContain("Hot Lead");
+    expect(src).toContain('.select("id, engagement_status, subscribed")');
     expect(src).toContain("const clickRule = newsletterClickDecision(body.data?.click?.link);");
+    expect(src).toContain("🎯 Cold Lead Clicked");
   });
 });

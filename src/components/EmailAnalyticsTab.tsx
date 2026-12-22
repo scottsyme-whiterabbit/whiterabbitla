@@ -3,6 +3,7 @@ import { Mail, Eye, MousePointer, TrendingUp, ChevronDown, ChevronRight, AlertTr
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { format, subDays, parseISO } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
+import { rankHotLeads, type HotLeadFlag } from "@/lib/hotLeadRanking";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -23,6 +24,7 @@ interface Contact {
   company: string | null;
   drip_campaign: string;
   engagement_status: string;
+  subscribed: boolean;
 }
 
 interface OpenRow { contact_id: string; opened_at: string; drip_step: number }
@@ -32,6 +34,9 @@ interface SendRow { contact_id: string; sent_at: string; campaign_id: string }
 interface ContactEngagement extends Contact {
   opens_count: number;
   clicks_count: number;
+  raw_clicks_count: number;
+  likely_scanner: boolean;
+  flags: HotLeadFlag[];
   last_activity: string | null;
   has_bounced: boolean;
   opens: { opened_at: string; drip_step: number }[];
@@ -195,7 +200,7 @@ const EmailAnalyticsTab = ({ storedPassword: passedPwd }: Props = {}) => {
       clicksByContact.get(c.contact_id)!.push(c);
     });
 
-    return contacts
+    const engagements = contacts
       .map(c => {
         const cOpens = opensByContact.get(c.id) || [];
         const cClicks = clicksByContact.get(c.id) || [];
@@ -213,8 +218,16 @@ const EmailAnalyticsTab = ({ storedPassword: passedPwd }: Props = {}) => {
           opens: cOpens.map(o => ({ opened_at: o.opened_at, drip_step: o.drip_step })).sort((a, b) => b.opened_at.localeCompare(a.opened_at)),
           clicks: cClicks.map(cl => ({ clicked_at: cl.clicked_at, drip_step: cl.drip_step, link_slug: cl.link_slug })).sort((a, b) => b.clicked_at.localeCompare(a.clicked_at)),
         };
-      })
-      .sort((a, b) => (b.opens_count + b.clicks_count) - (a.opens_count + a.clicks_count));
+      });
+
+    return rankHotLeads(engagements, clicks, opens).map(c => ({
+      ...c,
+      clicks_count: c.hotLead.realClicks,
+      raw_clicks_count: c.hotLead.rawClicks,
+      likely_scanner: c.hotLead.likelyScanner,
+      flags: c.hotLead.flags,
+      last_activity: c.hotLead.lastActivity,
+    }));
   }, [contacts, opens, clicks, bouncedContactIds, bouncedEmails]);
 
   // === Aggregate stats (filtered by drip if not 'all') ===
@@ -469,11 +482,11 @@ const EmailAnalyticsTab = ({ storedPassword: passedPwd }: Props = {}) => {
                     <td className="px-4 py-3 text-foreground">
                       <span className="flex items-center gap-2">
                         {c.name || ""}
-                        {c.has_bounced && (
-                          <span className="inline-flex items-center gap-0.5 bg-destructive/15 text-destructive text-[9px] tracking-wider uppercase font-medium px-1.5 py-0.5 rounded">
-                            <AlertTriangle size={9} /> Bounced
+                        {c.flags.map(flag => (
+                          <span key={flag} className={`inline-flex items-center gap-0.5 whitespace-nowrap text-[9px] tracking-wider uppercase font-medium px-1.5 py-0.5 rounded ${flag === "Likely scanner" ? "bg-amber-900/30 text-amber-300" : "bg-destructive/15 text-destructive"}`}>
+                            <AlertTriangle size={9} /> {flag}
                           </span>
-                        )}
+                        ))}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">{c.email}</td>
@@ -488,7 +501,12 @@ const EmailAnalyticsTab = ({ storedPassword: passedPwd }: Props = {}) => {
                       }`}>{c.engagement_status}</span>
                     </td>
                     <td className="px-4 py-3 text-center text-foreground font-medium">{c.opens_count}</td>
-                    <td className="px-4 py-3 text-center text-foreground font-medium">{c.clicks_count}</td>
+                    <td className="px-4 py-3 text-center text-foreground font-medium">
+                      {c.clicks_count}
+                      {c.raw_clicks_count !== c.clicks_count && (
+                        <span className="ml-1 text-[10px] text-muted-foreground" title={`${c.raw_clicks_count} raw clicks`}>({c.raw_clicks_count} raw)</span>
+                      )}
+                    </td>
                     <td className="px-4 py-3 text-muted-foreground hidden md:table-cell text-xs">
                       {c.last_activity ? format(parseISO(c.last_activity), "MMM d, h:mm a") : ""}
                     </td>

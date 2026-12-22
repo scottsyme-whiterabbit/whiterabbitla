@@ -38,7 +38,7 @@ serve(async (req) => {
     async function getContactByEmail(email: string) {
       const { data } = await supabase
         .from("newsletter_contacts")
-        .select("id, engagement_status")
+        .select("id, engagement_status, subscribed")
         .eq("email", email.toLowerCase())
         .maybeSingle();
       return data;
@@ -237,7 +237,7 @@ serve(async (req) => {
       }
     }
 
-    // Handle click events — mark as hot lead + notify
+    // Handle click events — log engagement and update the CRM
     if (eventType === "email.clicked") {
       const recipientEmail = parseEmail(body.data?.to?.[0]) ?? parseEmail(body.data?.email);
       if (recipientEmail) {
@@ -265,30 +265,14 @@ serve(async (req) => {
             metadata: { link: body.data?.click?.link || null, source: "newsletter" },
           });
 
-          await supabase
-            .from("newsletter_contacts")
-            .update({ engagement_status: "hot" })
-            .eq("id", contact.id);
-          console.log(`Contact ${recipientEmail} marked as hot (clicked)`);
-
-          const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-          if (RESEND_API_KEY) {
-            await fetch("https://api.resend.com/emails", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${RESEND_API_KEY}`,
-              },
-              body: JSON.stringify({
-                from: "White Rabbit System <scott.syme@whiterabbitla.com>",
-                to: ["scott.syme@whiterabbitla.com"],
-                subject: `🔥 Hot Lead: ${recipientEmail} clicked a link!`,
-                html: `<p>A drip contact clicked a link in your email.</p>
-<p><strong>Email:</strong> ${recipientEmail}</p>
-<p><strong>Link:</strong> ${body.data?.click?.link || "unknown"}</p>
-<p>Follow up while they're engaged!</p>`,
-              }),
-            });
+          if (contact.subscribed && contact.engagement_status !== "bounced") {
+            await supabase
+              .from("newsletter_contacts")
+              .update({ engagement_status: "hot" })
+              .eq("id", contact.id);
+            console.log(`Contact ${recipientEmail} marked as hot (clicked)`);
+          } else {
+            console.log(`Contact ${recipientEmail} click logged; hot status skipped (subscribed: ${contact.subscribed}, status: ${contact.engagement_status})`);
           }
         }
 
