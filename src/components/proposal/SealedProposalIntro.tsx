@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import threeStars from "@/assets/three-stars-gold.png";
+import cornerLeft from "@/assets/proposal-ledger/bg-nouveau-left-gold.webp";
+import cornerRight from "@/assets/proposal-ledger/bg-nouveau-right-gold.webp";
+import cartouche from "@/assets/proposal-ledger/bg-cartouche-gold.webp";
+import urnIvy from "@/assets/proposal-ledger/urn-ivy.png";
 
 // Frontend-only opening for the client proposal page. It makes no network
 // calls and logs nothing: the only thing it stores is a per-session marker.
@@ -62,6 +66,31 @@ const starsMask = {
   WebkitMaskPosition: "center",
   maskPosition: "center",
 } as const;
+
+/** An engraved filigree corner, laid on the cream paper at gold-leaf strength. */
+const CornerPiece = ({ src, className }: { src: string; className: string }) => (
+  <img
+    src={src}
+    alt=""
+    aria-hidden="true"
+    decoding="async"
+    className={"pointer-events-none select-none absolute h-auto " + className}
+  />
+);
+
+/** A fine gold double rule with small corner ticks, echoing the ledger cards inside. */
+const OrnateFrame = () => (
+  <>
+    <span aria-hidden="true" className="absolute inset-3 md:inset-5 border border-gold/70" />
+    <span aria-hidden="true" className="absolute inset-[17px] md:inset-[26px] border border-gold/35" />
+    <span aria-hidden="true" className="absolute inset-[22px] md:inset-[34px]">
+      <span className="absolute top-0 left-0 w-3 h-3 md:w-4 md:h-4 border-t border-l border-gold/70" />
+      <span className="absolute top-0 right-0 w-3 h-3 md:w-4 md:h-4 border-t border-r border-gold/70" />
+      <span className="absolute bottom-0 left-0 w-3 h-3 md:w-4 md:h-4 border-b border-l border-gold/70" />
+      <span className="absolute bottom-0 right-0 w-3 h-3 md:w-4 md:h-4 border-b border-r border-gold/70" />
+    </span>
+  </>
+);
 
 const WaxSeal = () => (
   <div className="relative w-[124px] h-[124px] md:w-[148px] md:h-[148px] drop-shadow-[0_10px_14px_rgba(0,0,0,0.45)]">
@@ -146,22 +175,49 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
         <span className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-black/45 to-transparent" />
       </div>
 
-      {/* The envelope. */}
+      {/* The envelope: a heavy cream cotton letterpress sheet, the same stock as the
+          ledger cards inside, dressed with an engraved gold frame, filigree corners,
+          a blind-pressed cartouche behind the seal and a gold crest above. */}
       <div
-        className={`absolute inset-0 bg-forest-dark transition-opacity ease-out ${revealed ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 proposal-paper overflow-hidden transition-opacity ease-out ${revealed ? "opacity-0" : "opacity-100"}`}
         style={{ transitionDuration: `${ENVELOPE_MS}ms` }}
       >
+        {/* Envelope folds, pressed faintly into the paper. */}
         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full text-gold">
-          <polygon points="0,0 50,46 100,0" fill="black" opacity="0.10" />
-          <polygon points="0,100 50,46 100,100" fill="white" opacity="0.015" />
-          <g fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" opacity="0.28">
+          <polygon points="0,0 50,46 100,0" fill="hsl(36 40% 40%)" opacity="0.05" />
+          <polygon points="0,0 50,46 0,100" fill="hsl(36 40% 40%)" opacity="0.025" />
+          <polygon points="100,0 50,46 100,100" fill="hsl(36 40% 40%)" opacity="0.025" />
+          <g fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" opacity="0.42">
             <polyline points="0,0 50,46 100,0" vectorEffect="non-scaling-stroke" />
             <line x1="0" y1="100" x2="43" y2="52.5" vectorEffect="non-scaling-stroke" />
             <line x1="100" y1="100" x2="57" y2="52.5" vectorEffect="non-scaling-stroke" />
           </g>
         </svg>
-        <span aria-hidden="true" className="absolute inset-3 md:inset-5 border border-gold/55" />
-        <span aria-hidden="true" className="absolute inset-[17px] md:inset-[26px] border border-gold/25" />
+
+        {/* Blind-pressed cartouche, a soft tone-on-tone impression in the cotton behind the seal. */}
+        <img
+          src={cartouche}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none select-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[22rem] md:w-[32rem] h-auto opacity-[0.16]"
+          style={{ filter: "sepia(0.6) saturate(0.7) brightness(0.72)" }}
+        />
+
+        <OrnateFrame />
+
+        {/* Engraved filigree corners. */}
+        <CornerPiece src={cornerLeft} className="left-[22px] top-[22px] md:left-[34px] md:top-[34px] w-[6.5rem] md:w-[12rem] opacity-80" />
+        <CornerPiece src={cornerRight} className="right-[22px] top-[22px] md:right-[34px] md:top-[34px] w-[6.5rem] md:w-[12rem] opacity-80" />
+
+        {/* Gold urn-and-ivy crest centred along the lower edge. */}
+        <img
+          src={urnIvy}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 bottom-[6%] md:bottom-[7%] w-[10rem] md:w-[15rem] h-auto opacity-90"
+        />
       </div>
 
       <button
@@ -182,15 +238,15 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
           style={{ transitionDuration: `${SEAL_MS}ms` }}
         >
           <span className="font-sans text-[10px] md:text-xs tracking-[0.42em] uppercase text-gold">A Proposal Prepared For</span>
-          {name && <span className="font-serif font-light text-cream text-4xl md:text-6xl leading-tight tracking-tight mt-4 md:mt-5">{name}</span>}
-          <span className={`font-sans text-[10px] md:text-[11px] tracking-[0.4em] uppercase text-cream/70 mt-8 md:mt-10 ${opened ? "" : "animate-[proposal-prompt_2.8s_ease-in-out_infinite]"}`}>Tap to open</span>
+          {name && <span className="font-serif font-light text-forest-dark text-4xl md:text-6xl leading-tight tracking-tight mt-4 md:mt-5">{name}</span>}
+          <span className={`font-sans text-[10px] md:text-[11px] tracking-[0.4em] uppercase text-forest-dark/60 mt-8 md:mt-10 ${opened ? "" : "animate-[proposal-prompt_2.8s_ease-in-out_infinite]"}`}>Tap to open</span>
         </span>
       </button>
 
       <button
         type="button"
         onClick={onDone}
-        className={`absolute top-7 right-8 md:top-10 md:right-12 font-sans text-[10px] md:text-[11px] tracking-[0.35em] uppercase text-cream/50 hover:text-gold transition-opacity ${opened ? "opacity-0" : "opacity-100"} ${revealed ? "invisible" : ""}`}
+        className={`absolute top-7 right-8 md:top-10 md:right-12 font-sans text-[10px] md:text-[11px] tracking-[0.35em] uppercase text-forest-dark/55 hover:text-gold transition-opacity ${opened ? "opacity-0" : "opacity-100"} ${revealed ? "invisible" : ""}`}
         style={{ transitionDuration: `${SEAL_MS}ms` }}
       >
         Skip
