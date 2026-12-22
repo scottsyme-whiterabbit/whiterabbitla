@@ -66,10 +66,10 @@ const Art = ({ art, className = "", mirrored = false, feather = false }: { art: 
   );
 };
 
-export type LowerRoom = "company" | "guestbook" | "housekeeping" | "evenings" | "reserve" | "closing";
+export type LowerRoom = "company" | "guestbook" | "housekeeping" | "evenings" | "reserve" | "closing" | "setup" | "next" | "handled";
 
 const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
-  <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 overflow-hidden">
+  <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 overflow-hidden proposal-backdrop-fade">
     {room === "company" && (
       <>
         <Art art="damaskUrn" feather className="hidden md:block -left-[5rem] top-[-10%] w-[24rem] lg:w-[30rem] opacity-[0.08]" />
@@ -165,6 +165,52 @@ const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
         <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[4rem] w-[22rem] opacity-[0.07]" />
         <Art art="renGriffin" className="md:hidden -left-[1.25rem] -bottom-[1.5rem] w-[9.5rem] opacity-[0.13]" />
         <Art art="renGriffin" mirrored className="md:hidden -right-[1.25rem] -bottom-[1.5rem] w-[9.5rem] opacity-[0.13]" />
+      </>
+    )}
+    {room === "setup" && (
+      <>
+        <Art art="damaskUrn" feather className="hidden md:block -left-[5rem] top-[-10%] w-[22rem] lg:w-[27rem] opacity-[0.08]" />
+        <Art art="damaskTulip" feather mirrored className="hidden md:block -right-[5rem] top-[-10%] w-[20rem] lg:w-[25rem] opacity-[0.08]" />
+        <Art art="nouveauLeft" className="hidden md:block -left-[4rem] -top-[2rem] w-[20rem] lg:w-[24rem] opacity-[0.11]" />
+        <Art art="nouveauRight" className="hidden md:block -right-[4rem] -top-[2rem] w-[20rem] lg:w-[24rem] opacity-[0.11]" />
+        <Art art="renCartouche" className="hidden md:block -left-[2rem] -bottom-[4rem] w-[15rem] lg:w-[18rem] opacity-[0.12]" />
+        <Art art="renCartouche" mirrored className="hidden md:block -right-[2rem] -bottom-[4rem] w-[15rem] lg:w-[18rem] opacity-[0.12]" />
+        <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[5rem] w-[22rem] opacity-[0.07]" />
+        <Art art="nouveauLeft" className="md:hidden -left-[5rem] -top-[2rem] w-[10rem] opacity-[0.11]" />
+        <Art art="nouveauRight" className="md:hidden -right-[5rem] -top-[2rem] w-[10rem] opacity-[0.11]" />
+        <Art art="renCartouche" className="md:hidden -left-[2rem] -bottom-[3rem] w-[8.5rem] opacity-[0.12]" />
+        <Art art="renCartouche" mirrored className="md:hidden -right-[2rem] -bottom-[3rem] w-[8.5rem] opacity-[0.12]" />
+      </>
+    )}
+    {room === "next" && (
+      <>
+        <Art art="damaskTulip" feather className="hidden md:block -left-[5rem] top-[-8%] w-[22rem] lg:w-[27rem] opacity-[0.08]" />
+        <Art art="damaskUrn" feather mirrored className="hidden md:block -right-[5rem] top-[-8%] w-[24rem] lg:w-[29rem] opacity-[0.08]" />
+        <Art art="damaskScroll" feather className="hidden md:block -left-[4rem] -bottom-[14rem] w-[24rem] lg:w-[28rem] opacity-[0.07]" />
+        <Art art="damaskScroll" feather mirrored className="hidden md:block -right-[4rem] -bottom-[14rem] w-[24rem] lg:w-[28rem] opacity-[0.07]" />
+        <Art art="renDragon" className="hidden md:block -left-[1.5rem] top-[30%] w-[14rem] lg:w-[17rem] opacity-[0.13]" />
+        <Art art="renGriffin" mirrored className="hidden md:block -right-[1.5rem] top-[30%] w-[15rem] lg:w-[18rem] opacity-[0.13]" />
+        <Art art="nouveauLeft" className="hidden md:block -left-[4rem] -bottom-[3rem] w-[20rem] lg:w-[24rem] opacity-[0.11]" />
+        <Art art="nouveauRight" className="hidden md:block -right-[4rem] -bottom-[3rem] w-[20rem] lg:w-[24rem] opacity-[0.11]" />
+        <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[4rem] w-[22rem] opacity-[0.07]" />
+        <Art art="renDragon" className="md:hidden -left-[1.5rem] -bottom-[1rem] w-[8.5rem] opacity-[0.13]" />
+        <Art art="renGriffin" mirrored className="md:hidden -right-[1.5rem] -bottom-[1rem] w-[9rem] opacity-[0.13]" />
+      </>
+    )}
+    {room === "handled" && (
+      <>
+        <Art art="damaskUrn" feather className="hidden md:block -left-[5rem] top-[-6%] w-[24rem] lg:w-[29rem] opacity-[0.08]" />
+        <Art art="damaskTulip" feather mirrored className="hidden md:block -right-[5rem] top-[-6%] w-[22rem] lg:w-[27rem] opacity-[0.08]" />
+        <Art art="damaskScroll" feather className="hidden md:block -left-[3rem] -bottom-[16rem] w-[24rem] opacity-[0.07]" />
+        <Art art="damaskScroll" feather mirrored className="hidden md:block -right-[3rem] -bottom-[16rem] w-[24rem] opacity-[0.07]" />
+        <Art art="renKnight" className="hidden md:block -left-[1rem] top-[28%] w-[11rem] lg:w-[13rem] opacity-[0.12]" />
+        <Art art="renMonk" mirrored className="hidden md:block -right-[1rem] top-[28%] w-[11.5rem] lg:w-[13.5rem] opacity-[0.12]" />
+        <Art art="wine" className="hidden md:block -left-[4rem] -bottom-[4rem] w-[19rem] lg:w-[22rem] opacity-[0.10]" />
+        <Art art="wine" mirrored className="hidden md:block -right-[4rem] -bottom-[4rem] w-[19rem] lg:w-[22rem] opacity-[0.10]" />
+        <Art art="acanthus" className="hidden md:block left-1/2 -translate-x-1/2 -bottom-[0.5rem] w-[20rem] opacity-[0.09]" />
+        <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[4rem] w-[22rem] opacity-[0.07]" />
+        <Art art="wine" className="md:hidden -left-[3rem] -bottom-[2rem] w-[10rem] opacity-[0.10]" />
+        <Art art="wine" mirrored className="md:hidden -right-[3rem] -bottom-[2rem] w-[10rem] opacity-[0.10]" />
       </>
     )}
   </div>

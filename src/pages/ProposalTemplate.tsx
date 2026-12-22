@@ -13,6 +13,7 @@ import PalmArt from "@/components/proposal/PalmArt";
 import LedgerOrnament from "@/components/proposal/LedgerOrnament";
 import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
 import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
+import CenturyFrieze from "@/components/proposal/CenturyFrieze";
 import scottSymeSignature from "@/assets/proposal-ledger/scott-syme-signature.webp";
 import SealedProposalIntro, { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/components/proposal/SealedProposalIntro";
 import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
@@ -44,7 +45,6 @@ import agtLogo from "@/assets/logos/normalized/agt.png";
 import heroMain from "@/assets/hero-magic-cinematic.jpg";
 import proposalCardsBw from "@/assets/proposal-cards-bw.jpg";
 import proposalCenterCards from "@/assets/proposal-center-cards.jpg";
-import photoScottBw from "@/assets/event-scott-bw-stage.jpg";
 
 const galleryPhotos: { src: string; mirror?: boolean }[] = [
   { src: proposalCardsBw },
@@ -467,7 +467,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
         <Flourishes tone="cream" size="md" />
         {/* A lush Beverly Hills conservatory canopy: layered Century Library copperplate palms and foliage in burnished gold and warm sage-gold, cropped at the section edges behind and around the menu cards. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 proposal-backdrop-fade">
           {/* Back layer in warm sage-gold, set deeper in the room */}
           <PalmArt variant="date" tone="sage" className="absolute -left-[30%] md:-left-[6%] lg:-left-[2%] -top-[6%] h-[26rem] md:h-[36rem] w-auto opacity-[0.12] rotate-[18deg]" />
           <PalmArt variant="feathery" tone="sage" mirrored className="absolute -right-[30%] md:-right-[6%] lg:-right-[2%] -top-[7%] h-[27rem] md:h-[38rem] w-auto opacity-[0.12] -rotate-[16deg]" />
@@ -566,8 +566,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         />
       )}
       {/* WHAT HAPPENS NEXT */}
-      {!reservation && <section className="relative bg-cream py-14 md:py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
+      {!reservation && <section className="relative overflow-hidden bg-forest-dark py-14 md:py-20 px-6">
+        <LowerBackdropArt room="next" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">What Happens Next</p>
           <OrnamentalDivider />
           <div className="grid md:grid-cols-3 gap-6 md:gap-8 mt-10 text-left">
@@ -576,28 +577,27 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               { n: "Two", t: "Sign in a minute", d: "Your copy arrives by email." },
               { n: "Three", t: shortNotice ? V2_SHORT_NOTICE_PAGE_PAYMENT.stepTitle : "Deposit holds the date", d: shortNotice ? V2_SHORT_NOTICE_PAGE_PAYMENT.step : isV2 ? "The balance is due the day before the show." : "The balance is due before the performance." },
             ].map((s) => (
-              <div key={s.n} className="relative border border-forest-dark/10 p-6 bg-cream">
-                <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
-                <span className="absolute top-0 left-0 w-px h-4 bg-gold/70" />
-                <span className="absolute bottom-0 right-0 w-4 h-px bg-gold/70" />
-                <span className="absolute bottom-0 right-0 w-px h-4 bg-gold/70" />
+              <PaperCard key={s.n} cornerMarks className="px-7 py-7 md:px-8 md:py-8">
+                <div className="relative">
                 <p className="text-[10px] tracking-[0.35em] uppercase text-gold mb-3">Step {s.n}</p>
                 <h3 className="font-serif text-xl md:text-2xl text-forest-dark mb-2">{s.t}</h3>
                 <p className="font-sans text-sm text-forest-dark/75 leading-relaxed">{s.d}</p>
-              </div>
+                </div>
+              </PaperCard>
             ))}
           </div>
           {holdUntil && !isV2 && (
-            <p className="font-sans text-sm text-forest-dark/70 mt-8 max-w-2xl mx-auto">
-              Your date is held through <span className="text-forest-dark font-medium">{holdUntil}</span>. If you need longer, just say so, in writing or on a call, and I will extend the hold.
+            <p className="font-sans text-sm text-cream/75 mt-8 max-w-2xl mx-auto">
+              Your date is held through <span className="text-cream font-medium">{holdUntil}</span>. If you need longer, just say so, in writing or on a call, and I will extend the hold.
             </p>
           )}
         </div>
       </section>}
 
       {/* FOR PLANNERS */}
-      <section className="relative bg-forest-dark text-cream py-14 md:py-20 px-6">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="relative overflow-hidden bg-forest-dark text-cream py-14 md:py-20 px-6">
+        <LowerBackdropArt room="handled" />
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
           <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">For Planners and Producers</p>
           <h2 className="font-serif font-light text-3xl md:text-4xl mb-6">Consider It Handled</h2>
           <div className="flex items-center justify-center gap-3 mb-8">
@@ -695,10 +695,9 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         </div>
       </section>
 
-      {/* PHOTO BREAK 3 */}
-      <section className="relative h-56 md:h-80 overflow-hidden bg-forest-dark">
-        <img src={photoScottBw} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover object-top opacity-80" />
-        <div className="absolute inset-0 bg-gradient-to-b from-forest-dark/40 via-transparent to-forest-dark" />
+      {/* ENGRAVED FRIEZE: a wide Century Library Renaissance frieze on the dark green ground */}
+      <section aria-hidden="true" className="relative h-56 md:h-80 overflow-hidden bg-forest-dark">
+        <CenturyFrieze />
       </section>
 
       {/* FAQ */}

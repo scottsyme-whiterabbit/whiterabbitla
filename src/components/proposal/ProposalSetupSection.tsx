@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SetupPieces } from "@/lib/proposalSetup";
+import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
 
 interface SetupImage {
   src: string;
@@ -106,8 +107,9 @@ export default function ProposalSetupSection({ table, stage, pieces }: ProposalS
   }
 
   return (
-    <section aria-label="Your setup" data-setup-count={count} className="bg-forest-dark text-cream py-10 md:py-16 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section aria-label="Your setup" data-setup-count={count} className="relative overflow-hidden bg-forest-dark text-cream py-10 md:py-16 px-6">
+      <LowerBackdropArt room="setup" />
+      <div className="relative z-10 max-w-6xl mx-auto">
         <p className="text-[11px] tracking-[0.4em] uppercase text-gold text-center mb-6 md:mb-10">Your Setup</p>
         {grid}
       </div>

@@ -568,3 +568,11 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
 }
+
+/* Proposal dark green backdrops: the engraved tapestry dissolves softly into the
+   forest green ground at the top and bottom of each section, so neighbouring
+   green sections meet with no hard horizontal cut line. */
+.proposal-backdrop-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+}

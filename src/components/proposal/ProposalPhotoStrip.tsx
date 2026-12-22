@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import cardKnight from "@/assets/proposal-ledger/card-knight-ink.webp";
+import cardGriffin from "@/assets/proposal-ledger/card-griffin-crimson.webp";
 
 /**
  * First photo strip on the client proposal page. The two outer photos turn
@@ -138,7 +140,10 @@ function FlipTile({ photo, card, flipped }: { photo: StripPhoto; card: CardId; f
         <div className="absolute inset-0 overflow-hidden bg-forest-dark/60" style={HIDDEN_BACKFACE}>
           <img src={photo.src} alt="" loading="lazy" className={`w-full h-full object-cover transition-transform duration-700 ease-out ${zoom}`} />
         </div>
-        <div className="absolute inset-0" style={{ ...HIDDEN_BACKFACE, transform: "rotateY(180deg)" }}>
+        <div
+          className="absolute inset-0 overflow-hidden proposal-paper"
+          style={{ ...HIDDEN_BACKFACE, transform: "rotateY(180deg)", borderRadius: "6.67% / 5%" }}
+        >
           <CardFace card={card} />
         </div>
       </div>
@@ -146,11 +151,10 @@ function FlipTile({ photo, card, flipped }: { photo: StripPhoto; card: CardId; f
   );
 }
 
-const INK = "hsl(var(--forest-dark))";
-const RED = "hsl(var(--suit-red))";
+const INK = "#142a22";
+const RED = "#8b2626";
 const GOLD = "hsl(var(--gold))";
-const CREAM = "hsl(var(--cream))";
-const SERIF = "Ogg, Georgia, serif";
+const SERIF = "Georgia, 'Times New Roman', serif";
 
 const HEART = "M50 90 C22 68 6 50 6 32 C6 17 17 7 30 7 C39 7 46 12 50 21 C54 12 61 7 70 7 C83 7 94 17 94 32 C94 50 78 68 50 90 Z";
 const SPADE = "M50 4 C60 22 94 38 94 60 C94 74 84 82 72 82 C63 82 56 77 53 71 C54 81 58 89 65 95 L35 95 C42 89 46 81 47 71 C44 77 37 82 28 82 C16 82 6 74 6 60 C6 38 40 22 50 4 Z";
@@ -174,32 +178,43 @@ function CornerIndex({ card }: { card: CardId }) {
   );
 }
 
-/** Card face drawn on a 300 x 400 box so it fills the 3:4 tile exactly. */
+/** Card face drawn on a 300 x 400 box so it fills the 3:4 tile exactly, over the woven cotton paper beneath. */
 function CardFace({ card }: { card: CardId }) {
+  const queen = card === "queen";
+  const ink = queen ? RED : INK;
   return (
-    <svg viewBox="0 0 300 400" className="block w-full h-full" aria-hidden="true" focusable="false">
-      <rect x="1" y="1" width="298" height="398" rx="20" fill={CREAM} stroke={GOLD} strokeOpacity="0.7" strokeWidth="2" />
-      <rect x="15" y="15" width="270" height="370" rx="12" fill="none" stroke={GOLD} strokeOpacity="0.45" strokeWidth="1" />
-      <CornerIndex card={card} />
-      <g transform="rotate(180 150 200)">
+    <>
+      {/* Engraved Renaissance centrepiece: the knight for the Ace of Spades, the griffin for the Queen of Hearts. */}
+      <img
+        src={queen ? cardGriffin : cardKnight}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={
+          "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-auto max-w-none " +
+          (queen ? "h-[50%]" : "h-[60%]")
+        }
+      />
+      <svg viewBox="0 0 300 400" className="absolute inset-0 block w-full h-full" aria-hidden="true" focusable="false">
+        {/* Fine engraved double frame with small corner diamonds, in the card's own ink. */}
+        <rect x="2" y="2" width="296" height="396" rx="19" fill="none" stroke={ink} strokeOpacity="0.55" strokeWidth="1.5" />
+        <rect x="9" y="9" width="282" height="382" rx="14" fill="none" stroke={GOLD} strokeOpacity="0.75" strokeWidth="1" />
+        {[[9, 9], [291, 9], [9, 391], [291, 391]].map(([x, y]) => (
+          <rect key={`${x}-${y}`} x={x - 3.2} y={y - 3.2} width="6.4" height="6.4" transform={`rotate(45 ${x} ${y})`} fill={GOLD} fillOpacity="0.85" />
+        ))}
+        {/* Delicate engraved rectangular ornament framing the centrepiece. */}
+        <rect x="62" y="58" width="176" height="284" fill="none" stroke={ink} strokeOpacity="0.5" strokeWidth="1.2" />
+        <rect x="67" y="63" width="166" height="274" fill="none" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.9" />
+        {[[62, 58], [238, 58], [62, 342], [238, 342]].map(([x, y]) => (
+          <g key={`o-${x}-${y}`}>
+            <rect x={x - 4} y={y - 4} width="8" height="8" transform={`rotate(45 ${x} ${y})`} fill="#efe6d2" stroke={ink} strokeOpacity="0.6" strokeWidth="1" />
+          </g>
+        ))}
         <CornerIndex card={card} />
-      </g>
-      {card === "spades" ? (
-        <g>
-          <circle cx="150" cy="200" r="78" fill="none" stroke={GOLD} strokeOpacity="0.7" strokeWidth="1.5" />
-          <circle cx="150" cy="200" r="85" fill="none" stroke={GOLD} strokeOpacity="0.35" strokeWidth="1" />
-          <Pip card="spades" x={150} y={198} size={98} />
+        <g transform="rotate(180 150 200)">
+          <CornerIndex card={card} />
         </g>
-      ) : (
-        <g>
-          <path d="M114 146 L123 114 L138 135 L150 105 L162 135 L177 114 L186 146 Z" fill="none" stroke={GOLD} strokeWidth="2.5" strokeLinejoin="round" />
-          <line x1="114" y1="154" x2="186" y2="154" stroke={GOLD} strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="123" cy="109" r="4" fill={GOLD} />
-          <circle cx="150" cy="100" r="4" fill={GOLD} />
-          <circle cx="177" cy="109" r="4" fill={GOLD} />
-          <Pip card="queen" x={150} y={222} size={104} />
-        </g>
-      )}
-    </svg>
+      </svg>
+    </>
   );
 }

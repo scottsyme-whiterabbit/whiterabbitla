@@ -85,7 +85,7 @@ const Art = ({ art, className = "", mirrored = false, feather = false }: ArtProp
  * and is cropped at the section edges.
  */
 const GreenBackdropArt = ({ room }: { room: "letter" | "evening" | "itinerary" }) => (
-  <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 overflow-hidden">
+  <div aria-hidden="true" className="pointer-events-none select-none absolute inset-0 overflow-hidden proposal-backdrop-fade">
     {room === "letter" && (
       <>
         {/* Back layer: Elizabethan damask panels running down the green side margins. */}
