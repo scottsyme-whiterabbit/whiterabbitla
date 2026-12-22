@@ -498,12 +498,14 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               maskImage: "linear-gradient(to bottom, black 0px, black 230px, transparent 336px)",
             }}
           >
-            <PalmArt variant="cascading" tone="sage" className="absolute left-[22%] lg:left-[24%] -top-[4%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] rotate-[6deg]" />
+            <PalmArt variant="cascading" tone="gold" className="absolute left-[15%] lg:left-[17%] -top-[4%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] rotate-[6deg]" />
             <PalmArt variant="tropical" tone="gold" mirrored className="absolute left-[35%] lg:left-[37%] -top-[6%] h-[40rem] lg:h-[46rem] w-auto opacity-[0.09] -rotate-[4deg]" />
-            <PalmArt variant="cascading" tone="sage" mirrored className="absolute left-[48%] lg:left-[50%] -top-[5%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.09] rotate-[5deg]" />
+            <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[48%] lg:left-[50%] -top-[5%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.09] rotate-[5deg]" />
             <PalmArt variant="tropical" tone="gold" className="absolute left-[60%] lg:left-[62%] -top-[3%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[7deg]" />
             {/* One more soft upright frond-heavy palm filling the small open pocket above "Your", between the upper-left cluster and the gold crest. */}
             <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[27%] lg:left-[29%] -top-[4%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[6deg]" />
+            {/* Desktop/tablet only: one more soft upright frond-heavy palm bridging the upper-left cluster into the center canopy, mirroring how the right-hand fronds sweep inward. */}
+            <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[12%] lg:left-[13%] -top-[9%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[8deg]" />
           </div>
         </div>
         <div className="max-w-6xl mx-auto relative">
