@@ -378,7 +378,7 @@ const Index = () => {
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Check-in
                 </h3>
-                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
                   Dressed for the room
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
@@ -406,7 +406,7 @@ const Index = () => {
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Room service
                 </h3>
-                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
                   Effortless during cocktails
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
@@ -434,7 +434,7 @@ const Index = () => {
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Turndown
                 </h3>
-                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
                   The room transforms itself
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
@@ -462,7 +462,7 @@ const Index = () => {
                 <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
                   Concierge
                 </h3>
-                <p className="font-serif italic text-lg md:text-xl text-accent mb-4 max-md:mb-3 leading-snug">
+                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
                   Handled before I walk in
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
@@ -530,7 +530,7 @@ const Index = () => {
             <div>
               <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-4">The Experience</p>
               <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 leading-tight">
-                More Than Magic.<br />A Feeling.
+                Magic that makes you feel alive.
               </h2>
               <p className="font-sans text-base text-muted-foreground leading-relaxed mb-8 max-w-lg">Scott Syme is the magician behind White Rabbit. A member of the Magic Castle® and consultant to performers on America's Got Talent and Disney Channel, Scott has spent years going deeper into a single question than most people think to ask. What makes someone feel genuinely alive in a room full of people?</p>
               <p className="font-sans text-base text-muted-foreground leading-relaxed mb-8 max-w-lg">Everything about White Rabbit is built around the answer. Nothing is accidental. Scott blends interactive magic, mentalism, and impossible coincidences with the warmth of a seasoned host, transforming any room into something cinematic, intimate, and utterly alive. Curated lighting, a signature soundtrack, and moments so close you can feel them. Your guests don't watch. They're in it, fully present. That is White Rabbit.

@@ -45,11 +45,10 @@ describe("homepage evening awaits and cities band", () => {
     ]);
     expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04"]);
     expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
-    // Each card carries one italic serif subtitle directly under its hotel title (approved Dec 22, 2026).
-    const subtitles = [...reasons.matchAll(/<p className="font-serif italic text-lg md:text-xl text-accent[^>]*">\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
+    // Each card carries one tracked uppercase gold sans subtitle directly under its hotel title (approved Dec 22, 2026).
+    const subtitles = [...reasons.matchAll(/<p className="font-sans text-\[11px\] tracking-\[0\.2em\] uppercase text-accent[^>]*">\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
     expect(subtitles).toEqual(["Dressed for the room", "Effortless during cocktails", "The room transforms itself", "Handled before I walk in"]);
-    expect(reasons).not.toMatch(/<em\b/);
-    expect((reasons.match(/italic/g) ?? []).length).toBe(4);
+    expect(reasons).not.toMatch(/<em\b|italic/);
     expect(reasons).not.toMatch(/\$\d/);
     // Apostrophes in this section match the rest of the homepage: straight, not curly.
     expect(reasons).not.toMatch(/[\u2018\u2019]/);
