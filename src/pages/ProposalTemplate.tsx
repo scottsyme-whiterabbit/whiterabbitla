@@ -490,6 +490,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <PalmArt variant="tropical" tone="sage" className="hidden md:inline-block absolute left-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11]" />
           <PalmArt variant="feathery" tone="gold" mirrored className="hidden md:inline-block absolute left-[44%] -bottom-[24%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.10] rotate-[8deg]" />
           <PalmArt variant="date" tone="gold" className="hidden md:inline-block absolute right-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11] -rotate-[6deg]" />
+          {/* Desktop/tablet only: soft upright palms rising from behind the top of the menu cards, their crowns arching gently across the upper-middle behind and beside the gold crest and heading. Hidden below md so mobile stays exactly as before. */}
+          <PalmArt variant="feathery" tone="sage" className="hidden md:inline-block absolute left-[27%] lg:left-[29%] top-[1%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.10] rotate-[8deg]" />
+          <PalmArt variant="date" tone="gold" mirrored className="hidden md:inline-block absolute left-[40%] lg:left-[41%] -top-[2%] h-[28rem] lg:h-[32rem] w-auto opacity-[0.09] -rotate-[5deg]" />
+          <PalmArt variant="feathery" tone="sage" mirrored className="hidden md:inline-block absolute left-[53%] lg:left-[54%] top-[0%] h-[27rem] lg:h-[31rem] w-auto opacity-[0.09] rotate-[6deg]" />
+          <PalmArt variant="date" tone="gold" className="hidden md:inline-block absolute left-[64%] lg:left-[65%] top-[2%] h-[25rem] lg:h-[29rem] w-auto opacity-[0.10] -rotate-[9deg]" />
         </div>
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
