@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import threeStars from "@/assets/three-stars-gold.png";
+import waxSealGold from "@/assets/proposal-ledger/wax-seal-gold.webp";
 import cornerLeft from "@/assets/proposal-ledger/bg-nouveau-left-gold.webp";
 import cornerRight from "@/assets/proposal-ledger/bg-nouveau-right-gold.webp";
 import cartouche from "@/assets/proposal-ledger/bg-cartouche-gold.webp";
@@ -37,36 +37,6 @@ export function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 }
 
-// A slightly irregular wax edge: a circle whose radius wanders a little.
-const WAX_EDGE = (() => {
-  const wobble = [0, 2.2, -1.4, 1.1, 3, -0.8, 1.8, -2, 0.6, 2.6, -1.2, 1.5, -0.4, 2.9, -1.8, 0.9, 2, -1, 1.4, -2.2, 2.4, 0.2, -1.5, 1.9];
-  const pts = wobble.map((w, i) => {
-    const a = (i / wobble.length) * Math.PI * 2;
-    const rr = 44 + w;
-    return [50 + Math.cos(a) * rr, 50 + Math.sin(a) * rr];
-  });
-  let d = "";
-  pts.forEach((p, i) => {
-    const n = pts[(i + 1) % pts.length];
-    const mx = (p[0] + n[0]) / 2, my = (p[1] + n[1]) / 2;
-    d += i === 0 ? `M${mx.toFixed(1)} ${my.toFixed(1)}` : "";
-    const nn = pts[(i + 2) % pts.length];
-    d += `Q${n[0].toFixed(1)} ${n[1].toFixed(1)} ${((n[0] + nn[0]) / 2).toFixed(1)} ${((n[1] + nn[1]) / 2).toFixed(1)}`;
-  });
-  return `${d}Z`;
-})();
-
-const starsMask = {
-  WebkitMaskImage: `url(${threeStars})`,
-  maskImage: `url(${threeStars})`,
-  WebkitMaskSize: "contain",
-  maskSize: "contain",
-  WebkitMaskRepeat: "no-repeat",
-  maskRepeat: "no-repeat",
-  WebkitMaskPosition: "center",
-  maskPosition: "center",
-} as const;
-
 /** An engraved filigree corner, laid on the cream paper at gold-leaf strength. */
 const CornerPiece = ({ src, className }: { src: string; className: string }) => (
   <img
@@ -93,29 +63,19 @@ const OrnateFrame = () => (
 );
 
 const WaxSeal = () => (
-  <div className="relative w-[124px] h-[124px] md:w-[148px] md:h-[148px] drop-shadow-[0_10px_14px_rgba(0,0,0,0.45)]">
-    <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden="true">
-      <defs>
-        <radialGradient id="wr-wax" cx="38%" cy="32%" r="78%">
-          <stop offset="0%" style={{ stopColor: "color-mix(in srgb, hsl(var(--gold)) 72%, white)" }} />
-          <stop offset="45%" style={{ stopColor: "hsl(var(--gold))" }} />
-          <stop offset="100%" style={{ stopColor: "color-mix(in srgb, hsl(var(--gold)) 58%, black)" }} />
-        </radialGradient>
-        <radialGradient id="wr-wax-well" cx="50%" cy="46%" r="60%">
-          <stop offset="0%" style={{ stopColor: "color-mix(in srgb, hsl(var(--gold)) 92%, white)" }} />
-          <stop offset="100%" style={{ stopColor: "color-mix(in srgb, hsl(var(--gold)) 74%, black)" }} />
-        </radialGradient>
-      </defs>
-      <path d={WAX_EDGE} fill="url(#wr-wax)" />
-      {/* The pressed well, with a lit lower lip and a shaded upper lip. */}
-      <circle cx="50" cy="50" r="33" fill="url(#wr-wax-well)" />
-      <circle cx="50" cy="50" r="33" fill="none" strokeWidth="1.2" style={{ stroke: "color-mix(in srgb, hsl(var(--gold)) 50%, black)" }} opacity="0.55" />
-      <circle cx="50" cy="50.9" r="33.6" fill="none" strokeWidth="0.7" style={{ stroke: "color-mix(in srgb, hsl(var(--gold)) 55%, white)" }} opacity="0.7" />
-      <circle cx="50" cy="50" r="29.5" fill="none" strokeWidth="0.4" style={{ stroke: "color-mix(in srgb, hsl(var(--gold)) 55%, black)" }} opacity="0.5" />
-    </svg>
-    {/* Three stars pressed into the wax: a light edge below, the dark impression above. */}
-    <span aria-hidden="true" className="absolute inset-[30%] translate-y-[1.5px]" style={{ ...starsMask, background: "color-mix(in srgb, hsl(var(--gold)) 55%, white)" }} />
-    <span aria-hidden="true" className="absolute inset-[30%]" style={{ ...starsMask, background: "color-mix(in srgb, hsl(var(--gold)) 48%, black)" }} />
+  <div className="relative w-[124px] h-[124px] md:w-[148px] md:h-[148px]">
+    {/* Photographed hand-poured antique gold wax, pressed onto the cotton paper:
+        a tight warm contact shadow where the wax meets the sheet, a soft cast
+        shadow falling down and to the right away from the top-left light, and a
+        wider ambient shadow that lifts it off the page. */}
+    <img
+      src={waxSealGold}
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      draggable={false}
+      className="pointer-events-none select-none absolute inset-0 w-full h-full object-contain [filter:drop-shadow(0_1px_1px_rgba(58,38,12,0.5))_drop-shadow(1px_4px_5px_rgba(52,34,12,0.34))_drop-shadow(3px_12px_16px_rgba(40,26,10,0.24))]"
+    />
   </div>
 );
 
