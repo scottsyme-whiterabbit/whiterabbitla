@@ -501,22 +501,33 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Proposal paper: warm cotton cardstock. A fine non-directional tooth and a soft cloud of tone, drawn by an
-   inline SVG noise tile that already carries its own low alpha, so no blend
-   mode is needed and it renders the same in every browser. Edges get a faint
-   letterpress highlight above and shade below. */
+/* Proposal paper: heavy warm cotton letterpress card, like 600gsm Crane stock.
+   A fine woven cotton thread: soft horizontal and vertical laid fibres drawn by
+   stretched, organic noise (never a ruled grid), a gentle non-directional fibre
+   tooth and a soft cloud of tone. All layers are low-alpha SVG tiles, so no blend mode is needed
+   and it renders the same in every browser. The card edge catches a warm
+   highlight above, a soft shade below and at the sides, and a faint pressed
+   band just inside the edge, then rests on the dark green with a soft,
+   natural elevation shadow. */
 .proposal-paper {
   background-color: hsl(var(--paper));
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.18 0.17 0 0 0 -0.05'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23f)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.24 0.16 0 0 0 -0.05'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E");
-  background-size: 360px 360px, 600px 600px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='h' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.44 0 0 0 0 0.33 0 0 0 0 0.18 0.27 0 0 0 -0.08'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23h)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='v' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.04' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.44 0 0 0 0 0.33 0 0 0 0 0.18 0.24 0 0 0 -0.07'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23v)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.30 0 0 0 0 0.16 0.16 0 0 0 -0.05'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.24 0.2 0 0 0 -0.06'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 300px 300px, 300px 300px, 360px 360px, 600px 600px;
   box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.75),
-    inset 0 -1px 0 hsl(34 30% 30% / 0.14),
-    inset 0 0 28px hsl(36 40% 40% / 0.05),
-    0 1px 2px hsl(var(--forest-dark) / 0.10),
-    0 22px 44px -22px hsl(var(--forest-dark) / 0.45);
+    inset 0 1px 0 hsl(44 70% 99% / 0.9),
+    inset 1px 0 0 hsl(44 60% 99% / 0.45),
+    inset -1px 0 0 hsl(34 30% 30% / 0.1),
+    inset 0 -2px 0 hsl(34 30% 30% / 0.16),
+    inset 0 0 0 3px hsl(40 45% 97% / 0.35),
+    inset 0 0 0 4px hsl(36 28% 55% / 0.1),
+    inset 0 0 46px hsl(36 36% 42% / 0.08),
+    0 1px 2px hsl(150 40% 4% / 0.22),
+    0 18px 34px -14px hsl(150 45% 3% / 0.55),
+    0 40px 80px -36px hsl(150 40% 2% / 0.5);
 }
 
 /* Sealed proposal opening: emerald velvet curtain. Three layers: a top and

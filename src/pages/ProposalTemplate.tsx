@@ -11,7 +11,6 @@ import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
 import PaperCard from "@/components/proposal/PaperCard";
 import PalmArt from "@/components/proposal/PalmArt";
 import LedgerOrnament from "@/components/proposal/LedgerOrnament";
-import GalleryPlate from "@/components/proposal/GalleryPlate";
 import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
 import SealedProposalIntro, { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/components/proposal/SealedProposalIntro";
 import { setupPiecesForTier, findSignedTier, resolveSetup, ALL_SETUP_PIECES } from "@/lib/proposalSetup";
@@ -299,8 +298,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <GreenBackdropArt room="letter" />
         <Flourishes size="sm" />
         <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
-          {/* Curated hotel chandelier plate washed softly behind the note, with a lush palm sweeping in from the right edge. */}
-          <GalleryPlate variant="chandelier" className="absolute left-1/2 -translate-x-1/2 top-[34%] md:top-[30%] w-[56%] md:w-[40%] opacity-[0.09]" />
           <div className="relative">
           <div className="text-center mb-8 md:mb-10">
             <LedgerOrnament variant="urn" className="w-44 md:w-56 opacity-90 mb-5" />
@@ -334,8 +331,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       <section className="relative bg-forest-dark py-20 md:py-28 px-6 overflow-hidden">
         <GreenBackdropArt room="evening" />
         <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-20">
-          {/* Classic Italianate estate villa engraving washed softly behind the reservation note. */}
-          <GalleryPlate variant="villa" className="absolute left-1/2 -translate-x-1/2 bottom-[4%] w-[86%] md:w-[76%] opacity-[0.11]" />
           <div className="relative">
           <LedgerOrnament variant="acanthus" className="w-44 md:w-56 opacity-90 mb-5" />
           <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-4">No. II<span className="mx-2 text-gold/60">&#183;</span>Your Reservation</p>
@@ -355,9 +350,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <section className="relative bg-forest-dark pb-16 md:pb-24 px-6 overflow-hidden">
           <GreenBackdropArt room="itinerary" />
           <PaperCard className="relative z-10 max-w-2xl mx-auto px-8 py-14 md:px-16 md:py-20">
-            {/* Lush Century Library copperplate palms sweep in from both edges behind the timeline, cropped cleanly at the sheet border. */}
-            <PalmArt variant="tropical" tone="forest" className="absolute -left-[52%] md:-left-[28%] top-[16%] h-[78%] md:h-[82%] w-auto opacity-[0.12]" />
-            <PalmArt variant="cascading" tone="forest" mirrored className="absolute -right-[52%] md:-right-[28%] top-[14%] h-[80%] md:h-[84%] w-auto opacity-[0.12]" />
             <div className="relative">
             <div className="text-center mb-10">
               <LedgerOrnament variant="acanthus" className="w-44 md:w-56 opacity-90 mb-5" />
@@ -528,11 +520,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               const rec = tier.recommended;
               return (
                 <PaperCard key={i} emphasis={!!rec} className={`flex flex-col text-center px-8 pt-9 pb-10 md:px-9 md:pt-10 md:pb-11 transition-all ${rec ? "md:-translate-y-3" : ""}`}>
-                  {/* Curated vintage copperplate gallery plate washed softly behind each supper-club menu card. */}
-                  {i === 0 && <GalleryPlate variant="wine" className="absolute left-1/2 -translate-x-1/2 top-[28%] w-[80%] opacity-[0.11]" />}
-                  {i === 1 && <GalleryPlate variant="chandelier" className="absolute left-1/2 -translate-x-1/2 top-[26%] w-[82%] opacity-[0.11]" />}
-                  {i === 2 && <GalleryPlate variant="fountain" className="absolute left-1/2 -translate-x-1/2 top-[22%] h-[66%] w-auto opacity-[0.11]" />}
-                  {i > 2 && <GalleryPlate variant="villa" className="absolute left-1/2 -translate-x-1/2 bottom-[8%] w-[84%] opacity-[0.11]" />}
                   <div className="relative flex flex-col flex-1">
                   <LedgerOrnament variant="urn" className="w-24 md:w-28 opacity-80 mb-4" />
                   <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-gold mb-3">

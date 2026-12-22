@@ -3,7 +3,12 @@ import type { ReactNode } from "react";
 interface PaperCardProps {
   children: ReactNode;
   className?: string;
-  /** A slightly stronger gold rule, for the recommended package. */
+  /**
+ * A heavy ivory cotton letterpress sheet from an old hotel ledger: a fine woven
+ * cotton thread and gentle fibre tooth, a crisp engraved double gold rule set in
+ * from the edge with fine gold corner ticks, a faint pressed band and warm edge
+ * highlight, and a soft natural elevation shadow against the dark forest green.
+ */
   emphasis?: boolean;
   /** Fine gold corner ticks set just inside the double rule. */
   cornerMarks?: boolean;
