@@ -502,6 +502,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             <PalmArt variant="tropical" tone="gold" mirrored className="absolute left-[35%] lg:left-[37%] -top-[6%] h-[40rem] lg:h-[46rem] w-auto opacity-[0.09] -rotate-[4deg]" />
             <PalmArt variant="cascading" tone="sage" mirrored className="absolute left-[48%] lg:left-[50%] -top-[5%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.09] rotate-[5deg]" />
             <PalmArt variant="tropical" tone="gold" className="absolute left-[60%] lg:left-[62%] -top-[3%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[7deg]" />
+            {/* One more soft upright frond-heavy palm filling the small open pocket above "Your", between the upper-left cluster and the gold crest. */}
+            <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[27%] lg:left-[29%] -top-[4%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[6deg]" />
           </div>
         </div>
         <div className="max-w-6xl mx-auto relative">
