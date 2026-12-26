@@ -530,18 +530,20 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
     0 40px 80px -36px hsl(150 40% 2% / 0.5);
 }
 
-/* Sealed proposal opening: emerald velvet curtain. Three layers: a top and
-   bottom shade, fine pile sheen, and deep folds of uneven width. */
+/* Sealed proposal opening: heavy antique emerald tapestry drapes. A top and
+   bottom shade, fine pile sheen, and deep pleated folds of uneven width. A
+   woven damask sits over the cloth and the fold shadows are laid back on top
+   of it, so the pattern follows the pleats like heirloom hotel drapery. */
 .proposal-velvet {
-  --velvet-deep: color-mix(in srgb, hsl(var(--forest-dark)) 48%, black);
-  --velvet-shade: color-mix(in srgb, hsl(var(--forest-dark)) 78%, black);
-  --velvet-mid: hsl(var(--forest));
-  --velvet-light: color-mix(in srgb, hsl(var(--forest)) 80%, hsl(150 45% 62%));
-  --velvet-sheen: color-mix(in srgb, hsl(var(--forest)) 62%, hsl(140 40% 78%));
+  --velvet-deep: hsl(162 55% 4%);
+  --velvet-shade: hsl(160 46% 9%);
+  --velvet-mid: hsl(158 40% 18%);
+  --velvet-light: hsl(155 36% 27%);
+  --velvet-sheen: hsl(150 30% 38%);
   background-color: hsl(var(--forest-dark));
   background-image:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.12) 9%, transparent 24%, transparent 72%, rgba(0, 0, 0, 0.2) 90%, rgba(0, 0, 0, 0.55)),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0, transparent 9px, rgba(0, 0, 0, 0.07) 21px, transparent 37px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.16) 9%, transparent 24%, transparent 70%, rgba(0, 0, 0, 0.28) 88%, rgba(0, 0, 0, 0.62)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0, transparent 9px, rgba(0, 0, 0, 0.09) 21px, transparent 37px),
     repeating-linear-gradient(
       90deg,
       var(--velvet-deep) 0,
@@ -560,8 +562,111 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
       var(--velvet-shade) 166px,
       var(--velvet-deep) 176px
     );
-  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.5);
   will-change: transform;
+  --fringe-drop: 48px;
+  --fringe-t: 8px;
+}
+
+@media (min-width: 768px) {
+  .proposal-velvet {
+    --fringe-drop: 64px;
+    --fringe-t: 10px;
+  }
+}
+
+/* Woven burnished-gold damask over the cloth, stopping above the fringe. */
+.proposal-velvet-damask {
+  position: absolute;
+  inset: 0 0 calc(var(--fringe-drop) + 10px) 0;
+  background-repeat: repeat;
+  background-size: 228px auto;
+  opacity: 0.17;
+}
+
+/* The pleat shadows and pile highlights again, over the damask. */
+.proposal-velvet-folds {
+  position: absolute;
+  inset: 0 0 calc(var(--fringe-drop) + 10px) 0;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 20%, transparent 74%, rgba(0, 0, 0, 0.5)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.62) 0,
+      rgba(0, 0, 0, 0.3) 14px,
+      transparent 36px,
+      rgba(214, 240, 222, 0.07) 50px,
+      transparent 64px,
+      rgba(0, 0, 0, 0.34) 96px,
+      rgba(0, 0, 0, 0.62) 108px,
+      rgba(0, 0, 0, 0.3) 118px,
+      transparent 132px,
+      rgba(214, 240, 222, 0.05) 139px,
+      transparent 150px,
+      rgba(0, 0, 0, 0.36) 166px,
+      rgba(0, 0, 0, 0.62) 176px
+    );
+}
+
+/* Gold bullion fringe along the bottom edge of each drape: a braided header
+   band above dense twisted tassels, hanging in front of a shadowed ground. */
+.proposal-fringe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--fringe-drop) + 10px);
+  background: linear-gradient(to bottom, #0a1a14 0%, #040b08 45%, #020504 100%);
+}
+
+.proposal-fringe-braid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 238, 190, 0.4), transparent 34%, transparent 62%, rgba(40, 22, 4, 0.6)),
+    repeating-linear-gradient(118deg, #5d3f15 0, #b98a35 2px, #f1d691 3.5px, #c9993f 5px, #6b4a1b 7px),
+    repeating-linear-gradient(62deg, rgba(60, 36, 8, 0.5) 0, transparent 2px, transparent 5px, rgba(60, 36, 8, 0.5) 7px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 196, 0.55),
+    inset 0 -1px 0 rgba(48, 28, 6, 0.9),
+    0 -2px 6px rgba(0, 0, 0, 0.55),
+    0 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+.proposal-fringe-tassels {
+  --t: var(--fringe-t);
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  bottom: 7px;
+  background-image:
+    linear-gradient(to bottom, rgba(18, 9, 0, 0.7) 0, rgba(18, 9, 0, 0.12) 24%, transparent 46%, transparent 74%, rgba(34, 18, 2, 0.42) 100%),
+    repeating-linear-gradient(-58deg, rgba(48, 27, 5, 0.46) 0, rgba(48, 27, 5, 0.46) 1.2px, transparent 1.2px, transparent 3.8px),
+    repeating-linear-gradient(
+      90deg,
+      #2a1a07 0,
+      #8a6222 calc(var(--t) * 0.18),
+      #d3a64c calc(var(--t) * 0.36),
+      #f6e2a8 calc(var(--t) * 0.5),
+      #c9993f calc(var(--t) * 0.64),
+      #7a5419 calc(var(--t) * 0.84),
+      #1f1305 var(--t)
+    );
+  -webkit-mask-image:
+    radial-gradient(circle at 50% calc(100% - var(--t) / 2), #000 calc(var(--t) / 2 - 0.5px), transparent calc(var(--t) / 2)),
+    linear-gradient(#000, #000);
+  mask-image:
+    radial-gradient(circle at 50% calc(100% - var(--t) / 2), #000 calc(var(--t) / 2 - 0.5px), transparent calc(var(--t) / 2)),
+    linear-gradient(#000, #000);
+  -webkit-mask-size: var(--t) 100%, var(--t) calc(100% - var(--t) / 2);
+  mask-size: var(--t) 100%, var(--t) calc(100% - var(--t) / 2);
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.75));
 }
 
 @keyframes proposal-prompt {
