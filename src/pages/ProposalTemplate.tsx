@@ -13,7 +13,6 @@ import LedgerOrnament from "@/components/proposal/LedgerOrnament";
 import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
 import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
 import { DamaskTitleBand } from "@/components/proposal/DamaskPanel";
-import CenturyFrieze from "@/components/proposal/CenturyFrieze";
 import HotelElevatorDial, { ElevatorCrown } from "@/components/proposal/HotelElevatorDial";
 import { ElevatorFloorButton, useOfferingFloorFocus } from "@/components/proposal/ElevatorFloorButton";
 import GrandfatherClock from "@/components/proposal/GrandfatherClock";
@@ -605,7 +604,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
 
       {/* PROOF */}
-      <section className="relative bg-forest-dark py-24 md:py-32 px-4 sm:px-6 overflow-hidden">
+      <section className="relative bg-forest-dark pt-24 pb-12 md:pt-32 md:pb-16 px-4 sm:px-6 overflow-hidden">
         <LowerBackdropArt room="company" />
         <PaperCard cornerMarks className="relative z-10 max-w-5xl mx-auto text-center px-8 py-14 sm:px-10 md:px-16 md:py-24">
         <div className="relative">
@@ -637,7 +636,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       {/* REVIEWS */}
-      <section className="relative bg-forest-dark py-24 md:py-32 px-4 sm:px-6 overflow-hidden">
+      <section className="relative bg-forest-dark pt-12 pb-12 md:pt-16 md:pb-16 px-4 sm:px-6 overflow-hidden">
         <LowerBackdropArt room="guestbook" />
         <div className="relative z-10 max-w-5xl mx-auto">
           <div className="relative text-center mb-12">
@@ -675,16 +674,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         </div>
       </section>
 
-      {/* ENGRAVED FRIEZE: a wide Century Library Renaissance frieze on the dark green ground */}
-      <section aria-hidden="true" className="relative h-56 md:h-80 overflow-hidden bg-forest-dark">
-        <CenturyFrieze />
-      </section>
-
       
       {/* FAQ */}
       
       {data.faqs.length > 0 && (
-        <section data-hotel-floor="concierge" className="relative bg-forest-dark py-24 md:py-32 px-4 sm:px-6 overflow-hidden">
+        <section data-hotel-floor="concierge" className="relative bg-forest-dark pt-12 pb-24 md:pt-16 md:pb-32 px-4 sm:px-6 overflow-hidden">
           <LowerBackdropArt room="housekeeping" />
           <PaperCard cornerMarks className="relative z-10 max-w-3xl mx-auto px-8 py-14 sm:px-10 md:px-16 md:py-24">
           <div className="relative">

@@ -92,25 +92,17 @@ const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
     )}
     {room === "guestbook" && (
       <>
-        <Art art="damaskTulip" feather className="hidden md:block -left-[5rem] top-[4%] w-[22rem] lg:w-[27rem] opacity-[0.14]" />
-        <Art art="damaskUrn" feather mirrored className="hidden md:block -right-[5rem] top-[4%] w-[24rem] lg:w-[29rem] opacity-[0.14]" />
         <Art art="damaskScroll" feather className="hidden md:block -left-[3rem] -bottom-[16rem] w-[24rem] opacity-[0.14]" />
         <Art art="damaskScroll" feather mirrored className="hidden md:block -right-[3rem] -bottom-[16rem] w-[24rem] opacity-[0.14]" />
-        <Art art="acanthus" className="hidden md:block left-1/2 -translate-x-1/2 top-2 w-[20rem] opacity-[0.18]" />
         <Art art="renKnight" className="hidden md:block left-[0.5%] lg:left-[2.5%] top-[30%] w-[11rem] lg:w-[13rem] opacity-[0.21]" />
         <Art art="renMonk" mirrored className="hidden md:block right-[0.5%] lg:right-[2.5%] top-[30%] w-[11.5rem] lg:w-[13.5rem] opacity-[0.21]" />
         <Art art="wine" className="hidden md:block -left-[4rem] -bottom-[4rem] w-[20rem] lg:w-[23rem] opacity-[0.18]" />
         <Art art="wine" mirrored className="hidden md:block -right-[4rem] -bottom-[4rem] w-[20rem] lg:w-[23rem] opacity-[0.18]" />
-        {/* Mobile: acanthus and tapestry frame the heading, damask down the sides between the cards, wreaths and dragon and griffin frame the reviews button. */}
-        <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[4rem] w-[24rem] opacity-[0.15]" />
-        <Art art="bayeuxCourt" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[3rem] w-[32rem] opacity-[0.12]" />
-        <Art art="acanthus" className="md:hidden left-1/2 -translate-x-1/2 top-1 w-[13rem] opacity-[0.20]" />
+        {/* Only the soft damask title band sits behind the heading, on plain forest green.
+            Damask panels run faintly down the sides between the cards; the area around
+            the reviews button is plain forest green, with no wreaths, dragon or griffin. */}
         <Art art="damaskTulip" feather className="md:hidden -left-[5rem] top-[40%] w-[13rem] opacity-[0.14]" />
         <Art art="damaskUrn" feather mirrored className="md:hidden -right-[5rem] top-[40%] w-[14rem] opacity-[0.14]" />
-        <Art art="wine" className="md:hidden -left-[1.75rem] -bottom-[1.5rem] w-[10rem] opacity-[0.19]" />
-        <Art art="wine" mirrored className="md:hidden -right-[1.75rem] -bottom-[1.5rem] w-[10rem] opacity-[0.19]" />
-        <Art art="renDragon" className="md:hidden -left-[0.75rem] -bottom-[1rem] w-[7.5rem] opacity-[0.21]" />
-        <Art art="renGriffin" mirrored className="md:hidden -right-[0.75rem] -bottom-[1rem] w-[8rem] opacity-[0.21]" />
       </>
     )}
     {room === "housekeeping" && (
@@ -142,20 +134,14 @@ const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
     )}
     {room === "reserve" && (
       <>
-        <Art art="damaskUrn" feather className="hidden md:block -left-[5rem] top-[-8%] w-[24rem] lg:w-[30rem] opacity-[0.08]" />
-        <Art art="damaskTulip" feather mirrored className="hidden md:block -right-[5rem] top-[-8%] w-[22rem] lg:w-[28rem] opacity-[0.08]" />
         <Art art="damaskScroll" feather className="hidden md:block -left-[3rem] top-[40%] w-[22rem] lg:w-[26rem] opacity-[0.07]" />
         <Art art="damaskScroll" feather mirrored className="hidden md:block -right-[3rem] top-[40%] w-[22rem] lg:w-[26rem] opacity-[0.07]" />
-        <Art art="nouveauLeft" className="hidden md:block -left-[4rem] -top-[3rem] w-[22rem] lg:w-[26rem] opacity-[0.12]" />
-        <Art art="nouveauRight" className="hidden md:block -right-[4rem] -top-[3rem] w-[22rem] lg:w-[26rem] opacity-[0.12]" />
         <Art art="renCartouche" className="hidden md:block left-[2%] lg:left-[6%] top-[30%] w-[15rem] lg:w-[19rem] opacity-[0.13]" />
         <Art art="renCartouche" mirrored className="hidden md:block right-[2%] lg:right-[6%] top-[30%] w-[15rem] lg:w-[19rem] opacity-[0.13]" />
         <Art art="renGriffin" className="hidden md:block -left-[1.5rem] -bottom-[3rem] w-[16rem] lg:w-[19rem] opacity-[0.13]" />
         <Art art="renDragon" mirrored className="hidden md:block -right-[1.5rem] -bottom-[3rem] w-[15rem] lg:w-[18rem] opacity-[0.13]" />
         <Art art="acanthus" className="hidden md:block left-1/2 -translate-x-1/2 -bottom-[1rem] w-[20rem] opacity-[0.09]" />
-        <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[4rem] w-[22rem] opacity-[0.07]" />
-        <Art art="nouveauLeft" className="md:hidden -left-[5.5rem] -top-[2rem] w-[11rem] opacity-[0.12]" />
-        <Art art="nouveauRight" className="md:hidden -right-[5.5rem] -top-[2rem] w-[11rem] opacity-[0.12]" />
+        {/* Header stays plain forest green behind the soft damask title band. */}
         <Art art="renGriffin" className="md:hidden -left-[1.25rem] -bottom-[1.5rem] w-[9.5rem] opacity-[0.13]" />
         <Art art="renDragon" mirrored className="md:hidden -right-[1.25rem] -bottom-[1.5rem] w-[9rem] opacity-[0.13]" />
       </>
@@ -202,10 +188,8 @@ const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
     {room === "next" && (
       <>
         {/* Clean forest green behind the steps. The damask sits only in a soft band
-            behind the "What Happens Next" title, and no creature enters that band.
-            On mobile the griffin sits on the left below the title, around Step One
-            and Step Two, facing right toward the steps. The dragon sits bottom-right
-            around Step Three, facing left toward the steps. */}
+            behind the "What Happens Next" title. The corner dragon and griffin are
+            removed on both mobile and desktop so the steps sit on plain green. */}
         <span
           className="absolute inset-x-0 top-0 h-[11rem] md:h-[15rem] bg-center bg-repeat"
           style={{
@@ -216,10 +200,6 @@ const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
             WebkitMaskImage: "radial-gradient(ellipse 46% 58% at 50% 44%, black 0%, rgba(0,0,0,0.6) 48%, transparent 100%)",
           }}
         />
-        <Art art="renDragon" mirrored className="hidden md:block -left-[1.5rem] -bottom-[1.5rem] w-[14rem] lg:w-[17rem] opacity-[0.13]" />
-        <Art art="renGriffin" mirrored className="hidden md:block -right-[1.5rem] -top-[1.5rem] w-[15rem] lg:w-[18rem] opacity-[0.13]" />
-        <Art art="renGriffin" className="md:hidden -left-[1.25rem] top-[13.5rem] w-[8.5rem] opacity-[0.14]" />
-        <Art art="renDragon" className="md:hidden -right-[1.5rem] -bottom-[1rem] w-[8.5rem] opacity-[0.13]" />
       </>
     )}
     {room === "handled" && (
