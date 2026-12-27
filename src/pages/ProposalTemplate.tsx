@@ -329,7 +329,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       {/* PHOTO BREAK 1 */}
-      <section className="relative bg-forest-dark py-12 md:py-16 px-4">
+      <section className="relative bg-forest-dark pt-12 pb-6 md:pt-16 md:pb-8 px-4">
         <div className="text-center mb-8">
           <span className="text-gold text-lg">✦</span>
         </div>
@@ -338,11 +338,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <ProposalPhotoStrip photos={galleryPhotos} />
       </section>
 
-      {/* II. THE LOBBY */}
-      <HotelScrollBridge stage="lobby" />
-
       {/* YOUR RESERVATION */}
-      <section className="relative bg-forest-dark py-20 md:py-32 px-6 overflow-hidden">
+      <section className="relative bg-forest-dark pt-8 pb-20 md:pt-12 md:pb-32 px-6 overflow-hidden">
         <GreenBackdropArt room="evening" />
         <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-24">
           <div className="relative">
