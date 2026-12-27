@@ -23,3 +23,21 @@ export const DamaskFrame = () => (
     <span className="wr-glint wr-glint-inner" />
   </div>
 );
+
+// Soft damask title band, the same treatment as behind "What Happens Next" and
+// "Consider It Handled": a feathered oval of tone-on-tone damask sitting only
+// behind a dark-green section header, fading back to clean forest green below.
+export const DamaskTitleBand = ({ className = "" }: { className?: string }) => (
+  <span
+    aria-hidden="true"
+    data-damask-title-band
+    className={"pointer-events-none absolute left-1/2 -translate-x-1/2 w-screen h-[15rem] md:h-[19rem] bg-center bg-repeat " + className}
+    style={{
+      backgroundImage: `url(${damaskTone})`,
+      backgroundSize: "auto 16rem",
+      opacity: 0.9,
+      maskImage: "radial-gradient(ellipse 46% 58% at 50% 44%, black 0%, rgba(0,0,0,0.6) 48%, transparent 100%)",
+      WebkitMaskImage: "radial-gradient(ellipse 46% 58% at 50% 44%, black 0%, rgba(0,0,0,0.6) 48%, transparent 100%)",
+    }}
+  />
+);

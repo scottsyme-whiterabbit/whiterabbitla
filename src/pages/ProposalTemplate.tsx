@@ -9,12 +9,11 @@ import SignAgreementModal from "@/components/SignAgreementModal";
 import ProposalPhotoStrip from "@/components/proposal/ProposalPhotoStrip";
 import ProposalSetupSection from "@/components/proposal/ProposalSetupSection";
 import PaperCard from "@/components/proposal/PaperCard";
-import PalmArt from "@/components/proposal/PalmArt";
 import LedgerOrnament from "@/components/proposal/LedgerOrnament";
 import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
 import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
+import { DamaskTitleBand } from "@/components/proposal/DamaskPanel";
 import CenturyFrieze from "@/components/proposal/CenturyFrieze";
-import HotelScrollBridge from "@/components/proposal/HotelScrollBridge";
 import HotelElevatorDial, { ElevatorCrown } from "@/components/proposal/HotelElevatorDial";
 import { ElevatorFloorButton, useOfferingFloorFocus } from "@/components/proposal/ElevatorFloorButton";
 import GrandfatherClock from "@/components/proposal/GrandfatherClock";
@@ -286,12 +285,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         </div>
       </section>
 
-      {/* I. THE GROUNDS: arriving on the estate, before the hold, the bonus and the note */}
-      <HotelScrollBridge
-        stage="grounds"
-        into={isV2 && ((v2HoldDisplay && v2HoldDate && !reservation) || data.castle_invitation === true) ? "cream" : "green"}
-      />
-
       {/* TEMPLATE V2: hold and bonus, right under the hero */}
       {isV2 && ((v2HoldDisplay && v2HoldDate && !reservation) || data.castle_invitation === true) && (
         <section className="relative bg-cream pt-12 pb-16 md:pt-16 md:pb-24 px-6">
@@ -486,56 +479,17 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* TIERS */}
       {!reservation && data.tiers.length > 0 && <section data-offering className="relative bg-forest-dark text-cream pb-52 md:pb-60 px-6">
         <Flourishes tone="cream" size="md" />
-        {/* A lush Beverly Hills conservatory canopy: layered Century Library copperplate palms and foliage in burnished gold and warm sage-gold, cropped at the section edges behind and around the menu cards. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden proposal-backdrop-fade">
-          {/* Back layer in warm sage-gold, set deeper in the room */}
-          <PalmArt variant="date" tone="sage" className="absolute -left-[30%] md:-left-[6%] lg:-left-[2%] -top-[6%] h-[26rem] md:h-[36rem] w-auto opacity-[0.12] rotate-[18deg]" />
-          <PalmArt variant="feathery" tone="sage" mirrored className="absolute -right-[30%] md:-right-[6%] lg:-right-[2%] -top-[7%] h-[27rem] md:h-[38rem] w-auto opacity-[0.12] -rotate-[16deg]" />
-          <PalmArt variant="feathery" tone="sage" className="absolute left-[22%] -bottom-[10%] h-[24rem] md:h-[30rem] w-auto opacity-[0.10]" />
-          <PalmArt variant="date" tone="sage" mirrored className="absolute right-[20%] -bottom-[12%] h-[24rem] md:h-[30rem] w-auto opacity-[0.10]" />
-          {/* Front layer in burnished gold, framing the sides and lower edges */}
-          <PalmArt variant="cascading" tone="gold" className="absolute -left-[46%] md:-left-[16%] lg:-left-[10%] -top-[4%] h-[30rem] md:h-[40rem] w-auto opacity-[0.16] rotate-[6deg]" />
-          <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[46%] md:-right-[16%] lg:-right-[10%] -top-[5%] h-[30rem] md:h-[40rem] w-auto opacity-[0.16] -rotate-[6deg]" />
-          <PalmArt variant="tropical" tone="gold" className="absolute -left-[40%] md:-left-[12%] lg:-left-[6%] bottom-[-6%] h-[34rem] md:h-[46rem] w-auto opacity-[0.19]" />
-          <PalmArt variant="cascading" tone="gold" mirrored className="absolute -right-[40%] md:-right-[12%] lg:-right-[6%] bottom-[-6%] h-[34rem] md:h-[46rem] w-auto opacity-[0.19]" />
-          <PalmArt variant="feathery" tone="gold" mirrored className="absolute -left-[18%] md:-left-[2%] bottom-[-14%] h-[20rem] md:h-[26rem] w-auto opacity-[0.15] rotate-[24deg]" />
-          <PalmArt variant="date" tone="gold" className="absolute -right-[18%] md:-right-[2%] bottom-[-14%] h-[20rem] md:h-[26rem] w-auto opacity-[0.15] -rotate-[24deg]" />
-          {/* Desktop only: a few more palms peppered softly into the open upper-middle and lower-middle, matching the phone version's balance. Hidden below md so the mobile layout stays exactly as before. */}
-          <PalmArt variant="feathery" tone="sage" mirrored className="hidden md:inline-block absolute -left-[4%] lg:left-[1%] -top-[14%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.11] rotate-[10deg]" />
-          <PalmArt variant="date" tone="sage" className="hidden md:inline-block absolute -right-[4%] lg:right-[1%] -top-[15%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.11] -rotate-[10deg]" />
-          <PalmArt variant="cascading" tone="sage" className="hidden md:inline-block absolute left-[14%] lg:left-[17%] -top-[10%] h-[22rem] lg:h-[25rem] w-auto opacity-[0.09] rotate-[14deg]" />
-          <PalmArt variant="cascading" tone="sage" mirrored className="hidden md:inline-block absolute right-[14%] lg:right-[17%] -top-[11%] h-[22rem] lg:h-[25rem] w-auto opacity-[0.09] -rotate-[14deg]" />
-          <PalmArt variant="tropical" tone="sage" className="hidden md:inline-block absolute left-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11]" />
-          <PalmArt variant="feathery" tone="gold" mirrored className="hidden md:inline-block absolute left-[44%] -bottom-[24%] h-[26rem] lg:h-[30rem] w-auto opacity-[0.10] rotate-[8deg]" />
-          <PalmArt variant="date" tone="gold" className="hidden md:inline-block absolute right-[27%] -bottom-[20%] h-[30rem] lg:h-[34rem] w-auto opacity-[0.11] -rotate-[6deg]" />
-          {/* Desktop/tablet only: upper-middle canopy of lush fronds. Large upright palms whose crowns arch across the top; a soft vertical mask fades the layer out into the dark green above the menu cards, so only leafy fronds show and no bare trunk is ever visible. Hidden below md so mobile stays exactly as before. */}
-          <div
-            className="hidden md:block absolute inset-0"
-            style={{
-              WebkitMaskImage: "linear-gradient(to bottom, black 0px, black 230px, transparent 336px)",
-              maskImage: "linear-gradient(to bottom, black 0px, black 230px, transparent 336px)",
-            }}
-          >
-            <PalmArt variant="cascading" tone="gold" className="absolute left-[15%] lg:left-[17%] -top-[4%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] rotate-[6deg]" />
-            <PalmArt variant="tropical" tone="gold" mirrored className="absolute left-[35%] lg:left-[37%] -top-[6%] h-[40rem] lg:h-[46rem] w-auto opacity-[0.09] -rotate-[4deg]" />
-            <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[48%] lg:left-[50%] -top-[5%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.09] rotate-[5deg]" />
-            <PalmArt variant="tropical" tone="gold" className="absolute left-[60%] lg:left-[62%] -top-[3%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[7deg]" />
-            {/* One more soft upright frond-heavy palm filling the small open pocket above "Your", between the upper-left cluster and the gold crest. */}
-            <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[27%] lg:left-[29%] -top-[4%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[6deg]" />
-            {/* Desktop/tablet only: one more soft upright frond-heavy palm bridging the upper-left cluster into the center canopy, mirroring how the right-hand fronds sweep inward. */}
-            <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[12%] lg:left-[13%] -top-[9%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[8deg]" />
-          </div>
-        </div>
         {/* Brass elevator dial: a crest at the top of the accommodations that scrolls away naturally, its needle riding up from floor to floor. */}
         <ElevatorCrown variant="offering">
           <HotelElevatorDial mode="offering" caption="ACCOMMODATIONS" items={data.tiers.map((t, i) => ({ time: ["I", "II", "III", "IV"][i] ?? String(i + 1), lines: elevatorNameLines(t.name), readout: t.name }))} />
         </ElevatorCrown>
         <div className="max-w-6xl mx-auto relative pt-10 md:pt-14">
-          <div className="text-center mb-12">
-            <LedgerOrnament variant="swans" className="w-48 md:w-60 opacity-80 mb-6" />
-            <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-4">No. IV<span className="mx-2 text-gold/60">&#183;</span>{data.tiers.length === 1 ? "Your Option" : data.tiers.length === 2 ? "Two Options" : "Three Options"}</p>
-            <h2 className="font-serif font-light text-4xl md:text-5xl text-cream mb-3">Your Accommodations</h2>
-            <div className="flex items-center justify-center gap-3 mt-4">
+          <div className="relative text-center mb-12">
+            <DamaskTitleBand className="-top-10 md:-top-12" />
+            <LedgerOrnament variant="swans" className="relative w-48 md:w-60 opacity-80 mb-6" />
+            <p className="relative font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-4">No. IV<span className="mx-2 text-gold/60">&#183;</span>{data.tiers.length === 1 ? "Your Option" : data.tiers.length === 2 ? "Two Options" : "Three Options"}</p>
+            <h2 className="relative font-serif font-light text-4xl md:text-5xl text-cream mb-3">Your Accommodations</h2>
+            <div className="relative flex items-center justify-center gap-3 mt-4">
               <span className="w-8 h-px bg-gold/50" />
               <span className="w-1 h-1 rotate-45 border border-gold/70" />
               <span className="w-8 h-px bg-gold/50" />
@@ -595,9 +549,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           pieces={setupPieces}
         />
       )}
-      {/* III. THE LOUNGE */}
-      <HotelScrollBridge stage="lounge" />
-
       {/* WHAT HAPPENS NEXT */}
       {!reservation && <section className="relative overflow-hidden bg-forest-dark py-20 md:py-32 px-4 sm:px-6">
         <LowerBackdropArt room="next" />
@@ -689,10 +640,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       <section className="relative bg-forest-dark py-24 md:py-32 px-4 sm:px-6 overflow-hidden">
         <LowerBackdropArt room="guestbook" />
         <div className="relative z-10 max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">The Guest Book</p>
-            <OrnamentalDivider />
-            <h2 className="font-serif font-light text-3xl md:text-4xl text-cream mt-6">A Few Words From the Room</h2>
+          <div className="relative text-center mb-12">
+            <DamaskTitleBand className="-top-24 md:-top-32" />
+            <p className="relative text-[11px] tracking-[0.4em] uppercase text-gold mb-4">The Guest Book</p>
+            <div className="relative"><OrnamentalDivider /></div>
+            <h2 className="relative font-serif font-light text-3xl md:text-4xl text-cream mt-6">A Few Words From the Room</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5 md:gap-6">
             {reviewsForProposal(data.reviews, data.event_type).map((r, i) => (
@@ -776,7 +728,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <p className="font-sans text-base text-forest-dark/75 max-w-2xl mx-auto mb-8">
             A few short reels from recent events: guest reactions, close-up moments, and the feel of the room.
           </p>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 max-w-2xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl mx-auto">
             {[
               "https://www.instagram.com/reel/DTisEB5kvV8/?igsh=NTc4MTIwNjQ2YQ==",
               "https://www.instagram.com/reel/DMKHU37utRA/?igsh=NTc4MTIwNjQ2YQ==",
@@ -807,9 +759,10 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <LowerBackdropArt room="reserve" />
         <Flourishes tone="cream" size="md" />
         <div className="max-w-3xl mx-auto relative z-10">
-          <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Reserving the Date</p>
-          <h2 className="font-serif font-light text-4xl md:text-5xl mb-3">Confirming Your Reservation</h2>
-          <div className="flex items-center justify-center gap-3 mt-4 mb-8">
+          <DamaskTitleBand className="-top-24 md:-top-32" />
+          <p className="relative text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Reserving the Date</p>
+          <h2 className="relative font-serif font-light text-4xl md:text-5xl mb-3">Confirming Your Reservation</h2>
+          <div className="relative flex items-center justify-center gap-3 mt-4 mb-8">
             <span className="w-10 h-px bg-gold/60" />
             <span className="text-gold text-xs">✦</span>
             <span className="w-10 h-px bg-gold/60" />
@@ -852,9 +805,6 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           </div>
         </div>
       </section>
-
-      {/* IV. THE PRIVATE ROOM */}
-      <HotelScrollBridge stage="parlor" />
 
       {/* CLOSING: a welcome card */}
       <section data-welcome-card className="relative bg-forest-dark text-center py-28 md:py-40 px-4 sm:px-6 overflow-hidden">

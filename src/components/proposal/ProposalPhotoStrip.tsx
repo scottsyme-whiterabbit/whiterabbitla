@@ -105,12 +105,14 @@ export default function ProposalPhotoStrip({ photos }: { photos: StripPhoto[] })
         const flip = FLIPS.find((f) => f.index === i);
         if (!flip || reduced) {
           return (
-            <div key={i} className="aspect-[3/4] overflow-hidden bg-forest-dark/60 group">
+            <div key={i} className="relative aspect-[3/4] overflow-hidden bg-forest-dark/60 group">
+              {/* Absolutely filled so the photo never depends on percentage-height
+                  resolution inside the grid cell (iOS Safari can collapse it). */}
               <img
                 src={photo.src}
                 alt=""
                 loading="lazy"
-                className={`w-full h-full object-cover transition-transform duration-700 ease-out ${photo.mirror ? "scale-x-[-1] group-hover:scale-x-[-1.1] group-hover:scale-y-110" : "group-hover:scale-110"}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out ${photo.mirror ? "scale-x-[-1] group-hover:scale-x-[-1.1] group-hover:scale-y-110" : "group-hover:scale-110"}`}
               />
             </div>
           );
