@@ -15,6 +15,10 @@ import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
 import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
 import CenturyFrieze from "@/components/proposal/CenturyFrieze";
 import HotelScrollBridge from "@/components/proposal/HotelScrollBridge";
+import HotelElevatorDial, { ElevatorCrown } from "@/components/proposal/HotelElevatorDial";
+import { ElevatorFloorButton, useOfferingFloorFocus } from "@/components/proposal/ElevatorFloorButton";
+import GrandfatherClock from "@/components/proposal/GrandfatherClock";
+import InkWriteIn from "@/components/proposal/InkWriteIn";
 import FiligreeFrame from "@/components/proposal/FiligreeFrame";
 import { ItineraryTimeline, StepProgression } from "@/components/proposal/ProposalTimelines";
 import scottSymeSignature from "@/assets/proposal-ledger/scott-syme-signature.webp";
@@ -169,12 +173,28 @@ export const DEFAULT_PROPOSAL: ProposalData = {
 // the standard default above, which stays as it is for the original template.
 export const V2_DEFAULT_PROPOSAL_FAQS: FaqItem[] = v2DefaultFaqs(DEFAULT_PROPOSAL.faqs);
 
+
+// Short engraved lines for a package name on the elevator dial.
+const elevatorNameLines = (name: string): string[] => {
+  const clean = name.replace(/^The\s+/i, "").replace(/\s+and\s+The\s+/i, " & ");
+  const words = clean.split(/\s+/);
+  const lines: string[] = [];
+  for (const w of words) {
+    const last = lines[lines.length - 1];
+    if (last && (last + " " + w).length <= 12) lines[lines.length - 1] = last + " " + w;
+    else lines.push(w);
+  }
+  return lines.slice(0, 3);
+};
+
 export const ProposalView = ({ data: input, reservation: loadedReservation }: { data: ProposalData; reservation?: ProposalReservation | null }) => {
   const data = { ...input, tiers: normalizeTiers(input.tiers) };
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [signTier, setSignTier] = useState<Tier | null>(null);
   const [justSigned, setJustSigned] = useState<ProposalReservation | null>(null);
   const reservation = justSigned ?? loadedReservation ?? null;
+  // Which offering's brass elevator floor button is lit as the guest scrolls.
+  const floorFocus = useOfferingFloorFocus(data.tiers.length);
   const reservedStart = reservation ? formatStartTime12h(reservation.start_time) : null;
   // The signed package's full details live on the proposal's stored tiers;
   // match by trimmed, case-insensitive name so the reserved card can show them.
@@ -339,7 +359,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       {/* YOUR RESERVATION */}
-      <section className="relative bg-forest-dark pt-8 pb-20 md:pt-12 md:pb-32 px-6 overflow-hidden">
+      <section data-hotel-floor="evening" className="relative bg-forest-dark pt-8 pb-20 md:pt-12 md:pb-32 px-6 overflow-hidden">
         <GreenBackdropArt room="evening" />
         <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto text-center px-8 py-14 md:px-16 md:py-24">
           <div className="relative">
@@ -358,12 +378,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
 
       {/* TIMELINE */}
       {data.timeline.length > 0 && (
-        <section className="relative bg-forest-dark pb-20 md:pb-32 px-4 sm:px-6 overflow-hidden">
+        <section data-itinerary-card className="relative bg-forest-dark pb-20 md:pb-32 px-4 sm:px-6">
           <GreenBackdropArt room="itinerary" />
-          <PaperCard className="relative z-10 max-w-3xl mx-auto px-6 py-14 sm:px-8 md:px-16 md:py-24">
-            <div className="relative">
+          <GrandfatherClock items={data.timeline}>
+            <div className="px-6 pb-14 pt-10 sm:px-8 md:px-16 md:pb-24 md:pt-14">
             <div className="text-center mb-10">
-              <LedgerOrnament variant="acanthus" className="w-44 md:w-56 opacity-90 mb-5" />
               <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-3">No. III<span className="mx-2 text-gold/60">&#183;</span>The Itinerary</p>
               <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">Your Event, Hour by Hour</h2>
               <div className="flex items-center justify-center gap-3 mt-5">
@@ -375,7 +394,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             <ItineraryTimeline items={data.timeline} />
             <p className="font-sans text-center text-forest-dark/55 mt-12 md:mt-16 text-xs tracking-[0.2em] uppercase">Times shift to fit your night</p>
             </div>
-          </PaperCard>
+          </GrandfatherClock>
         </section>
       )}
 
@@ -465,10 +484,10 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       )}
 
       {/* TIERS */}
-      {!reservation && data.tiers.length > 0 && <section data-offering className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
+      {!reservation && data.tiers.length > 0 && <section data-offering className="relative bg-forest-dark text-cream pb-52 md:pb-60 px-6">
         <Flourishes tone="cream" size="md" />
         {/* A lush Beverly Hills conservatory canopy: layered Century Library copperplate palms and foliage in burnished gold and warm sage-gold, cropped at the section edges behind and around the menu cards. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 proposal-backdrop-fade">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden proposal-backdrop-fade">
           {/* Back layer in warm sage-gold, set deeper in the room */}
           <PalmArt variant="date" tone="sage" className="absolute -left-[30%] md:-left-[6%] lg:-left-[2%] -top-[6%] h-[26rem] md:h-[36rem] w-auto opacity-[0.12] rotate-[18deg]" />
           <PalmArt variant="feathery" tone="sage" mirrored className="absolute -right-[30%] md:-right-[6%] lg:-right-[2%] -top-[7%] h-[27rem] md:h-[38rem] w-auto opacity-[0.12] -rotate-[16deg]" />
@@ -507,7 +526,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[12%] lg:left-[13%] -top-[9%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[8deg]" />
           </div>
         </div>
-        <div className="max-w-6xl mx-auto relative">
+        {/* Brass elevator dial: a crest at the top of the accommodations that scrolls away naturally, its needle riding up from floor to floor. */}
+        <ElevatorCrown variant="offering">
+          <HotelElevatorDial mode="offering" caption="ACCOMMODATIONS" items={data.tiers.map((t, i) => ({ time: ["I", "II", "III", "IV"][i] ?? String(i + 1), lines: elevatorNameLines(t.name), readout: t.name }))} />
+        </ElevatorCrown>
+        <div className="max-w-6xl mx-auto relative pt-10 md:pt-14">
           <div className="text-center mb-12">
             <LedgerOrnament variant="swans" className="w-48 md:w-60 opacity-80 mb-6" />
             <p className="font-sans text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-4">No. IV<span className="mx-2 text-gold/60">&#183;</span>{data.tiers.length === 1 ? "Your Option" : data.tiers.length === 2 ? "Two Options" : "Three Options"}</p>
@@ -518,16 +541,22 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               <span className="w-8 h-px bg-gold/50" />
             </div>
           </div>
-          <div className={`grid gap-5 md:gap-6 items-stretch justify-center mx-auto ${data.tiers.length === 1 ? "max-w-md" : data.tiers.length === 2 ? "md:grid-cols-2 max-w-3xl" : "md:grid-cols-3"}`}>
+          <div data-offering-grid className={`grid gap-5 md:gap-6 items-stretch justify-center mx-auto ${data.tiers.length === 1 ? "max-w-md" : data.tiers.length === 2 ? "md:grid-cols-2 max-w-3xl" : "md:grid-cols-3"}`}>
             {data.tiers.map((tier, i) => {
               const rec = tier.recommended;
               return (
                 <PaperCard key={i} emphasis={!!rec} className={`flex flex-col text-center px-8 pt-9 pb-10 md:px-9 md:pt-10 md:pb-11 transition-all ${rec ? "md:-translate-y-3" : ""}`}>
-                  <div className="relative flex flex-col flex-1">
-                  <LedgerOrnament variant="urn" className="w-24 md:w-28 opacity-80 mb-4" />
-                  <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-gold mb-3">
-                    {["I", "II", "III", "IV"][i] ?? String(i + 1)}{rec ? <><span className="mx-2 text-gold/60">&#183;</span>Recommended</> : null}
-                  </p>
+                  <div className="relative flex flex-col flex-1" {...floorFocus.bind(i)}>
+                  <LedgerOrnament variant="urn" className="w-24 md:w-28 opacity-80 mb-3" />
+                  {/* Vintage brass elevator floor button for this offering; lights warmly when it is in focus. */}
+                  <div className="flex justify-center mb-3">
+                    <ElevatorFloorButton index={i} lit={floorFocus.active === i} />
+                  </div>
+                  {rec ? (
+                    <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-gold mb-3">Recommended</p>
+                  ) : (
+                    <div aria-hidden="true" className="hidden md:block h-[15px] mb-3" />
+                  )}
                   <h3 className="font-serif font-light text-2xl md:text-3xl leading-tight mb-2">{tier.name}</h3>
                   <p className="font-sans text-forest-dark/65 mb-5 text-sm">{tier.tagline}</p>
                   <div className="flex items-center justify-center gap-3 mb-5">
@@ -698,9 +727,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <CenturyFrieze />
       </section>
 
+      
       {/* FAQ */}
+      
       {data.faqs.length > 0 && (
-        <section className="relative bg-forest-dark py-24 md:py-32 px-4 sm:px-6 overflow-hidden">
+        <section data-hotel-floor="concierge" className="relative bg-forest-dark py-24 md:py-32 px-4 sm:px-6 overflow-hidden">
           <LowerBackdropArt room="housekeeping" />
           <PaperCard cornerMarks className="relative z-10 max-w-3xl mx-auto px-8 py-14 sm:px-10 md:px-16 md:py-24">
           <div className="relative">
@@ -831,7 +862,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         <PaperCard cornerMarks className="relative px-8 pt-14 pb-14 sm:px-10 md:px-16 md:pt-20 md:pb-20 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)]">
         <div className="relative">
         <Flourishes size="sm" />
-        <p className="text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-7 md:mb-9">With Compliments</p>
+        <InkWriteIn durationMs={1900} className="text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-7 md:mb-9">With Compliments</InkWriteIn>
         <p className="font-serif text-2xl md:text-3xl text-forest-dark max-w-2xl mx-auto leading-relaxed">
           {data.closing_quote || "Thank you for trusting me with your evening."}
         </p>

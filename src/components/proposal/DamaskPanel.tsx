@@ -18,5 +18,8 @@ export const DamaskFrame = () => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-3 md:inset-6 z-[1]">
     <span className="absolute inset-0 border border-gold/60" />
     <span className="absolute inset-[5px] md:inset-[7px] border border-gold/35" />
+    {/* A slow warm candlelight glint travelling along the double hairline. */}
+    <span className="wr-glint wr-glint-outer" />
+    <span className="wr-glint wr-glint-inner" />
   </div>
 );

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import InkWriteIn from "@/components/proposal/InkWriteIn";
 import waxSealGreen from "@/assets/proposal-ledger/wr-wax-seal-forest-green.png";
 import cornerLeft from "@/assets/proposal-ledger/bg-nouveau-left-gold.webp";
 import cornerRight from "@/assets/proposal-ledger/bg-nouveau-right-gold.webp";
@@ -246,7 +247,16 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
           <span className="w-1 h-1 rotate-45 border border-gold/70" />
           <span className="w-8 h-px bg-gold/50" />
         </span>
-        {name && <span className="font-serif font-light text-forest-dark text-2xl md:text-4xl leading-tight tracking-tight mt-4 md:mt-6">{name}</span>}
+        {name && (
+          <InkWriteIn
+            active={dropped}
+            delayMs={520}
+            durationMs={1500}
+            className="font-serif font-light text-forest-dark text-2xl md:text-4xl leading-tight tracking-tight mt-4 md:mt-6"
+          >
+            {name}
+          </InkWriteIn>
+        )}
       </div>
 
       {/* The envelope pocket: a heavy cream cotton letterpress sheet, the same stock as the

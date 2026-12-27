@@ -12,6 +12,8 @@ interface PaperCardProps {
   emphasis?: boolean;
   /** Fine gold corner ticks set just inside the double rule. */
   cornerMarks?: boolean;
+  /** Let a sticky child pin to the viewport (overflow visible instead of hidden). */
+  allowSticky?: boolean;
 }
 
 /**
@@ -21,9 +23,9 @@ interface PaperCardProps {
  * Artwork placed absolutely inside sits behind content wrapped in a relative
  * layer and is cropped cleanly at the sheet edge.
  */
-const PaperCard = ({ children, className = "", emphasis = false, cornerMarks = true }: PaperCardProps) => (
+const PaperCard = ({ children, className = "", emphasis = false, cornerMarks = true, allowSticky = false }: PaperCardProps) => (
   <div
-    className={"relative overflow-hidden proposal-paper text-forest-dark " + className}
+    className={(allowSticky ? "relative overflow-visible " : "relative overflow-hidden ") + "proposal-paper text-forest-dark " + className}
   >
     <span aria-hidden="true" className={"pointer-events-none absolute inset-[7px] border " + (emphasis ? "border-gold" : "border-gold/60")} />
     <span aria-hidden="true" className={"pointer-events-none absolute inset-[11px] border " + (emphasis ? "border-gold/60" : "border-gold/30")} />

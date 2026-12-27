@@ -681,3 +681,354 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
 }
+
+/* Hotel micro-motions for the proposal scroll journey: fountain-pen ink
+   write-in, brass elevator dial, swinging room key, candlelight glint. */
+.wr-ink {
+  display: inline-block;
+  padding: 0.08em 0.12em;
+  margin: -0.08em -0.12em;
+  -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 47%, rgba(0,0,0,0.55) 50%, transparent 53.5%);
+  mask-image: linear-gradient(100deg, #000 0%, #000 47%, rgba(0,0,0,0.55) 50%, transparent 53.5%);
+  -webkit-mask-size: 230% 100%;
+  mask-size: 230% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+}
+.wr-ink.is-written {
+  animation: wr-ink-write var(--wr-ink-ms, 1700ms) cubic-bezier(0.42, 0.02, 0.22, 1) forwards;
+}
+@keyframes wr-ink-write {
+  0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(0.4px); }
+  85% { filter: blur(0); }
+  100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; filter: none; }
+}
+
+.wr-key-swing {
+  transform-origin: 50% 0%;
+  transform: rotate(0deg);
+  will-change: transform;
+}
+.wr-key-swing.is-swinging {
+  animation: wr-key-pendulum 3.4s cubic-bezier(0.36, 0, 0.28, 1) both;
+}
+@keyframes wr-key-pendulum {
+  0% { transform: rotate(-11deg); }
+  18% { transform: rotate(8deg); }
+  36% { transform: rotate(-5.2deg); }
+  54% { transform: rotate(3.1deg); }
+  72% { transform: rotate(-1.6deg); }
+  88% { transform: rotate(0.6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Candlelight glint: a warm highlight travels slowly along the double
+   antique-gold hairline of the damask panels. */
+.wr-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg,
+    transparent 0%, transparent 40%,
+    rgba(255, 226, 160, 0.0) 45%,
+    rgba(255, 236, 196, 0.95) 50%,
+    rgba(226, 184, 104, 0.35) 54%,
+    transparent 60%, transparent 100%);
+  background-size: 320% 100%;
+  background-repeat: no-repeat;
+  animation: wr-candle-glint 13s ease-in-out infinite;
+}
+.wr-glint-outer {
+  padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.wr-glint-inner {
+  inset: 5px;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation-delay: -1.2s;
+  opacity: 0.8;
+}
+@media (min-width: 768px) {
+  .wr-glint-inner { inset: 7px; }
+}
+@keyframes wr-candle-glint {
+  0% { background-position: 130% 0; }
+  55% { background-position: -30% 0; }
+  100% { background-position: -30% 0; }
+}
+
+
+/* Elevator crown: brass lift surround detailing across the top of the
+   hour-by-hour card, with a fine brass rail beneath the dial. */
+.wr-elevator-crown.proposal-paper {
+  box-shadow: none;
+}
+.wr-elevator-crown {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #7d5c26 0%, #e8cf8e 18%, #a8833f 40%, #f3e0aa 55%, #a8833f 74%, #e2c585 88%, #7d5c26 100%) 1;
+}
+.wr-elevator-crown::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 7px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 146, 78, 0.75) 12%, rgba(184, 146, 78, 0.75) 88%, transparent);
+  pointer-events: none;
+}
+.wr-elevator-crown::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(168, 131, 63, 0.35) 15%, rgba(214, 180, 108, 0.9) 50%, rgba(168, 131, 63, 0.35) 85%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 248, 226, 0.7);
+  pointer-events: none;
+}
+
+
+/* Continue the card's double gold rule up the sides of the elevator crown,
+   and soften the edge where the itinerary slides beneath it. */
+.wr-crown-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  pointer-events: none;
+  border-left: 1px solid hsl(var(--gold) / 0.6);
+  border-right: 1px solid hsl(var(--gold) / 0.3);
+}
+.wr-crown-side-l { left: 7px; }
+.wr-crown-side-r { right: 7px; transform: scaleX(-1); }
+.wr-elevator-crown .wr-crown-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 34px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, hsl(42 40% 93% / 0.92) 0%, hsl(42 40% 93% / 0.55) 50%, hsl(42 40% 93% / 0) 100%);
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+.wr-elevator-crown.is-stuck .wr-crown-fade { opacity: 0; }
+.wr-elevator-crown.is-stuck { box-shadow: 0 10px 18px -14px hsl(150 40% 4% / 0.35) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-ink { -webkit-mask-image: none; mask-image: none; }
+  .wr-ink.is-written { animation: none; }
+  .wr-key-swing.is-swinging { animation: none; }
+  .wr-glint { animation: none; opacity: 0; }
+}
+
+/* Grandfather clock: the hour-by-hour card built as an antique clock case. */
+.wr-gc-hood { width: 100%; margin-bottom: -1px; }
+.wr-gc-hood-swans {
+  position: absolute;
+  left: 50%;
+  top: 37.5%;
+  width: 17%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.wr-gc-trunk { padding: 0 4.5%; }
+.wr-gc-post {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5.2%;
+  background:
+    linear-gradient(90deg, #170d07 0%, #3b2415 22%, #52341b 45%, #3a2313 72%, #1d110a 100%);
+  box-shadow: inset 0 0 0 1px #120a05;
+}
+.wr-gc-post::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #7a5924, #f3e0aa 35%, #b08c45 60%, #7a5924);
+  opacity: 0.85;
+}
+.wr-gc-post-l { left: 0; }
+.wr-gc-post-r { right: 0; }
+.wr-gc-glass {
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px #5a4218,
+    inset 0 0 0 5px #2c1c10,
+    inset 0 0 0 6px #c9a45c,
+    inset 0 0 60px hsl(36 36% 42% / 0.10),
+    0 30px 60px -30px hsl(150 40% 2% / 0.6);
+}
+.wr-gc-pendulum { opacity: 0.36; z-index: 0; }
+.wr-gc-pendulum svg { width: 100%; height: 100%; }
+.wr-gc-sheen {
+  z-index: 1;
+  background: linear-gradient(118deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 18%, transparent 32%, transparent 70%, rgba(255,255,255,0.06) 86%, transparent 100%);
+}
+.wr-gc-base { margin-top: -1px; }
+
+/* Elevator dial on the accommodations: a plain crest at the top of the section.
+   It is not pinned, so it scrolls away naturally and the packages stay fully
+   readable with nothing laid over them. */
+.wr-offering-crown {
+  position: relative;
+  padding: 0.9rem 0 1.1rem;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+}
+
+/* Sleek hotel elevator floor buttons on the offering cards: ultra-thin brushed
+   antique-brass bezel, recessed matte dark-forest face, fine serif numeral. */
+.wr-floor-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+}
+@media (min-width: 768px) {
+  .wr-floor-btn { width: 2.75rem; height: 2.75rem; }
+}
+/* Ultra-thin brushed antique-brass bezel (about 1.25px of metal). */
+.wr-floor-btn-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background:
+    conic-gradient(from 215deg,
+      #6e5a31 0deg, #bda775 38deg, #8a7240 82deg, #d8c48e 128deg,
+      #7c6638 176deg, #c9b37e 222deg, #937a45 268deg, #d2bd86 312deg, #6e5a31 360deg);
+  box-shadow:
+    0 0 0 0.5px rgba(58, 44, 18, 0.55),
+    0 1px 1.5px rgba(30, 22, 8, 0.22),
+    inset 0 0.5px 0 rgba(255, 246, 214, 0.35);
+}
+/* Dark well between the bezel and the recessed face; unlit it reads as a fine shadow gap. */
+.wr-floor-btn-ring::before {
+  content: "";
+  position: absolute;
+  inset: 1.25px;
+  border-radius: 9999px;
+  background: #0b120e;
+  pointer-events: none;
+}
+/* Warm-amber lamp behind the face; hidden until lit, then it glows through and around the center. */
+.wr-floor-btn-halo {
+  position: absolute;
+  inset: 1.25px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffd58a 0%, #f6bf62 70%, #e9a544 100%);
+  opacity: 0;
+  transition: opacity 650ms ease, box-shadow 650ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Recessed, matte dark-forest face with subtle concave depth and a top specular highlight. */
+.wr-floor-btn-face {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 7.5px);
+  height: calc(100% - 7.5px);
+  border-radius: 9999px;
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 8%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle at 50% 42%, #1d2c24 0%, #14201a 52%, #0c1410 100%);
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(0, 0, 0, 0.62),
+    inset 0 -0.5px 0.5px rgba(214, 190, 132, 0.16),
+    0 0 0 0.5px rgba(0, 0, 0, 0.6);
+  isolation: isolate;
+  font-family: 'Ogg', Georgia, serif;
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: #bda878;
+  transition: color 650ms ease, text-shadow 650ms ease, box-shadow 650ms ease;
+}
+/* The backlit amber-gold lens of the lit state, laid over the dark face and
+   faded in so the light comes up smoothly rather than snapping on. */
+.wr-floor-btn-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 72% 40% at 50% 10%, rgba(255, 252, 236, 0.55) 0%, rgba(255, 244, 210, 0.18) 55%, rgba(255, 244, 210, 0) 100%),
+    radial-gradient(circle at 50% 46%, #ffe6ad 0%, #f8cf82 34%, #e9b45c 64%, #c98f3c 100%);
+  opacity: 0;
+  transition: opacity 650ms ease;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (min-width: 768px) {
+  .wr-floor-btn-face { font-size: 0.875rem; }
+}
+/* Lit: the warm lamp behind the button comes on, glowing softly out past the bezel. */
+.wr-floor-btn.is-lit .wr-floor-btn-halo {
+  opacity: 1;
+  box-shadow:
+    0 0 6px 1px rgba(246, 190, 96, 0.5),
+    0 0 16px 4px rgba(236, 172, 72, 0.22),
+    0 0 28px 8px rgba(226, 158, 60, 0.08);
+}
+/* Lit: the whole recessed center becomes a softly backlit amber-gold lens,
+   brightest at its heart and easing to warm brass at the rim, like a pressed
+   vintage hotel elevator button. The numeral reads as engraved dark bronze. */
+.wr-floor-btn.is-lit .wr-floor-btn-face::before { opacity: 1; }
+.wr-floor-btn.is-lit .wr-floor-btn-face {
+  color: #3b2708;
+  text-shadow:
+    0 0.5px 0 rgba(255, 240, 200, 0.55),
+    0 0 4px rgba(255, 226, 160, 0.45);
+  box-shadow:
+    inset 0 1px 2px rgba(120, 74, 18, 0.38),
+    inset 0 -1px 2px rgba(255, 232, 176, 0.45),
+    inset 0 0 0 0.5px rgba(122, 82, 24, 0.45),
+    0 0 5px 0.5px rgba(250, 200, 110, 0.55),
+    0 0 12px 2px rgba(240, 178, 78, 0.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wr-floor-btn-halo, .wr-floor-btn-ring, .wr-floor-btn-face, .wr-floor-btn-face::before { transition: none; }
+}
+
+/* The hood stays in view while the glass case scrolls beneath it, so the
+   clock face and its turning hands remain part of the picture. */
+.wr-gc-hood.sticky { background-color: hsl(var(--forest-dark)); }
+.wr-gc-hood.sticky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 26px;
+  background: linear-gradient(to bottom, hsl(var(--forest-dark) / 0.85), hsl(var(--forest-dark) / 0));
+  pointer-events: none;
+}

@@ -34,7 +34,7 @@ const BeatOrnament = () => (
 export const ItineraryTimeline = ({ items }: ItineraryTimelineProps) => (
   <ol className="relative mx-auto max-w-md text-center">
     {items.map((t, i) => (
-      <li key={i} className="flex flex-col items-center">
+      <li key={i} data-itinerary-beat className="flex flex-col items-center">
         {i > 0 && (
           <span aria-hidden="true" className="block w-px h-8 md:h-12 bg-gradient-to-b from-gold/10 via-gold/45 to-gold/10 my-5 md:my-7" />
         )}
