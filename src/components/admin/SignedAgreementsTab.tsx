@@ -21,7 +21,27 @@ interface SignedAgreement {
   agreement_text: string;
   signed_at: string;
   invoice_sent_at: string | null;
+  mailing_street?: string | null;
+  mailing_apt?: string | null;
+  mailing_city?: string | null;
+  mailing_state?: string | null;
+  mailing_zip?: string | null;
 }
+
+// "123 Main St, Apt 4, Los Angeles, CA 90026" from whichever parts were saved.
+export const formatHostMailingAddress = (a: {
+  mailing_street?: string | null;
+  mailing_apt?: string | null;
+  mailing_city?: string | null;
+  mailing_state?: string | null;
+  mailing_zip?: string | null;
+}): string => {
+  const clean = (v?: string | null) => (typeof v === "string" ? v.trim() : "");
+  const stateZip = [clean(a.mailing_state), clean(a.mailing_zip)].filter(Boolean).join(" ");
+  return [clean(a.mailing_street), clean(a.mailing_apt), clean(a.mailing_city), stateZip]
+    .filter(Boolean)
+    .join(", ");
+};
 
 const SignedAgreementsTab = ({ password }: { password: string }) => {
   const [items, setItems] = useState<SignedAgreement[]>([]);
@@ -162,6 +182,12 @@ const SignedAgreementsTab = ({ password }: { password: string }) => {
                     </button>
                   </div>
                 </div>
+                {formatHostMailingAddress(a) && (
+                  <p className="text-sm text-forest-dark/70 mt-3 break-words">
+                    <span className="text-xs uppercase tracking-wider text-forest-dark/50 mr-2">Host Mailing Address</span>
+                    {formatHostMailingAddress(a)}
+                  </p>
+                )}
                 {open && (
                   <pre className="mt-4 border border-forest-dark/10 bg-cream/60 p-4 max-h-96 overflow-y-auto font-sans text-[13px] leading-[1.7] whitespace-pre-wrap text-forest-dark/90">
                     {a.agreement_text}

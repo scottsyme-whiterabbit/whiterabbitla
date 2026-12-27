@@ -454,6 +454,7 @@ Deno.serve(async (req) => {
         client_name, client_email, event_type, event_date, venue,
         agreement_text: submittedAgreementText, performance_time, arrival_time,
         event_start_time, payment_choice: postedPaymentChoice, day_of: postedDayOf,
+        mailing_street, mailing_apt, mailing_city, mailing_state, mailing_zip,
       } = body || {};
       let agreement_text = submittedAgreementText;
       if (!tier_name || !client_name || !agreement_text) {
@@ -603,6 +604,31 @@ Deno.serve(async (req) => {
         signer_ip: ip.slice(0, 64),
       }).select().single();
       if (error) return fail(error);
+
+      // Host mailing address, so White Rabbit can send a letter. Saved apart
+      // from the insert, best effort, so signing (and older pages that send no
+      // address) can never fail on it, even before the columns exist.
+      {
+        const mailingText = (v: unknown, n: number) => {
+          if (typeof v !== "string") return null;
+          const t = v.trim().slice(0, n);
+          return t === "" ? null : t;
+        };
+        const mailing = {
+          mailing_street: mailingText(mailing_street, 200),
+          mailing_apt: mailingText(mailing_apt, 100),
+          mailing_city: mailingText(mailing_city, 100),
+          mailing_state: mailingText(mailing_state, 100),
+          mailing_zip: mailingText(mailing_zip, 20),
+        };
+        if (Object.values(mailing).some((v) => v !== null)) {
+          try {
+            const { error: mailingErr } = await supabase
+              .from("signed_agreements").update(mailing).eq("id", data.id);
+            if (mailingErr) console.error("mailing address save failed", mailingErr);
+          } catch (e) { console.error("mailing address save failed", e); }
+        }
+      }
 
       // Template v2 day-of answers. Best effort and separate from the insert
       // above, so signing can never fail on them. The client's own words stay

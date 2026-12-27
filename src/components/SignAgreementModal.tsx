@@ -131,6 +131,13 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
     `${proposal.first_name || ""} ${proposal.last_name || ""}`.trim()
   );
   const [clientEmail, setClientEmail] = useState(proposal.recipient_email || "");
+  // Host mailing address, so White Rabbit can send a letter. Required to sign.
+  const [mailingStreet, setMailingStreet] = useState("");
+  const [mailingApt, setMailingApt] = useState("");
+  const [mailingCity, setMailingCity] = useState("");
+  const [mailingState, setMailingState] = useState("");
+  const [mailingZip, setMailingZip] = useState("");
+  const [addressAttempted, setAddressAttempted] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -159,6 +166,12 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
   const [dayOfParking, setDayOfParking] = useState("");
   const startTime12 = formatStartTime12h(startTime) || "";
   const [eventLocation, setEventLocation] = useState(proposal.venue || "");
+
+  const addressComplete =
+    mailingStreet.trim() !== "" &&
+    mailingCity.trim() !== "" &&
+    mailingState.trim() !== "" &&
+    mailingZip.trim() !== "";
 
   const signedDate = useMemo(
     () =>
@@ -223,6 +236,10 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
     if (!clientName.trim()) return toast.error("Please type your full name.");
     if (!startTime || !START_TIME_RE.test(startTime)) return toast.error("Please choose a start time.");
     if (!agreed) return toast.error("Please check the box to agree to the terms.");
+    if (!addressComplete) {
+      setAddressAttempted(true);
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/proposals-api?action=sign`, {
@@ -242,6 +259,11 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
           performance_time: startTime12 || null,
           event_start_time: startTime,
           arrival_time: arrivalTime.trim() || detectDefaultArrival(tier),
+          mailing_street: mailingStreet.trim(),
+          mailing_apt: mailingApt.trim() || null,
+          mailing_city: mailingCity.trim(),
+          mailing_state: mailingState.trim(),
+          mailing_zip: mailingZip.trim(),
           ...(offersPaymentChoice ? { payment_choice: paymentChoice } : {}),
           ...(isV2 ? {
             day_of: {
@@ -388,6 +410,100 @@ const SignAgreementModal = ({ open, onClose, tier, proposal, onSigned }: Props) 
                   maxLength={200}
                 />
               </label>
+            </div>
+
+            <div className="mb-4">
+              <p className="text-xs uppercase tracking-wider text-forest-dark/60 mb-1">
+                Your Mailing Address
+              </p>
+              <p className="text-[11px] text-forest-dark/50 mb-3">
+                Your personal mailing address (not the event venue), so White Rabbit can send you a letter.
+              </p>
+              <div className="grid md:grid-cols-2 gap-3">
+                <label className="block md:col-span-2">
+                  <span className="text-xs uppercase tracking-wider text-forest-dark/60">
+                    Street address
+                  </span>
+                  <input
+                    type="text"
+                    value={mailingStreet}
+                    onChange={(e) => setMailingStreet(e.target.value)}
+                    autoComplete="address-line1"
+                    required
+                    aria-required="true"
+                    className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                    placeholder="Street address"
+                    maxLength={200}
+                  />
+                </label>
+                <label className="block md:col-span-2">
+                  <span className="text-xs uppercase tracking-wider text-forest-dark/60">
+                    Apt / Suite
+                  </span>
+                  <input
+                    type="text"
+                    value={mailingApt}
+                    onChange={(e) => setMailingApt(e.target.value)}
+                    autoComplete="address-line2"
+                    className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                    placeholder="Optional"
+                    maxLength={100}
+                  />
+                </label>
+                <label className="block">
+                  <span className="text-xs uppercase tracking-wider text-forest-dark/60">
+                    City
+                  </span>
+                  <input
+                    type="text"
+                    value={mailingCity}
+                    onChange={(e) => setMailingCity(e.target.value)}
+                    autoComplete="address-level2"
+                    required
+                    aria-required="true"
+                    className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                    maxLength={100}
+                  />
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="block">
+                    <span className="text-xs uppercase tracking-wider text-forest-dark/60">
+                      State
+                    </span>
+                    <input
+                      type="text"
+                      value={mailingState}
+                      onChange={(e) => setMailingState(e.target.value)}
+                      autoComplete="address-level1"
+                      required
+                      aria-required="true"
+                      className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                      maxLength={100}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-xs uppercase tracking-wider text-forest-dark/60">
+                      ZIP
+                    </span>
+                    <input
+                      type="text"
+                      value={mailingZip}
+                      onChange={(e) => setMailingZip(e.target.value)}
+                      autoComplete="postal-code"
+                      inputMode="numeric"
+                      required
+                      aria-required="true"
+                      className="mt-1 w-full border border-forest-dark/20 bg-white px-3 py-2.5 text-sm"
+                      maxLength={20}
+                    />
+                  </label>
+                </div>
+              </div>
+              {addressAttempted && !addressComplete && (
+                <p role="alert" className="mt-2 text-[11px] text-red-700">
+                  Please add your mailing address (street, city, state, and ZIP) to sign.
+                </p>
+              )}
             </div>
 
             <div className="grid md:grid-cols-2 gap-3 mb-4">

@@ -2267,6 +2267,21 @@ serve(async (req) => {
           }
         } catch (e) { console.error("day-of details read failed", e); }
 
+        // Host mailing address given at signing. Best effort and read
+        // separately, so the client file never fails if the columns are absent.
+        try {
+          const agrIds = agreements.map((a) => a.id);
+          if (agrIds.length) {
+            const { data: mailingRows } = await supabase.from("signed_agreements")
+              .select("id, mailing_street, mailing_apt, mailing_city, mailing_state, mailing_zip")
+              .in("id", agrIds);
+            for (const r of mailingRows || []) {
+              const a = agreements.find((x) => x.id === r.id);
+              if (a) Object.assign(a, r);
+            }
+          }
+        } catch (e) { console.error("mailing address read failed", e); }
+
         const proposals = proposalsRaw.map((p) => {
           const v = (views.data || []).filter((x) => x.proposal_id === p.id).map((x) => x.viewed_at).sort();
           return { ...p, view_count: v.length, last_viewed_at: v.pop() || null };

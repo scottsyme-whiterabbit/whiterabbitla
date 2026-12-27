@@ -1,4 +1,5 @@
 import EmailTimeline, { type EmailTimelineData } from "@/components/admin/EmailTimeline";
+import { formatHostMailingAddress } from "@/components/admin/SignedAgreementsTab";
 import { dayOfDetailLines, dayOfFromAgreement } from "../../../supabase/functions/_shared/day-of-logistics";
 import { TIMING_OPTIONS } from "@/lib/findTheLadyPopup";
 import { Button } from "@/components/ui/button";
@@ -101,6 +102,8 @@ interface Agreement {
   client_name: string; agreement_text: string; signed_at: string; signer_ip: string | null;
   day_of_arrival_time?: string | null; day_of_contact_name?: string | null;
   day_of_contact_phone?: string | null; day_of_parking_notes?: string | null;
+  mailing_street?: string | null; mailing_apt?: string | null; mailing_city?: string | null;
+  mailing_state?: string | null; mailing_zip?: string | null;
 }
 
 interface Inquiry {
@@ -1125,6 +1128,12 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
                         </a>
                       )}
                     </div>
+                    {formatHostMailingAddress(a) && (
+                      <p className="text-sm text-foreground break-words">
+                        <span className="font-sans text-[10px] tracking-[0.15em] uppercase text-accent mr-2">Host Mailing Address</span>
+                        {formatHostMailingAddress(a)}
+                      </p>
+                    )}
                     {(() => {
                       const lines = dayOfDetailLines(dayOfFromAgreement(a as unknown as Record<string, unknown>));
                       if (!lines.length) return null;
