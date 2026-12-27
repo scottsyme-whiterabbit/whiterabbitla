@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import waxSealGold from "@/assets/proposal-ledger/wax-seal-gold.webp";
+import waxSealGreen from "@/assets/proposal-ledger/wr-wax-seal-forest-green.png";
 import cornerLeft from "@/assets/proposal-ledger/bg-nouveau-left-gold.webp";
 import cornerRight from "@/assets/proposal-ledger/bg-nouveau-right-gold.webp";
 import cartouche from "@/assets/proposal-ledger/bg-cartouche-gold.webp";
@@ -115,18 +115,18 @@ const EnvelopeSheet = () => (
 );
 
 const WaxSeal = () => (
-  <div className="relative w-[124px] h-[124px] md:w-[148px] md:h-[148px]">
-    {/* Photographed hand-poured antique gold wax, pressed onto the cotton paper:
+  <div className="relative w-[142px] h-[142px] md:w-[168px] md:h-[168px]">
+    {/* Photographed hand-poured deep forest-green wax, pressed onto the cotton paper:
         a tight warm contact shadow where the wax meets the sheet, a soft cast
         shadow falling down and to the right away from the top-left light, and a
         wider ambient shadow that lifts it off the page. */}
     <img
-      src={waxSealGold}
+      src={waxSealGreen}
       alt=""
       aria-hidden="true"
       decoding="async"
       draggable={false}
-      className="pointer-events-none select-none absolute inset-0 w-full h-full object-contain [filter:drop-shadow(0_1px_1px_rgba(58,38,12,0.5))_drop-shadow(1px_4px_5px_rgba(52,34,12,0.34))_drop-shadow(3px_12px_16px_rgba(40,26,10,0.24))]"
+      className="pointer-events-none select-none absolute inset-0 w-full h-full object-contain [filter:drop-shadow(0_1px_1px_rgba(10,24,18,0.48))_drop-shadow(2px_5px_7px_rgba(12,26,18,0.34))_drop-shadow(4px_14px_18px_rgba(8,18,14,0.22))]"
     />
   </div>
 );
@@ -260,7 +260,17 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
 
       {/* The top flap, on its own hinge along the top edge. It swings open backward,
           showing its plain cream inner fold as it turns. */}
-      <div aria-hidden="true" className={`${pocketMove} z-40 pointer-events-none`} style={{ ...pocketStyle, perspective: "1600px", perspectiveOrigin: "50% 38%" }}>
+      <div
+        aria-hidden="true"
+        className={`${pocketMove} pointer-events-none ${dropped ? "-z-10 opacity-0" : "z-40 opacity-100"}`}
+        style={{
+          ...pocketStyle,
+          perspective: "1600px",
+          perspectiveOrigin: "50% 38%",
+          transitionProperty: "transform, opacity",
+          transitionDuration: dropped ? `${POCKET_MS}ms, 120ms` : `${POCKET_MS}ms`,
+        }}
+      >
         <div
           data-testid="sealed-proposal-flap"
           className="absolute inset-0 transition-transform"
