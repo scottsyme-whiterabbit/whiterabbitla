@@ -1,8 +1,3 @@
-import sketchCandelabra from "@/assets/sketches/sketch-candelabra.webp";
-import sketchCards from "@/assets/sketches/sketch-cards.webp";
-import sketchTopHat from "@/assets/sketches/sketch-top-hat.webp";
-import sketchTelephone from "@/assets/sketches/sketch-telephone.webp";
-import wineWreath from "@/assets/proposal-ledger/gallery-wine-wreath.webp";
 import urnIvy from "@/assets/proposal-ledger/urn-ivy.png";
 import acanthusCornucopia from "@/assets/proposal-ledger/acanthus-cornucopia.png";
 import swanScroll from "@/assets/proposal-ledger/swan-scroll.png";
@@ -15,55 +10,39 @@ import swanScroll from "@/assets/proposal-ledger/swan-scroll.png";
 
 const SPINE = "pointer-events-none absolute left-1/2 top-2 bottom-2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-gold/70 to-transparent";
 
-// Ink sketches for the itinerary. Multiplied onto the paper, so no white shows.
-const ITINERARY_ART = [
-  { src: sketchCandelabra, ink: true },
-  { src: sketchCards, ink: true },
-  { src: sketchTopHat, ink: true },
-  { src: sketchTelephone, ink: true },
-  { src: wineWreath, ink: false },
-  { src: urnIvy, ink: false },
-];
-
-// A soft sepia and forest tint for the black ink sketches on cream paper.
-const INK_TINT = "invert(18%) sepia(22%) saturate(900%) hue-rotate(95deg) brightness(92%)";
-
 interface ItineraryTimelineProps {
   items: { time: string; desc: string }[];
 }
 
+// A small engraved line ornament set between each beat of the evening.
+const BeatOrnament = () => (
+  <span aria-hidden="true" className="flex items-center justify-center gap-2 text-gold/75">
+    <span className="w-7 md:w-9 h-px bg-gradient-to-r from-transparent to-gold/60" />
+    <svg viewBox="0 0 14 10" width="14" height="10" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round">
+      <path d="M7 1.2c-1.6 1.4-3.4 1.6-5.6 1.2 1.2 1.6 1.2 3.4 0 5 2.2-.4 4-.2 5.6 1.2 1.6-1.4 3.4-1.6 5.6-1.2-1.2-1.6-1.2-3.4 0-5-2.2.4-4 .2-5.6-1.2Z" />
+    </svg>
+    <span className="w-1 h-1 rotate-45 border border-gold/80" />
+    <svg viewBox="0 0 14 10" width="14" height="10" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" style={{ transform: "scaleX(-1)" }}>
+      <path d="M7 1.2c-1.6 1.4-3.4 1.6-5.6 1.2 1.2 1.6 1.2 3.4 0 5 2.2-.4 4-.2 5.6 1.2 1.6-1.4 3.4-1.6 5.6-1.2-1.2-1.6-1.2-3.4 0-5-2.2.4-4 .2-5.6-1.2Z" />
+    </svg>
+    <span className="w-7 md:w-9 h-px bg-gradient-to-l from-transparent to-gold/60" />
+  </span>
+);
+
+// The itinerary as a vintage hotel evening card: one beat at a time, straight
+// down the centre, with generous space and a tiny line ornament between beats.
 export const ItineraryTimeline = ({ items }: ItineraryTimelineProps) => (
-  <ol className="relative grid grid-cols-[1fr_20px_1fr] items-center gap-x-2 gap-y-10 sm:gap-x-5 md:gap-x-10 md:gap-y-14">
-    <span aria-hidden="true" className={SPINE} />
-    {items.map((t, i) => {
-      const textLeft = i % 2 === 0;
-      const art = ITINERARY_ART[i % ITINERARY_ART.length];
-      const text = (
-        <div className={textLeft ? "text-right" : "text-left"}>
-          <div className="font-serif text-xl sm:text-2xl md:text-3xl text-forest-dark mb-1.5">{t.time}</div>
-          <div className="text-[13px] sm:text-sm md:text-base text-forest-dark/75 leading-relaxed">{t.desc}</div>
-        </div>
-      );
-      const picture = (
-        <div aria-hidden="true" className={"flex " + (textLeft ? "justify-start" : "justify-end")}>
-          <img
-            src={art.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="h-14 sm:h-16 md:h-24 w-auto max-w-full object-contain mix-blend-multiply opacity-75 pointer-events-none select-none"
-            style={art.ink ? { filter: INK_TINT } : undefined}
-          />
-        </div>
-      );
-      return (
-        <li key={i} className="contents">
-          {textLeft ? text : picture}
-          <span aria-hidden="true" className="relative z-10 justify-self-center w-2.5 h-2.5 rotate-45 bg-gold ring-[5px] ring-paper" />
-          {textLeft ? picture : text}
-        </li>
-      );
-    })}
+  <ol className="relative mx-auto max-w-md text-center">
+    {items.map((t, i) => (
+      <li key={i} className="flex flex-col items-center">
+        {i > 0 && (
+          <span aria-hidden="true" className="block w-px h-8 md:h-12 bg-gradient-to-b from-gold/10 via-gold/45 to-gold/10 my-5 md:my-7" />
+        )}
+        <div className="font-serif font-light text-[1.65rem] sm:text-3xl md:text-[2.15rem] tracking-[0.04em] text-forest-dark leading-none">{t.time}</div>
+        <span className="mt-4 md:mt-5"><BeatOrnament /></span>
+        <div className="mt-4 md:mt-5 max-w-[17rem] sm:max-w-xs text-[13px] sm:text-sm md:text-base text-forest-dark/75 leading-relaxed">{t.desc}</div>
+      </li>
+    ))}
   </ol>
 );
 

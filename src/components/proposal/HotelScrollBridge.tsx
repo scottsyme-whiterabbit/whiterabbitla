@@ -7,46 +7,33 @@ import nouveauRight from "@/assets/proposal-ledger/bg-nouveau-right-gold.webp";
 import wine from "@/assets/proposal-ledger/bg-wine-gold.webp";
 import acanthus from "@/assets/proposal-ledger/bg-acanthus-flourish-gold.webp";
 
-// The walk through the hotel, told only with ornament. No scene pictures.
-// Grounds: outdoor gardens, delicate palms and a quiet fountain.
-// Lobby and lounge: inside the hotel, fine filigree and salon ornaments.
-// Private room: richer interior damask, just before the closing stationery.
+// The walk through the hotel, told only with ornament. No scene pictures and no
+// room names: the guest simply feels the evening move from the garden indoors.
+// Opening: outdoor gardens, delicate palms and a quiet fountain, set in the margins.
+// Middle passages: inside the hotel, fine filigree and salon ornaments.
+// Closing passage: richer interior damask, just before the closing stationery.
 
 export type HotelStage = "grounds" | "lobby" | "lounge" | "parlor";
-
-const STAGES = {
-  grounds: { numeral: "I", label: "The Grounds" },
-  lobby: { numeral: "II", label: "The Lobby" },
-  lounge: { numeral: "III", label: "The Lounge" },
-  parlor: { numeral: "IV", label: "The Private Room" },
-} as const;
 
 interface HotelScrollBridgeProps {
   stage: HotelStage;
   into?: "green" | "cream";
 }
 
-const ChapterMark = ({ numeral, label }: { numeral: string; label: string }) => (
-  <div className="absolute inset-x-0 top-6 md:top-9 flex items-center justify-center gap-3 md:gap-4">
-    <span aria-hidden="true" className="relative w-10 md:w-16 h-px bg-gradient-to-r from-transparent to-gold/60">
-      <span className="absolute left-3 md:left-6 -top-[2px] w-px h-[5px] bg-gold/50" />
-    </span>
-    <span aria-hidden="true" className="w-1 h-1 rotate-45 border border-gold/70" />
-    <span className="font-sans text-[9px] md:text-[10px] tracking-[0.42em] uppercase text-gold/90 whitespace-nowrap pl-[0.42em]">
-      {numeral}<span className="mx-2 text-gold/60">&#183;</span>{label}
-    </span>
-    <span aria-hidden="true" className="w-1 h-1 rotate-45 border border-gold/70" />
-    <span aria-hidden="true" className="relative w-10 md:w-16 h-px bg-gradient-to-l from-transparent to-gold/60">
-      <span className="absolute right-3 md:right-6 -top-[2px] w-px h-[5px] bg-gold/50" />
-    </span>
+// A tiny, unlabeled line ornament where a chapter mark once sat. Purely decorative.
+const QuietMark = () => (
+  <div aria-hidden="true" className="absolute inset-x-0 top-8 md:top-12 flex items-center justify-center gap-2.5 opacity-70">
+    <span className="w-8 md:w-12 h-px bg-gradient-to-r from-transparent to-gold/50" />
+    <span className="w-1 h-1 rotate-45 border border-gold/60" />
+    <span className="w-8 md:w-12 h-px bg-gradient-to-l from-transparent to-gold/50" />
   </div>
 );
 
 const GroundsMotif = () => (
   <>
-    <PalmArt variant="cascading" tone="gold" className="absolute -left-[18%] md:-left-[4%] lg:left-[2%] -bottom-[18%] h-[15rem] md:h-[22rem] opacity-[0.34]" />
-    <PalmArt variant="date" tone="gold" mirrored className="absolute -right-[16%] md:-right-[3%] lg:right-[3%] -bottom-[16%] h-[14rem] md:h-[21rem] opacity-[0.32]" />
-    <img src={bgFountain} alt="" aria-hidden="true" loading="lazy" decoding="async" className="pointer-events-none select-none absolute left-1/2 bottom-[8%] -translate-x-1/2 h-[46%] md:h-[52%] w-auto opacity-[0.28]" />
+    <PalmArt variant="cascading" tone="gold" className="absolute -left-[18%] md:-left-[4%] lg:left-[2%] -bottom-[18%] h-[15rem] md:h-[22rem] opacity-[0.30]" />
+    <PalmArt variant="date" tone="gold" mirrored className="absolute -right-[16%] md:-right-[3%] lg:right-[3%] -bottom-[16%] h-[14rem] md:h-[21rem] opacity-[0.28]" />
+    <img src={bgFountain} alt="" aria-hidden="true" loading="lazy" decoding="async" className="pointer-events-none select-none absolute left-1/2 bottom-[8%] -translate-x-1/2 h-[42%] md:h-[48%] w-auto opacity-[0.22]" />
   </>
 );
 
@@ -89,11 +76,13 @@ const ParlorMotif = () => (
 );
 
 const HotelScrollBridge = ({ stage, into = "green" }: HotelScrollBridgeProps) => {
-  const s = STAGES[stage];
   return (
     <div
       data-hotel-stage={stage}
-      className="relative overflow-hidden h-[280px] md:h-[400px]"
+      className={
+        "relative overflow-hidden " +
+        (stage === "grounds" ? "h-[320px] md:h-[460px]" : "h-[280px] md:h-[400px]")
+      }
       style={{
         background:
           "linear-gradient(to bottom, hsl(var(--forest-dark)) 0%, #142a22 32%, #142a22 68%, hsl(var(--forest-dark)) 100%)",
@@ -115,7 +104,7 @@ const HotelScrollBridge = ({ stage, into = "green" }: HotelScrollBridgeProps) =>
           }}
         />
       )}
-      <ChapterMark numeral={s.numeral} label={s.label} />
+      {stage !== "grounds" && <QuietMark />}
     </div>
   );
 };

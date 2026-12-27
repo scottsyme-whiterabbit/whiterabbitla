@@ -15,6 +15,8 @@ import GreenBackdropArt from "@/components/proposal/GreenBackdropArt";
 import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
 import CenturyFrieze from "@/components/proposal/CenturyFrieze";
 import HotelScrollBridge from "@/components/proposal/HotelScrollBridge";
+import HotelKeyMotif from "@/components/proposal/HotelKeyMotif";
+import waxSealGreen from "@/assets/proposal-ledger/wr-wax-seal-forest-green.png";
 import FiligreeFrame from "@/components/proposal/FiligreeFrame";
 import { ItineraryTimeline, StepProgression } from "@/components/proposal/ProposalTimelines";
 import scottSymeSignature from "@/assets/proposal-ledger/scott-syme-signature.webp";
@@ -468,7 +470,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       )}
 
       {/* TIERS */}
-      {!reservation && data.tiers.length > 0 && <section className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
+      {!reservation && data.tiers.length > 0 && <section data-offering className="relative bg-forest-dark text-cream pt-20 pb-52 md:pt-32 md:pb-60 px-6 overflow-hidden">
         <Flourishes tone="cream" size="md" />
         {/* A lush Beverly Hills conservatory canopy: layered Century Library copperplate palms and foliage in burnished gold and warm sage-gold, cropped at the section edges behind and around the menu cards. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 proposal-backdrop-fade">
@@ -509,6 +511,13 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             {/* Desktop/tablet only: one more soft upright frond-heavy palm bridging the upper-left cluster into the center canopy, mirroring how the right-hand fronds sweep inward. */}
             <PalmArt variant="cascading" tone="gold" mirrored className="absolute left-[12%] lg:left-[13%] -top-[9%] h-[38rem] lg:h-[44rem] w-auto opacity-[0.10] -rotate-[8deg]" />
           </div>
+        </div>
+        {/* Subtle stationery framing: fine filigree corners around the offering. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-3 md:inset-6 z-[1] text-gold/60">
+          <svg viewBox="0 0 72 72" className="absolute top-0 left-0 w-12 md:w-[4.5rem] h-auto" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round"><path d="M3.5 72V20C3.5 10.9 10.9 3.5 20 3.5H72" opacity="0.8"/><path d="M9.5 36c0-10 5-15.5 11-15.5 4.6 0 7.6 3.3 7.6 7 0 3.3-2.4 5.5-5.1 5.5-2.3 0-3.8-1.5-3.8-3.4" opacity="0.85"/><path d="M36 9.5c-10 0-15.5 5-15.5 11 0 4.6 3.3 7.6 7 7.6 3.3 0 5.5-2.4 5.5-5.1 0-2.3-1.5-3.8-3.4-3.8" opacity="0.85"/></svg>
+          <svg viewBox="0 0 72 72" className="absolute top-0 right-0 w-12 md:w-[4.5rem] h-auto" style={{transform:"scaleX(-1)"}} fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round"><path d="M3.5 72V20C3.5 10.9 10.9 3.5 20 3.5H72" opacity="0.8"/><path d="M9.5 36c0-10 5-15.5 11-15.5 4.6 0 7.6 3.3 7.6 7 0 3.3-2.4 5.5-5.1 5.5-2.3 0-3.8-1.5-3.8-3.4" opacity="0.85"/><path d="M36 9.5c-10 0-15.5 5-15.5 11 0 4.6 3.3 7.6 7 7.6 3.3 0 5.5-2.4 5.5-5.1 0-2.3-1.5-3.8-3.4-3.8" opacity="0.85"/></svg>
+          <svg viewBox="0 0 72 72" className="absolute bottom-0 left-0 w-12 md:w-[4.5rem] h-auto" style={{transform:"scaleY(-1)"}} fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round"><path d="M3.5 72V20C3.5 10.9 10.9 3.5 20 3.5H72" opacity="0.8"/><path d="M9.5 36c0-10 5-15.5 11-15.5 4.6 0 7.6 3.3 7.6 7 0 3.3-2.4 5.5-5.1 5.5-2.3 0-3.8-1.5-3.8-3.4" opacity="0.85"/><path d="M36 9.5c-10 0-15.5 5-15.5 11 0 4.6 3.3 7.6 7 7.6 3.3 0 5.5-2.4 5.5-5.1 0-2.3-1.5-3.8-3.4-3.8" opacity="0.85"/></svg>
+          <svg viewBox="0 0 72 72" className="absolute bottom-0 right-0 w-12 md:w-[4.5rem] h-auto" style={{transform:"scale(-1,-1)"}} fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round"><path d="M3.5 72V20C3.5 10.9 10.9 3.5 20 3.5H72" opacity="0.8"/><path d="M9.5 36c0-10 5-15.5 11-15.5 4.6 0 7.6 3.3 7.6 7 0 3.3-2.4 5.5-5.1 5.5-2.3 0-3.8-1.5-3.8-3.4" opacity="0.85"/><path d="M36 9.5c-10 0-15.5 5-15.5 11 0 4.6 3.3 7.6 7 7.6 3.3 0 5.5-2.4 5.5-5.1 0-2.3-1.5-3.8-3.4-3.8" opacity="0.85"/></svg>
         </div>
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
@@ -709,8 +718,8 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           <div className="relative">
             <div className="text-center mb-10">
               <LedgerOrnament variant="acanthus" className="w-32 md:w-40 opacity-90 mb-5" />
-              <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">Before You Decide</p>
-              <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">A Few Things of Housekeeping</h2>
+              <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-3">From the Concierge</p>
+              <h2 className="font-serif font-light text-3xl md:text-4xl text-forest-dark">House Notes</h2>
             </div>
             <div className="divide-y divide-gold/40 border-t border-b border-gold/50">
               {data.faqs.map((f, i) => {
@@ -774,10 +783,11 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       </section>
 
       {/* RESERVE */}
-      <section className="relative bg-forest-dark text-cream py-24 md:py-32 px-6 text-center overflow-hidden">
+      <section data-reserve className="relative bg-forest-dark text-cream py-24 md:py-32 px-6 text-center overflow-hidden">
         <LowerBackdropArt room="reserve" />
         <Flourishes tone="cream" size="md" />
         <div className="max-w-3xl mx-auto relative z-10">
+          <HotelKeyMotif className="mx-auto mb-6 w-24 md:w-28 h-auto opacity-80" />
           <p className="text-[11px] tracking-[0.4em] uppercase text-gold mb-4">Reserving the Date</p>
           <h2 className="font-serif font-light text-4xl md:text-5xl mb-3">Confirming Your Reservation</h2>
           <div className="flex items-center justify-center gap-3 mt-4 mb-8">
@@ -827,17 +837,32 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
       {/* IV. THE PRIVATE ROOM */}
       <HotelScrollBridge stage="parlor" />
 
-      {/* CLOSING */}
-      <section className="relative bg-forest-dark text-center py-24 md:py-32 px-4 sm:px-6 overflow-hidden">
+      {/* CLOSING: a welcome card */}
+      <section data-welcome-card className="relative bg-forest-dark text-center py-28 md:py-40 px-4 sm:px-6 overflow-hidden">
         <LowerBackdropArt room="closing" />
-        <PaperCard cornerMarks className="relative z-10 max-w-2xl mx-auto px-8 py-14 sm:px-10 md:px-16 md:py-24">
+        <div className="relative z-10 max-w-xl mx-auto">
+        <img
+          src={waxSealGreen}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none select-none absolute z-20 left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-16 md:w-20 h-auto drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)]"
+        />
+        <PaperCard cornerMarks className="relative px-8 pt-20 pb-14 sm:px-10 md:px-16 md:pt-24 md:pb-20 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)]">
         <div className="relative">
         <Flourishes size="sm" />
-        <img src={threeStars} alt="" className="w-10 mx-auto mb-6 opacity-70" />
+        <p className="text-[10px] md:text-[11px] tracking-[0.42em] uppercase text-gold mb-7 md:mb-9">With Compliments</p>
         <p className="font-serif text-2xl md:text-3xl text-forest-dark max-w-2xl mx-auto leading-relaxed">
           {data.closing_quote || "Thank you for trusting me with your evening."}
         </p>
         {/* Scott's own signature, in the same forest-green ink as the card's type. */}
+        <p
+          className="mt-10 md:mt-12 text-xl md:text-2xl text-forest-dark/80 -rotate-2"
+          style={{ fontFamily: "'Homemade Apple', cursive" }}
+        >
+          Warmly,
+        </p>
         <img
           src={scottSymeSignature}
           alt="Scott Syme"
@@ -845,7 +870,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
           height={212}
           loading="lazy"
           decoding="async"
-          className="block w-52 md:w-64 h-auto mx-auto mt-8 opacity-90"
+          className="block w-52 md:w-64 h-auto mx-auto mt-3 opacity-90"
         />
         <div className="flex items-center justify-center gap-3 mt-8 mb-5">
           <span className="w-10 h-px bg-gold/60" />
@@ -882,6 +907,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
         </div>
         </div>
         </PaperCard>
+        </div>
       </section>
       <SignAgreementModal
         open={!!signTier}
