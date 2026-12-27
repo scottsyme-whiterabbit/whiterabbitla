@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { SetupPieces } from "@/lib/proposalSetup";
-import LowerBackdropArt from "@/components/proposal/LowerBackdropArt";
+import { DamaskFrame, damaskPanelStyle } from "@/components/proposal/DamaskPanel";
 
 interface SetupImage {
   src: string;
@@ -43,7 +43,7 @@ function SetupItem({ image, alt, label, caption, imageAreaClassName }: SetupItem
         />
       </div>
       <p className="text-[11px] tracking-[0.35em] uppercase text-gold mt-4">{label}</p>
-      <p className="font-serif text-cream text-lg md:text-xl leading-snug mt-2 mx-auto max-w-xs md:max-w-sm">{caption}</p>
+      <p className="font-serif text-[#f4efe3] text-lg md:text-xl leading-snug mt-2 mx-auto max-w-xs md:max-w-sm">{caption}</p>
     </div>
   );
 }
@@ -107,8 +107,8 @@ export default function ProposalSetupSection({ table, stage, pieces }: ProposalS
   }
 
   return (
-    <section aria-label="Your setup" data-setup-count={count} className="relative overflow-hidden bg-forest-dark text-cream py-10 md:py-16 px-6">
-      <LowerBackdropArt room="setup" />
+    <section aria-label="Your setup" data-setup-count={count} data-damask-panel="setup" className="relative overflow-hidden text-cream py-16 md:py-24 px-6" style={damaskPanelStyle}>
+      <DamaskFrame />
       <div className="relative z-10 max-w-6xl mx-auto">
         <p className="text-[11px] tracking-[0.4em] uppercase text-gold text-center mb-6 md:mb-10">Your Setup</p>
         {grid}
