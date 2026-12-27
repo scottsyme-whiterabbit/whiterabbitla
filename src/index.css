@@ -833,57 +833,29 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
   .wr-glint { animation: none; opacity: 0; }
 }
 
-/* Grandfather clock: the hour-by-hour card built as an antique clock case. */
-.wr-gc-hood { width: 100%; margin-bottom: -1px; }
-.wr-gc-hood-swans {
+/* Grandfather clock: cream stationery with a ghosted, fine-line antique-brass
+   engraving of a grandfather clock pressed softly into the paper. Nothing is
+   pinned, so the schedule is never covered and stays the hero. */
+.wr-gc-ghost { overflow: hidden; }
+.wr-gc-engrave { z-index: 0; opacity: 0.13; }
+.wr-gc-engrave-frame {
   position: absolute;
-  left: 50%;
-  top: 37.5%;
-  width: 17%;
-  height: auto;
-  transform: translate(-50%, -50%);
-  opacity: 0.9;
-  pointer-events: none;
+  inset: 12px;
+  border: 1px solid #7d5c26;
 }
-.wr-gc-trunk { padding: 0 4.5%; }
-.wr-gc-post {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 5.2%;
-  background:
-    linear-gradient(90deg, #170d07 0%, #3b2415 22%, #52341b 45%, #3a2313 72%, #1d110a 100%);
-  box-shadow: inset 0 0 0 1px #120a05;
+.wr-gc-engrave-frame-in {
+  inset: 17px;
+  opacity: 0.55;
 }
-.wr-gc-post::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 22%;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, #7a5924, #f3e0aa 35%, #b08c45 60%, #7a5924);
-  opacity: 0.85;
+.wr-gc-crest {
+  width: min(100%, 30rem);
+  margin: 0 auto;
+  opacity: 0.62;
+  padding-top: 0.75rem;
 }
-.wr-gc-post-l { left: 0; }
-.wr-gc-post-r { right: 0; }
-.wr-gc-glass {
-  overflow: hidden;
-  box-shadow:
-    inset 0 0 0 1px #5a4218,
-    inset 0 0 0 5px #2c1c10,
-    inset 0 0 0 6px #c9a45c,
-    inset 0 0 60px hsl(36 36% 42% / 0.10),
-    0 30px 60px -30px hsl(150 40% 2% / 0.6);
-}
-.wr-gc-pendulum { opacity: 0.36; z-index: 0; }
+.wr-gc-trunk { padding: 0; }
+.wr-gc-pendulum { opacity: 0.12; z-index: 0; }
 .wr-gc-pendulum svg { width: 100%; height: 100%; }
-.wr-gc-sheen {
-  z-index: 1;
-  background: linear-gradient(118deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 18%, transparent 32%, transparent 70%, rgba(255,255,255,0.06) 86%, transparent 100%);
-}
-.wr-gc-base { margin-top: -1px; }
 
 /* Elevator dial on the accommodations: a plain crest at the top of the section.
    It is not pinned, so it scrolls away naturally and the packages stay fully
@@ -1019,16 +991,3 @@ body:not(:has([data-route-scope="admin"])) :is(button, a):is([class~="bg-accent"
   .wr-floor-btn-halo, .wr-floor-btn-ring, .wr-floor-btn-face, .wr-floor-btn-face::before { transition: none; }
 }
 
-/* The hood stays in view while the glass case scrolls beneath it, so the
-   clock face and its turning hands remain part of the picture. */
-.wr-gc-hood.sticky { background-color: hsl(var(--forest-dark)); }
-.wr-gc-hood.sticky::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 26px;
-  background: linear-gradient(to bottom, hsl(var(--forest-dark) / 0.85), hsl(var(--forest-dark) / 0));
-  pointer-events: none;
-}

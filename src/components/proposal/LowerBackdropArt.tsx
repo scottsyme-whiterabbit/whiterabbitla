@@ -14,6 +14,7 @@ import renDamaskTulip from "@/assets/proposal-ledger/ren-damask-tulip-gold.webp"
 import renDamaskScroll from "@/assets/proposal-ledger/ren-damask-scroll-gold.webp";
 import renBayeuxCourt from "@/assets/proposal-ledger/ren-bayeux-court-gold.webp";
 import renBayeuxOath from "@/assets/proposal-ledger/ren-bayeux-oath-gold.webp";
+import damaskTile from "@/assets/proposal-ledger/damask-forest-tone-v4.webp";
 
 // Century Library engravings for the lower rooms of the proposal, in the same
 // overlapping Renaissance collage as the numbered rooms above: Elizabethan
@@ -200,40 +201,42 @@ const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
     )}
     {room === "next" && (
       <>
-        <Art art="damaskTulip" feather className="hidden md:block -left-[5rem] top-[-8%] w-[22rem] lg:w-[27rem] opacity-[0.08]" />
-        <Art art="damaskUrn" feather mirrored className="hidden md:block -right-[5rem] top-[-8%] w-[24rem] lg:w-[29rem] opacity-[0.08]" />
-        <Art art="damaskScroll" feather className="hidden md:block -left-[4rem] -bottom-[14rem] w-[24rem] lg:w-[28rem] opacity-[0.07]" />
-        <Art art="damaskScroll" feather mirrored className="hidden md:block -right-[4rem] -bottom-[14rem] w-[24rem] lg:w-[28rem] opacity-[0.07]" />
-        <Art art="renDragon" className="hidden md:block -left-[1.5rem] top-[30%] w-[14rem] lg:w-[17rem] opacity-[0.13]" />
-        <Art art="renGriffin" mirrored className="hidden md:block -right-[1.5rem] top-[30%] w-[15rem] lg:w-[18rem] opacity-[0.13]" />
-        <Art art="nouveauLeft" className="hidden md:block -left-[4rem] -bottom-[3rem] w-[20rem] lg:w-[24rem] opacity-[0.11]" />
-        <Art art="nouveauRight" className="hidden md:block -right-[4rem] -bottom-[3rem] w-[20rem] lg:w-[24rem] opacity-[0.11]" />
-        <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[4rem] w-[22rem] opacity-[0.07]" />
-        <Art art="renDragon" className="md:hidden -left-[1.5rem] -bottom-[1rem] w-[8.5rem] opacity-[0.13]" />
-        <Art art="renGriffin" mirrored className="md:hidden -right-[1.5rem] -bottom-[1rem] w-[9rem] opacity-[0.13]" />
+        {/* Clean forest green behind the steps. The damask sits only in a soft band
+            behind the "What Happens Next" title, and no creature enters that band.
+            On mobile the griffin sits on the left below the title, around Step One
+            and Step Two, facing right toward the steps. The dragon sits bottom-right
+            around Step Three, facing left toward the steps. */}
+        <span
+          className="absolute inset-x-0 top-0 h-[11rem] md:h-[15rem] bg-center bg-repeat"
+          style={{
+            backgroundImage: `url(${damaskTile})`,
+            backgroundSize: "auto 16rem",
+            opacity: 0.9,
+            maskImage: "radial-gradient(ellipse 46% 58% at 50% 44%, black 0%, rgba(0,0,0,0.6) 48%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 46% 58% at 50% 44%, black 0%, rgba(0,0,0,0.6) 48%, transparent 100%)",
+          }}
+        />
+        <Art art="renDragon" mirrored className="hidden md:block -left-[1.5rem] -bottom-[1.5rem] w-[14rem] lg:w-[17rem] opacity-[0.13]" />
+        <Art art="renGriffin" mirrored className="hidden md:block -right-[1.5rem] -top-[1.5rem] w-[15rem] lg:w-[18rem] opacity-[0.13]" />
+        <Art art="renGriffin" className="md:hidden -left-[1.25rem] top-[13.5rem] w-[8.5rem] opacity-[0.14]" />
+        <Art art="renDragon" className="md:hidden -right-[1.5rem] -bottom-[1rem] w-[8.5rem] opacity-[0.13]" />
       </>
     )}
     {room === "handled" && (
       <>
-        <Art art="damaskUrn" feather className="hidden md:block -left-[5rem] top-[-6%] w-[24rem] lg:w-[29rem] opacity-[0.15]" />
-        <Art art="damaskTulip" feather mirrored className="hidden md:block -right-[5rem] top-[-6%] w-[22rem] lg:w-[27rem] opacity-[0.15]" />
-        <Art art="damaskScroll" feather className="hidden md:block -left-[3rem] -bottom-[16rem] w-[24rem] opacity-[0.14]" />
-        <Art art="damaskScroll" feather mirrored className="hidden md:block -right-[3rem] -bottom-[16rem] w-[24rem] opacity-[0.14]" />
-        <Art art="renKnight" className="hidden md:block left-[1%] lg:left-[4%] top-[26%] w-[11rem] lg:w-[13rem] opacity-[0.21]" />
-        <Art art="renMonk" mirrored className="hidden md:block right-[1%] lg:right-[4%] top-[26%] w-[11.5rem] lg:w-[13.5rem] opacity-[0.21]" />
-        <Art art="wine" className="hidden md:block -left-[4rem] -bottom-[4rem] w-[19rem] lg:w-[22rem] opacity-[0.18]" />
-        <Art art="wine" mirrored className="hidden md:block -right-[4rem] -bottom-[4rem] w-[19rem] lg:w-[22rem] opacity-[0.18]" />
-        <Art art="acanthus" className="hidden md:block left-1/2 -translate-x-1/2 -bottom-[0.5rem] w-[20rem] opacity-[0.17]" />
-        {/* Mobile: damask and tapestry across the top, damask panels down the sides, knight and monk over wreaths in the lower corners. */}
-        <Art art="damaskScroll" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[4rem] w-[24rem] opacity-[0.15]" />
-        <Art art="bayeuxCourt" feather className="md:hidden left-1/2 -translate-x-1/2 -top-[3rem] w-[32rem] opacity-[0.13]" />
-        <Art art="damaskTulip" feather className="md:hidden -left-[4.5rem] top-[38%] w-[13rem] opacity-[0.14]" />
-        <Art art="damaskUrn" feather mirrored className="md:hidden -right-[4.5rem] top-[38%] w-[14rem] opacity-[0.14]" />
-        <Art art="wine" className="md:hidden -left-[1.75rem] -bottom-[1.5rem] w-[10rem] opacity-[0.19]" />
-        <Art art="wine" mirrored className="md:hidden -right-[1.75rem] -bottom-[1.5rem] w-[10rem] opacity-[0.19]" />
-        <Art art="renKnight" className="md:hidden -left-[0.5rem] -bottom-[1rem] w-[6.5rem] opacity-[0.21]" />
-        <Art art="renMonk" mirrored className="md:hidden -right-[0.5rem] -bottom-[1rem] w-[7rem] opacity-[0.21]" />
-        <Art art="acanthus" className="md:hidden left-1/2 -translate-x-1/2 -bottom-[0.25rem] w-[12rem] opacity-[0.18]" />
+        {/* Same soft damask title band as "What Happens Next", sitting behind
+            "For Planners and Producers" and "Consider It Handled". The intro
+            and the gold-bordered box stay on clean forest green. */}
+        <span
+          className="absolute inset-x-0 top-0 h-[13rem] md:h-[17rem] bg-center bg-repeat"
+          style={{
+            backgroundImage: `url(${damaskTile})`,
+            backgroundSize: "auto 16rem",
+            opacity: 0.9,
+            maskImage: "radial-gradient(ellipse 52% 62% at 50% 48%, black 0%, rgba(0,0,0,0.6) 48%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 52% 62% at 50% 48%, black 0%, rgba(0,0,0,0.6) 48%, transparent 100%)",
+          }}
+        />
       </>
     )}
   </div>

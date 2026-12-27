@@ -630,7 +630,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
             <span className="text-gold text-xs">✦</span>
             <span className="w-10 h-px bg-gold/60" />
           </div>
-          <p className="font-sans text-base text-cream/80 leading-relaxed max-w-2xl mx-auto mb-10">
+          <p className="font-sans text-base text-cream/80 leading-relaxed max-w-2xl mx-auto mb-6 md:mb-7">
             I book easily and I make the person who booked me look good. Everything below is handled before I walk in.
           </p>
           <FiligreeFrame className="max-w-2xl mx-auto px-9 py-14 md:px-16 md:py-16">
@@ -639,6 +639,7 @@ export const ProposalView = ({ data: input, reservation: loadedReservation }: { 
               "Fully self-contained, I bring my own lighting, drapes and sound",
               isV2 ? V2_INSURANCE_LINE : "W-9, COI and vendor forms returned same day",
               "One pre-event call so your run of show is exact",
+              "No rider, no green room demands, and no surprise add-ons on the invoice",
               ...(isV2 ? ["I wrap the moment your planner says, to the minute."] : []),
             ].map((line) => (
               <div key={line} className="flex gap-3 font-sans text-sm text-cream/85 leading-relaxed">
