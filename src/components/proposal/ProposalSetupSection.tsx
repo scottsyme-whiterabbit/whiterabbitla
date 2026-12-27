@@ -110,7 +110,7 @@ export default function ProposalSetupSection({ table, stage, pieces }: ProposalS
     <section aria-label="Your setup" data-setup-count={count} data-damask-panel="setup" className="relative overflow-hidden text-cream py-16 md:py-24 px-6" style={damaskPanelStyle}>
       <DamaskFrame />
       <div className="relative z-10 max-w-6xl mx-auto">
-        <p className="text-[11px] tracking-[0.4em] uppercase text-gold text-center mb-6 md:mb-10">Your Setup</p>
+        <p className="text-[11px] tracking-[0.4em] uppercase text-gold text-center mb-6 md:mb-10">The Parlor</p>
         {grid}
       </div>
     </section>

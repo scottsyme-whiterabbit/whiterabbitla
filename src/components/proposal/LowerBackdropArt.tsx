@@ -142,8 +142,11 @@ const LowerBackdropArt = ({ room }: { room: LowerRoom }) => (
         <Art art="renDragon" mirrored className="hidden md:block -right-[1.5rem] -bottom-[3rem] w-[15rem] lg:w-[18rem] opacity-[0.13]" />
         <Art art="acanthus" className="hidden md:block left-1/2 -translate-x-1/2 -bottom-[1rem] w-[20rem] opacity-[0.09]" />
         {/* Header stays plain forest green behind the soft damask title band. */}
-        <Art art="renGriffin" className="md:hidden -left-[1.25rem] -bottom-[1.5rem] w-[9.5rem] opacity-[0.13]" />
-        <Art art="renDragon" mirrored className="md:hidden -right-[1.25rem] -bottom-[1.5rem] w-[9rem] opacity-[0.13]" />
+        {/* Mobile: two dragons in the band below the contact line and above the
+            With Compliments card, facing inward toward each other, sized to fill
+            that band and drawn a little more prominently. */}
+        <Art art="renDragon" mirrored className="md:hidden left-4 bottom-1.5 w-[8.5rem] opacity-[0.36]" />
+        <Art art="renDragon" className="md:hidden right-4 bottom-1.5 w-[8.5rem] opacity-[0.36]" />
       </>
     )}
     {room === "closing" && (

@@ -323,7 +323,7 @@ const SealedProposalIntro = ({ name, onDone }: SealedProposalIntroProps) => {
           className={`absolute inset-x-8 md:inset-x-16 top-[calc(46%+84px)] md:top-[calc(46%+104px)] flex flex-col items-center text-center transition-opacity ease-out ${opened ? "opacity-0" : "opacity-100"}`}
           style={{ transitionDuration: `${SEAL_MS}ms` }}
         >
-          <span className="font-sans text-[10px] md:text-xs tracking-[0.42em] uppercase text-gold">A Proposal Prepared For</span>
+          <span className="font-sans text-[10px] md:text-xs tracking-[0.42em] uppercase text-gold">The Arrival</span>
           {name && <span className="font-serif font-light text-forest-dark text-4xl md:text-6xl leading-tight tracking-tight mt-4 md:mt-5">{name}</span>}
           <span className={`font-sans text-[10px] md:text-[11px] tracking-[0.4em] uppercase text-forest-dark/60 mt-8 md:mt-10 ${opened ? "" : "animate-[proposal-prompt_2.8s_ease-in-out_infinite]"}`}>Tap to open</span>
         </span>
