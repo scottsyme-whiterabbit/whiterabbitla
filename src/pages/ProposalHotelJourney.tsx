@@ -5,24 +5,20 @@ import "@/components/proposal-journey/hotel-journey.css";
 import { SendOffCurtainStage, ValetCurtain } from "@/components/proposal-journey/ValetCurtain";
 import {
   BallroomChandelier,
-  BallroomTableVignette,
-  BarVignette,
-  BackOfHouseKeyRackVignette,
-  ConciergeBlotterVignette,
-  GalleryGreeneryVignette,
   GameRoomCasinoVignette,
-  HousekeepingTurndownVignette,
   LobbyDeskVignette,
-  LoungeChairVignette,
-  ConciergeCornerOrnaments,
   HousekeepingBrassEyelet,
   LoungeMonogramCrest,
   SetupArchFrame,
   SetupRectFrame,
-  SuitesTrolleyVignette,
   TimelineIcon,
-  ValetArchHeroFrame,
 } from "@/components/proposal-journey/HotelVignettes";
+import {
+  EntranceHero,
+  FilmFoot,
+  StationeryAccent,
+  StationeryCorners,
+} from "@/components/proposal-journey/RealisticLoop";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import SignatureReveal from "@/components/proposal/SignatureReveal";
 import {
@@ -108,7 +104,7 @@ const ELEVATOR_FLOORS = [
   { id: "room-suites", label: "The Suites", code: "S" },
   { id: "room-concierge", label: "Concierge", code: "C" },
   { id: "room-back-of-house", label: "Planners", code: "P" },
-  { id: "room-ballroom", label: "Ballroom", code: "R" },
+  { id: "room-ballroom", label: "Wine Cellar", code: "R" },
   { id: "room-lounge", label: "The Lounge", code: "Q" },
   { id: "room-housekeeping", label: "FAQ", code: "H" },
   { id: "room-game-room", label: "Reserve", code: "D" },
@@ -406,40 +402,40 @@ export const ProposalHotelJourneyView = ({
           02. VALET ARCH — Personalized Hero
           ==================================================================== */}
       <section id="room-arch" data-inview="true" className="relative overflow-hidden">
-        <ValetArchHeroFrame>
+        <EntranceHero>
           <div ref={archFocusRef} tabIndex={-1} className="w-full focus:outline-none">
-            <p className="hj-eyebrow text-[9px] sm:text-[10px]">White Rabbit LA</p>
-            <div className="hj-rule my-2">
+            <p className="hj-eyebrow hj-entrance-kicker">White Rabbit LA</p>
+            <div className="hj-rule my-3">
               <span className="hj-rule-diamond" />
             </div>
-            <p className="font-serif italic text-sm sm:text-base text-[#594737] mt-1.5">
+            <p className="hj-entrance-prepared">
               An {dayPeriod} Prepared For
             </p>
-            <h1 className="font-serif text-[22px] sm:text-[30px] leading-[1.12] text-[#2b1f16] mt-2 break-words">
+            <h1 className="hj-entrance-name">
               {clientFullName || "Our Distinguished Host"}
             </h1>
 
             {data.event_type && (
-              <p className="mt-2.5 font-sans text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#594737]">
+              <p className="hj-entrance-type">
                 {data.event_type}
               </p>
             )}
             {data.venue && (
-              <p className="mt-1.5 font-serif text-sm sm:text-base leading-snug text-[#2b1f16] break-words">
+              <p className="hj-entrance-venue">
                 {data.venue}
               </p>
             )}
             {data.event_date && (
-              <p className="mt-1.5 font-sans text-[10px] tracking-[0.2em] uppercase text-[#78634d]">
+              <p className="hj-entrance-date">
                 {data.event_date}
               </p>
             )}
 
-            <p className="mt-5 font-serif italic text-base sm:text-lg text-[#3b2c1e]">
+            <p className="hj-entrance-suspend">
               Suspend Everything
             </p>
           </div>
-        </ValetArchHeroFrame>
+        </EntranceHero>
       </section>
 
       {/* ====================================================================
@@ -565,9 +561,7 @@ export const ProposalHotelJourneyView = ({
                 </div>
               </div>
 
-              <div className="max-w-[420px] mx-auto">
-                <BarVignette />
-              </div>
+              <FilmFoot video="02-bar-loop.mp4" still="02-bar-still.jpg" />
             </div>
           )}
         </HotelRoom>
@@ -607,9 +601,7 @@ export const ProposalHotelJourneyView = ({
                 </a>
               </div>
 
-              <div className="mt-6 max-w-[440px] mx-auto">
-                <GalleryGreeneryVignette />
-              </div>
+              <FilmFoot video="03-terrace-loop.mp4" still="03-terrace-still.jpg" className="hj-film-foot--after-action" />
             </div>
           )}
         </HotelRoom>
@@ -724,11 +716,8 @@ export const ProposalHotelJourneyView = ({
                       </div>
                     </div>
 
-                    {/* Bellhop Trolley Vignette (beside tiers on desktop, scaled cleanly below on mobile) */}
-                    <div className="max-w-[290px] lg:max-w-[360px] mx-auto w-full">
-                      <SuitesTrolleyVignette />
-                    </div>
                   </div>
+                  <FilmFoot still="06-suites-trolley-still.jpg" className="hj-film-foot--suites" />
                 </div>
               )
             )}
@@ -786,7 +775,7 @@ export const ProposalHotelJourneyView = ({
         <HotelRoom id="room-concierge" wallClass="hj-wall-concierge" onEnterView={setActiveFloorId}>
           {({ seen }) => (
             <div className="hj-card hj-card--stationery hj-reveal text-center relative overflow-hidden" data-ready="true" data-seen={seen ? "true" : "false"}>
-              <ConciergeCornerOrnaments />
+              <StationeryCorners />
               <p className="hj-eyebrow relative z-10">The Concierge</p>
               <div className="hj-rule"><span className="hj-rule-diamond" /></div>
               <h2 className="hj-heading italic">What Happens Next</h2>
@@ -811,9 +800,7 @@ export const ProposalHotelJourneyView = ({
                 </div>
               </div>
 
-              <div className="mt-5 max-w-[360px] mx-auto">
-                <ConciergeBlotterVignette />
-              </div>
+              <StationeryAccent kind="bell" />
             </div>
           )}
         </HotelRoom>
@@ -857,10 +844,7 @@ export const ProposalHotelJourneyView = ({
               </a>
             </div>
 
-            {/* Key board + swaying "SUSPEND EVERYTHING" door hanger (tassel strictly inside border) */}
-            <div className="mt-7 max-w-[380px] mx-auto">
-              <BackOfHouseKeyRackVignette />
-            </div>
+            <StationeryAccent kind="keys" />
           </div>
         )}
       </HotelRoom>
@@ -877,7 +861,7 @@ export const ProposalHotelJourneyView = ({
             </div>
 
             <div className="hj-card hj-card--arched">
-              <p className="hj-eyebrow">The Ballroom</p>
+              <p className="hj-eyebrow">The Wine Cellar</p>
               <p className="hj-sub-eyebrow">In Good Company</p>
               <div className="hj-rule"><span className="hj-rule-diamond" /></div>
               <h2 className="hj-heading">A Few of the Rooms We&apos;ve Worked</h2>
@@ -898,10 +882,7 @@ export const ProposalHotelJourneyView = ({
                 ))}
               </div>
 
-              {/* Bottom vignette: red lamp, cigar w/ smoke kept below logos, silver champagne urn */}
-              <div className="mt-4 max-w-[420px] mx-auto">
-                <BallroomTableVignette />
-              </div>
+              <FilmFoot video="04-wine-cellar-loop.mp4" still="04-wine-cellar-still.jpg" />
             </div>
           </div>
         )}
@@ -1011,11 +992,8 @@ export const ProposalHotelJourneyView = ({
                     </div>
                   </div>
 
-                  {/* Emerald velvet club chair, glowing fringed lamp & whiskey vignette */}
-                  <div className="max-w-[340px] lg:max-w-[380px] mx-auto w-full">
-                    <LoungeChairVignette />
-                  </div>
                 </div>
+                <FilmFoot video="05-lounge-loop.mp4" still="05-lounge-still.jpg" className="hj-film-foot--lounge" />
               </div>
             );
           }}
@@ -1074,9 +1052,7 @@ export const ProposalHotelJourneyView = ({
                 })}
               </div>
 
-              <div className="mt-7 max-w-[360px] mx-auto">
-                <HousekeepingTurndownVignette />
-              </div>
+              <StationeryAccent kind="seal" />
             </div>
           )}
         </HotelRoom>
