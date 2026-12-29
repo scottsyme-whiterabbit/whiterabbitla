@@ -5,8 +5,6 @@ import "@/components/proposal-journey/hotel-journey.css";
 import { SendOffCurtainStage, ValetCurtain } from "@/components/proposal-journey/ValetCurtain";
 import { useJourneyAnalytics } from "@/components/proposal-journey/useJourneyAnalytics";
 import {
-  GameRoomCasinoVignette,
-  LobbyDeskVignette,
   HousekeepingBrassEyelet,
   LoungeMonogramCrest,
   SetupArchFrame,
@@ -109,7 +107,7 @@ const ELEVATOR_FLOORS = [
   { id: "room-concierge", label: "Concierge", code: "C" },
   { id: "room-back-of-house", label: "Planners", code: "P" },
   { id: "room-housekeeping", label: "FAQ", code: "H" },
-  { id: "room-game-room", label: "Reserve", code: "D" },
+  { id: "room-game-room", label: "The Private Table", code: "T" },
 ];
 
 /** Derives morning / afternoon / evening heading from the first timeline item. */
@@ -487,10 +485,7 @@ export const ProposalHotelJourneyView = ({
               />
             </div>
 
-            {/* Concierge desk vignette: bell, book, antique key with swaying tassel */}
-            <div className="mt-6 max-w-[420px] mx-auto">
-              <LobbyDeskVignette />
-            </div>
+            <FilmFoot video="00-lobby-loop.mp4" still="00-lobby-still.jpg" />
           </div>
         )}
       </HotelRoom>
@@ -985,15 +980,6 @@ export const ProposalHotelJourneyView = ({
               ))}
             </ul>
 
-            <div className="mt-6 text-center">
-              <a
-                href="mailto:scott.syme@whiterabbitla.com?subject=W-9%20%2F%20COI%20Request"
-                className="hj-btn-outline"
-              >
-                Request W-9 or COI
-              </a>
-            </div>
-
             <StationeryAccent kind="keys" />
           </div>
         )}
@@ -1096,9 +1082,9 @@ export const ProposalHotelJourneyView = ({
         <HotelRoom id="room-game-room" wallClass="hj-wall-lacquer-sunburst" wide onEnterView={setActiveFloorId}>
           {({ seen }) => (
             <div className="hj-card hj-card--ziggurat hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
-              <div className="hj-split-desktop">
+              <div className="hj-split-desktop hj-centered-content">
                 <div className="text-center">
-                  <p className="hj-eyebrow">The Game Room</p>
+                  <p className="hj-eyebrow">THE PRIVATE TABLE</p>
                   <p className="hj-sub-eyebrow">Reserving the Date</p>
                   <div className="hj-rule"><span className="hj-rule-diamond" /></div>
                   <h2 className="hj-heading italic">Confirming Your Reservation</h2>
@@ -1135,11 +1121,8 @@ export const ProposalHotelJourneyView = ({
                   </div>
                 </div>
 
-                {/* Emerald felt casino table with rotating perspective roulette wheel + tumble-once dice */}
-                <div className="w-full">
-                  <GameRoomCasinoVignette tumbled={seen} />
-                </div>
               </div>
+              <FilmFoot video="07-reservation-loop.mp4" still="07-reservation-still.jpg" />
             </div>
           )}
         </HotelRoom>
