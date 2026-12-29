@@ -87,6 +87,13 @@ const INSTAGRAM_REELS = [
 ];
 
 const HOTEL_TIER_DISPLAY_NAMES = ["The Salon", "The Grand Suite", "The Penthouse"];
+const HOTEL_TIER_COMPLIMENTS = [
+  "An additional half hour of close-up magic, extended with my compliments.",
+  "The Afterglow, with my compliments: thirty quiet minutes after the show over a final pour.",
+  "The Afterglow, with my compliments: a private thirty-minute wind-down over a final pour for your inner circle.",
+];
+const isHotelTierCompliment = (item: string) =>
+  HOTEL_TIER_COMPLIMENTS.some((line) => line.toLowerCase() === item.trim().toLowerCase());
 
 const TIMELINE_TITLES = [
   "Arrival and Setting",
@@ -322,7 +329,7 @@ export const ProposalHotelJourneyView = ({
   };
 
   // Tier display items: for 2nd/3rd tiers, lead with "Everything in The Salon, plus..." without duplication
-  const activeTierDisplay = useMemo(() => {
+  const baseTierDisplay = useMemo(() => {
     if (!activeTier) return { lead: null as string | null, items: [] as string[] };
     const firstItemsNorm = new Set((data.tiers[0]?.items ?? []).map((s) => s.trim().toLowerCase()));
     const alreadyHasLead = activeTier.items.some((it) => /^everything in /i.test(it.trim()));
@@ -340,6 +347,21 @@ export const ProposalHotelJourneyView = ({
       items: (filtered.length > 0 ? filtered : activeTier.items).map(v2TierItemDisplay),
     };
   }, [activeTier, data.tiers, selectedTierIdx]);
+
+  // Display-only final lines. Custom client highlights retain their content and stored data.
+  const activeTierDisplay = useMemo(() => {
+    if (!activeTier) return baseTierDisplay;
+    const existing = baseTierDisplay.items.filter(isHotelTierCompliment);
+    const remaining = baseTierDisplay.items.filter((item) => !isHotelTierCompliment(item));
+    if (isSampleRoute && data.tiers.length === 3 && HOTEL_TIER_COMPLIMENTS[selectedTierIdx]) {
+      return {
+        lead: baseTierDisplay.lead,
+        items: [...remaining, HOTEL_TIER_COMPLIMENTS[selectedTierIdx]],
+      };
+    }
+    if (!existing.length) return baseTierDisplay;
+    return { lead: baseTierDisplay.lead, items: [...remaining, ...existing] };
+  }, [activeTier, baseTierDisplay, data.tiers.length, isSampleRoute, selectedTierIdx]);
 
   const displayTierTabName = (tier: Tier, idx: number) => {
     if (data.tiers.length === 3 && HOTEL_TIER_DISPLAY_NAMES[idx]) {
