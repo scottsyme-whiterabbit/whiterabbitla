@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Instagram, Linkedin, Plus, Minus } from "lucide-react";
 import "@/components/proposal-journey/hotel-journey.css";
-import { EmeraldSideCurtains, ValetCurtain } from "@/components/proposal-journey/ValetCurtain";
+import { SendOffCurtainStage, ValetCurtain } from "@/components/proposal-journey/ValetCurtain";
 import {
   BallroomChandelier,
   BallroomTableVignette,
@@ -14,9 +14,14 @@ import {
   HousekeepingTurndownVignette,
   LobbyDeskVignette,
   LoungeChairVignette,
+  ConciergeCornerOrnaments,
+  HousekeepingBrassEyelet,
+  LoungeMonogramCrest,
+  SetupArchFrame,
+  SetupRectFrame,
   SuitesTrolleyVignette,
   TimelineIcon,
-  ValetLaurelTrees,
+  ValetArchHeroFrame,
 } from "@/components/proposal-journey/HotelVignettes";
 import SignAgreementModal from "@/components/SignAgreementModal";
 import SignatureReveal from "@/components/proposal/SignatureReveal";
@@ -400,63 +405,41 @@ export const ProposalHotelJourneyView = ({
       {/* ====================================================================
           02. VALET ARCH — Personalized Hero
           ==================================================================== */}
-      <section
-        id="room-arch"
-        data-inview="true"
-        className="relative min-h-[86vh] flex items-center justify-center py-24 sm:py-32 px-5 overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 60% at 50% 42%, #e6d5b6 0%, #c8ae82 46%, #13281c 92%)",
-        }}
-      >
-        <EmeraldSideCurtains narrowAmount={0} showGlow />
-        <ValetLaurelTrees />
+      <section id="room-arch" data-inview="true" className="relative overflow-hidden">
+        <ValetArchHeroFrame>
+          <div ref={archFocusRef} tabIndex={-1} className="w-full focus:outline-none">
+            <p className="hj-eyebrow text-[9px] sm:text-[10px]">White Rabbit LA</p>
+            <div className="hj-rule my-2">
+              <span className="hj-rule-diamond" />
+            </div>
+            <p className="font-serif italic text-sm sm:text-base text-[#594737] mt-1.5">
+              An {dayPeriod} Prepared For
+            </p>
+            <h1 className="font-serif text-[22px] sm:text-[30px] leading-[1.12] text-[#2b1f16] mt-2 break-words">
+              {clientFullName || "Our Distinguished Host"}
+            </h1>
 
-        {/* Warm limestone archway card (no key on the arch per SPEC) */}
-        <div
-          ref={archFocusRef}
-          tabIndex={-1}
-          className="relative z-20 w-full max-w-[440px] sm:max-w-[540px] mx-auto px-7 sm:px-12 pt-16 sm:pt-20 pb-14 sm:pb-16 text-center focus:outline-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 25%, #f9f2e4 0%, #efe2c9 72%, #e4d2b2 100%)",
-            borderRadius: "240px 240px 14px 14px / 150px 150px 14px 14px",
-            border: "2px solid #c6a15b",
-            boxShadow:
-              "0 28px 70px rgba(0,0,0,0.52), inset 0 0 0 7px #efe2c9, inset 0 0 0 8px rgba(198,161,91,0.72)",
-          }}
-        >
-          <p className="hj-eyebrow">White Rabbit LA</p>
-          <div className="hj-rule">
-            <span className="hj-rule-diamond" />
+            {data.event_type && (
+              <p className="mt-2.5 font-sans text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#594737]">
+                {data.event_type}
+              </p>
+            )}
+            {data.venue && (
+              <p className="mt-1.5 font-serif text-sm sm:text-base leading-snug text-[#2b1f16] break-words">
+                {data.venue}
+              </p>
+            )}
+            {data.event_date && (
+              <p className="mt-1.5 font-sans text-[10px] tracking-[0.2em] uppercase text-[#78634d]">
+                {data.event_date}
+              </p>
+            )}
+
+            <p className="mt-5 font-serif italic text-base sm:text-lg text-[#3b2c1e]">
+              Suspend Everything
+            </p>
           </div>
-          <p className="font-serif italic text-base sm:text-lg text-[#594737] mt-3">
-            An {dayPeriod} Prepared For
-          </p>
-          <h1 className="hj-heading mt-3 break-words">
-            {clientFullName || "Our Distinguished Host"}
-          </h1>
-
-          {data.event_type && (
-            <p className="mt-4 font-sans text-xs sm:text-[13px] tracking-[0.24em] uppercase text-[#594737]">
-              {data.event_type}
-            </p>
-          )}
-          {data.venue && (
-            <p className="mt-2 font-serif text-lg sm:text-xl text-[#2b1f16] break-words">
-              {data.venue}
-            </p>
-          )}
-          {data.event_date && (
-            <p className="mt-2 font-sans text-xs tracking-[0.22em] uppercase text-[#78634d]">
-              {data.event_date}
-            </p>
-          )}
-
-          <p className="mt-8 font-serif italic text-lg sm:text-xl text-[#3b2c1e]">
-            Suspend Everything
-          </p>
-        </div>
+        </ValetArchHeroFrame>
       </section>
 
       {/* ====================================================================
@@ -516,7 +499,7 @@ export const ProposalHotelJourneyView = ({
           04. THE BAR — How the Morning / Afternoon / Evening Unfolds
           ==================================================================== */}
       {data.timeline && data.timeline.length > 0 && (
-        <HotelRoom id="room-bar" wallClass="hj-wall-deco-espresso" onEnterView={setActiveFloorId}>
+        <HotelRoom id="room-bar" wallClass="hj-wall-bar" onEnterView={setActiveFloorId}>
           {({ seen }) => (
             <div className="hj-card hj-card--arched hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
               <p className="hj-eyebrow">The Bar</p>
@@ -762,15 +745,10 @@ export const ProposalHotelJourneyView = ({
                 <div className={`mt-8 grid gap-8 items-start ${showStageAndTable && showTablePiece ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 max-w-[400px] mx-auto"}`}>
                   {showStageAndTable && (
                     <div className="text-center">
-                      <div className="overflow-hidden border-2 border-[#a8823c] bg-[#0e2218] aspect-[4/3]">
-                        <img
-                          src={setupStage}
-                          alt="Emerald velvet stage curtains on a black frame"
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                      <SetupRectFrame
+                        photoSrc={setupStage}
+                        photoAlt="Emerald velvet stage curtains on a black frame"
+                      />
                       <p className="mt-4 font-sans text-[11px] font-semibold tracking-[0.24em] uppercase text-[#8c682c]">
                         The Stage
                       </p>
@@ -782,15 +760,10 @@ export const ProposalHotelJourneyView = ({
 
                   {showTablePiece && (
                     <div className="text-center">
-                      <div className="overflow-hidden rounded-t-[180px] border-2 border-[#a8823c] bg-[#0e2218] aspect-[4/5] max-w-[320px] mx-auto">
-                        <img
-                          src={setupTable}
-                          alt="Cocktail table dressed in emerald velvet and gold fringe"
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                      <SetupArchFrame
+                        photoSrc={setupTable}
+                        photoAlt="Cocktail table dressed in emerald velvet and gold fringe"
+                      />
                       <p className="mt-4 font-sans text-[11px] font-semibold tracking-[0.24em] uppercase text-[#8c682c]">
                         The Table
                       </p>
@@ -810,10 +783,11 @@ export const ProposalHotelJourneyView = ({
           10. THE CONCIERGE — What Happens Next
           ==================================================================== */}
       {!reservation && (
-        <HotelRoom id="room-concierge" wallClass="hj-wall-damask-green" onEnterView={setActiveFloorId}>
+        <HotelRoom id="room-concierge" wallClass="hj-wall-concierge" onEnterView={setActiveFloorId}>
           {({ seen }) => (
-            <div className="hj-card hj-card--stationery hj-reveal text-center" data-ready="true" data-seen={seen ? "true" : "false"}>
-              <p className="hj-eyebrow">The Concierge</p>
+            <div className="hj-card hj-card--stationery hj-reveal text-center relative overflow-hidden" data-ready="true" data-seen={seen ? "true" : "false"}>
+              <ConciergeCornerOrnaments />
+              <p className="hj-eyebrow relative z-10">The Concierge</p>
               <div className="hj-rule"><span className="hj-rule-diamond" /></div>
               <h2 className="hj-heading italic">What Happens Next</h2>
 
@@ -963,8 +937,8 @@ export const ProposalHotelJourneyView = ({
                       if (e.key === "ArrowRight") nextReview();
                     }}
                   >
-                    {/* WR hotel letterhead monogram */}
-                    <p className="font-serif text-3xl tracking-[0.06em] text-[#8c682c]">WR</p>
+                    {/* Painted gold WR hotel letterhead monogram */}
+                    <LoungeMonogramCrest />
                     <p className="hj-eyebrow mt-2">The Lounge</p>
                     <p className="hj-sub-eyebrow">A Few Words from the Room</p>
                     <div className="hj-rule"><span className="hj-rule-diamond" /></div>
@@ -1055,11 +1029,8 @@ export const ProposalHotelJourneyView = ({
         <HotelRoom id="room-housekeeping" wallClass="hj-wall-damask-espresso" onEnterView={setActiveFloorId}>
           {({ seen }) => (
             <div className="hj-card hj-card--linen-tag hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
-              {/* Brass linen-tag eyelet at top */}
-              <div
-                aria-hidden="true"
-                className="w-5 h-5 rounded-full mx-auto -mt-8 mb-5 border-[3px] border-[#9c7632] bg-[#1c130d] shadow-inner"
-              />
+              {/* Painted brass linen-tag eyelet at top */}
+              <HousekeepingBrassEyelet />
               <p className="hj-eyebrow">Housekeeping</p>
               <p className="hj-sub-eyebrow">Before You Decide</p>
               <div className="hj-rule"><span className="hj-rule-diamond" /></div>
@@ -1199,7 +1170,7 @@ export const ProposalHotelJourneyView = ({
         style={{ backgroundColor: "#071810" }}
       >
         {/* Exact same emerald velvet curtains as Room 01, gently narrowing on scroll */}
-        <EmeraldSideCurtains narrowAmount={sendoffProgress} showGlow />
+        <SendOffCurtainStage narrowAmount={sendoffProgress} />
 
         <div className="relative z-20 w-full max-w-[420px] sm:max-w-[500px] mx-auto">
           <div className="hj-card hj-card--stationery text-center">
