@@ -609,7 +609,7 @@ export const ProposalHotelJourneyView = ({
               />
             </div>
 
-            <FilmFoot video="00-lobby-loop.mp4?v=lobby2" still="00-lobby-still.jpg" />
+            <FilmFoot video="00-lobby-loop.mp4?v=lobby5" still="00-lobby-still.jpg?v=lobby5" />
           </div>
         )}
       </HotelRoom>
