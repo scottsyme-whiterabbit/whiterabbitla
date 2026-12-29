@@ -3,8 +3,8 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Instagram, Linkedin, Plus, Minus } from "lucide-react";
 import "@/components/proposal-journey/hotel-journey.css";
 import { SendOffCurtainStage, ValetCurtain } from "@/components/proposal-journey/ValetCurtain";
+import { useJourneyAnalytics } from "@/components/proposal-journey/useJourneyAnalytics";
 import {
-  BallroomChandelier,
   GameRoomCasinoVignette,
   LobbyDeskVignette,
   HousekeepingBrassEyelet,
@@ -59,6 +59,8 @@ import hyattLogo from "@/assets/logos/normalized/hyatt.png";
 import rivianLogo from "@/assets/logos/normalized/rivian.png";
 import sohohouseLogo from "@/assets/logos/sohohouse-new.png";
 
+const JOURNEY_GALLERY_7 = "/images/proposal-journey/proposal-gallery-7.webp";
+
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
@@ -100,12 +102,12 @@ const ELEVATOR_FLOORS = [
   { id: "room-arch", label: "Valet", code: "V" },
   { id: "room-lobby", label: "The Lobby", code: "L" },
   { id: "room-bar", label: "The Bar", code: "B" },
-  { id: "room-gallery", label: "The Gallery", code: "G" },
   { id: "room-suites", label: "The Suites", code: "S" },
-  { id: "room-concierge", label: "Concierge", code: "C" },
-  { id: "room-back-of-house", label: "Planners", code: "P" },
+  { id: "room-gallery", label: "The Gallery", code: "G" },
   { id: "room-ballroom", label: "Wine Cellar", code: "R" },
   { id: "room-lounge", label: "The Lounge", code: "Q" },
+  { id: "room-concierge", label: "Concierge", code: "C" },
+  { id: "room-back-of-house", label: "Planners", code: "P" },
   { id: "room-housekeeping", label: "FAQ", code: "H" },
   { id: "room-game-room", label: "Reserve", code: "D" },
 ];
@@ -238,7 +240,7 @@ export const ProposalHotelJourneyView = ({
   }, [data.gallery_photos, data.template_v2]);
 
   const gallerySrcs = useMemo(
-    () => galleryKeys.map((k) => photoKeyToSrc(k)).filter(Boolean) as string[],
+    () => galleryKeys.map((k) => k === "gallery-7" ? JOURNEY_GALLERY_7 : photoKeyToSrc(k)).filter(Boolean) as string[],
     [galleryKeys]
   );
 
@@ -258,6 +260,8 @@ export const ProposalHotelJourneyView = ({
 
   const showStageAndTable = setupResolution.pieces.stage;
   const showTablePiece = setupResolution.pieces.table || !setupResolution.pieces.stage;
+
+  const trackReelClick = useJourneyAnalytics(slug || "demo", curtainOpen);
 
   // Pause animations when browser tab is hidden
   useEffect(() => {
@@ -568,46 +572,6 @@ export const ProposalHotelJourneyView = ({
       )}
 
       {/* ====================================================================
-          05. THE GALLERY — Past Evenings (Real Photos Only)
-          ==================================================================== */}
-      {!data.omit_photography && gallerySrcs.length > 0 && (
-        <HotelRoom id="room-gallery" wallClass="hj-wall-damask-slate" wide onEnterView={setActiveFloorId}>
-          {({ seen }) => (
-            <div className="hj-card hj-card--concave hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
-              <p className="hj-eyebrow">The Gallery</p>
-              <div className="hj-rule"><span className="hj-rule-diamond" /></div>
-              <h2 className="hj-heading italic">Past Evenings</h2>
-
-              <div className="mt-7 grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-                {gallerySrcs.slice(0, 6).map((src, i) => (
-                  <div
-                    key={`gal-${i}`}
-                    className="aspect-[4/3] overflow-hidden border-2 border-[#a8823c] bg-[#1a1815] shadow-sm"
-                  >
-                    <img
-                      src={src}
-                      alt={`White Rabbit LA performance moment ${i + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-7 text-center">
-                <a href="/experience/gallery" className="hj-btn-outline">
-                  View Full Gallery
-                </a>
-              </div>
-
-              <FilmFoot video="03-terrace-loop.mp4" still="03-terrace-still.jpg" className="hj-film-foot--after-action" />
-            </div>
-          )}
-        </HotelRoom>
-      )}
-
-      {/* ====================================================================
           08. THE SUITES — Packages (Highest Priority) + 09. YOUR SETUP
           ==================================================================== */}
       <HotelRoom id="room-suites" wallClass="hj-wall-deco-espresso" wide onEnterView={setActiveFloorId}>
@@ -638,7 +602,7 @@ export const ProposalHotelJourneyView = ({
             ) : (
               data.tiers.length > 0 && activeTier && (
                 <div className="hj-card hj-card--chamfered hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
-                  <div className="hj-split-desktop">
+                  <div className="hj-split-desktop hj-centered-content">
                     <div>
                       <p className="hj-eyebrow">The Suites</p>
                       <div className="hj-rule"><span className="hj-rule-diamond" /></div>
@@ -769,85 +733,44 @@ export const ProposalHotelJourneyView = ({
       </HotelRoom>
 
       {/* ====================================================================
-          10. THE CONCIERGE — What Happens Next
+          05. THE GALLERY — Past Evenings (Real Photos Only)
           ==================================================================== */}
-      {!reservation && (
-        <HotelRoom id="room-concierge" wallClass="hj-wall-concierge" onEnterView={setActiveFloorId}>
+      {!data.omit_photography && gallerySrcs.length > 0 && (
+        <HotelRoom id="room-gallery" wallClass="hj-wall-damask-slate" wide onEnterView={setActiveFloorId}>
           {({ seen }) => (
-            <div className="hj-card hj-card--stationery hj-reveal text-center relative overflow-hidden" data-ready="true" data-seen={seen ? "true" : "false"}>
-              <StationeryCorners />
-              <p className="hj-eyebrow relative z-10">The Concierge</p>
+            <div className="hj-card hj-card--concave hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
+              <p className="hj-eyebrow">The Gallery</p>
               <div className="hj-rule"><span className="hj-rule-diamond" /></div>
-              <h2 className="hj-heading italic">What Happens Next</h2>
+              <h2 className="hj-heading italic">Past Evenings</h2>
 
-              <div className="mt-8 max-w-[440px] mx-auto divide-y divide-[#c6a15b]/45">
-                <div className="py-5">
-                  <p className="font-sans text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8c682c]">Step One</p>
-                  <h3 className="mt-1 font-serif text-2xl text-[#2b1f16]">Choose your accommodations</h3>
-                  <p className="mt-1.5 hj-body">One click opens the agreement.</p>
-                </div>
-                <div className="py-5">
-                  <p className="font-sans text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8c682c]">Step Two</p>
-                  <h3 className="mt-1 font-serif text-2xl text-[#2b1f16]">Sign in a minute</h3>
-                  <p className="mt-1.5 hj-body">Your copy arrives by email.</p>
-                </div>
-                <div className="py-5">
-                  <p className="font-sans text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8c682c]">Step Three</p>
-                  <h3 className="mt-1 font-serif text-2xl text-[#2b1f16]">Deposit holds the date</h3>
-                  <p className="mt-1.5 hj-body">
-                    The balance is due the day before the show. A reminder arrives the week of your event.
-                  </p>
-                </div>
+              <div className="mt-7 grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+                {gallerySrcs.slice(0, 6).map((src, i) => (
+                  <div
+                    key={`gal-${i}`}
+                    className="aspect-[4/3] overflow-hidden border-2 border-[#a8823c] bg-[#1a1815] shadow-sm"
+                  >
+                    <img
+                      src={src}
+                      alt={`White Rabbit LA performance moment ${i + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
               </div>
 
-              <StationeryAccent kind="bell" />
+              <div className="mt-7 text-center">
+                <a href="/experience/gallery" className="hj-btn-outline">
+                  View Full Gallery
+                </a>
+              </div>
+
+              <FilmFoot video="03-terrace-loop.mp4" still="03-terrace-still.jpg" className="hj-film-foot--after-action" />
             </div>
           )}
         </HotelRoom>
       )}
-
-      {/* ====================================================================
-          11. BACK OF HOUSE — Consider It Handled (For Planners & Producers)
-          ==================================================================== */}
-      <HotelRoom id="room-back-of-house" wallClass="hj-wall-damask-navy" onEnterView={setActiveFloorId}>
-        {({ seen }) => (
-          <div className="hj-card hj-card--arched hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
-            <p className="hj-eyebrow">Back of House</p>
-            <p className="hj-sub-eyebrow">For Planners and Producers</p>
-            <div className="hj-rule"><span className="hj-rule-diamond" /></div>
-            <h2 className="hj-heading italic">Consider It Handled</h2>
-
-            <p className="mt-5 max-w-[440px] mx-auto text-center font-serif text-xl sm:text-2xl text-[#2b1f16] leading-snug">
-              I book easily and I make the person who booked me look good.
-            </p>
-
-            <ul className="mt-7 max-w-[460px] mx-auto divide-y divide-[#c6a15b]/40 text-sm sm:text-[15px] text-[#3f3125]">
-              {[
-                "Fully self-contained, I bring my own lighting, drapes and sound",
-                "Fully insured: $1M per occurrence, $2M aggregate. A certificate of insurance for your venue, on request.",
-                "One pre-event call so your run of show is exact",
-                "I wrap the moment your planner says, to the minute.",
-              ].map((bullet, idx) => (
-                <li key={idx} className="py-3.5 flex items-start gap-3">
-                  <span aria-hidden="true" className="text-[#9a7432] mt-0.5">◆</span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 text-center">
-              <a
-                href="mailto:scott.syme@whiterabbitla.com?subject=W-9%20%2F%20COI%20Request"
-                className="hj-btn-outline"
-              >
-                Request W-9 or COI
-              </a>
-            </div>
-
-            <StationeryAccent kind="keys" />
-          </div>
-        )}
-      </HotelRoom>
 
       {/* ====================================================================
           06. THE BALLROOM — In Good Company (12 Approved Real Logos)
@@ -855,11 +778,6 @@ export const ProposalHotelJourneyView = ({
       <HotelRoom id="room-ballroom" wallClass="hj-wall-walnut-deco" wide onEnterView={setActiveFloorId}>
         {({ seen }) => (
           <div className="hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
-            {/* Black wrought-iron crown chandelier positioned high above the mirror card */}
-            <div className="-mb-7 relative z-20">
-              <BallroomChandelier />
-            </div>
-
             <div className="hj-card hj-card--arched">
               <p className="hj-eyebrow">The Wine Cellar</p>
               <p className="hj-sub-eyebrow">In Good Company</p>
@@ -897,7 +815,7 @@ export const ProposalHotelJourneyView = ({
             const currentReview = reviews[reviewIdx % reviews.length];
             return (
               <div className="hj-card hj-card--letterhead hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
-                <div className="hj-split-desktop">
+                <div className="hj-split-desktop hj-centered-content">
                   <div
                     className="text-center"
                     style={{ touchAction: "pan-y" }}
@@ -1001,6 +919,87 @@ export const ProposalHotelJourneyView = ({
       )}
 
       {/* ====================================================================
+          10. THE CONCIERGE — What Happens Next
+          ==================================================================== */}
+      {!reservation && (
+        <HotelRoom id="room-concierge" wallClass="hj-wall-concierge" onEnterView={setActiveFloorId}>
+          {({ seen }) => (
+            <div className="hj-card hj-card--stationery hj-reveal text-center relative overflow-hidden" data-ready="true" data-seen={seen ? "true" : "false"}>
+              <StationeryCorners />
+              <p className="hj-eyebrow relative z-10">The Concierge</p>
+              <div className="hj-rule"><span className="hj-rule-diamond" /></div>
+              <h2 className="hj-heading italic">What Happens Next</h2>
+
+              <div className="mt-8 max-w-[440px] mx-auto divide-y divide-[#c6a15b]/45">
+                <div className="py-5">
+                  <p className="font-sans text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8c682c]">Step One</p>
+                  <h3 className="mt-1 font-serif text-2xl text-[#2b1f16]">Choose your accommodations</h3>
+                  <p className="mt-1.5 hj-body">One click opens the agreement.</p>
+                </div>
+                <div className="py-5">
+                  <p className="font-sans text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8c682c]">Step Two</p>
+                  <h3 className="mt-1 font-serif text-2xl text-[#2b1f16]">Sign in a minute</h3>
+                  <p className="mt-1.5 hj-body">Your copy arrives by email.</p>
+                </div>
+                <div className="py-5">
+                  <p className="font-sans text-[10px] font-semibold tracking-[0.28em] uppercase text-[#8c682c]">Step Three</p>
+                  <h3 className="mt-1 font-serif text-2xl text-[#2b1f16]">Deposit holds the date</h3>
+                  <p className="mt-1.5 hj-body">
+                    The balance is due the day before the show. A reminder arrives the week of your event.
+                  </p>
+                </div>
+              </div>
+
+              <StationeryAccent kind="bell" />
+            </div>
+          )}
+        </HotelRoom>
+      )}
+
+      {/* ====================================================================
+          11. BACK OF HOUSE — Consider It Handled (For Planners & Producers)
+          ==================================================================== */}
+      <HotelRoom id="room-back-of-house" wallClass="hj-wall-damask-navy" onEnterView={setActiveFloorId}>
+        {({ seen }) => (
+          <div className="hj-card hj-card--arched hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
+            <p className="hj-eyebrow">Back of House</p>
+            <p className="hj-sub-eyebrow">For Planners and Producers</p>
+            <div className="hj-rule"><span className="hj-rule-diamond" /></div>
+            <h2 className="hj-heading italic">Consider It Handled</h2>
+
+            <p className="mt-5 max-w-[440px] mx-auto text-center font-serif text-xl sm:text-2xl text-[#2b1f16] leading-snug">
+              I book easily and I make the person who booked me look good.
+            </p>
+
+            <ul className="mt-7 max-w-[460px] mx-auto divide-y divide-[#c6a15b]/40 text-sm sm:text-[15px] text-[#3f3125]">
+              {[
+                "Fully self-contained, I bring my own lighting, drapes and sound",
+                "Fully insured: $1M per occurrence, $2M aggregate. A certificate of insurance for your venue, on request.",
+                "One pre-event call so your run of show is exact",
+                "I wrap the moment your planner says, to the minute.",
+              ].map((bullet, idx) => (
+                <li key={idx} className="py-3.5 flex items-start gap-3">
+                  <span aria-hidden="true" className="text-[#9a7432] mt-0.5">◆</span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 text-center">
+              <a
+                href="mailto:scott.syme@whiterabbitla.com?subject=W-9%20%2F%20COI%20Request"
+                className="hj-btn-outline"
+              >
+                Request W-9 or COI
+              </a>
+            </div>
+
+            <StationeryAccent kind="keys" />
+          </div>
+        )}
+      </HotelRoom>
+
+      {/* ====================================================================
           12. HOUSEKEEPING — FAQ Accordion (Backend Questions & Answers)
           ==================================================================== */}
       {data.faqs && data.faqs.length > 0 && (
@@ -1075,6 +1074,8 @@ export const ProposalHotelJourneyView = ({
                 <a
                   key={href}
                   href={href}
+                  onClick={() => trackReelClick(idx + 1, href)}
+                  onAuxClick={(e) => { if (e.button === 1) trackReelClick(idx + 1, href); }}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hj-btn-outline w-full"
