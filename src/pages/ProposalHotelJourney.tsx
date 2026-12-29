@@ -34,6 +34,7 @@ import { v2TierItemDisplay } from "@/lib/proposalV2";
 import { adminViewHeaders } from "@/lib/adminAuth";
 import { formatStartTime12h } from "../../supabase/functions/_shared/package-timing";
 import { reservationPaymentDisplay } from "../../supabase/functions/_shared/payment-choice";
+import { parsePriceToCents } from "../../supabase/functions/_shared/price-cents";
 import { isShortNoticeEvent } from "../../supabase/functions/_shared/event-date";
 import { V2_SHORT_NOTICE_PAGE_PAYMENT } from "../../supabase/functions/_shared/agreement-terms";
 
@@ -347,12 +348,7 @@ export const ProposalHotelJourneyView = ({
   const clientFullName = `${data.first_name ?? ""} ${data.last_name ?? ""}`.trim();
   const isShortNotice = isShortNoticeEvent(data.event_date);
   const v2Payment = reservation
-    ? reservationPaymentDisplay({
-        payment_choice: reservation.payment_choice,
-        deposit_paid: reservation.deposit_paid,
-        paid_in_full: reservation.paid_in_full,
-        event_date: data.event_date,
-      })
+    ? reservationPaymentDisplay(reservation, signedTier ? parsePriceToCents(signedTier.price) : null)
     : null;
 
   const prevReview = () => setReviewIdx((i) => (i - 1 + reviews.length) % reviews.length);
@@ -978,7 +974,7 @@ export const ProposalHotelJourneyView = ({
                     </div>
 
                     <blockquote className="mt-5 font-serif italic text-xl sm:text-2xl leading-relaxed text-[#2b1f16] max-w-[480px] mx-auto">
-                      &ldquo;{currentReview.quote}&rdquo;
+                      &ldquo;{currentReview.text}&rdquo;
                     </blockquote>
 
                     <div className="my-5 h-px w-16 mx-auto bg-[#c6a15b]/60" />
@@ -1153,7 +1149,7 @@ export const ProposalHotelJourneyView = ({
 
                   <p className="mt-5 hj-body max-w-[440px] mx-auto">
                     {isShortNotice
-                      ? V2_SHORT_NOTICE_PAGE_PAYMENT
+                      ? V2_SHORT_NOTICE_PAGE_PAYMENT.confirmation
                       : "A 50% deposit holds your date and locks the booking. The remaining 50% is due the day before the show."}
                   </p>
 
