@@ -1033,7 +1033,7 @@ export const ProposalHotelJourneyView = ({
                   </div>
 
                 </div>
-                <FilmFoot video="07-reservation-loop.mp4" still="07-reservation-still.jpg" className="hj-film-foot--lounge" />
+                <FilmFoot video="07-reservation-loop.mp4?v=ios31" still="07-reservation-still.jpg" className="hj-film-foot--lounge" />
               </div>
             );
           }}
@@ -1249,7 +1249,7 @@ export const ProposalHotelJourneyView = ({
                 </div>
 
               </div>
-              <FilmFoot video="wr-silver-cloche-reveal-loop.mp4" still="wr-silver-cloche-reveal-exact-logo.jpg" className="hj-film-foot--cloche" portrait />
+              <FilmFoot video="wr-silver-cloche-reveal-loop.mp4?v=ios31" still="wr-silver-cloche-reveal-exact-logo.jpg" className="hj-film-foot--cloche" portrait />
             </div>
           )}
         </HotelRoom>
