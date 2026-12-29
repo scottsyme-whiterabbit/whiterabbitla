@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Instagram, Linkedin, Plus, Minus } from "lucide-react";
 import "@/components/proposal-journey/hotel-journey.css";
 import { SendOffCurtainStage, ValetCurtain } from "@/components/proposal-journey/ValetCurtain";
+import { ClocheIntro } from "@/components/proposal-journey/ClocheIntro";
 import { useJourneyAnalytics } from "@/components/proposal-journey/useJourneyAnalytics";
 import {
   HousekeepingBrassEyelet,
@@ -255,6 +256,7 @@ export const ProposalHotelJourneyView = ({
     () => skipCurtainParam || prefersReducedMotion() || Boolean(slug && hasOpenedProposal(slug))
   );
   const [forceOpenCurtain, setForceOpenCurtain] = useState(false);
+  const [clocheEntering, setClocheEntering] = useState(false);
   const [pendingScrollToSuites, setPendingScrollToSuites] = useState(false);
 
   // Recommended default tier index
@@ -447,7 +449,14 @@ export const ProposalHotelJourneyView = ({
 
       {/* 01. VALET CURTAIN (bell-pull tassel interaction) */}
       {!curtainOpen && (
-        <ValetCurtain forceOpen={forceOpenCurtain} onOpened={handleCurtainOpened} />
+        <>
+          <ValetCurtain
+            forceOpen={forceOpenCurtain || clocheEntering}
+            autoPart={clocheEntering}
+            onOpened={handleCurtainOpened}
+          />
+          <ClocheIntro forceOpen={forceOpenCurtain} onEnter={() => setClocheEntering(true)} />
+        </>
       )}
 
       {/* Discreet Sticky Reserve Control (works from closed curtain too!) */}

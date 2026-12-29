@@ -5,6 +5,8 @@ import { PaintedLayer } from "./HotelVignettes";
 interface ValetCurtainProps {
   /** Programmatically open the curtain (e.g., when sticky Reserve is tapped while closed). */
   forceOpen?: boolean;
+  /** Part the curtains directly after the introductory film, without pulling the tassel. */
+  autoPart?: boolean;
   onOpened: () => void;
 }
 
@@ -67,7 +69,7 @@ export const SendOffCurtainStage = ({
  * Uses all 6 approved painted production layers from 01-valet-curtain/ (WebP + PNG fallback)
  * while preserving the exact bell-pull drag/tap/keyboard/reduced-motion interaction.
  */
-export const ValetCurtain = ({ forceOpen, onOpened }: ValetCurtainProps) => {
+export const ValetCurtain = ({ forceOpen, autoPart = false, onOpened }: ValetCurtainProps) => {
   const [phase, setPhase] = useState<"closed" | "pulling" | "parting" | "gone">("closed");
   const [dragY, setDragY] = useState(0);
   const draggingRef = useRef(false);
@@ -85,6 +87,15 @@ export const ValetCurtain = ({ forceOpen, onOpened }: ValetCurtainProps) => {
       return;
     }
 
+    if (autoPart) {
+      setPhase("parting");
+      window.setTimeout(() => {
+        setPhase("gone");
+        onOpened();
+      }, 1400);
+      return;
+    }
+
     // Soft bell-pull downward yank + spring release before curtains part
     setPhase("pulling");
     setDragY(34);
@@ -96,7 +107,7 @@ export const ValetCurtain = ({ forceOpen, onOpened }: ValetCurtainProps) => {
         onOpened();
       }, 1400);
     }, 300);
-  }, [onOpened]);
+  }, [onOpened, autoPart]);
 
   useEffect(() => {
     if (forceOpen && !triggeredRef.current) {
