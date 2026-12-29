@@ -29,7 +29,7 @@ import { hasOpenedProposal, markProposalOpened, prefersReducedMotion } from "@/c
 import { DEFAULT_GALLERY_KEYS, V2_DEFAULT_GALLERY_KEYS, photoKeyToSrc, reviewsForProposal } from "@/data/proposalAssets";
 import { normalizeTiers } from "@/lib/proposalTiers";
 import { findSignedTier, resolveSetup, setupPiecesForTier } from "@/lib/proposalSetup";
-import { v2TierItemDisplay } from "@/lib/proposalV2";
+import { formatHoldMonthDay, v2TierItemDisplay } from "@/lib/proposalV2";
 import { adminViewHeaders } from "@/lib/adminAuth";
 import { formatStartTime12h } from "../../supabase/functions/_shared/package-timing";
 import { reservationPaymentDisplay } from "../../supabase/functions/_shared/payment-choice";
@@ -116,6 +116,57 @@ const ELEVATOR_FLOORS = [
   { id: "room-housekeeping", label: "FAQ", code: "H" },
   { id: "room-game-room", label: "The Private Table", code: "T" },
 ];
+
+const CastleFiligreeCorner = ({ position }: { position: string }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 48 48"
+    fill="none"
+    className="pointer-events-none absolute w-9 h-9 sm:w-11 sm:h-11 text-[#d8b875]"
+    style={{
+      ...(position.includes("t") ? { top: 12 } : { bottom: 12 }),
+      ...(position.includes("l") ? { left: 12 } : { right: 12 }),
+      transform: `scale(${position.includes("l") ? 1 : -1}, ${position.includes("t") ? 1 : -1})`,
+    }}
+  >
+    <path d="M2 44V15C2 7.8 7.8 2 15 2h29M7 32V16c0-5 4-9 9-9h16" stroke="currentColor" strokeWidth="1" />
+    <path d="M8 25c10 0 10-9 4-9-4 0-5 5-1 6 6 2 12-6 11-14M25 8c0 5-3 8-6 10" stroke="currentColor" strokeWidth="0.9" />
+    <path d="m2 2 4-1m17 13 3-3 3 3-3 3-3-3Z" stroke="currentColor" strokeWidth="0.8" />
+  </svg>
+);
+
+const CastleInvitation = () => (
+  <div id="journey-castle-invitation" className="hj-room hj-wall-damask-green">
+    <div className="hj-room-corridor" aria-hidden="true" />
+    <div className="hj-room-inner">
+      <div
+        className="relative text-center px-8 py-12 sm:px-14 sm:py-14"
+        style={{
+          background: "radial-gradient(ellipse at 50% 0%, #174330 0%, #0e2419 58%, #091b12 100%)",
+          border: "1px solid #c6a15b",
+          borderRadius: 4,
+          boxShadow: "inset 0 0 0 6px #0e2419, inset 0 0 0 7px rgba(216,184,117,0.65), 0 24px 60px rgba(0,0,0,0.45)",
+          color: "#f4ead7",
+        }}
+      >
+        {["tl", "tr", "bl", "br"].map((position) => <CastleFiligreeCorner key={position} position={position} />)}
+        <div aria-hidden="true" className="flex items-center justify-center gap-3 mb-6 text-[#e0bf7c]">
+          {[0, 1, 2].map((i) => (
+            <svg key={i} viewBox="0 0 24 24" className={i === 1 ? "w-5 h-5" : "w-3.5 h-3.5"} fill="currentColor">
+              <path d="m12 1.8 3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5 1.3-7.1-5.2-4.9 7.1-.9L12 1.8Z" />
+            </svg>
+          ))}
+        </div>
+        <p className="hj-eyebrow" style={{ color: "#e0bf7c" }}>WITH MY COMPLIMENTS</p>
+        <div className="hj-rule"><span className="hj-rule-diamond" style={{ borderColor: "#d8b875" }} /></div>
+        <h2 className="hj-heading italic" style={{ color: "#f7f0e1", textWrap: "balance" }}>Your invitation to the Magic Castle.</h2>
+        <p className="hj-body max-w-md mx-auto mt-5" style={{ color: "#f4ead7" }}>
+          This booking includes a guest invitation to the Magic Castle in Hollywood, by ticket or on my personal guest list.
+        </p>
+      </div>
+    </div>
+  </div>
+);
 
 /** Derives morning / afternoon / evening heading from the first timeline item. */
 function timeOfDayLabel(timeline: ProposalData["timeline"]): "Morning" | "Afternoon" | "Evening" {
@@ -363,6 +414,16 @@ export const ProposalHotelJourneyView = ({
     return { lead: baseTierDisplay.lead, items: [...remaining, ...existing] };
   }, [activeTier, baseTierDisplay, data.tiers.length, isSampleRoute, selectedTierIdx]);
 
+  const isV2 = data.template_v2 === true;
+  const v2HoldDisplay = !isV2 ? null
+    : data.hold_display !== undefined ? data.hold_display
+    : data.hold_mode === "off" ? null
+    : data.hold_mode === "competing" ? "competing" : "standard";
+  const v2HoldDate = isV2 ? formatHoldMonthDay(data.hold_until) : null;
+  const showHoldNotice = Boolean(v2HoldDisplay && v2HoldDate && !reservation);
+  const showCastleInvitation =
+    data.castle_invitation === true || (isSampleRoute === true && searchParams.get("castle") === "1");
+
   const displayTierTabName = (tier: Tier, idx: number) => {
     if (data.tiers.length === 3 && HOTEL_TIER_DISPLAY_NAMES[idx]) {
       return HOTEL_TIER_DISPLAY_NAMES[idx];
@@ -462,6 +523,31 @@ export const ProposalHotelJourneyView = ({
         </EntranceHero>
       </section>
 
+      {showHoldNotice && (
+        <section id="journey-hold-notice" className="relative bg-cream pt-12 pb-16 md:pt-16 md:pb-24 px-6">
+          <div className="max-w-2xl mx-auto space-y-6 text-center">
+            <div className="relative border border-forest-dark/10 px-6 py-8 md:px-10">
+              <span className="absolute top-0 left-0 w-4 h-px bg-gold/70" />
+              <span className="absolute top-0 left-0 w-px h-4 bg-gold/70" />
+              <span className="absolute top-0 right-0 w-4 h-px bg-gold/70" />
+              <span className="absolute top-0 right-0 w-px h-4 bg-gold/70" />
+              <span className="absolute bottom-0 left-0 w-4 h-px bg-gold/70" />
+              <span className="absolute bottom-0 left-0 w-px h-4 bg-gold/70" />
+              <span className="absolute bottom-0 right-0 w-4 h-px bg-gold/70" />
+              <span className="absolute bottom-0 right-0 w-px h-4 bg-gold/70" />
+              <p className="font-sans text-base leading-relaxed text-forest-dark/85">
+                This date is held for you until <span className="text-forest-dark font-medium">{v2HoldDate}</span>. Need a little more time? Call or email me and I'm happy to extend it. Until a date is reserved, it remains open to other clients.
+              </p>
+              {v2HoldDisplay === "competing" && (
+                <p className="font-sans text-base leading-relaxed text-forest-dark font-medium mt-4">
+                  FYI, another party currently holds this date. It's first come, first served from here.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ====================================================================
           03. THE LOBBY — A Note from Scott
           ==================================================================== */}
@@ -511,6 +597,8 @@ export const ProposalHotelJourneyView = ({
           </div>
         )}
       </HotelRoom>
+
+      {showCastleInvitation && <CastleInvitation />}
 
       {/* ====================================================================
           04. THE BAR — How the Morning / Afternoon / Evening Unfolds
