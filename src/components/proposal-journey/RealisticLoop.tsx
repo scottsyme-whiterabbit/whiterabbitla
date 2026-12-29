@@ -107,13 +107,24 @@ export const FilmFoot = ({
   video,
   still,
   className = "",
+  portrait = false,
 }: {
   video?: string;
   still: string;
   className?: string;
+  portrait?: boolean;
 }) => (
   <div className={`hj-film-foot ${className}`}>
-    <RealisticLoop video={video} still={still} />
+    {portrait ? (
+      <>
+        <img src={`${REALISTIC_BASE}/${still}`} alt="" aria-hidden="true" loading="lazy" decoding="async" className="hj-film-foot-ambient" />
+        <div className="hj-film-foot-portrait">
+          <RealisticLoop video={video} still={still} />
+        </div>
+      </>
+    ) : (
+      <RealisticLoop video={video} still={still} />
+    )}
   </div>
 );
 

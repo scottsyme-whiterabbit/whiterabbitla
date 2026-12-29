@@ -1550,3 +1550,98 @@
     mask-composite: intersect;
   }
 }
+
+/* ---------- Private Table: full 3:4 silver cloche loop ---------- */
+.hj-film-foot.hj-film-foot--cloche {
+  aspect-ratio: 3 / 4;
+  background: radial-gradient(ellipse at center, #302016 0%, #21150e 55%, #170e09 100%);
+}
+
+.hj-film-foot-ambient {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(32px) brightness(0.32) saturate(0.65);
+  pointer-events: none;
+}
+
+.hj-film-foot-portrait {
+  position: absolute;
+  inset: 0;
+  margin: 0 auto;
+  height: 100%;
+  width: 100%;
+}
+
+.hj-film-foot--cloche .hj-film-foot-portrait .hj-film-still,
+.hj-film-foot--cloche .hj-film-foot-portrait .hj-film-video {
+  object-fit: contain;
+}
+
+.hj-film-foot--cloche::after {
+  height: 12%;
+  background: linear-gradient(
+    180deg,
+    #f4ead7 0%,
+    rgba(244, 234, 215, 0.72) 28%,
+    rgba(244, 234, 215, 0.25) 65%,
+    rgba(244, 234, 215, 0) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .hj-film-foot.hj-film-foot--cloche {
+    aspect-ratio: auto;
+    height: 640px;
+  }
+
+  .hj-film-foot-portrait {
+    width: 480px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 97%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 97%, transparent 100%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hj-film-foot.hj-film-foot--cloche {
+    height: 720px;
+  }
+  .hj-film-foot-portrait {
+    width: 540px;
+  }
+}
+
+/* ---------- Signature Six default gallery ---------- */
+#room-gallery .hj-gallery-signature > div {
+  position: relative;
+  aspect-ratio: auto;
+  min-width: 0;
+}
+#room-gallery .hj-gallery-signature > div > img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 1023px) {
+  #room-gallery .hj-gallery-signature {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #room-gallery .hj-gallery-signature > div:nth-child(1) { grid-column: span 5; aspect-ratio: 3 / 4; }
+  #room-gallery .hj-gallery-signature > div:nth-child(2) { grid-column: span 7; }
+  #room-gallery .hj-gallery-signature > div:nth-child(3) { grid-column: span 6; aspect-ratio: 4 / 5; }
+  #room-gallery .hj-gallery-signature > div:nth-child(4) { grid-column: span 6; }
+  #room-gallery .hj-gallery-signature > div:nth-child(5) { grid-column: span 7; }
+  #room-gallery .hj-gallery-signature > div:nth-child(6) { grid-column: span 5; aspect-ratio: 3 / 4; }
+}
+
+@media (min-width: 1024px) {
+  #room-gallery .hj-gallery-signature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  #room-gallery .hj-gallery-signature > div:nth-child(3n + 1) {
+    aspect-ratio: 3 / 4;
+  }
+}

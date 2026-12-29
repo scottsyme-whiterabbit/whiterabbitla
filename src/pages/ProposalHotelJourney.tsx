@@ -3,7 +3,6 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Instagram, Linkedin, Plus, Minus } from "lucide-react";
 import "@/components/proposal-journey/hotel-journey.css";
 import { SendOffCurtainStage, ValetCurtain } from "@/components/proposal-journey/ValetCurtain";
-import { ClocheIntro } from "@/components/proposal-journey/ClocheIntro";
 import { useJourneyAnalytics } from "@/components/proposal-journey/useJourneyAnalytics";
 import {
   HousekeepingBrassEyelet,
@@ -59,6 +58,15 @@ import rivianLogo from "@/assets/logos/normalized/rivian.png";
 import sohohouseLogo from "@/assets/logos/sohohouse-new.png";
 
 const JOURNEY_GALLERY_7 = "/images/proposal-journey/proposal-gallery-7.webp";
+const JOURNEY_SIGNATURE_GALLERY = [
+  { src: "/images/proposal-journey/gallery/sig6-01.webp", alt: "Scott Syme performing beneath ballroom chandeliers", position: "50% 50%" },
+  { src: "/images/proposal-journey/gallery/sig6-02.webp", alt: "Scott Syme performing close-up card magic for guests", position: "50% 50%" },
+  { src: "/images/proposal-journey/gallery/sig6-03.webp", alt: "Scott Syme performing for guests at a private marble estate", position: "50% 55%" },
+  { src: "/images/proposal-journey/gallery/sig6-04.webp", alt: "Scott Syme showing his open hands during a close-up performance", position: "50% 40%" },
+  { src: "/images/proposal-journey/gallery/sig6-05.webp", alt: "Guests reacting to Scott Syme beside emerald curtains", position: "50% 50%" },
+  { src: "/images/proposal-journey/gallery/sig6-06.webp", alt: "Scott Syme performing after-hours table magic", position: "50% 35%" },
+];
+const sameGallery = (a: string[], b: string[]) => a.length === b.length && a.every((key, i) => key === b[i]);
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -256,7 +264,6 @@ export const ProposalHotelJourneyView = ({
     () => skipCurtainParam || prefersReducedMotion() || Boolean(slug && hasOpenedProposal(slug))
   );
   const [forceOpenCurtain, setForceOpenCurtain] = useState(false);
-  const [clocheEntering, setClocheEntering] = useState(false);
   const [pendingScrollToSuites, setPendingScrollToSuites] = useState(false);
 
   // Recommended default tier index
@@ -297,9 +304,16 @@ export const ProposalHotelJourneyView = ({
     return data.template_v2 ? V2_DEFAULT_GALLERY_KEYS : DEFAULT_GALLERY_KEYS;
   }, [data.gallery_photos, data.template_v2]);
 
+  const usesDefaultGallery =
+    !data.gallery_photos?.length ||
+    sameGallery(data.gallery_photos, DEFAULT_GALLERY_KEYS) ||
+    sameGallery(data.gallery_photos, V2_DEFAULT_GALLERY_KEYS);
+
   const gallerySrcs = useMemo(
-    () => galleryKeys.map((k) => k === "gallery-7" ? JOURNEY_GALLERY_7 : photoKeyToSrc(k)).filter(Boolean) as string[],
-    [galleryKeys]
+    () => usesDefaultGallery
+      ? JOURNEY_SIGNATURE_GALLERY.map((photo) => photo.src)
+      : galleryKeys.map((k) => k === "gallery-7" ? JOURNEY_GALLERY_7 : photoKeyToSrc(k)).filter(Boolean) as string[],
+    [galleryKeys, usesDefaultGallery]
   );
 
   // Your Setup: reflects selected tier (or signed tier) + admin overrides; NO lighting card!
@@ -449,14 +463,7 @@ export const ProposalHotelJourneyView = ({
 
       {/* 01. VALET CURTAIN (bell-pull tassel interaction) */}
       {!curtainOpen && (
-        <>
-          <ValetCurtain
-            forceOpen={forceOpenCurtain || clocheEntering}
-            autoPart={clocheEntering}
-            onOpened={handleCurtainOpened}
-          />
-          <ClocheIntro forceOpen={forceOpenCurtain} onEnter={() => setClocheEntering(true)} />
-        </>
+        <ValetCurtain forceOpen={forceOpenCurtain} onOpened={handleCurtainOpened} />
       )}
 
       {/* Discreet Sticky Reserve Control (works from closed curtain too!) */}
@@ -857,7 +864,7 @@ export const ProposalHotelJourneyView = ({
               <div className="hj-rule"><span className="hj-rule-diamond" /></div>
               <h2 className="hj-heading italic">Past Evenings</h2>
 
-              <div className="mt-7 grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+              <div className={`mt-7 grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5${usesDefaultGallery ? " hj-gallery-signature" : ""}`}>
                 {gallerySrcs.slice(0, 6).map((src, i) => (
                   <div
                     key={`gal-${i}`}
@@ -865,10 +872,11 @@ export const ProposalHotelJourneyView = ({
                   >
                     <img
                       src={src}
-                      alt={`White Rabbit LA performance moment ${i + 1}`}
+                      alt={usesDefaultGallery ? JOURNEY_SIGNATURE_GALLERY[i].alt : `White Rabbit LA performance moment ${i + 1}`}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover"
+                      style={usesDefaultGallery ? { objectPosition: JOURNEY_SIGNATURE_GALLERY[i].position } : undefined}
                     />
                   </div>
                 ))}
@@ -1025,7 +1033,7 @@ export const ProposalHotelJourneyView = ({
                   </div>
 
                 </div>
-                <FilmFoot video="05-lounge-loop.mp4" still="05-lounge-still.jpg" className="hj-film-foot--lounge" />
+                <FilmFoot video="07-reservation-loop.mp4" still="07-reservation-still.jpg" className="hj-film-foot--lounge" />
               </div>
             );
           }}
@@ -1241,7 +1249,7 @@ export const ProposalHotelJourneyView = ({
                 </div>
 
               </div>
-              <FilmFoot video="07-reservation-loop.mp4" still="07-reservation-still.jpg" />
+              <FilmFoot video="wr-silver-cloche-reveal-loop.mp4" still="wr-silver-cloche-reveal-exact-logo.jpg" className="hj-film-foot--cloche" portrait />
             </div>
           )}
         </HotelRoom>
