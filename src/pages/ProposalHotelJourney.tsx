@@ -118,7 +118,7 @@ const ELEVATOR_FLOORS = [
   { id: "room-bar", label: "The Bar", code: "B" },
   { id: "room-suites", label: "The Suites", code: "S" },
   { id: "room-gallery", label: "The Gallery", code: "G" },
-  { id: "room-ballroom", label: "Wine Cellar", code: "R" },
+  { id: "room-ballroom", label: "The Supper Club", code: "R" },
   { id: "room-lounge", label: "The Lounge", code: "Q" },
   { id: "room-concierge", label: "Concierge", code: "C" },
   { id: "room-back-of-house", label: "Planners", code: "P" },
@@ -901,7 +901,7 @@ export const ProposalHotelJourneyView = ({
         {({ seen }) => (
           <div className="hj-reveal" data-ready="true" data-seen={seen ? "true" : "false"}>
             <div className="hj-card hj-card--arched">
-              <p className="hj-eyebrow">The Wine Cellar</p>
+              <p className="hj-eyebrow">The Supper Club</p>
               <p className="hj-sub-eyebrow">In Good Company</p>
               <div className="hj-rule"><span className="hj-rule-diamond" /></div>
               <h2 className="hj-heading">A Few of the Rooms We&apos;ve Worked</h2>
@@ -922,7 +922,7 @@ export const ProposalHotelJourneyView = ({
                 ))}
               </div>
 
-              <FilmFoot video="04-wine-cellar-loop.mp4" still="04-wine-cellar-still.jpg" />
+              <FilmFoot video="04-supper-club-loop.mp4" still="04-supper-club-still.jpg" />
             </div>
           </div>
         )}
