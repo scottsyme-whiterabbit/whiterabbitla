@@ -28,7 +28,6 @@
 
   --hj-serif: 'Ogg', Georgia, serif;
   --hj-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
-  --hj-script: 'Homemade Apple', cursive;
   --hj-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
@@ -902,5 +901,199 @@
 @media (prefers-reduced-motion: reduce) {
   .hj-anim-flicker {
     animation: none !important;
+  }
+}
+
+
+/* ---------- Readable Ogg typography on the journey page ---------- */
+.hj-root .italic,
+.hj-root em {
+  font-family: var(--hj-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-feature-settings: normal;
+}
+
+.hj-root .hj-heading.italic {
+  text-wrap: balance;
+}
+
+/* Ogg Text's light italic is readable without the decorative swashes. */
+.hj-root blockquote.italic {
+  font-family: 'Ogg Text', 'Ogg', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .hj-root blockquote.italic {
+    font-size: 23px;
+    line-height: 1.5;
+  }
+}
+
+/* ---------- Ballroom cigar smoke ---------- */
+.hj-root .hj-ballroom-table {
+  overflow: visible;
+  isolation: isolate;
+  margin-top: 22%;
+}
+
+@keyframes hj-cigar-smoke-loop {
+  0% {
+    -webkit-transform: translate3d(0, 8%, 0);
+    transform: translate3d(0, 8%, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  50% {
+    -webkit-transform: translate3d(5%, -5%, 0) skewX(-3deg) scaleX(1.06);
+    transform: translate3d(5%, -5%, 0) skewX(-3deg) scaleX(1.06);
+    opacity: 0.7;
+    animation-timing-function: ease-in-out;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    -webkit-transform: translate3d(-4%, -18%, 0) skewX(3deg) scaleX(1.12);
+    transform: translate3d(-4%, -18%, 0) skewX(3deg) scaleX(1.12);
+    opacity: 0;
+  }
+}
+
+.hj-root .hj-cigar-smoke {
+  display: block;
+  height: auto;
+  transform-origin: 35.6% 100%;
+  -webkit-animation: hj-cigar-smoke-loop 6500ms ease-in-out infinite;
+  animation: hj-cigar-smoke-loop 6500ms ease-in-out infinite;
+  opacity: 0;
+}
+
+.hj-root .hj-cigar-smoke--secondary {
+  -webkit-animation-delay: -3250ms;
+  animation-delay: -3250ms;
+}
+
+.hj-root .hj-room[data-inview="false"] .hj-cigar-smoke {
+  -webkit-animation-play-state: paused;
+  animation-play-state: paused;
+}
+
+/* ---------- Housekeeping FAQ accordion ---------- */
+.hj-root .hj-faq-drawer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-transition:
+    grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    visibility 0s linear 420ms;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    visibility 0s linear 420ms;
+}
+
+.hj-root .hj-faq-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  -webkit-transition:
+    grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    visibility 0s linear 0s;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    visibility 0s linear 0s;
+}
+
+.hj-root .hj-faq-drawer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hj-root #room-housekeeping button[aria-controls]:focus-visible {
+  outline: 2px solid var(--hj-gold-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Game Room ---------- */
+@media (max-width: 767px) {
+  .hj-root .hj-game-vignette {
+    width: calc(100% + 30px);
+    max-width: none;
+    margin-bottom: -20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hj-root .hj-game-vignette {
+    width: calc(100% + 74px);
+    max-width: none;
+    margin-bottom: -30px;
+  }
+}
+
+.hj-root .hj-roulette-perspective {
+  -webkit-transform: scaleY(0.56);
+  transform: scaleY(0.56);
+  -webkit-transform-origin: 50% 50%;
+  transform-origin: 50% 50%;
+}
+
+.hj-root .hj-roulette-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  -webkit-transform-origin: 50% 50%;
+  transform-origin: 50% 50%;
+  -webkit-animation: hj-roulette-spin 22000ms linear infinite;
+  animation: hj-roulette-spin 22000ms linear infinite;
+}
+
+.hj-root .hj-room[data-inview="false"] .hj-roulette-image {
+  -webkit-animation-play-state: paused;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hj-root .hj-cigar-smoke {
+    -webkit-animation: none !important;
+    animation: none !important;
+    -webkit-transform: none !important;
+    transform: none !important;
+    opacity: 0.7;
+  }
+
+  .hj-root .hj-cigar-smoke--secondary {
+    display: none;
+  }
+
+  .hj-root .hj-roulette-image {
+    -webkit-animation: none !important;
+    animation: none !important;
+  }
+
+  .hj-root .hj-faq-drawer,
+  .hj-root .hj-faq-drawer[data-open="true"] {
+    -webkit-transition: none;
+    transition: none;
   }
 }

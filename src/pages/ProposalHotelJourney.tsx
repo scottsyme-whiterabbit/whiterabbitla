@@ -1045,6 +1045,7 @@ export const ProposalHotelJourneyView = ({
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        id={`hj-faq-question-${idx}`}
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         className="w-full min-h-[52px] py-4 flex items-center justify-between gap-4 text-left group"
@@ -1056,7 +1057,14 @@ export const ProposalHotelJourneyView = ({
                           {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                         </span>
                       </button>
-                      <div id={panelId} className="hj-faq-drawer" data-open={isOpen ? "true" : "false"}>
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={`hj-faq-question-${idx}`}
+                        aria-hidden={!isOpen}
+                        className="hj-faq-drawer"
+                        data-open={isOpen ? "true" : "false"}
+                      >
                         <div className="hj-faq-drawer-inner">
                           <p className="pb-4 hj-body">{faq.a}</p>
                         </div>

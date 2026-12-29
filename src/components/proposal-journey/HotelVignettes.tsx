@@ -230,7 +230,7 @@ export const BallroomChandelier = ({ className = "" }: { className?: string }) =
 
 export const BallroomTableVignette = ({ className = "" }: { className?: string }) => (
   <div
-    className={`relative mx-auto w-full max-w-[400px] mt-10 ${className}`}
+    className={`hj-ballroom-table relative mx-auto w-full max-w-[400px] mt-10 ${className}`}
     style={{ aspectRatio: "780 / 532" }}
     aria-hidden="true"
   >
@@ -248,15 +248,18 @@ export const BallroomTableVignette = ({ className = "" }: { className?: string }
         animationDuration: "3600ms",
       }}
     />
-    <PaintedLayer
-      path="06-ballroom/cigar-smoke"
-      className="hj-anim-smoke absolute z-[18] h-auto"
-      style={{
-        left: "43%",
-        top: "-52%",
-        width: "22%",
-      }}
-    />
+    {[0, 1].map((layer) => (
+      <PaintedLayer
+        key={layer}
+        path="06-ballroom/cigar-smoke"
+        className={`hj-anim-smoke hj-cigar-smoke absolute z-[18] block h-auto${layer === 1 ? " hj-cigar-smoke--secondary" : ""}`}
+        style={{
+          left: "40.82%",
+          top: "-24.44%",
+          width: "20%",
+        }}
+      />
+    ))}
   </div>
 );
 
@@ -508,22 +511,22 @@ export const GameRoomCasinoVignette = ({
   const isTumbled = Boolean(tumbled ?? entered);
   return (
     <div
-      className={`relative mx-auto w-full max-w-[460px] mt-4 ${className}`}
+      className={`hj-game-vignette relative mx-auto w-full max-w-[460px] mt-4 ${className}`}
       style={{ aspectRatio: "1152 / 778" }}
       aria-hidden="true"
     >
       <PaintedLayer
         path="13-game-room-reservation/base-vignette"
-        className="relative z-10 w-full h-full object-contain"
+        className="relative z-10 block w-full h-full object-contain"
       />
 
       {/* Manifest spec: parent scaleY(0.56) positioned inside empty walnut bowl rim; child spins 0->360deg */}
       <div
-        className="absolute z-20 pointer-events-none"
+        className="hj-roulette-perspective absolute z-20 pointer-events-none"
         style={{
-          left: "8%",
-          top: "14.5%",
-          width: "47%",
+          left: "3.993%",
+          top: "-6.427%",
+          width: "54.167%",
           aspectRatio: "1 / 1",
           transform: "scaleY(0.56)",
           transformOrigin: "50% 50%",
@@ -531,7 +534,7 @@ export const GameRoomCasinoVignette = ({
       >
         <PaintedLayer
           path="13-game-room-reservation/roulette-wheel"
-          className="hj-anim-roulette w-full h-full object-contain"
+          className="hj-anim-roulette hj-roulette-image block w-full h-full object-contain"
         />
       </div>
 
