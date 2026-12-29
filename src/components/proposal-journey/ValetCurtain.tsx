@@ -69,6 +69,9 @@ export const SendOffCurtainStage = ({
  * Uses all 6 approved painted production layers from 01-valet-curtain/ (WebP + PNG fallback)
  * while preserving the exact bell-pull drag/tap/keyboard/reduced-motion interaction.
  */
+const TASSEL_BEAT_MS = 180;
+const CURTAIN_OPENING_TOTAL_MS = 1600;
+
 export const ValetCurtain = ({ forceOpen, autoPart = false, onOpened }: ValetCurtainProps) => {
   const [phase, setPhase] = useState<"closed" | "pulling" | "parting" | "gone">("closed");
   const [dragY, setDragY] = useState(0);
@@ -83,7 +86,7 @@ export const ValetCurtain = ({ forceOpen, autoPart = false, onOpened }: ValetCur
     const reduced = prefersReducedMotion();
     if (reduced) {
       setPhase("gone");
-      window.setTimeout(() => onOpened(), 260);
+      onOpened();
       return;
     }
 
@@ -92,7 +95,7 @@ export const ValetCurtain = ({ forceOpen, autoPart = false, onOpened }: ValetCur
       window.setTimeout(() => {
         setPhase("gone");
         onOpened();
-      }, 1400);
+      }, CURTAIN_OPENING_TOTAL_MS - TASSEL_BEAT_MS);
       return;
     }
 
@@ -105,8 +108,8 @@ export const ValetCurtain = ({ forceOpen, autoPart = false, onOpened }: ValetCur
       window.setTimeout(() => {
         setPhase("gone");
         onOpened();
-      }, 1400);
-    }, 300);
+      }, CURTAIN_OPENING_TOTAL_MS - TASSEL_BEAT_MS);
+    }, TASSEL_BEAT_MS);
   }, [onOpened, autoPart]);
 
   useEffect(() => {
@@ -150,11 +153,14 @@ export const ValetCurtain = ({ forceOpen, autoPart = false, onOpened }: ValetCur
       aria-label="Opening hotel curtain"
     >
       {/* z:0 — Warm amber backstage glow peeking through the curtain seam */}
-      <PaintedLayer
-        path="01-valet-curtain/backdrop-glow"
-        eager
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
+      <div className="hj-curtain-backdrop" aria-hidden="true">
+        <PaintedLayer
+          path="01-valet-curtain/backdrop-glow"
+          eager
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        />
+      </div>
+      <div className="hj-curtain-depth" aria-hidden="true" />
 
       {/* z:10 — Left & Right Painted Emerald Velvet Curtain Panels */}
       <div className="hj-curtain-panel hj-curtain-panel--left z-10 pointer-events-none" aria-hidden="true">
@@ -173,7 +179,7 @@ export const ValetCurtain = ({ forceOpen, autoPart = false, onOpened }: ValetCur
       </div>
 
       {/* z:20 — Top Swagged Painted Velvet Valance */}
-      <div className="absolute top-0 inset-x-0 z-20 pointer-events-none">
+      <div className="hj-curtain-valance absolute top-0 inset-x-0 z-20 pointer-events-none">
         <PaintedLayer
           path="01-valet-curtain/valance-top"
           eager

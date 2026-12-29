@@ -790,8 +790,7 @@
   inset: 0;
   z-index: 80;
   overflow: hidden;
-  background: #07140d;
-  transition: opacity 700ms ease;
+  background: transparent;
 }
 
 .hj-curtain-panel {
@@ -834,7 +833,54 @@
 
 .hj-curtain-overlay[data-state="parting"] {
   pointer-events: none;
+}
+
+.hj-curtain-panel--left,
+.hj-curtain-panel--right {
+  transition: transform 1350ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.hj-curtain-backdrop,
+.hj-curtain-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hj-curtain-backdrop {
+  z-index: 0;
+  background: #07140d;
+  transition: opacity 600ms ease;
+}
+
+.hj-curtain-depth {
+  z-index: 5;
+  background: radial-gradient(ellipse at center, rgba(10, 8, 5, 0.24) 0%, rgba(7, 14, 10, 0.55) 100%);
+  transition: opacity 1350ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.hj-curtain-valance {
+  transition:
+    transform 1350ms cubic-bezier(0.65, 0, 0.25, 1),
+    opacity 1350ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.hj-curtain-overlay[data-state="parting"] .hj-curtain-backdrop,
+.hj-curtain-overlay[data-state="parting"] .hj-curtain-depth {
   opacity: 0;
+}
+
+.hj-curtain-overlay[data-state="parting"] .hj-curtain-valance {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hj-curtain-backdrop,
+  .hj-curtain-depth,
+  .hj-curtain-valance {
+    transition: none !important;
+  }
 }
 
 /* ---------- Reduced Motion ---------- */
@@ -896,6 +942,7 @@
 .hj-curtain-panel--right {
   border: 0;
   box-shadow: none;
+  transition: transform 1350ms cubic-bezier(0.65, 0, 0.25, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
