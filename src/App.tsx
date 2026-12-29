@@ -48,6 +48,7 @@ const DigitalCard = lazy(() => import("./pages/DigitalCard"));
 const Consultation = lazy(() => import("./pages/Consultation"));
 const Planners = lazy(() => import("./pages/Planners"));
 const ProposalTemplate = lazy(() => import("./pages/ProposalTemplate"));
+const ProposalHotelJourney = lazy(() => import("./pages/ProposalHotelJourney"));
 const ResidencyTemplate = lazy(() => import("./pages/ResidencyTemplate"));
 const AdminProposals = lazy(() => import("./pages/AdminProposals"));
 const BlogArticleOrSeo = lazy(() => import("./pages/BlogArticleOrSeo"));
@@ -136,6 +137,8 @@ const App = () => (
             <Route path="/card" element={<><DigitalCard /></>} />
             <Route path="/consultation" element={<><Consultation /></>} />
             <Route path="/proposals/template" element={<ProposalTemplate preview />} />
+            <Route path="/proposals/journey" element={<ProposalHotelJourney />} />
+            <Route path="/proposals/journey/:slug" element={<ProposalHotelJourney />} />
             <Route path="/proposal/:slug" element={<ProposalTemplate />} />
             <Route path="/residency/template" element={<ResidencyTemplate preview />} />
             <Route path="/residency/:slug" element={<ResidencyTemplate />} />

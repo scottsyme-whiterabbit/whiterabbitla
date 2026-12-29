@@ -1,0 +1,813 @@
+/* ============================================================================
+   White Rabbit LA — Hotel Journey Proposal Redesign
+   Scoped strictly to .hj-root so no other site or admin styles are affected.
+   ============================================================================ */
+
+.hj-root {
+  --hj-forest: #0e2419;
+  --hj-emerald: #133122;
+  --hj-espresso: #1e130c;
+  --hj-walnut: #23140b;
+  --hj-burgundy: #2c0f15;
+  --hj-navy: #0e1923;
+  --hj-slate: #101c1c;
+  --hj-lacquer: #0d0c0b;
+
+  --hj-cream: #f4ead7;
+  --hj-cream-soft: #f7f0e1;
+  --hj-cream-edge: #e8dac0;
+  --hj-ink: #2b1f16;
+  --hj-ink-soft: #594737;
+  --hj-ink-muted: #78634d;
+
+  --hj-gold: #c6a15b;
+  --hj-gold-bright: #e0bf7c;
+  --hj-gold-deep: #8c682c;
+  --hj-gold-line: rgba(198, 161, 91, 0.72);
+  --hj-gold-hair: rgba(198, 161, 91, 0.34);
+
+  --hj-serif: 'Ogg', Georgia, serif;
+  --hj-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --hj-script: 'Homemade Apple', cursive;
+  --hj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--hj-forest);
+  color: var(--hj-ink);
+  font-family: var(--hj-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hj-root *,
+.hj-root *::before,
+.hj-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Continuous gold corridor line ---------- */
+.hj-corridor-line {
+  display: none;
+}
+
+.hj-room-corridor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(198, 161, 91, 0.42) 0%,
+    rgba(198, 161, 91, 0.18) 25%,
+    rgba(198, 161, 91, 0.18) 75%,
+    rgba(198, 161, 91, 0.42) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Seamless Room Wallpapers (vector SVG tiles, <2KB each) ---------- */
+.hj-room {
+  position: relative;
+  width: 100%;
+  padding: 56px 16px 68px;
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .hj-room {
+    padding: 80px 32px 92px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hj-room {
+    padding: 96px 48px 108px;
+  }
+}
+
+/* Soft hallway transition at top & bottom of every room */
+.hj-room::before,
+.hj-room::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hj-room::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(8, 10, 9, 0.55), transparent);
+}
+
+.hj-room::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(8, 10, 9, 0.55), transparent);
+}
+
+/* 1. Forest-green diamond damask (Lobby, Concierge) */
+.hj-wall-damask-green {
+  background-color: #0e2419;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(25, 62, 43, 0.45), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-opacity='0.18' stroke-width='0.8'%3E%3Cpath d='M42 6 L54 22 L42 38 L30 22 Z'/%3E%3Cpath d='M42 12 L49 22 L42 32 L35 22 Z' fill='%23c6a15b' fill-opacity='0.08'/%3E%3Ccircle cx='42' cy='22' r='2.2' fill='%23c6a15b' fill-opacity='0.22'/%3E%3Cpath d='M0 48 L12 64 L0 80 M84 48 L72 64 L84 80'/%3E%3Cpath d='M42 46 L54 62 L42 78 L30 62 Z'/%3E%3Cpath d='M21 36 L24 42 L21 48 L18 42 Z M63 36 L66 42 L63 48 L60 42 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 84px 84px;
+}
+
+/* 2. Espresso Art Deco fluted palm-fan (Bar, Suites, Your Setup) */
+.hj-wall-deco-espresso {
+  background-color: #21120c;
+  background-image:
+    radial-gradient(ellipse at 50% 20%, rgba(74, 34, 20, 0.35), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='120' viewBox='0 0 96 120'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-opacity='0.2' stroke-width='0.85'%3E%3Cline x1='8' y1='0' x2='8' y2='120'/%3E%3Cline x1='13' y1='0' x2='13' y2='120' stroke-opacity='0.12'/%3E%3Cline x1='88' y1='0' x2='88' y2='120'/%3E%3Cline x1='83' y1='0' x2='83' y2='120' stroke-opacity='0.12'/%3E%3Cpath d='M48 120 Q48 80 26 52 M48 120 Q48 80 36 44 M48 120 Q48 80 48 38 M48 120 Q48 80 60 44 M48 120 Q48 80 70 52'/%3E%3Cpath d='M48 60 Q48 30 30 8 M48 60 Q48 30 48 0 M48 60 Q48 30 66 8' stroke-opacity='0.13'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 96px 120px;
+}
+
+/* 3. Deep forest-slate damask (Gallery) */
+.hj-wall-damask-slate {
+  background-color: #101b1b;
+  background-image:
+    radial-gradient(ellipse at 50% 10%, rgba(28, 52, 50, 0.4), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-opacity='0.16' stroke-width='0.8'%3E%3Cpath d='M40 8 C48 18 52 24 40 36 C28 24 32 18 40 8 Z'/%3E%3Cpath d='M40 44 C48 54 52 60 40 72 C28 60 32 54 40 44 Z'/%3E%3Cpath d='M0 24 C8 34 12 40 0 52 M80 24 C72 34 68 40 80 52'/%3E%3Ccircle cx='40' cy='22' r='2' fill='%23c6a15b' fill-opacity='0.18'/%3E%3Ccircle cx='40' cy='58' r='2' fill='%23c6a15b' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 80px 80px;
+}
+
+/* 4. Walnut Art Deco wood paneling (Ballroom) */
+.hj-wall-walnut-deco {
+  background-color: #24140a;
+  background-image:
+    linear-gradient(90deg, rgba(12, 6, 3, 0.45) 0%, transparent 18%, transparent 82%, rgba(12, 6, 3, 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='140' viewBox='0 0 120 140'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-opacity='0.22' stroke-width='0.85'%3E%3Cline x1='10' y1='0' x2='10' y2='140'/%3E%3Cline x1='16' y1='0' x2='16' y2='140' stroke-opacity='0.12'/%3E%3Cline x1='110' y1='0' x2='110' y2='140'/%3E%3Cline x1='104' y1='0' x2='104' y2='140' stroke-opacity='0.12'/%3E%3Cpath d='M60 140 Q60 95 34 62 M60 140 Q60 95 47 52 M60 140 Q60 95 60 44 M60 140 Q60 95 73 52 M60 140 Q60 95 86 62'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 120px 140px;
+}
+
+/* 5. Burgundy pinstripe silk (Lounge) */
+.hj-wall-burgundy-silk {
+  background-color: #2e0f15;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(88, 22, 35, 0.42), transparent 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(198, 161, 91, 0.16) 0px,
+      rgba(198, 161, 91, 0.16) 1px,
+      transparent 1px,
+      transparent 6px,
+      rgba(198, 161, 91, 0.08) 6px,
+      rgba(198, 161, 91, 0.08) 7px,
+      transparent 7px,
+      transparent 34px
+    );
+}
+
+/* 6. Midnight-navy diamond damask (Back of House) */
+.hj-wall-damask-navy {
+  background-color: #0d1822;
+  background-image:
+    radial-gradient(ellipse at 50% 10%, rgba(24, 46, 66, 0.45), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-opacity='0.2' stroke-width='0.8'%3E%3Cpath d='M38 6 L50 19 L38 32 L26 19 Z'/%3E%3Cpath d='M38 44 L50 57 L38 70 L26 57 Z'/%3E%3Cpath d='M0 25 L12 38 L0 51 M76 25 L64 38 L76 51'/%3E%3Ccircle cx='38' cy='19' r='2' fill='%23c6a15b' fill-opacity='0.24'/%3E%3Ccircle cx='38' cy='57' r='2' fill='%23c6a15b' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 76px 76px;
+}
+
+/* 7. Espresso botanical damask (Housekeeping FAQ & Reels) */
+.hj-wall-damask-espresso {
+  background-color: #1c130d;
+  background-image:
+    radial-gradient(ellipse at 50% 20%, rgba(56, 36, 22, 0.45), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='112' viewBox='0 0 96 112'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-opacity='0.16' stroke-width='0.85'%3E%3Cpath d='M48 12 C56 26 62 38 48 54 C34 38 40 26 48 12 Z'/%3E%3Cpath d='M48 22 C36 28 28 36 22 48 M48 22 C60 28 68 36 74 48'/%3E%3Cpath d='M48 64 C56 78 62 90 48 106 C34 90 40 78 48 64 Z'/%3E%3Cpath d='M48 74 C36 80 28 88 22 100 M48 74 C60 80 68 88 74 100'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 96px 112px;
+}
+
+/* 8. Black-lacquer Art Deco gold sunburst (Game Room) */
+.hj-wall-lacquer-sunburst {
+  background-color: #0c0b0a;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(44, 34, 18, 0.35), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-opacity='0.22' stroke-width='0.75'%3E%3Cpath d='M0 60 A60 60 0 0 1 120 60'/%3E%3Cpath d='M60 60 L60 0 M60 60 L34 6 M60 60 L86 6 M60 60 L14 22 M60 60 L106 22 M60 60 L4 44 M60 60 L116 44'/%3E%3Cpath d='M-60 120 A60 60 0 0 1 60 120 M60 120 A60 60 0 0 1 180 120'/%3E%3Cpath d='M0 120 L0 60 M0 120 L26 66 M0 120 L46 82 M120 120 L120 60 M120 120 L94 66 M120 120 L74 82'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 120px 120px;
+}
+
+/* ---------- Room Containers & Desktop Two-Column Layouts ---------- */
+.hj-room-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .hj-room-inner--wide {
+    max-width: 1080px;
+  }
+}
+
+.hj-split-desktop {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 1024px) {
+  .hj-split-desktop {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .hj-split-desktop--reverse {
+    grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
+  }
+}
+
+/* ---------- Hotel Card Base & Distinct Silhouettes ---------- */
+.hj-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.7), transparent 65%),
+    linear-gradient(180deg, var(--hj-cream-soft) 0%, var(--hj-cream) 55%, var(--hj-cream-edge) 100%);
+  color: var(--hj-ink);
+  padding: 34px 22px 28px;
+  border: 1px solid var(--hj-gold);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 5px var(--hj-cream),
+    inset 0 0 0 6px var(--hj-gold-line);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .hj-card {
+    padding: 46px 44px 38px;
+  }
+}
+
+/* Distinct silhouettes per room */
+.hj-card--arched {
+  border-radius: 170px 170px 14px 14px / 76px 76px 14px 14px;
+  padding-top: 56px;
+}
+
+@media (min-width: 768px) {
+  .hj-card--arched {
+    border-radius: 240px 240px 18px 18px / 92px 92px 18px 18px;
+    padding-top: 68px;
+  }
+}
+
+.hj-card--concave {
+  border-radius: 24px;
+}
+
+.hj-card--chamfered {
+  border-radius: 16px;
+  clip-path: polygon(
+    18px 0%, calc(100% - 18px) 0%, 100% 18px,
+    100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%,
+    0% calc(100% - 18px), 0% 18px
+  );
+}
+
+.hj-card--letterhead {
+  border-radius: 8px;
+  padding-top: 38px;
+}
+
+.hj-card--linen-tag {
+  border-radius: 6px;
+  clip-path: polygon(50% 0%, 100% 34px, 100% 100%, 0% 100%, 0% 34px);
+  padding-top: 68px;
+}
+
+.hj-card--ziggurat {
+  border-radius: 4px;
+  clip-path: polygon(
+    22% 0%, 78% 0%, 78% 12px, 88% 12px, 88% 24px, 100% 24px,
+    100% 100%, 0% 100%, 0% 24px, 12% 24px, 12% 12px, 22% 12px
+  );
+  padding-top: 54px;
+}
+
+.hj-card--stationery {
+  border-radius: 4px;
+}
+
+/* ---------- Card Entrance Animation ---------- */
+.hj-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 850ms var(--hj-ease), transform 850ms var(--hj-ease);
+}
+
+.hj-reveal[data-ready="true"][data-seen="false"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hj-reveal[data-seen="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Unified Typography Tokens ---------- */
+.hj-eyebrow {
+  font-family: var(--hj-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--hj-gold-deep);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .hj-eyebrow {
+    font-size: 12px;
+  }
+}
+
+.hj-sub-eyebrow {
+  font-family: var(--hj-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--hj-ink-muted);
+  text-align: center;
+  margin-top: 4px;
+}
+
+.hj-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto 16px;
+  max-width: 180px;
+}
+
+.hj-rule::before,
+.hj-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hj-gold-line);
+}
+
+.hj-rule-diamond {
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--hj-gold-deep);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.hj-heading {
+  font-family: var(--hj-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 7.6vw, 48px);
+  line-height: 1.1;
+  color: var(--hj-ink);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.hj-body {
+  font-family: var(--hj-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--hj-ink-soft);
+}
+
+@media (min-width: 768px) {
+  .hj-body {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Brass Primary Button ---------- */
+.hj-btn-brass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  background: linear-gradient(180deg, #9d7738 0%, #835f27 100%);
+  color: #fdf8ee;
+  border: 1px solid #b68d46;
+  border-radius: 3px;
+  font-family: var(--hj-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 280ms var(--hj-ease), background 280ms ease, box-shadow 280ms ease;
+  box-shadow: 0 6px 18px rgba(43, 31, 22, 0.22);
+}
+
+.hj-btn-brass:hover {
+  background: linear-gradient(180deg, #ac8541 0%, #90692c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(43, 31, 22, 0.28);
+}
+
+.hj-btn-brass:focus-visible,
+.hj-btn-outline:focus-visible,
+.hj-tab:focus-visible,
+.hj-sticky-reserve:focus-visible {
+  outline: 2px solid var(--hj-gold-bright);
+  outline-offset: 3px;
+}
+
+.hj-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  background: transparent;
+  color: var(--hj-ink);
+  border: 1px solid var(--hj-gold-line);
+  border-radius: 999px;
+  font-family: var(--hj-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 260ms ease, border-color 260ms ease;
+}
+
+.hj-btn-outline:hover {
+  background: rgba(198, 161, 91, 0.14);
+  border-color: var(--hj-gold-deep);
+}
+
+/* ---------- Tier Tabs (360px safe, no clipping) ---------- */
+.hj-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 18px 0 22px;
+}
+
+.hj-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 6px;
+  background: rgba(198, 161, 91, 0.14);
+  border: 1px solid var(--hj-gold-line);
+  border-radius: 3px;
+  color: var(--hj-ink);
+  font-family: var(--hj-serif);
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background 420ms var(--hj-ease), color 420ms var(--hj-ease), border-color 420ms ease;
+}
+
+@media (min-width: 420px) {
+  .hj-tab {
+    font-size: 14px;
+    padding: 10px 10px;
+  }
+}
+
+.hj-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #745525 0%, #5c4119 100%);
+  color: #fdf8ee;
+  border-color: #9e7839;
+  box-shadow: 0 4px 14px rgba(43, 31, 22, 0.24);
+}
+
+.hj-tab-badge {
+  font-family: var(--hj-sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hj-gold-bright);
+  margin-bottom: 2px;
+}
+
+.hj-tab[aria-selected="false"] .hj-tab-badge {
+  color: var(--hj-gold-deep);
+}
+
+/* ---------- Ballroom 12-Logo Grid (Prominent on Mobile, 3-4 cols Desktop) ---------- */
+.hj-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+  align-items: center;
+  justify-items: center;
+  margin: 26px 0 22px;
+}
+
+@media (min-width: 768px) {
+  .hj-logo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 26px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .hj-logo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 30px;
+  }
+}
+
+.hj-logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px 8px;
+}
+
+.hj-logo-img {
+  max-width: 142px;
+  width: auto;
+  object-fit: contain;
+  /* Unified muted bronze-espresso tone across all real logos */
+  filter: brightness(0) saturate(100%) invert(24%) sepia(24%) saturate(620%) hue-rotate(354deg) brightness(86%) contrast(90%);
+  opacity: 0.88;
+  transition: opacity 280ms ease;
+}
+
+.hj-logo-img:hover {
+  opacity: 1;
+}
+
+/* ---------- Sticky Reserve Control ---------- */
+.hj-sticky-reserve {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(154, 117, 56, 0.96) 0%, rgba(122, 88, 35, 0.96) 100%);
+  color: #fdf8ee;
+  border: 1px solid rgba(224, 191, 124, 0.72);
+  font-family: var(--hj-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: opacity 320ms ease, transform 320ms var(--hj-ease);
+}
+
+.hj-sticky-reserve:hover {
+  transform: translateY(-2px);
+}
+
+.hj-sticky-reserve--hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+/* ---------- Desktop Fixed Elevator Dial Rail ---------- */
+.hj-elevator-rail {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .hj-elevator-rail {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 10px;
+    background: rgba(14, 24, 18, 0.84);
+    border: 1px solid rgba(198, 161, 91, 0.38);
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.hj-elevator-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 161, 91, 0.35);
+  background: transparent;
+  color: rgba(244, 234, 215, 0.65);
+  font-family: var(--hj-serif);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 320ms ease, color 320ms ease, border-color 320ms ease, transform 320ms ease;
+}
+
+.hj-elevator-dot[aria-current="true"] {
+  background: var(--hj-gold);
+  color: #16100a;
+  border-color: var(--hj-gold-bright);
+  transform: scale(1.12);
+}
+
+/* ---------- Keyframes (Ambient, Paused Out of View) ---------- */
+@keyframes hj-sway-gentle {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+@keyframes hj-sway-tree-left {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes hj-sway-tree-right {
+  0%, 100% { transform: rotate(1.5deg); }
+  50% { transform: rotate(-1.4deg); }
+}
+
+@keyframes hj-glow-soft {
+  0%, 100% { opacity: 0.68; }
+  50% { opacity: 1; }
+}
+
+@keyframes hj-smoke-rise {
+  0% { transform: translateY(10px) translateX(0px) scaleX(0.95); opacity: 0; }
+  22% { opacity: 0.42; }
+  75% { opacity: 0.24; }
+  100% { transform: translateY(-48px) translateX(7px) scaleX(1.12); opacity: 0; }
+}
+
+@keyframes hj-roulette-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hj-dice-tumble-1 {
+  0% { transform: translate(-26px, -22px) rotate(-130deg) scale(0.9); opacity: 0.4; }
+  65% { transform: translate(3px, 2px) rotate(12deg) scale(1.02); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes hj-dice-tumble-2 {
+  0% { transform: translate(22px, -28px) rotate(150deg) scale(0.9); opacity: 0.4; }
+  68% { transform: translate(-2px, 3px) rotate(-10deg) scale(1.02); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+.hj-anim-sway {
+  transform-origin: top center;
+  animation: hj-sway-gentle 5.4s ease-in-out infinite;
+}
+
+.hj-anim-tree-left {
+  transform-origin: bottom left;
+  animation: hj-sway-tree-left 6.2s ease-in-out infinite;
+}
+
+.hj-anim-tree-right {
+  transform-origin: bottom right;
+  animation: hj-sway-tree-right 6.6s ease-in-out infinite;
+}
+
+.hj-anim-glow {
+  animation: hj-glow-soft 4.2s ease-in-out infinite;
+}
+
+.hj-anim-smoke {
+  animation: hj-smoke-rise 7.5s ease-in-out infinite;
+}
+
+.hj-anim-roulette {
+  transform-origin: center center;
+  animation: hj-roulette-spin 16s linear infinite;
+}
+
+.hj-anim-dice-1 {
+  animation: hj-dice-tumble-1 1.4s var(--hj-ease) both;
+}
+
+.hj-anim-dice-2 {
+  animation: hj-dice-tumble-2 1.55s var(--hj-ease) 120ms both;
+}
+
+/* Pause ambient animations when their room is offscreen */
+.hj-room[data-inview="false"] .hj-anim-sway,
+.hj-room[data-inview="false"] .hj-anim-tree-left,
+.hj-room[data-inview="false"] .hj-anim-tree-right,
+.hj-room[data-inview="false"] .hj-anim-glow,
+.hj-room[data-inview="false"] .hj-anim-smoke,
+.hj-room[data-inview="false"] .hj-anim-roulette {
+  animation-play-state: paused;
+}
+
+/* ---------- Opening Curtain Overlay ---------- */
+.hj-curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  background: #07140d;
+  transition: opacity 700ms ease;
+}
+
+.hj-curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #061a10 0px,
+      #0d2e1e 18px,
+      #143d28 32px,
+      #082115 48px,
+      #05150d 64px
+    );
+  transition: transform 1350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hj-curtain-panel--left {
+  left: 0;
+  border-right: 3px solid #b68d43;
+  box-shadow: inset -18px 0 36px rgba(0, 0, 0, 0.62), 14px 0 38px rgba(0, 0, 0, 0.68);
+}
+
+.hj-curtain-panel--right {
+  right: 0;
+  border-left: 3px solid #b68d43;
+  box-shadow: inset 18px 0 36px rgba(0, 0, 0, 0.62), -14px 0 38px rgba(0, 0, 0, 0.68);
+}
+
+.hj-curtain-overlay[data-state="parting"] .hj-curtain-panel--left {
+  transform: translateX(-104%);
+}
+
+.hj-curtain-overlay[data-state="parting"] .hj-curtain-panel--right {
+  transform: translateX(104%);
+}
+
+.hj-curtain-overlay[data-state="parting"] {
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hj-anim-sway,
+  .hj-anim-tree-left,
+  .hj-anim-tree-right,
+  .hj-anim-glow,
+  .hj-anim-smoke,
+  .hj-anim-roulette,
+  .hj-anim-dice-1,
+  .hj-anim-dice-2 {
+    animation: none !important;
+  }
+
+  .hj-reveal,
+  .hj-reveal[data-shown="false"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hj-curtain-panel {
+    transition: none !important;
+  }
+}
