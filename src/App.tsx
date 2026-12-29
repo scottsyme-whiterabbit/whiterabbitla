@@ -139,7 +139,7 @@ const App = () => (
             <Route path="/proposals/template" element={<ProposalTemplate preview />} />
             <Route path="/proposals/journey" element={<ProposalHotelJourney />} />
             <Route path="/proposals/journey/:slug" element={<ProposalHotelJourney />} />
-            <Route path="/proposal/:slug" element={<ProposalTemplate />} />
+            <Route path="/proposal/:slug" element={<ProposalHotelJourney />} />
             <Route path="/residency/template" element={<ResidencyTemplate preview />} />
             <Route path="/residency/:slug" element={<ResidencyTemplate />} />
             <Route path="/admin/proposals" element={<AdminProposals />} />
