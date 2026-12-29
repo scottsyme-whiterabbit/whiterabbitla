@@ -802,7 +802,7 @@ export const ProposalHotelJourneyView = ({
                     </div>
 
                   </div>
-                  <FilmFoot still="06-suites-trolley-still.jpg" className="hj-film-foot--suites" />
+                  <FilmFoot video="06-suites-bellhop-loop.mp4" still="06-suites-bellhop-still.jpg" className="hj-film-foot--suites" />
                 </div>
               )
             )}
