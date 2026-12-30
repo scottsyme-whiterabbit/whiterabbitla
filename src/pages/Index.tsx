@@ -11,12 +11,7 @@ import threeStars from "@/assets/three-stars-gold.png";
 import { motion, useReducedMotion } from "framer-motion";
 import HeroReviewMarquee from "@/components/HeroReviewMarquee";
 import AnimatedSection from "@/components/AnimatedSection";
-import EveningCardsRail from "@/components/EveningCardsRail";
-import sketchTopHat from "@/assets/sketches/sketch-top-hat.webp";
-import sketchCards from "@/assets/sketches/sketch-cards.webp";
-import sketchCandelabra from "@/assets/sketches/sketch-candelabra.webp";
-import sketchTelephone from "@/assets/sketches/sketch-telephone.webp";
-import sketchCheckoutKeys from "@/assets/proposal-ledger/castle-keys-gold.png";
+import EveningEditorialList from "@/components/EveningEditorialList";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import { Button } from "@/components/ui/button";
 import FAQSection from "@/components/FAQSection";
@@ -349,160 +344,18 @@ const Index = () => {
       {/* Three reasons */}
       <AnimatedSection>
         <section aria-labelledby="wr-reasons-heading" className="wr-rs-room wr-rs-wall-deco wr-rs-dark wr-rs-reasons bg-background py-8 md:py-20">
-          <div className="max-w-6xl mx-auto px-6">
+          <div className="max-w-6xl mx-auto wr-evening-panel">
             <h2 id="wr-reasons-heading" className="sr-only">
-              Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond
+              How your evening lights up: close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond
             </h2>
-            <p className="font-serif text-4xl md:text-5xl text-foreground text-center mb-6 md:mb-16">
-              Your evening awaits
+            <p className="wr-evening-title" aria-hidden="true">
+              How your evening lights up
             </p>
-            <EveningCardsRail
-              label="Your evening awaits"
-              titles={["Check-in", "Room service", "Turndown", "Concierge", "Checkout"]}
-              className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-16 md:gap-y-14 max-md:flex max-md:-mx-6 max-md:px-6 max-md:scroll-px-6 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:snap-x max-md:snap-mandatory max-md:[-webkit-overflow-scrolling:touch] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
-            >
-              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
-                  <span
-                    className="block h-full bg-accent opacity-[0.88]"
-                    style={{
-                      aspectRatio: "212 / 160",
-                      maskImage: `url(${sketchTopHat})`,
-                      WebkitMaskImage: `url(${sketchTopHat})`,
-                      maskSize: "contain",
-                      WebkitMaskSize: "contain",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskPosition: "center",
-                      WebkitMaskPosition: "center",
-                    }}
-                  />
-                </div>
-                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">01</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
-                  Check-in
-                </h3>
-                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  Your room comes to life
-                </p>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  Guests come in as strangers and are quickly forming bonds over magic happening right in front of them and all around them. As news spreads that there's a magician present, the room finds its pulse.
-                </p>
-              </li>
-              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-14 md:h-16 mb-5 max-md:mb-4 flex items-end" aria-hidden="true">
-                  <span
-                    className="block w-[84px] md:w-24 bg-accent opacity-[0.88]"
-                    style={{
-                      aspectRatio: "240 / 127",
-                      maskImage: `url(${sketchCards})`,
-                      WebkitMaskImage: `url(${sketchCards})`,
-                      maskSize: "contain",
-                      WebkitMaskSize: "contain",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskPosition: "center",
-                      WebkitMaskPosition: "center",
-                    }}
-                  />
-                </div>
-                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">02</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
-                  Room service
-                </h3>
-                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  Close-up magic during cocktails
-                </p>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  Each guest gets a moment that feels made just for them, laughing, gasping, and sometimes cheering as a card changes or a thought is read. Everyone is at ease in the care of a magician host.
-                </p>
-              </li>
-              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-14 md:h-16 mb-5 max-md:mb-4 flex items-end" aria-hidden="true">
-                  <span
-                    className="block h-[62px] md:h-[72px] bg-accent opacity-[0.88]"
-                    style={{
-                      aspectRatio: "131 / 160",
-                      maskImage: `url(${sketchCandelabra})`,
-                      WebkitMaskImage: `url(${sketchCandelabra})`,
-                      maskSize: "contain",
-                      WebkitMaskSize: "contain",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskPosition: "center",
-                      WebkitMaskPosition: "center",
-                    }}
-                  />
-                </div>
-                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">03</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
-                  Turndown
-                </h3>
-                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  The parlor show
-                </p>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  After dinner, the lights dim and your guests truly lean in for a seated show built around them. Things will float, thoughts will be read, and your biggest skeptic will need another drink. Your living room, terrace, or private dining room becomes an intimate theater, with nothing for you to set up.
-                </p>
-              </li>
-              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
-                  <span
-                    className="block h-full bg-accent opacity-[0.88]"
-                    style={{
-                      aspectRatio: "193 / 160",
-                      maskImage: `url(${sketchTelephone})`,
-                      WebkitMaskImage: `url(${sketchTelephone})`,
-                      maskSize: "contain",
-                      WebkitMaskSize: "contain",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskPosition: "center",
-                      WebkitMaskPosition: "center",
-                    }}
-                  />
-                </div>
-                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">04</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
-                  Concierge
-                </h3>
-                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  You get to be a guest
-                </p>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  The best seat at your own party should be yours. One call plans it, your proposal arrives the same day, and W-9 or COI paperwork comes back just as fast. I arrive early, need nothing set up, and move with your evening when dinner runs late or the toasts run long. You'll be proud to have me among your guests.
-                </p>
-              </li>
-              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
-                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
-                  <span
-                    className="block h-full bg-accent opacity-[0.88]"
-                    style={{
-                      aspectRatio: "300 / 233",
-                      maskImage: `url(${sketchCheckoutKeys})`,
-                      WebkitMaskImage: `url(${sketchCheckoutKeys})`,
-                      maskSize: "contain",
-                      WebkitMaskSize: "contain",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskPosition: "center",
-                      WebkitMaskPosition: "center",
-                    }}
-                  />
-                </div>
-                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">05</p>
-                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
-                  Checkout
-                </h3>
-                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  The morning after
-                </p>
-                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  Your phone starts lighting up. Guests call and text to tell you about the moment they still can't explain, and the evening you planned becomes the one everyone credits you for.
-                </p>
-              </li>
-            </EveningCardsRail>
-            <div className="text-center mt-4 md:mt-16">
+            <p className="wr-evening-subtitle">
+              A magician host who works with you to make your evening brilliant.
+            </p>
+            <EveningEditorialList />
+            <div className="wr-evening-cta text-center">
               <Button
                 type="button"
                 variant="ghost"

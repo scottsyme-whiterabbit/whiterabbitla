@@ -12,11 +12,11 @@ const cities = afterLogos.split("{/* Cities */}")[1]?.split("{/* The Experience 
 const experience = afterLogos.split("{/* The Experience Teaser */}")[0] ?? "";
 const eyebrowClass = 'className="text-center font-sans text-[11px] tracking-[0.4em] uppercase text-gold mb-10"';
 
-describe("homepage evening awaits and cities band", () => {
+describe("homepage evening experience and cities band", () => {
   it("places the evening section after the logo strip and before the cities band", () => {
     expect(afterLogos).toContain("{/* Three reasons */}");
     expect(reasons).toContain('id="wr-reasons-heading"');
-    expect(reasons).toContain("grid grid-cols-1 md:grid-cols-2");
+    expect(reasons).toContain("wr-evening-panel");
     const reasonsAt = afterLogos.indexOf("{/* Three reasons */}");
     const citiesAt = afterLogos.indexOf("{/* Cities */}");
     const essayAt = afterLogos.indexOf("{/* The Experience Teaser */}");
@@ -25,62 +25,27 @@ describe("homepage evening awaits and cities band", () => {
     expect(essayAt).toBeGreaterThan(citiesAt);
   });
 
-  it("shows the new heading and keeps exactly one unchanged sr-only h2", () => {
-    expect(reasons).toContain("Your evening awaits");
+  it("uses one accessible heading with the new title", () => {
+    expect(reasons).toContain("<EveningEditorialList />");
     expect(reasons).not.toContain("RIGHT THIS WAY");
-    expect(reasons).toMatch(/<h2 id="wr-reasons-heading" className="sr-only">\s*Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond\s*<\/h2>/);
+    expect(reasons).not.toContain("Your evening awaits");
+    expect(reasons).toMatch(/<h2 id="wr-reasons-heading" className="sr-only">\s*How your evening lights up: close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond\s*<\/h2>/);
     expect(reasons.match(/<h2\b/g)).toHaveLength(1);
-    expect(reasons).toMatch(/<p className="font-serif text-4xl md:text-5xl[^"\n]*">\s*Your evening awaits\s*<\/p>/);
+    expect(reasons).toMatch(/<p className="wr-evening-title" aria-hidden="true">\s*How your evening lights up\s*<\/p>/);
+    expect(reasons).toMatch(/<p className="wr-evening-subtitle">\s*A magician host who works with you to make your evening brilliant\.\s*<\/p>/);
   });
 
-  it("uses Scott's exact five numbered items", () => {
-    const titles = [...reasons.matchAll(/<h3\b[^>]*>\s*([^<]*?)\s*<\/h3>/g)].map((match) => match[1].trim());
-    expect(titles).toEqual(["Check-in", "Room service", "Turndown", "Concierge", "Checkout"]);
-    const paragraphs = [...reasons.matchAll(/<p className="font-sans text-base[^>]*>\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
-    expect(paragraphs).toEqual([
-      "Guests come in as strangers and are quickly forming bonds over magic happening right in front of them and all around them. As news spreads that there's a magician present, the room finds its pulse.",
-      "Each guest gets a moment that feels made just for them, laughing, gasping, and sometimes cheering as a card changes or a thought is read. Everyone is at ease in the care of a magician host.",
-      "After dinner, the lights dim and your guests truly lean in for a seated show built around them. Things will float, thoughts will be read, and your biggest skeptic will need another drink. Your living room, terrace, or private dining room becomes an intimate theater, with nothing for you to set up.",
-      "The best seat at your own party should be yours. One call plans it, your proposal arrives the same day, and W-9 or COI paperwork comes back just as fast. I arrive early, need nothing set up, and move with your evening when dinner runs late or the toasts run long. You'll be proud to have me among your guests.",
-      "Your phone starts lighting up. Guests call and text to tell you about the moment they still can't explain, and the evening you planned becomes the one everyone credits you for.",
-    ]);
-    expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04", "05"]);
-    expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
-    // Each card carries one tracked uppercase gold sans subtitle directly under its hotel title (approved Dec 22, 2026).
-    const subtitles = [...reasons.matchAll(/<p className="font-sans text-\[11px\] tracking-\[0\.2em\] uppercase text-accent[^>]*">\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
-    expect(subtitles).toEqual(["Your room comes to life", "Close-up magic during cocktails", "The parlor show", "You get to be a guest", "The morning after"]);
-    expect(reasons).not.toMatch(/<em\b|italic/);
-    expect(reasons).not.toMatch(/\$\d/);
-    // Apostrophes in this section match the rest of the homepage: straight, not curly.
-    expect(reasons).not.toMatch(/[\u2018\u2019]/);
-  });
-
-  it("turns the five items into a swipe row on phones only, with all text kept visible", () => {
-    const rail = reasons.match(/<EveningCardsRail\b[\s\S]*?>/)?.[0] ?? "";
-    expect(rail).toContain('label="Your evening awaits"');
-    expect(rail).toContain('titles={["Check-in", "Room service", "Turndown", "Concierge", "Checkout"]}');
-    // Desktop keeps the same two column grid and gaps.
-    expect(rail).toContain("grid grid-cols-1 md:grid-cols-2");
-    expect(rail).toContain("md:gap-x-16 md:gap-y-14");
-    // Every swipe class is phone only.
-    for (const cls of ["flex", "overflow-x-auto", "snap-x", "snap-mandatory", "overscroll-x-contain", "-mx-6", "px-6"]) {
-      expect(rail).toContain(`max-md:${cls}`);
-    }
-    const cards = [...reasons.matchAll(/<li className="([^"]*)">/g)].map((match) => match[1]);
-    expect(cards).toHaveLength(5);
-    for (const card of cards) {
-      expect(card.split(" ").every((cls) => cls.startsWith("max-md:"))).toBe(true);
-      expect(card).toContain("max-md:w-[82vw]");
-      expect(card).toContain("max-md:snap-start");
-      expect(card).toContain("max-md:border-accent/25");
-    }
+  it("stacks on phones and uses balanced columns on desktop, with all text kept visible", () => {
+    expect(reasons).not.toContain("EveningCardsRail");
+    const list = read("src/components/EveningEditorialList.tsx");
+    expect(list).toContain('<ol className="wr-evening-list"');
+    expect(list).not.toMatch(/overflow-x|snap-|line-clamp|truncate|preventDefault|onTouch|\u2014|\$\d/);
+    expect(list).not.toMatch(/[\u2018\u2019]/);
+    const css = read("src/styles/home-restyle.css");
+    const editorial = css.split("/* ---------- How your evening lights up: editorial list ---------- */")[1] ?? "";
+    expect(editorial).toMatch(/\.wr-restyle \.wr-rs-reasons \.wr-evening-list \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+    expect(editorial).toContain("grid-template-columns: repeat(6, minmax(0, 1fr))");
     expect(reasons).not.toMatch(/line-clamp|truncate|display:\s*none/);
-    for (const card of cards) expect(card).not.toMatch(/hidden|invisible|opacity-0/);
-    expect(reasons).not.toMatch(/preventDefault|onTouch/);
-    const railSource = read("src/components/EveningCardsRail.tsx");
-    expect(railSource).not.toMatch(/preventDefault|onTouch|touchstart|touchmove/);
-    expect(railSource).toContain("{ passive: true }");
-    expect(railSource).toContain('"(prefers-reduced-motion: reduce)"');
   });
 
   it("opens the booking quiz with the approved evening tracking", () => {
