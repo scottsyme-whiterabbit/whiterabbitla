@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 const homepage = read("src/pages/Index.tsx");
 const shell = read("index.html");
-const title = "Scott Syme, Los Angeles Magician | White Rabbit LA";
+const title = "Scott Syme, Los Angeles Private Magician | White Rabbit LA";
 const description = "Scott Syme is a Los Angeles magician and Magic Castle member who performs close-up and parlor magic for private parties, corporate evenings, and weddings. By appointment.";
 
 describe("homepage SEO", () => {

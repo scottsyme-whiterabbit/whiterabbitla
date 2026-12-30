@@ -134,7 +134,7 @@ const Index = () => {
     return () => clearInterval(interval);
   }, [reduceMotion]);
 
-  const seoTitle = "Scott Syme, Los Angeles Magician | White Rabbit LA";
+  const seoTitle = "Scott Syme, Los Angeles Private Magician | White Rabbit LA";
   const seoDescription = "Scott Syme is a Los Angeles magician and Magic Castle member who performs close-up and parlor magic for private parties, corporate evenings, and weddings. By appointment.";
 
   useJsonLd("homepage-breadcrumb-schema", {
