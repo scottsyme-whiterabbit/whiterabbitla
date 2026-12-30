@@ -255,9 +255,9 @@ const Index = () => {
           </motion.h1>
           <motion.p
             {...enter(0.5)}
-            className="relative mx-auto mt-3 max-md:mt-2 max-md:whitespace-nowrap max-md:[@media(max-height:800px)]:mt-1.5 md:mt-4 font-sans text-[14px] max-md:[@media(max-height:800px)]:text-[12px] md:text-[15px] tracking-[0.14em] text-accent [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
+            className="relative mx-auto mt-3 max-md:mt-2 max-md:whitespace-normal [text-wrap:balance] max-md:[@media(max-height:800px)]:mt-1.5 md:mt-4 font-sans text-[14px] max-md:[@media(max-height:800px)]:text-[12px] md:text-[15px] tracking-[0.14em] text-accent [text-shadow:0_2px_20px_rgba(0,0,0,0.6)]"
           >
-            Scott Syme, Los Angeles magician
+            Scott Syme, Los Angeles Private Magician
           </motion.p>
           <motion.p
             {...enter(0.6)}

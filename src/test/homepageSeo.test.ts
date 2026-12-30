@@ -18,7 +18,7 @@ describe("homepage SEO", () => {
     const h1 = homepage.match(/<motion\.h1\b[\s\S]*?<\/motion\.h1>/)?.[0];
     expect(h1).toContain('<span className="block text-cream">Magic.</span>{" "}');
     expect(h1).toContain('<span className="block text-accent">Of course.</span>');
-    expect(homepage).toMatch(/Of course\.<\/span>\s*<\/motion\.h1>\s*<motion\.p\b[^>]*>\s*Scott Syme, Los Angeles magician\s*<\/motion\.p>/);
+    expect(homepage).toMatch(/Of course\.<\/span>\s*<\/motion\.h1>\s*<motion\.p\b[^>]*>\s*Scott Syme, Los Angeles Private Magician\s*<\/motion\.p>/);
   });
 
   it("mirrors the exact title and description in all six static tags", () => {
