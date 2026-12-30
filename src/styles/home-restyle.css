@@ -207,6 +207,13 @@
 @media (min-width: 768px) {
   .wr-restyle .wr-rs-room p.uppercase { font-size: 12px !important; }
 }
+/* The small labels inside the reason cards keep their own size */
+.wr-restyle .wr-rs-reasons li p.uppercase {
+  font-size: 11px !important;
+  letter-spacing: 0.2em !important;
+  text-align: left;
+}
+
 /* Rule with diamond, drawn under each section eyebrow (decorative only) */
 .wr-restyle .wr-rs-experience p.uppercase::after,
 .wr-restyle .wr-rs-choose > div > div:first-child p.uppercase::after,
@@ -279,6 +286,24 @@
     linear-gradient(var(--rs-gold-line), var(--rs-gold-line)) left center / calc(50% - 10px) 1px no-repeat,
     linear-gradient(var(--rs-gold-line), var(--rs-gold-line)) right center / calc(50% - 10px) 1px no-repeat;
 }
+
+/* ---------- Your evening awaits: five stationery cards ---------- */
+.wr-restyle .wr-rs-reasons li {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.7), transparent 65%),
+    linear-gradient(180deg, var(--rs-cream-soft) 0%, var(--rs-cream) 55%, var(--rs-cream-edge) 100%);
+  border: 1px solid var(--rs-gold) !important;
+  border-radius: 4px;
+  padding: 28px 22px 26px !important;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 4px var(--rs-cream),
+    inset 0 0 0 5px var(--rs-gold-line);
+}
+.wr-restyle .wr-rs-reasons li h3 { color: var(--rs-ink) !important; font-weight: 400; }
+.wr-restyle .wr-rs-reasons li p.uppercase { color: var(--rs-gold-deep) !important; }
+.wr-restyle .wr-rs-reasons li p:not(.uppercase) { color: var(--rs-ink-soft) !important; }
+.wr-restyle .wr-rs-reasons li span.bg-accent { background-color: var(--rs-gold-deep) !important; }
 
 /* ---------- Reviews: Lounge card ---------- */
 .wr-restyle .wr-rs-reviews section { background: transparent !important; padding-top: 56px; padding-bottom: 56px; }
@@ -376,6 +401,8 @@ body:has(.wr-restyle) footer button.bg-accent {
 /* Google badge inside the cream Lounge card: dark ink instead of cream */
 .wr-restyle .wr-rs-reviews .text-cream\/70,
 .wr-restyle .wr-rs-reviews .text-cream\/90 { color: var(--rs-ink-soft) !important; }
+/* Card numbers on the evening cards in deep gold */
+.wr-restyle .wr-rs-reasons li p.text-accent { color: var(--rs-gold-deep) !important; }
 /* Nav Inquire on the homepage: same brass as the proposal buttons */
 body:has(.wr-restyle) nav[aria-label="Main navigation"] .bg-accent {
   background: linear-gradient(180deg, #9d7738 0%, #835f27 100%) !important;
@@ -409,7 +436,8 @@ body:has(.wr-restyle) nav[aria-label="Main navigation"] .bg-accent {
 .wr-restyle .wr-rs-reviews section > div,
 .wr-restyle .wr-rs-date .border.border-secondary\/30,
 .wr-restyle .wr-rs-faq > div,
-.wr-restyle .wr-rs-sendoff > div {
+.wr-restyle .wr-rs-sendoff > div,
+.wr-restyle .wr-rs-reasons li {
   position: relative;
 }
 
@@ -434,7 +462,8 @@ body:has(.wr-restyle) nav[aria-label="Main navigation"] .bg-accent {
 .wr-restyle .wr-rs-clients > div,
 .wr-restyle .wr-rs-reviews section > div,
 .wr-restyle .wr-rs-faq > div,
-.wr-restyle .wr-rs-sendoff > div {
+.wr-restyle .wr-rs-sendoff > div,
+.wr-restyle .wr-rs-reasons li {
   background-image:
     linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
     linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
@@ -611,160 +640,99 @@ body:has(.wr-restyle) nav[aria-label="Main navigation"] .bg-accent {
   }
 }
 
-.wr-restyle.wr-rs-motion .wr-rs-reasons li:nth-child(5) { transition-delay: 360ms; }
-
-/* ---------- How your evening lights up: editorial list ---------- */
-.wr-restyle .wr-rs-reasons .wr-evening-panel {
-  padding: 40px 22px 36px;
-  background: var(--rs-forest);
-  border: 1px solid var(--rs-gold-hair);
-  color: var(--rs-cream);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
-}
-.wr-restyle .wr-rs-reasons > .wr-evening-panel {
-  width: calc(100% - 28px);
-}
-@media (min-width: 768px) {
-  .wr-restyle .wr-rs-reasons > .wr-evening-panel {
-    width: calc(100% - 48px);
-    padding: 64px 48px 56px;
+/* ---------- Your evening awaits: balanced five-card layout ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wr-restyle .wr-rs-reasons ul > li:nth-child(5) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 4rem) / 2);
   }
 }
-.wr-restyle .wr-rs-reasons .wr-evening-title {
+@media (min-width: 1024px) {
+  .wr-restyle .wr-rs-reasons > div > ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 32px;
+  }
+  .wr-restyle .wr-rs-reasons > div > ul > li {
+    grid-column: auto / span 2;
+  }
+  .wr-restyle .wr-rs-reasons > div > ul > li:nth-child(4) { grid-column: 2 / span 2; }
+  .wr-restyle .wr-rs-reasons > div > ul > li:nth-child(5) { grid-column: 4 / span 2; }
+}
+.wr-restyle.wr-rs-motion .wr-rs-reasons li:nth-child(5) { transition-delay: 360ms; }
+
+/* ---------- Your evening awaits: consistent sketch icon size and weight ---------- */
+.wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"] {
+  display: flex;
+  align-items: flex-end;
+  height: 48px;
+}
+.wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"] > span.bg-accent {
+  height: 48px;
+  width: auto;
+  flex-shrink: 0;
+  mask-position: left center !important;
+  -webkit-mask-position: left center !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-repeat: no-repeat !important;
+  opacity: 0.9;
+}
+/* Denser drawings are lightened slightly to match the finer line work */
+.wr-restyle .wr-rs-reasons ul > li:nth-child(1) > div[aria-hidden="true"] > span.bg-accent { opacity: 0.72; }
+.wr-restyle .wr-rs-reasons ul > li:nth-child(4) > div[aria-hidden="true"] > span.bg-accent { opacity: 0.78; }
+.wr-restyle .wr-rs-reasons ul > li:nth-child(2) > div[aria-hidden="true"] > span.bg-accent,
+.wr-restyle .wr-rs-reasons ul > li:nth-child(3) > div[aria-hidden="true"] > span.bg-accent,
+.wr-restyle .wr-rs-reasons ul > li:nth-child(5) > div[aria-hidden="true"] > span.bg-accent {
+  opacity: 1;
+  filter: contrast(1.35);
+}
+/* The wide card fan would dominate at full height */
+.wr-restyle .wr-rs-reasons ul > li:nth-child(2) > div[aria-hidden="true"] > span.bg-accent {
+  height: 46px;
+  width: 87px;
+}
+
+@media (min-width: 768px) {
+  .wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"],
+  .wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"] > span.bg-accent {
+    height: 52px;
+  }
+  .wr-restyle .wr-rs-reasons ul > li:nth-child(2) > div[aria-hidden="true"] > span.bg-accent {
+    height: 50px;
+    width: 94px;
+  }
+}
+
+/* Keep evening card text clear of the bottom corner brackets on phones */
+@media (max-width: 767px) {
+  .wr-restyle .wr-rs-reasons ul > li { padding-bottom: 44px !important; }
+}
+
+/* ---------- How your evening lights up: subtitle and spacing without card labels ---------- */
+.wr-restyle .wr-rs-reasons > div > p.wr-evening-title {
   margin: 0;
   text-wrap: balance;
 }
 .wr-restyle .wr-rs-reasons .wr-evening-subtitle {
-  max-width: 900px;
-  margin: 18px auto 32px;
+  width: fit-content;
+  max-width: min(900px, 100%);
+  margin: 18px auto 28px;
   color: var(--rs-cream);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 10px rgba(14, 10, 7, 0.95), 0 0 22px rgba(14, 10, 7, 0.9);
   font-family: 'Ogg Text', 'Ogg', Georgia, serif;
   font-size: 19px;
   line-height: 1.45;
   text-align: center;
   text-wrap: balance;
 }
+.wr-restyle .wr-rs-reasons .wr-evening-headline {
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
 @media (min-width: 768px) {
   .wr-restyle .wr-rs-reasons .wr-evening-subtitle {
     margin-bottom: 48px;
     font-size: 23px;
-  }
-}
-.wr-restyle .wr-rs-reasons .wr-evening-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rs-gold-line);
-  border-bottom: 1px solid var(--rs-gold-line);
-}
-.wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  padding: 28px 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  text-align: left;
-}
-.wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item + .wr-evening-item {
-  border-top: 1px solid var(--rs-gold-hair);
-}
-.wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-number {
-  margin: 0 0 10px;
-  color: var(--rs-gold-bright);
-  font-family: var(--rs-sans);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
-}
-.wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-headline {
-  margin: 0 0 12px;
-  color: var(--rs-cream);
-  font-family: var(--rs-serif);
-  font-size: 29px;
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.005em;
-  text-transform: none;
-  text-wrap: balance;
-}
-.wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-body {
-  margin: 0;
-  color: #e9dfcc;
-  font-family: var(--rs-sans);
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-.wr-restyle .wr-rs-reasons .wr-evening-cta {
-  margin-top: 32px;
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 28px 0;
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-number {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    padding-top: 10px;
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-headline,
-  .wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-body {
-    grid-column: 2;
-  }
-}
-@media (min-width: 1024px) {
-  .wr-restyle .wr-rs-reasons .wr-evening-list {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item {
-    grid-column: auto / span 2;
-    padding: 40px 32px 38px;
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item + .wr-evening-item {
-    border-top: 0;
-    border-left: 1px solid var(--rs-gold-hair);
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item:nth-child(-n + 3) {
-    border-bottom: 1px solid var(--rs-gold-hair);
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item:nth-child(4) {
-    grid-column: 1 / span 3;
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item:nth-child(5) {
-    grid-column: 4 / span 3;
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-headline {
-    font-size: 32px;
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-list .wr-evening-body {
-    font-size: 15px;
-  }
-  .wr-restyle .wr-rs-reasons .wr-evening-cta {
-    margin-top: 44px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item:nth-child(4) {
-    border-left: 0;
-  }
-  @supports (grid-template-rows: subgrid) {
-    .wr-restyle .wr-rs-reasons .wr-evening-list > .wr-evening-item {
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 3;
-      row-gap: 0;
-      align-content: start;
-    }
   }
 }
