@@ -232,7 +232,7 @@ body { margin: 0; padding: 0; width: 100% !important; background-color: #335747;
 <tr><td style="padding: 0 40px 28px; font-family:Georgia,serif; font-size:13px; line-height:1.7; color:rgba(245,240,232,0.55);" class="padding-mobile">
 <p style="margin:0;">
 <span style="color:rgba(245,240,232,0.85);">Scott Syme</span><br/>
-White Rabbit LA, Luxury Magic &amp; Entertainment<br/>
+Private Magician · White Rabbit LA<br/>
 <a href="tel:+14243941850" style="color:rgba(199,154,84,0.85); text-decoration:none;">(424) 394-1850</a><br/>
 <a href="mailto:scott.syme@whiterabbitla.com" style="color:rgba(199,154,84,0.85); text-decoration:none;">scott.syme@whiterabbitla.com</a> · <a href="https://whiterabbitla.com" style="color:rgba(199,154,84,0.85); text-decoration:none;">whiterabbitla.com</a>
 </p>
@@ -264,7 +264,7 @@ export function renderProposalSendEmailText(input: ProposalSendRenderInput, stat
 ${input.message}
 
 Scott Syme
-White Rabbit LA, Luxury Magic & Entertainment
+Private Magician · White Rabbit LA
 (424) 394-1850
 scott.syme@whiterabbitla.com · https://whiterabbitla.com
 

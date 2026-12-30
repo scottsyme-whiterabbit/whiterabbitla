@@ -1193,7 +1193,7 @@ White Rabbit LA`,
 <tr><td style="padding: 0 40px 28px; text-align:center;"><p style="margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);">Or open in your browser:<br/><a href="${link}" style="color:rgba(201,163,168,0.7); word-break:break-all; text-decoration:none;">${link}</a></p></td></tr>
 <tr><td style="padding: 0 40px;"><hr style="border:none; border-top:1px solid rgba(201,163,168,0.15); margin:0 0 24px;" /></td></tr>
 <tr><td style="padding: 0 40px 28px; font-family:Georgia,serif; font-size:13px; line-height:1.7; color:rgba(245,240,232,0.55);">
-<p style="margin:0;"><span style="color:rgba(245,240,232,0.85);">Scott Syme</span><br/>White Rabbit LA · Private Magic<br/>Office <a href="tel:+14243941850" style="color:rgba(201,163,168,0.85); text-decoration:none;">(424) 394-1850</a><br/><a href="https://whiterabbitla.com" style="color:rgba(201,163,168,0.85); text-decoration:none;">whiterabbitla.com</a></p>
+<p style="margin:0;"><span style="color:rgba(245,240,232,0.85);">Scott Syme</span><br/>Private Magician · White Rabbit LA<br/>Office <a href="tel:+14243941850" style="color:rgba(201,163,168,0.85); text-decoration:none;">(424) 394-1850</a><br/><a href="https://whiterabbitla.com" style="color:rgba(201,163,168,0.85); text-decoration:none;">whiterabbitla.com</a></p>
 </td></tr>
 <tr><td style="padding: 0 40px 32px; text-align:center;"><p style="margin:0; font-family:Georgia,serif; font-size:12px; color:rgba(245,240,232,0.4);">White Rabbit · Los Angeles<br/>7393 W. Manchester Ave #209, Los Angeles, CA 90045</p></td></tr>
 </table></td></tr></table></center></body></html>`;
@@ -1205,7 +1205,7 @@ ${messageText}
 View the proposal: ${link}
 
 Scott Syme
-White Rabbit LA · Private Magic
+Private Magician · White Rabbit LA
 (424) 394-1850 · whiterabbitla.com`;
 
       const r = await gatedResendFetch("https://api.resend.com/emails", {

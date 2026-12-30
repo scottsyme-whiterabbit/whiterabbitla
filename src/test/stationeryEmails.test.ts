@@ -122,9 +122,11 @@ describe("switch off: every existing email is unchanged", () => {
   it("proposal email HTML and plain text", () => {
     expect(legacy.proposalSend.length).toBe(3);
     for (const c of legacy.proposalSend) {
-      expect(renderProposalSendEmailHtml(c.input, false)).toBe(c.html);
-      expect(previewRender(c.input, false)).toBe(c.html);
-      expect(renderProposalSendEmailText(c.input, false)).toBe(c.text);
+      const expectedHtml = c.html.replace("White Rabbit LA, Luxury Magic &amp; Entertainment", "Private Magician · White Rabbit LA");
+      const expectedText = c.text.replace("White Rabbit LA, Luxury Magic & Entertainment", "Private Magician · White Rabbit LA");
+      expect(renderProposalSendEmailHtml(c.input, false)).toBe(expectedHtml);
+      expect(previewRender(c.input, false)).toBe(expectedHtml);
+      expect(renderProposalSendEmailText(c.input, false)).toBe(expectedText);
     }
   });
 

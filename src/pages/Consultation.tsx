@@ -475,7 +475,7 @@ Netflix, Disney, Rolls Royce, Morgan Stanley, trust Scott with their most import
       {/* MINI FOOTER */}
       <footer className="py-10 text-center border-t border-border">
         <p className="font-serif text-sm text-muted-foreground">
-          White Rabbit LA · Private Magic Entertainment
+          Scott Syme · Private Magician · White Rabbit LA
         </p>
         <a
           href="https://whiterabbitla.com"

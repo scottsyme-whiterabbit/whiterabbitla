@@ -187,9 +187,9 @@ describe("proposal send template", () => {
     );
   });
 
-  it("signature uses a comma and no em dash remains anywhere", () => {
-    expect(html).toContain("White Rabbit LA, Luxury Magic &amp; Entertainment<br/>");
-    expect(text).toContain("Scott Syme\nWhite Rabbit LA, Luxury Magic & Entertainment\n(424) 394-1850\nscott.syme@whiterabbitla.com · https://whiterabbitla.com");
+  it("signature uses the approved sign-off and no em dash remains anywhere", () => {
+    expect(html).toContain("Private Magician · White Rabbit LA<br/>");
+    expect(text).toContain("Scott Syme\nPrivate Magician · White Rabbit LA\n(424) 394-1850\nscott.syme@whiterabbitla.com · https://whiterabbitla.com");
     expect(html).not.toContain("\u2014");
     expect(text).not.toContain("\u2014");
     expect(text.endsWith(`View your proposal: ${LINK}\n\nWhite Rabbit LA · 7393 W. Manchester Ave #209, Los Angeles, CA 90045`)).toBe(true);
