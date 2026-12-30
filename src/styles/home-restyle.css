@@ -1,0 +1,710 @@
+/* ============================================================================
+   Homepage restyle v1: carry the hotel-journey proposal look onto the homepage.
+   Scoped under .wr-restyle (homepage <main>) and
+   body:has(.wr-restyle) for the shared nav, sticky CTA and footer, so no other
+   page changes. Visual changes, plus the approved evening cards in Index.tsx.
+   Tokens mirror src/components/proposal-journey/hotel-journey.css.
+   ========================================================================== */
+
+.wr-restyle {
+  --rs-forest: #0e2419;
+  --rs-cream: #f4ead7;
+  --rs-cream-soft: #f7f0e1;
+  --rs-cream-edge: #e8dac0;
+  --rs-ink: #2b1f16;
+  --rs-ink-soft: #594737;
+  --rs-ink-muted: #78634d;
+  --rs-gold: #c6a15b;
+  --rs-gold-bright: #e0bf7c;
+  --rs-gold-deep: #8c682c;
+  --rs-gold-line: rgba(198, 161, 91, 0.72);
+  --rs-gold-hair: rgba(198, 161, 91, 0.34);
+  --rs-serif: 'Ogg', Georgia, serif;
+  --rs-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --rs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--rs-forest);
+}
+
+/* ---------- Rooms: proposal wallpapers, soft hallway shading top & bottom ---------- */
+.wr-restyle .wr-rs-room {
+  position: relative;
+  isolation: isolate;
+  background-repeat: repeat;
+}
+.wr-restyle .wr-rs-room::before,
+.wr-restyle .wr-rs-room::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  pointer-events: none;
+  z-index: 1;
+}
+.wr-restyle .wr-rs-room::before { top: 0; background: linear-gradient(to bottom, rgba(8, 10, 9, 0.5), transparent); }
+.wr-restyle .wr-rs-room::after { bottom: 0; background: linear-gradient(to top, rgba(8, 10, 9, 0.5), transparent); }
+.wr-restyle .wr-rs-room > * { position: relative; z-index: 2; }
+
+.wr-restyle .wr-rs-wall-stone {
+  background-color: #c8b698;
+  background-image: image-set(url("/images/proposal-journey/layers/02-valet-arch/wallpaper-stone.webp") type("image/webp"), url("/images/proposal-journey/layers/02-valet-arch/wallpaper-stone.png") type("image/png"));
+  background-size: 176px 156px;
+}
+.wr-restyle .wr-rs-wall-lobby {
+  background-color: #0e2419;
+  background-image: image-set(url("/images/proposal-journey/layers/03-lobby/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/03-lobby/wallpaper.png") type("image/png"));
+  background-size: 120px 161px;
+}
+.wr-restyle .wr-rs-wall-bar {
+  background-color: #24130b;
+  background-image: image-set(url("/images/proposal-journey/layers/04-bar/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/04-bar/wallpaper.png") type("image/png"));
+  background-size: 90px 379px;
+}
+.wr-restyle .wr-rs-wall-gallery {
+  background-color: #0f2419;
+  background-image: image-set(url("/images/proposal-journey/layers/05-gallery/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/05-gallery/wallpaper.png") type("image/png"));
+  background-size: 124px 166px;
+}
+.wr-restyle .wr-rs-wall-walnut {
+  background-color: #23140b;
+  background-image: image-set(url("/images/proposal-journey/layers/06-ballroom/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/06-ballroom/wallpaper.png") type("image/png"));
+  background-size: 96px 353px;
+}
+.wr-restyle .wr-rs-wall-lounge {
+  background-color: #2c0f15;
+  background-image: image-set(url("/images/proposal-journey/layers/07-lounge-reviews/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/07-lounge-reviews/wallpaper.png") type("image/png"));
+  background-size: 116px 280px;
+}
+.wr-restyle .wr-rs-wall-deco {
+  background-color: #1c120b;
+  background-image: image-set(url("/images/proposal-journey/layers/08-suites-packages/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/08-suites-packages/wallpaper.png") type("image/png"));
+  background-size: 90px 389px;
+}
+.wr-restyle .wr-rs-wall-concierge {
+  background-color: #0e2419;
+  background-image: image-set(url("/images/proposal-journey/layers/10-concierge/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/10-concierge/wallpaper.png") type("image/png"));
+  background-size: 108px 163px;
+}
+.wr-restyle .wr-rs-wall-espresso {
+  background-color: #21150e;
+  background-image: image-set(url("/images/proposal-journey/layers/12-housekeeping-faq/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/12-housekeeping-faq/wallpaper.png") type("image/png"));
+  background-size: 132px 364px;
+}
+
+/* Send-off: the proposal's closing velvet curtain, kept behind the card */
+.wr-restyle .wr-rs-sendoff {
+  background-color: #0c1a12;
+  background-image:
+    linear-gradient(to bottom, rgba(8, 10, 9, 0.35), rgba(8, 10, 9, 0.55)),
+    image-set(url("/images/proposal-journey/layers/14-send-off/curtain-left.webp") type("image/webp"), url("/images/proposal-journey/layers/14-send-off/curtain-left.png") type("image/png")),
+    image-set(url("/images/proposal-journey/layers/14-send-off/curtain-right.webp") type("image/webp"), url("/images/proposal-journey/layers/14-send-off/curtain-right.png") type("image/png"));
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: center, left center, right center;
+  background-size: auto, 50% 100%, 50% 100%;
+}
+
+/* Star dividers sit inside their room, so drop the hallway shading between them */
+.wr-restyle .wr-rs-stars { padding-top: 8px; padding-bottom: 28px; }
+.wr-restyle .wr-rs-stars::before, .wr-restyle .wr-rs-stars::after { display: none; }
+.wr-restyle .wr-rs-experience::after,
+.wr-restyle .wr-rs-photos::after,
+.wr-restyle .wr-rs-date::after { display: none; }
+.wr-restyle .wr-rs-stars img { opacity: 0.85 !important; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.5)); }
+
+/* ---------- Stationery card: cream paper, gold edge, inner gold hairline ---------- */
+.wr-restyle .wr-rs-clients > div,
+.wr-restyle .wr-rs-experience > div,
+.wr-restyle .wr-rs-faq > div,
+.wr-restyle .wr-rs-sendoff > div,
+.wr-restyle .wr-rs-date .border.border-secondary\/30,
+.wr-restyle .wr-rs-reviews section > div {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.7), transparent 65%),
+    linear-gradient(180deg, var(--rs-cream-soft) 0%, var(--rs-cream) 55%, var(--rs-cream-edge) 100%);
+  color: var(--rs-ink);
+  border: 1px solid var(--rs-gold);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 5px var(--rs-cream),
+    inset 0 0 0 6px var(--rs-gold-line);
+}
+
+/* Ink tokens inside cream cards */
+.wr-restyle .wr-rs-clients > div,
+.wr-restyle .wr-rs-experience > div,
+.wr-restyle .wr-rs-faq > div,
+.wr-restyle .wr-rs-sendoff > div,
+.wr-restyle .wr-rs-date .border.border-secondary\/30,
+.wr-restyle .wr-rs-reviews section > div {
+  --foreground: 27 31% 13%;
+  --muted-foreground: 28 24% 28%;
+  --primary: 27 31% 13%;
+  --primary-foreground: 40 55% 96%;
+  --border: 38 40% 62%;
+}
+
+/* Card placement: narrow stationery on phones, generous on desktop */
+.wr-restyle .wr-rs-clients,
+.wr-restyle .wr-rs-experience,
+.wr-restyle .wr-rs-faq,
+.wr-restyle .wr-rs-sendoff { padding-left: 14px; padding-right: 14px; }
+.wr-restyle .wr-rs-clients { padding-top: 40px; padding-bottom: 44px; background-image: inherit; }
+.wr-restyle .wr-rs-clients > div { max-width: 1040px; padding: 40px 18px 36px; }
+.wr-restyle .wr-rs-experience { padding-top: 56px; padding-bottom: 28px; }
+.wr-restyle .wr-rs-experience > div { max-width: 1120px; padding: 44px 22px 40px; gap: 36px; }
+.wr-restyle .wr-rs-faq { padding-top: 56px; padding-bottom: 60px; }
+.wr-restyle .wr-rs-faq > div { max-width: 720px; padding: 52px 22px 30px; }
+.wr-restyle .wr-rs-sendoff { padding-top: 64px; padding-bottom: 72px; }
+.wr-restyle .wr-rs-sendoff > div { max-width: 640px; padding: 44px 22px 40px; }
+
+/* Arched top on the FAQ card, like the proposal's Housekeeping tag */
+.wr-restyle .wr-rs-faq > div {
+  border-radius: 170px 170px 6px 6px / 64px 64px 6px 6px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 5px var(--rs-cream),
+    inset 0 0 0 6px var(--rs-gold-line);
+}
+/* Brass eyelet at the top of the tag */
+.wr-restyle .wr-rs-faq > div::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #2b1f16 0 4px, #e0bf7c 4.5px 6px, #8c682c 6.5px 9px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.wr-restyle .wr-rs-clients > div,
+.wr-restyle .wr-rs-experience > div,
+.wr-restyle .wr-rs-sendoff > div,
+.wr-restyle .wr-rs-reviews section > div { border-radius: 4px; }
+
+@media (min-width: 768px) {
+  .wr-restyle .wr-rs-clients,
+  .wr-restyle .wr-rs-experience,
+  .wr-restyle .wr-rs-faq,
+  .wr-restyle .wr-rs-sendoff { padding-left: 32px; padding-right: 32px; }
+  .wr-restyle .wr-rs-clients > div { padding: 52px 44px 48px; }
+  .wr-restyle .wr-rs-experience { padding-top: 80px; padding-bottom: 36px; }
+  .wr-restyle .wr-rs-experience > div { padding: 64px 56px 60px; gap: 56px; }
+  .wr-restyle .wr-rs-faq > div { padding: 64px 48px 40px; border-radius: 240px 240px 8px 8px / 80px 80px 8px 8px; }
+  .wr-restyle .wr-rs-sendoff > div { padding: 56px 48px 48px; }
+}
+
+/* ---------- Header system: eyebrow, gold rule with diamond, Ogg heading ---------- */
+.wr-restyle .wr-rs-room p.uppercase,
+.wr-restyle .wr-rs-reviews p.uppercase:first-child {
+  font-family: var(--rs-sans);
+  font-size: 11px !important;
+  font-weight: 500;
+  letter-spacing: 0.28em !important;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .wr-restyle .wr-rs-room p.uppercase { font-size: 12px !important; }
+}
+/* The small labels inside the reason cards keep their own size */
+.wr-restyle .wr-rs-reasons li p.uppercase {
+  font-size: 11px !important;
+  letter-spacing: 0.2em !important;
+  text-align: left;
+}
+
+/* Rule with diamond, drawn under each section eyebrow (decorative only) */
+.wr-restyle .wr-rs-experience p.uppercase::after,
+.wr-restyle .wr-rs-choose > div > div:first-child p.uppercase::after,
+.wr-restyle .wr-rs-faq > div > div:first-child p.uppercase::after,
+.wr-restyle .wr-rs-sendoff p.uppercase::after,
+.wr-restyle .wr-rs-reviews section p.uppercase:first-child::after,
+.wr-restyle .wr-rs-clients p.uppercase::after,
+.wr-restyle .wr-rs-reasons > div > p.font-serif::before {
+  content: "";
+  display: block;
+  width: 180px;
+  max-width: 70%;
+  height: 7px;
+  margin: 12px auto 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M5 1.2 8.8 5 5 8.8 1.2 5Z%27 fill=%27none%27 stroke=%27%238c682c%27 stroke-width=%271%27/%3E%3C/svg%3E") center / 10px 10px no-repeat,
+    linear-gradient(var(--rs-gold-line), var(--rs-gold-line)) left center / calc(50% - 10px) 1px no-repeat,
+    linear-gradient(var(--rs-gold-line), var(--rs-gold-line)) right center / calc(50% - 10px) 1px no-repeat;
+}
+.wr-restyle .wr-rs-reasons > div > p.font-serif::before { margin: 0 auto 14px; }
+.wr-restyle .wr-rs-clients p.uppercase::after { margin-bottom: 0; }
+.wr-restyle .wr-rs-clients p.uppercase { margin-bottom: 32px !important; }
+
+/* Headings: one scale everywhere */
+.wr-restyle .wr-rs-room h2,
+.wr-restyle .wr-rs-reasons > div > p.font-serif {
+  font-family: var(--rs-serif);
+  font-weight: 400 !important;
+  font-size: clamp(30px, 7.6vw, 48px) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+.wr-restyle .wr-rs-experience h2 { text-align: center; }
+.wr-restyle .wr-rs-experience p.uppercase { text-align: center; }
+@media (min-width: 1024px) {
+  .wr-restyle .wr-rs-experience h2,
+  .wr-restyle .wr-rs-experience p.uppercase { text-align: left; }
+  .wr-restyle .wr-rs-experience p.uppercase::after { margin-left: 0; }
+}
+
+/* Eyebrow and body colours on cream */
+.wr-restyle .wr-rs-clients p.uppercase,
+.wr-restyle .wr-rs-experience p.uppercase,
+.wr-restyle .wr-rs-faq p.uppercase,
+.wr-restyle .wr-rs-sendoff p.uppercase,
+.wr-restyle .wr-rs-reviews section p.uppercase { color: var(--rs-gold-deep) !important; }
+.wr-restyle .wr-rs-experience h2,
+.wr-restyle .wr-rs-faq h2,
+.wr-restyle .wr-rs-sendoff h2,
+.wr-restyle .wr-rs-date h2 { color: var(--rs-ink) !important; }
+.wr-restyle .wr-rs-experience p:not(.uppercase),
+.wr-restyle .wr-rs-date p,
+.wr-restyle .wr-rs-sendoff p:not(.uppercase) { color: var(--rs-ink-soft) !important; }
+.wr-restyle .wr-rs-faq button { color: var(--rs-ink) !important; font-family: var(--rs-serif); font-size: 17px !important; }
+.wr-restyle .wr-rs-faq button:hover { color: var(--rs-gold-deep) !important; }
+.wr-restyle .wr-rs-faq [class*="border-b"] { border-color: var(--rs-gold-hair) !important; }
+.wr-restyle .wr-rs-faq div[role="region"],
+.wr-restyle .wr-rs-faq .text-muted-foreground { color: var(--rs-ink-soft) !important; }
+
+/* Headings that sit straight on a dark wall: cream, with bright gold eyebrow */
+.wr-restyle .wr-rs-dark { color: var(--rs-cream); }
+.wr-restyle .wr-rs-reasons > div > p.font-serif,
+.wr-restyle .wr-rs-choose h2 { color: var(--rs-cream) !important; }
+.wr-restyle .wr-rs-choose p.uppercase { color: var(--rs-gold-bright) !important; }
+.wr-restyle .wr-rs-choose > div > div:first-child p.uppercase::after,
+.wr-restyle .wr-rs-reasons > div > p.font-serif::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath d=%27M5 1.2 8.8 5 5 8.8 1.2 5Z%27 fill=%27none%27 stroke=%27%23e0bf7c%27 stroke-width=%271%27/%3E%3C/svg%3E") center / 10px 10px no-repeat,
+    linear-gradient(var(--rs-gold-line), var(--rs-gold-line)) left center / calc(50% - 10px) 1px no-repeat,
+    linear-gradient(var(--rs-gold-line), var(--rs-gold-line)) right center / calc(50% - 10px) 1px no-repeat;
+}
+
+/* ---------- Your evening awaits: five stationery cards ---------- */
+.wr-restyle .wr-rs-reasons li {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.7), transparent 65%),
+    linear-gradient(180deg, var(--rs-cream-soft) 0%, var(--rs-cream) 55%, var(--rs-cream-edge) 100%);
+  border: 1px solid var(--rs-gold) !important;
+  border-radius: 4px;
+  padding: 28px 22px 26px !important;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 4px var(--rs-cream),
+    inset 0 0 0 5px var(--rs-gold-line);
+}
+.wr-restyle .wr-rs-reasons li h3 { color: var(--rs-ink) !important; font-weight: 400; }
+.wr-restyle .wr-rs-reasons li p.uppercase { color: var(--rs-gold-deep) !important; }
+.wr-restyle .wr-rs-reasons li p:not(.uppercase) { color: var(--rs-ink-soft) !important; }
+.wr-restyle .wr-rs-reasons li span.bg-accent { background-color: var(--rs-gold-deep) !important; }
+
+/* ---------- Reviews: Lounge card ---------- */
+.wr-restyle .wr-rs-reviews section { background: transparent !important; padding-top: 56px; padding-bottom: 56px; }
+.wr-restyle .wr-rs-reviews section > div {
+  position: relative;
+  max-width: 680px;
+  margin-left: 14px;
+  margin-right: 14px;
+  padding: 44px 20px 40px;
+  border-radius: 4px;
+}
+@media (min-width: 708px) {
+  .wr-restyle .wr-rs-reviews section > div { margin-left: auto; margin-right: auto; padding: 56px 48px 48px; }
+}
+.wr-restyle .wr-rs-reviews blockquote { color: var(--rs-ink) !important; font-style: italic; }
+.wr-restyle .wr-rs-reviews section p.uppercase { }
+.wr-restyle .wr-rs-reviews section > div p:not(.uppercase) { color: var(--rs-ink-muted) !important; }
+.wr-restyle .wr-rs-reviews a.border-accent { color: var(--rs-ink) !important; border-color: var(--rs-gold-line) !important; border-radius: 999px; font-size: 11px; letter-spacing: 0.22em; }
+.wr-restyle .wr-rs-reviews a.border-accent:hover { background: rgba(198, 161, 91, 0.14) !important; color: var(--rs-ink) !important; }
+.wr-restyle .wr-rs-reviews .fill-accent { fill: var(--rs-gold-deep); color: var(--rs-gold-deep); }
+
+/* ---------- Date card ---------- */
+.wr-restyle .wr-rs-date .border.border-secondary\/30 { border-radius: 4px; }
+.wr-restyle .wr-rs-date .border.border-secondary\/30 img { opacity: 0.9; }
+
+/* ---------- Brass buttons (proposal primary) ---------- */
+.wr-restyle .bg-accent,
+body:has(.wr-restyle) div.fixed.bottom-0 button.bg-accent,
+body:has(.wr-restyle) button.fixed.bg-accent {
+  background: linear-gradient(180deg, #9d7738 0%, #835f27 100%) !important;
+  color: #fdf8ee !important;
+  border: 1px solid #b68d46 !important;
+  border-radius: 3px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  box-shadow: 0 6px 18px rgba(43, 31, 22, 0.28);
+}
+.wr-restyle button.border-accent:not(.bg-accent) {
+  border-color: var(--rs-gold-bright) !important;
+}
+/* Hero CHECK YOUR DATE: brass outline that reads on video */
+.wr-restyle section:first-of-type button.border-accent {
+  background: linear-gradient(180deg, rgba(157, 119, 56, 0.92) 0%, rgba(131, 95, 39, 0.92) 100%) !important;
+  border-color: #c9a25a !important;
+  color: #fdf8ee !important;
+  border-radius: 3px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+/* Outline links on cream cards */
+.wr-restyle .wr-rs-experience a.border-primary,
+.wr-restyle .wr-rs-sendoff a.border-primary,
+.wr-restyle .wr-rs-sendoff button.border-primary {
+  color: var(--rs-ink) !important;
+  border-color: var(--rs-gold-line) !important;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+.wr-restyle .wr-rs-experience a.border-primary:hover,
+.wr-restyle .wr-rs-sendoff a.border-primary:hover { background: rgba(198, 161, 91, 0.14) !important; color: var(--rs-ink) !important; }
+
+/* ---------- Photos: thin gold frames, like the Gallery ---------- */
+.wr-restyle .wr-rs-photos img,
+.wr-restyle .wr-rs-experience img { outline: 1px solid var(--rs-gold-line); outline-offset: -1px; }
+.wr-restyle .wr-rs-photos [class*="overflow-hidden"],
+.wr-restyle .wr-rs-photos img { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
+.wr-restyle .wr-rs-choose a.group { border-color: var(--rs-gold-line) !important; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45) !important; }
+
+/* ---------- Cities band ---------- */
+.wr-restyle .wr-rs-cities p { color: var(--rs-cream); }
+
+/* Hero review strip: deep forest with a gold hairline */
+.wr-restyle .wr-rs-marquee,
+.wr-restyle .review-marquee { }
+.wr-restyle .wr-rs-marquee { background-color: rgba(14, 36, 25, 0.92) !important; border-color: var(--rs-gold-hair) !important; }
+
+/* ---------- Shared chrome on the homepage only ---------- */
+body:has(.wr-restyle) footer[aria-label="Site footer"] {
+  background-color: #0e2419;
+  background-image:
+    linear-gradient(to bottom, rgba(8, 10, 9, 0.55), rgba(8, 10, 9, 0.25)),
+    image-set(url("/images/proposal-journey/layers/03-lobby/wallpaper.webp") type("image/webp"), url("/images/proposal-journey/layers/03-lobby/wallpaper.png") type("image/png"));
+  background-repeat: no-repeat, repeat;
+  background-size: auto, 120px 161px;
+  border-top: 1px solid var(--rs-gold-hair, rgba(198, 161, 91, 0.34));
+}
+body:has(.wr-restyle) footer .bg-accent,
+body:has(.wr-restyle) footer button.bg-accent {
+  background: linear-gradient(180deg, #9d7738 0%, #835f27 100%) !important;
+  color: #fdf8ee !important;
+  border: 1px solid #b68d46 !important;
+}
+
+/* Google badge inside the cream Lounge card: dark ink instead of cream */
+.wr-restyle .wr-rs-reviews .text-cream\/70,
+.wr-restyle .wr-rs-reviews .text-cream\/90 { color: var(--rs-ink-soft) !important; }
+/* Card numbers on the evening cards in deep gold */
+.wr-restyle .wr-rs-reasons li p.text-accent { color: var(--rs-gold-deep) !important; }
+/* Nav Inquire on the homepage: same brass as the proposal buttons */
+body:has(.wr-restyle) nav[aria-label="Main navigation"] .bg-accent {
+  background: linear-gradient(180deg, #9d7738 0%, #835f27 100%) !important;
+  color: #fdf8ee !important;
+  border: 1px solid #b68d46 !important;
+}
+
+/* ============================================================================
+   ROUND 2
+   ========================================================================== */
+
+/* ---------- 1. Reviews: readable Ogg Text italic, as the proposal sets its quotes ---------- */
+.wr-restyle .wr-rs-reviews blockquote {
+  font-family: 'Ogg Text', 'Ogg', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 300 !important;
+  font-size: 21px !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .wr-restyle .wr-rs-reviews blockquote { font-size: 25px !important; }
+}
+
+/* ---------- 3. Frames: one hotel stationery system, varied by room ---------- */
+
+/* Shared: engraved corner brackets (proposal .hj-stationery-corner), drawn as backgrounds */
+.wr-restyle .wr-rs-clients > div,
+.wr-restyle .wr-rs-experience > div,
+.wr-restyle .wr-rs-reviews section > div,
+.wr-restyle .wr-rs-date .border.border-secondary\/30,
+.wr-restyle .wr-rs-faq > div,
+.wr-restyle .wr-rs-sendoff > div,
+.wr-restyle .wr-rs-reasons li {
+  position: relative;
+}
+
+/* Double gold rule: outer gold edge + cream gap + inner hairline, plus a second fine rule */
+.wr-restyle .wr-rs-clients > div,
+.wr-restyle .wr-rs-experience > div,
+.wr-restyle .wr-rs-reviews section > div,
+.wr-restyle .wr-rs-date .border.border-secondary\/30,
+.wr-restyle .wr-rs-faq > div,
+.wr-restyle .wr-rs-sendoff > div {
+  border: 1px solid #b8924c;
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.48),
+    0 2px 0 rgba(224, 191, 124, 0.35),
+    inset 0 0 0 4px var(--rs-cream),
+    inset 0 0 0 5px rgba(140, 104, 44, 0.85),
+    inset 0 0 0 9px var(--rs-cream),
+    inset 0 0 0 10px rgba(198, 161, 91, 0.55);
+}
+
+/* Corner brackets, inset just inside the inner rule */
+.wr-restyle .wr-rs-clients > div,
+.wr-restyle .wr-rs-reviews section > div,
+.wr-restyle .wr-rs-faq > div,
+.wr-restyle .wr-rs-sendoff > div,
+.wr-restyle .wr-rs-reasons li {
+  background-image:
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    linear-gradient(rgba(140, 104, 44, 0.8), rgba(140, 104, 44, 0.8)),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.7), transparent 65%),
+    linear-gradient(180deg, var(--rs-cream-soft) 0%, var(--rs-cream) 55%, var(--rs-cream-edge) 100%);
+  background-repeat: no-repeat;
+  background-size:
+    22px 1px, 1px 22px,
+    22px 1px, 1px 22px,
+    22px 1px, 1px 22px,
+    22px 1px, 1px 22px,
+    auto, auto;
+  background-position:
+    16px 16px, 16px 16px,
+    calc(100% - 16px) 16px, calc(100% - 16px) 16px,
+    16px calc(100% - 16px), 16px calc(100% - 16px),
+    calc(100% - 16px) calc(100% - 16px), calc(100% - 16px) calc(100% - 16px),
+    0 0, 0 0;
+}
+
+/* Concierge date card: the proposal's baroque corner ornaments, kept small */
+.wr-restyle .wr-rs-date .border.border-secondary\/30 {
+  background-image:
+    url("/images/proposal-journey/layers/10-concierge/corner-ornament.png"),
+    url("/images/proposal-journey/layers/10-concierge/corner-ornament-tr.png"),
+    url("/images/proposal-journey/layers/10-concierge/corner-ornament-bl.png"),
+    url("/images/proposal-journey/layers/10-concierge/corner-ornament-br.png"),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 244, 0.7), transparent 65%),
+    linear-gradient(180deg, var(--rs-cream-soft) 0%, var(--rs-cream) 55%, var(--rs-cream-edge) 100%);
+  background-repeat: no-repeat;
+  background-size: 44px 44px, 44px 44px, 44px 44px, 44px 44px, auto, auto;
+  background-position: 13px 13px, calc(100% - 13px) 13px, 13px calc(100% - 13px), calc(100% - 13px) calc(100% - 13px), 0 0, 0 0;
+  border-radius: 3px;
+}
+@media (min-width: 768px) {
+  .wr-restyle .wr-rs-date .border.border-secondary\/30 {
+    background-size: 62px 62px, 62px 62px, 62px 62px, 62px 62px, auto, auto;
+    background-position: 15px 15px, calc(100% - 15px) 15px, 15px calc(100% - 15px), calc(100% - 15px) calc(100% - 15px), 0 0, 0 0;
+  }
+}
+
+/* Experience story card: letterhead, with a fine rule under its top edge */
+.wr-restyle .wr-rs-experience > div { border-radius: 6px; }
+
+/* FAQ: flatten the wide arch into a quiet stationery card with a shallow curved top */
+.wr-restyle .wr-rs-faq > div {
+  border-radius: 28px 28px 4px 4px / 18px 18px 4px 4px;
+}
+@media (min-width: 768px) {
+  .wr-restyle .wr-rs-faq > div {
+    border-radius: 36px 36px 6px 6px / 22px 22px 6px 6px;
+    padding-top: 56px;
+  }
+}
+.wr-restyle .wr-rs-faq > div::before { display: none; }
+
+/* Photo frames: gilt frame, cream mat, thin inner gold line */
+.wr-restyle .wr-rs-photos .relative.overflow-hidden,
+.wr-restyle .wr-rs-experience .relative.aspect-\[4\/5\] {
+  border: 1px solid #8c682c !important;
+  padding: 7px;
+  background:
+    linear-gradient(145deg, #e6c98a 0%, #b8924c 38%, #8c682c 62%, #d8b672 100%);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 240, 205, 0.55),
+    inset 0 0 0 6px #f1e6cf,
+    inset 0 0 0 7px rgba(140, 104, 44, 0.8) !important;
+  outline: none;
+}
+.wr-restyle .wr-rs-photos img,
+.wr-restyle .wr-rs-experience img {
+  outline: 1px solid rgba(140, 104, 44, 0.7);
+  outline-offset: -1px;
+}
+.wr-restyle .wr-rs-photos .relative.overflow-hidden > div[class*="border-t"],
+.wr-restyle .wr-rs-experience .relative.aspect-\[4\/5\] > div[class*="border-t"] {
+  display: none;
+}
+
+/* Choose Your Evening cards: gilt frame with the existing corner marks kept in gold */
+.wr-restyle .wr-rs-choose a.group {
+  border: 1px solid #b8924c !important;
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 5px rgba(14, 20, 16, 0.0),
+    0 0 0 4px rgba(20, 12, 8, 0.55),
+    0 0 0 5px rgba(198, 161, 91, 0.55) !important;
+}
+
+/* ---------- 2. Scroll reveals: doorway threshold, rule draws, card rises ---------- */
+/* The site's own fade-up on wrappers is folded into this reveal so nothing moves twice. */
+.wr-restyle.wr-rs-motion [style*="opacity"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Brass threshold at each room seam, like stepping through a doorway */
+.wr-restyle .wr-rs-room + .wr-rs-room,
+.wr-restyle .wr-rs-marquee + * .wr-rs-room {
+  border-top: 1px solid rgba(198, 161, 91, 0.42);
+}
+.wr-restyle .wr-rs-room {
+  box-shadow: inset 0 14px 22px -14px rgba(0, 0, 0, 0.55);
+}
+
+.wr-restyle.wr-rs-motion .wr-rs-room {
+  --rs-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cards and content blocks rise 24px and settle */
+.wr-restyle.wr-rs-motion .wr-rs-room[data-rs-seen="false"] > *,
+.wr-restyle.wr-rs-motion .wr-rs-choose[data-rs-seen="false"] .grid > *,
+.wr-restyle.wr-rs-motion .wr-rs-photos[data-rs-seen="false"] .grid > *,
+.wr-restyle.wr-rs-motion .wr-rs-reasons[data-rs-seen="false"] li {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.wr-restyle.wr-rs-motion .wr-rs-room > *,
+.wr-restyle.wr-rs-motion .wr-rs-choose .grid > *,
+.wr-restyle.wr-rs-motion .wr-rs-photos .grid > *,
+.wr-restyle.wr-rs-motion .wr-rs-reasons li {
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wr-restyle.wr-rs-motion .wr-rs-room[data-rs-seen="true"] > *,
+.wr-restyle.wr-rs-motion .wr-rs-choose[data-rs-seen="true"] .grid > *,
+.wr-restyle.wr-rs-motion .wr-rs-photos[data-rs-seen="true"] .grid > *,
+.wr-restyle.wr-rs-motion .wr-rs-reasons[data-rs-seen="true"] li {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Gentle stagger across card grids */
+.wr-restyle.wr-rs-motion .wr-rs-choose .grid > :nth-child(2),
+.wr-restyle.wr-rs-motion .wr-rs-photos .grid > :nth-child(3n+2),
+.wr-restyle.wr-rs-motion .wr-rs-reasons li:nth-child(2) { transition-delay: 90ms; }
+.wr-restyle.wr-rs-motion .wr-rs-choose .grid > :nth-child(3),
+.wr-restyle.wr-rs-motion .wr-rs-photos .grid > :nth-child(3n),
+.wr-restyle.wr-rs-motion .wr-rs-reasons li:nth-child(3) { transition-delay: 180ms; }
+.wr-restyle.wr-rs-motion .wr-rs-reasons li:nth-child(4) { transition-delay: 270ms; }
+
+/* Gold eyebrow rule draws outward from the diamond */
+.wr-restyle.wr-rs-motion .wr-rs-room p.uppercase::after,
+.wr-restyle.wr-rs-motion .wr-rs-reasons > div > p.font-serif::before {
+  transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1) 160ms;
+}
+.wr-restyle.wr-rs-motion .wr-rs-room[data-rs-seen="false"] p.uppercase::after,
+.wr-restyle.wr-rs-motion .wr-rs-reasons[data-rs-seen="false"] > div > p.font-serif::before {
+  clip-path: inset(0 46% 0 46%);
+}
+.wr-restyle.wr-rs-motion .wr-rs-room[data-rs-seen="true"] p.uppercase::after,
+.wr-restyle.wr-rs-motion .wr-rs-reasons[data-rs-seen="true"] > div > p.font-serif::before {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Threshold line draws from the centre as the room arrives */
+.wr-restyle.wr-rs-motion .wr-rs-room {
+  transition: border-color 600ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-restyle .wr-rs-room > *,
+  .wr-restyle .wr-rs-room p.uppercase::after,
+  .wr-restyle .wr-rs-reasons li {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* ---------- Your evening awaits: balanced five-card layout ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wr-restyle .wr-rs-reasons ul > li:nth-child(5) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 4rem) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .wr-restyle .wr-rs-reasons > div > ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 32px;
+  }
+  .wr-restyle .wr-rs-reasons > div > ul > li {
+    grid-column: auto / span 2;
+  }
+  .wr-restyle .wr-rs-reasons > div > ul > li:nth-child(4) { grid-column: 2 / span 2; }
+  .wr-restyle .wr-rs-reasons > div > ul > li:nth-child(5) { grid-column: 4 / span 2; }
+}
+.wr-restyle.wr-rs-motion .wr-rs-reasons li:nth-child(5) { transition-delay: 360ms; }
+
+/* ---------- Your evening awaits: consistent sketch icon size and weight ---------- */
+.wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"] {
+  display: flex;
+  align-items: flex-end;
+  height: 48px;
+}
+.wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"] > span.bg-accent {
+  height: 48px;
+  width: auto;
+  flex-shrink: 0;
+  mask-position: left center !important;
+  -webkit-mask-position: left center !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-repeat: no-repeat !important;
+  opacity: 0.9;
+}
+/* Denser drawings are lightened slightly to match the finer line work */
+.wr-restyle .wr-rs-reasons ul > li:nth-child(1) > div[aria-hidden="true"] > span.bg-accent { opacity: 0.72; }
+.wr-restyle .wr-rs-reasons ul > li:nth-child(4) > div[aria-hidden="true"] > span.bg-accent { opacity: 0.78; }
+.wr-restyle .wr-rs-reasons ul > li:nth-child(2) > div[aria-hidden="true"] > span.bg-accent,
+.wr-restyle .wr-rs-reasons ul > li:nth-child(3) > div[aria-hidden="true"] > span.bg-accent,
+.wr-restyle .wr-rs-reasons ul > li:nth-child(5) > div[aria-hidden="true"] > span.bg-accent {
+  opacity: 1;
+  filter: contrast(1.35);
+}
+/* The wide card fan would dominate at full height */
+.wr-restyle .wr-rs-reasons ul > li:nth-child(2) > div[aria-hidden="true"] > span.bg-accent {
+  height: 46px;
+  width: 87px;
+}
+
+@media (min-width: 768px) {
+  .wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"],
+  .wr-restyle .wr-rs-reasons ul > li > div[aria-hidden="true"] > span.bg-accent {
+    height: 52px;
+  }
+  .wr-restyle .wr-rs-reasons ul > li:nth-child(2) > div[aria-hidden="true"] > span.bg-accent {
+    height: 50px;
+    width: 94px;
+  }
+}
+
+/* Keep evening card text clear of the bottom corner brackets on phones */
+@media (max-width: 767px) {
+  .wr-restyle .wr-rs-reasons ul > li { padding-bottom: 44px !important; }
+}

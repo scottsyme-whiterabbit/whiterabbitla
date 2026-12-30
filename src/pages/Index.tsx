@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import "@/styles/home-restyle.css";
+import HomeRestyleReveal from "@/components/HomeRestyleReveal";
 
 const isMobileViewport = () =>
   typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
@@ -14,6 +16,7 @@ import sketchTopHat from "@/assets/sketches/sketch-top-hat.webp";
 import sketchCards from "@/assets/sketches/sketch-cards.webp";
 import sketchCandelabra from "@/assets/sketches/sketch-candelabra.webp";
 import sketchTelephone from "@/assets/sketches/sketch-telephone.webp";
+import sketchCheckoutKeys from "@/assets/proposal-ledger/castle-keys-gold.png";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import { Button } from "@/components/ui/button";
 import FAQSection from "@/components/FAQSection";
@@ -145,7 +148,8 @@ const Index = () => {
   });
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="wr-restyle">
+      <HomeRestyleReveal />
       <SEOHead title={seoTitle} description={seoDescription} canonical="/" ogImage="/og-image.jpg" />
       {/* Hero */}
       <section className="relative overflow-hidden h-[100svh] min-h-[560px] md:h-screen bg-forest-dark">
@@ -305,7 +309,7 @@ const Index = () => {
 
       {/* Rolling reviews, mobile placement just below the hero */}
       <motion.div
-        className="md:hidden bg-forest-dark/80 backdrop-blur-sm py-4 border-t border-accent/10"
+        className="wr-rs-marquee md:hidden bg-forest-dark/80 backdrop-blur-sm py-4 border-t border-accent/10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.2 }}>
@@ -314,7 +318,7 @@ const Index = () => {
 
       {/* Client Logos · static stacked block */}
       <AnimatedSection>
-        <section className="bg-gradient-to-b from-[#F8F5F0] to-[#F0E8D8] py-14 md:py-16">
+        <section className="wr-rs-room wr-rs-wall-stone wr-rs-clients bg-gradient-to-b from-[#F8F5F0] to-[#F0E8D8] py-14 md:py-16">
           <div className="max-w-6xl mx-auto px-6">
             <p className="text-center font-sans text-[11px] tracking-[0.4em] uppercase text-gold mb-10">
               IN GOOD COMPANY
@@ -344,7 +348,7 @@ const Index = () => {
       </AnimatedSection>
       {/* Three reasons */}
       <AnimatedSection>
-        <section aria-labelledby="wr-reasons-heading" className="bg-background py-8 md:py-20">
+        <section aria-labelledby="wr-reasons-heading" className="wr-rs-room wr-rs-wall-deco wr-rs-dark wr-rs-reasons bg-background py-8 md:py-20">
           <div className="max-w-6xl mx-auto px-6">
             <h2 id="wr-reasons-heading" className="sr-only">
               Close-up and parlor magic with Scott Syme, for private events in Los Angeles and beyond
@@ -354,7 +358,7 @@ const Index = () => {
             </p>
             <EveningCardsRail
               label="Your evening awaits"
-              titles={["Check-in", "Room service", "Turndown", "Concierge"]}
+              titles={["Check-in", "Room service", "Turndown", "Concierge", "Checkout"]}
               className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-16 md:gap-y-14 max-md:flex max-md:-mx-6 max-md:px-6 max-md:scroll-px-6 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:snap-x max-md:snap-mandatory max-md:[-webkit-overflow-scrolling:touch] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
             >
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
@@ -379,10 +383,10 @@ const Index = () => {
                   Check-in
                 </h3>
                 <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  Dressed for the room
+                  Your room comes to life
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  I arrive in a tailored double-breasted suit or black tie and blend in like a well-traveled guest. Sharp, effortless, and built for a crowd that has already seen everything.
+                  Guests come in as strangers and are quickly forming bonds over magic happening right in front of them and all around them. As news spreads that there's a magician present, the room finds its pulse.
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
@@ -407,10 +411,10 @@ const Index = () => {
                   Room service
                 </h3>
                 <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  Effortless during cocktails
+                  Close-up magic during cocktails
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  During cocktails I move between small groups between pours, reading the room and never putting anyone on the spot. Polite small talk turns into the loudest laugh in the room, and by the second round of drinks, word is out.
+                  Each guest gets a moment that feels made just for them, laughing, gasping, and sometimes cheering as a card changes or a thought is read. Everyone is at ease in the care of a magician host.
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
@@ -435,10 +439,10 @@ const Index = () => {
                   Turndown
                 </h3>
                 <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  The room transforms itself
+                  The parlor show
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  When dinner wraps, the room gathers for a seated 45-minute parlor show. I arrive with everything needed to turn a living room, terrace, or private dining room into an intimate theater, with zero setup asked of you.
+                  After dinner, the lights dim and your guests truly lean in for a seated show built around them. Things will float, thoughts will be read, and your biggest skeptic will need another drink. Your living room, terrace, or private dining room becomes an intimate theater, with nothing for you to set up.
                 </p>
               </li>
               <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
@@ -463,10 +467,38 @@ const Index = () => {
                   Concierge
                 </h3>
                 <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
-                  Handled before I walk in
+                  You get to be a guest
                 </p>
                 <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
-                  One brief call, one clear agreement, and W-9 or COI paperwork returned the same day. I arrive quietly before your guests do, run on your timeline, and let you enjoy your own party.
+                  The best seat at your own party should be yours. One call plans it, your proposal arrives the same day, and W-9 or COI paperwork comes back just as fast. I arrive early, need nothing set up, and move with your evening when dinner runs late or the toasts run long. You'll be proud to have me among your guests.
+                </p>
+              </li>
+              <li className="max-md:w-[82vw] max-md:shrink-0 max-md:snap-start max-md:border max-md:border-accent/25 max-md:bg-card max-md:p-6">
+                <div className="h-14 md:h-16 mb-5 max-md:mb-4" aria-hidden="true">
+                  <span
+                    className="block h-full bg-accent opacity-[0.88]"
+                    style={{
+                      aspectRatio: "300 / 233",
+                      maskImage: `url(${sketchCheckoutKeys})`,
+                      WebkitMaskImage: `url(${sketchCheckoutKeys})`,
+                      maskSize: "contain",
+                      WebkitMaskSize: "contain",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskPosition: "center",
+                      WebkitMaskPosition: "center",
+                    }}
+                  />
+                </div>
+                <p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">05</p>
+                <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-1.5 max-md:mb-1 leading-tight">
+                  Checkout
+                </h3>
+                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-accent mb-3 leading-relaxed">
+                  The morning after
+                </p>
+                <p className="font-sans text-base text-muted-foreground leading-relaxed [text-wrap:pretty]">
+                  Your phone starts lighting up. Guests call and text to tell you about the moment they still can't explain, and the evening you planned becomes the one everyone credits you for.
                 </p>
               </li>
             </EveningCardsRail>
@@ -489,7 +521,7 @@ const Index = () => {
       </AnimatedSection>
 
       {/* Cities */}
-      <section className="bg-forest-dark">
+      <section className="wr-rs-room wr-rs-wall-lobby wr-rs-dark wr-rs-cities bg-forest-dark">
         <div className="flex justify-center pt-10">
           <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-16 w-auto opacity-80" />
         </div>
@@ -524,7 +556,7 @@ const Index = () => {
       </section>
 
       {/* The Experience Teaser */}
-      <section className="py-28 lg:py-36">
+      <section className="wr-rs-room wr-rs-wall-gallery wr-rs-experience py-28 lg:py-36">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <AnimatedSection>
             <div>
@@ -569,13 +601,13 @@ const Index = () => {
         </div>
       </section>
 
-      <div className="flex justify-center pb-6">
+      <div className="wr-rs-room wr-rs-wall-gallery wr-rs-stars flex justify-center pb-6">
         <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-14 w-auto opacity-50" />
       </div>
 
       {/* What Clients Are Saying, Testimonial Carousel */}
       <AnimatedSection>
-        <div className="relative">
+        <div className="wr-rs-room wr-rs-wall-lounge wr-rs-reviews relative">
           {/* Ambient warm glow behind testimonials */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[radial-gradient(ellipse_at_center,_hsl(var(--accent)/0.06)_0%,_transparent_70%)] pointer-events-none hidden md:block" />
           <TestimonialCarousel />
@@ -584,7 +616,7 @@ const Index = () => {
 
       {/* Mid-page booking CTA */}
       <AnimatedSection>
-        <section className="py-16 lg:py-20">
+        <section className="wr-rs-room wr-rs-wall-concierge wr-rs-dark wr-rs-date py-16 lg:py-20">
           <div className="max-w-3xl mx-auto px-6 text-center">
             <div className="border border-secondary/30 rounded p-10 md:p-14 bg-secondary/10">
               <div className="flex justify-center mb-4">
@@ -613,12 +645,12 @@ const Index = () => {
         </section>
       </AnimatedSection>
 
-      <div className="flex justify-center">
+      <div className="wr-rs-room wr-rs-wall-bar wr-rs-stars flex justify-center">
         <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-14 w-auto opacity-50" />
       </div>
 
       {/* Photo Gallery */}
-      <section className="py-20">
+      <section className="wr-rs-room wr-rs-wall-bar wr-rs-photos py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-2 md:grid-cols-3 gap-4">
           <AnimatedSection>
             <div className="relative aspect-[4/3] overflow-hidden border border-accent/15">
@@ -704,12 +736,12 @@ const Index = () => {
         </div>
       </section>
 
-      <div className="flex justify-center">
+      <div className="wr-rs-room wr-rs-wall-bar wr-rs-stars flex justify-center">
         <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-14 w-auto opacity-50" />
       </div>
 
       {/* The Experiences */}
-      <section className="py-28 lg:py-36">
+      <section className="wr-rs-room wr-rs-wall-walnut wr-rs-dark wr-rs-choose py-28 lg:py-36">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <AnimatedSection>
             <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-4 text-center">The Experiences</p>
@@ -784,6 +816,7 @@ const Index = () => {
 
       {/* Voice Search FAQ */}
       <FAQSection
+        className="wr-rs-room wr-rs-wall-espresso wr-rs-faq"
         schemaId="homepage-faq-schema"
         subtitle="Questions We're Often Asked"
         faqs={[
@@ -814,7 +847,7 @@ const Index = () => {
 
       {/* Final CTA */}
       <AnimatedSection>
-        <section className="py-16 lg:py-20 text-center">
+        <section className="wr-rs-room wr-rs-sendoff wr-rs-dark py-16 lg:py-20 text-center">
           <div className="max-w-2xl mx-auto px-6">
             <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={120} height={48} loading="lazy" decoding="async" className="h-12 w-auto opacity-50 mx-auto mb-6" />
             <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-5">For Hosts Who Intend to Be Talked About</p>

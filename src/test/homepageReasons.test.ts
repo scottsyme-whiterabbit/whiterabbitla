@@ -33,31 +33,32 @@ describe("homepage evening awaits and cities band", () => {
     expect(reasons).toMatch(/<p className="font-serif text-4xl md:text-5xl[^"\n]*">\s*Your evening awaits\s*<\/p>/);
   });
 
-  it("uses Scott's exact four numbered items", () => {
+  it("uses Scott's exact five numbered items", () => {
     const titles = [...reasons.matchAll(/<h3\b[^>]*>\s*([^<]*?)\s*<\/h3>/g)].map((match) => match[1].trim());
-    expect(titles).toEqual(["Check-in", "Room service", "Turndown", "Concierge"]);
+    expect(titles).toEqual(["Check-in", "Room service", "Turndown", "Concierge", "Checkout"]);
     const paragraphs = [...reasons.matchAll(/<p className="font-sans text-base[^>]*>\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
     expect(paragraphs).toEqual([
-      "I arrive in a tailored double-breasted suit or black tie and blend in like a well-traveled guest. Sharp, effortless, and built for a crowd that has already seen everything.",
-      "During cocktails I move between small groups between pours, reading the room and never putting anyone on the spot. Polite small talk turns into the loudest laugh in the room, and by the second round of drinks, word is out.",
-      "When dinner wraps, the room gathers for a seated 45-minute parlor show. I arrive with everything needed to turn a living room, terrace, or private dining room into an intimate theater, with zero setup asked of you.",
-      "One brief call, one clear agreement, and W-9 or COI paperwork returned the same day. I arrive quietly before your guests do, run on your timeline, and let you enjoy your own party.",
+      "Guests come in as strangers and are quickly forming bonds over magic happening right in front of them and all around them. As news spreads that there's a magician present, the room finds its pulse.",
+      "Each guest gets a moment that feels made just for them, laughing, gasping, and sometimes cheering as a card changes or a thought is read. Everyone is at ease in the care of a magician host.",
+      "After dinner, the lights dim and your guests truly lean in for a seated show built around them. Things will float, thoughts will be read, and your biggest skeptic will need another drink. Your living room, terrace, or private dining room becomes an intimate theater, with nothing for you to set up.",
+      "The best seat at your own party should be yours. One call plans it, your proposal arrives the same day, and W-9 or COI paperwork comes back just as fast. I arrive early, need nothing set up, and move with your evening when dinner runs late or the toasts run long. You'll be proud to have me among your guests.",
+      "Your phone starts lighting up. Guests call and text to tell you about the moment they still can't explain, and the evening you planned becomes the one everyone credits you for.",
     ]);
-    expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04"]);
+    expect([...reasons.matchAll(/<p className="font-sans text-xs text-accent mb-3 max-md:text-sm max-md:font-medium">(\d{2})<\/p>/g)].map((match) => match[1])).toEqual(["01", "02", "03", "04", "05"]);
     expect(reasons).not.toMatch(/\u2014|&mdash;|—/);
     // Each card carries one tracked uppercase gold sans subtitle directly under its hotel title (approved Dec 22, 2026).
     const subtitles = [...reasons.matchAll(/<p className="font-sans text-\[11px\] tracking-\[0\.2em\] uppercase text-accent[^>]*">\s*([^<]*?)\s*<\/p>/g)].map((match) => match[1].trim());
-    expect(subtitles).toEqual(["Dressed for the room", "Effortless during cocktails", "The room transforms itself", "Handled before I walk in"]);
+    expect(subtitles).toEqual(["Your room comes to life", "Close-up magic during cocktails", "The parlor show", "You get to be a guest", "The morning after"]);
     expect(reasons).not.toMatch(/<em\b|italic/);
     expect(reasons).not.toMatch(/\$\d/);
     // Apostrophes in this section match the rest of the homepage: straight, not curly.
     expect(reasons).not.toMatch(/[\u2018\u2019]/);
   });
 
-  it("turns the four items into a swipe row on phones only, with all text kept visible", () => {
+  it("turns the five items into a swipe row on phones only, with all text kept visible", () => {
     const rail = reasons.match(/<EveningCardsRail\b[\s\S]*?>/)?.[0] ?? "";
     expect(rail).toContain('label="Your evening awaits"');
-    expect(rail).toContain('titles={["Check-in", "Room service", "Turndown", "Concierge"]}');
+    expect(rail).toContain('titles={["Check-in", "Room service", "Turndown", "Concierge", "Checkout"]}');
     // Desktop keeps the same two column grid and gaps.
     expect(rail).toContain("grid grid-cols-1 md:grid-cols-2");
     expect(rail).toContain("md:gap-x-16 md:gap-y-14");
@@ -66,7 +67,7 @@ describe("homepage evening awaits and cities band", () => {
       expect(rail).toContain(`max-md:${cls}`);
     }
     const cards = [...reasons.matchAll(/<li className="([^"]*)">/g)].map((match) => match[1]);
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(5);
     for (const card of cards) {
       expect(card.split(" ").every((cls) => cls.startsWith("max-md:"))).toBe(true);
       expect(card).toContain("max-md:w-[82vw]");

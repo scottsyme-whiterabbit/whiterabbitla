@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import EveningCardsRail from "@/components/EveningCardsRail";
 
-const titles = ["Check-in", "Room service", "Turndown", "Concierge"];
+const titles = ["Check-in", "Room service", "Turndown", "Concierge", "Checkout"];
 
 let root: Root | null = null;
 let host: HTMLDivElement | null = null;
@@ -42,7 +42,7 @@ afterEach(() => {
 });
 
 describe("EveningCardsRail", () => {
-  it("renders a named list with all four cards in the page", () => {
+  it("renders a named list with all five cards in the page", () => {
     const { list } = renderRail();
     expect(list.getAttribute("role")).toBe("list");
     expect(list.getAttribute("aria-label")).toBe("Your evening awaits");
@@ -52,12 +52,13 @@ describe("EveningCardsRail", () => {
   it("gives each dot a label and marks only the first as current to begin with", () => {
     const { dots } = renderRail();
     expect(dots.map((dot) => dot.getAttribute("aria-label"))).toEqual([
-      "Show card 1 of 4: Check-in",
-      "Show card 2 of 4: Room service",
-      "Show card 3 of 4: Turndown",
-      "Show card 4 of 4: Concierge",
+      "Show card 1 of 5: Check-in",
+      "Show card 2 of 5: Room service",
+      "Show card 3 of 5: Turndown",
+      "Show card 4 of 5: Concierge",
+      "Show card 5 of 5: Checkout",
     ]);
-    expect(current(dots)).toEqual(["true", null, null, null]);
+    expect(current(dots)).toEqual(["true", null, null, null, null]);
     expect(dots[0].parentElement?.className).toContain("md:hidden");
   });
 
@@ -68,7 +69,7 @@ describe("EveningCardsRail", () => {
     act(() => dots[2].click());
     expect(scrollTo).toHaveBeenCalledTimes(1);
     expect(scrollTo.mock.calls[0][0]).toMatchObject({ behavior: "smooth" });
-    expect(current(dots)).toEqual([null, null, "true", null]);
+    expect(current(dots)).toEqual([null, null, "true", null, null]);
   });
 
   it("jumps without animation when the visitor prefers reduced motion", () => {
