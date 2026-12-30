@@ -27,7 +27,7 @@ const HostsPlaybook = () => {
     },
     {
       number: "04",
-      title: "What Luxury Brands Look for in an Entertainer",
+      title: "What Companies Like Netflix and Rolls-Royce Look for in an Entertainer",
       content: `When companies like Netflix, Rolls-Royce, and Morgan Stanley hire entertainment, they're not just looking for tricks. They evaluate four key areas.\n\n**Presentation**, does the performer match the sophistication of the event? **Adaptability**, can they read the room and adjust in real-time? **Discretion**, are they professional enough for high-profile guests? **Storytelling**, does the act create a narrative, or is it just a series of tricks?\n\nThe difference between a good magician and a great one isn't the tricks, it's the experience they create around them.`,
     },
     {

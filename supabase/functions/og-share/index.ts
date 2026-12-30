@@ -18,7 +18,7 @@ function safeTarget(raw: string | null): string {
 Deno.serve(async (req) => {
   const url = new URL(req.url);
   const targetUrl = safeTarget(url.searchParams.get("url"));
-  const title = url.searchParams.get("t") || "White Rabbit LA | Luxury Magic Entertainment";
+  const title = url.searchParams.get("t") || "White Rabbit LA | Private Magician Scott Syme";
   const description = url.searchParams.get("d") || "Bespoke magical experiences for the world's most discerning audiences.";
   const image = url.searchParams.get("i") || "https://whiterabbitla.com/og-image.jpg";
 

@@ -4,7 +4,7 @@ import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import QuizCTA from "@/components/QuizCTA";
 import QuizNudge from "@/components/QuizNudge";
 import { seoPages } from "@/data/seoPages";
-import { blogArticles, getBlogArticleBySlug } from "@/data/blogArticles";
+import { blogArticles, getBlogArticleBySlug, getBlogCategoryLabel } from "@/data/blogArticles";
 import { getArticleSlugsForCity } from "@/data/cityArticleLinks";
 import SEOHead from "@/components/SEOHead";
 import { useWebPageSchema } from "@/hooks/useSchemaOrg";
@@ -115,7 +115,7 @@ const LegacyCityPage = ({ area, citySlug }: Props) => {
               {matchingArticles.map((article, i) => (
                 <AnimatedSection key={article.slug} delay={Math.min(i * 0.1, 0.3)}>
                   <Link to={`/blog/${article.slug}`} className="group block border border-border p-6 hover:border-accent/40 transition-colors h-full">
-                    <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{article.category} · {article.readTime}</p>
+                    <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{getBlogCategoryLabel(article.category)} · {article.readTime}</p>
                     <h3 className="font-serif text-xl text-foreground mb-3 group-hover:text-accent transition-colors">{article.title}</h3>
                     <p className="font-sans text-sm text-muted-foreground leading-relaxed line-clamp-3">{article.excerpt}</p>
                   </Link>
@@ -142,7 +142,7 @@ const LegacyCityPage = ({ area, citySlug }: Props) => {
                 {insightArticles.map((article, i) => (
                   <AnimatedSection key={article!.slug} delay={Math.min(i * 0.1, 0.3)}>
                     <div className="border border-border p-6 h-full flex flex-col">
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{article!.category}</p>
+                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{getBlogCategoryLabel(article!.category)}</p>
                       <h3 className="font-serif text-lg text-foreground mb-2 leading-snug">{article!.title}</h3>
                       <p className="font-sans text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-4">{article!.excerpt}</p>
                       <Link to={`/blog/${article!.slug}`} className="mt-auto font-sans text-sm text-accent hover:text-accent/80 transition-colors inline-flex items-center gap-1">

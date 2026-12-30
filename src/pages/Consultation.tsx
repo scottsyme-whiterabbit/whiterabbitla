@@ -101,7 +101,7 @@ const faqs = [
 ];
 
 const Consultation = () => {
-  const seoTitle = "Free Consultation | White Rabbit LA, Luxury Event Magician";
+  const seoTitle = "Free Consultation | White Rabbit LA Private Magician";
   const seoDescription = "Book a free consultation with America's premier close-up magician. Corporate events, weddings, private parties and galas, nationwide.";
 
   const { openQuiz } = useBookingQuiz();
@@ -475,7 +475,7 @@ Netflix, Disney, Rolls Royce, Morgan Stanley, trust Scott with their most import
       {/* MINI FOOTER */}
       <footer className="py-10 text-center border-t border-border">
         <p className="font-serif text-sm text-muted-foreground">
-          White Rabbit LA · Luxury Magic Entertainment
+          White Rabbit LA · Private Magic Entertainment
         </p>
         <a
           href="https://whiterabbitla.com"

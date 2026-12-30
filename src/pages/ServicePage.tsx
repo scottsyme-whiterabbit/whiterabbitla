@@ -178,7 +178,7 @@ const servicePages: Record<string, ServiceData> = {
   "private-party-magician": {
     slug: "private-party-magician",
     title: "Private Party Magician",
-    metaTitle: "Private Party Magician | Luxury Event Entertainment | White Rabbit",
+    metaTitle: "Private Party Magician for Cocktail Hours | White Rabbit LA",
     metaDescription: "Hire a private party magician for birthdays, anniversaries, and exclusive celebrations. White Rabbit transforms gatherings into unforgettable experiences.",
     heroHeadline: "Private Party Magic",
     heroSub: "Give your guests a night they'll retell for years, not just another party they attended.",

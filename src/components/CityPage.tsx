@@ -11,7 +11,7 @@ import SEOHead from "@/components/SEOHead";
 import { useJsonLd } from "@/hooks/useSchemaOrg";
 import { getAreaBySlug } from "@/data/serviceAreas";
 import { seoPages } from "@/data/seoPages";
-import { blogArticles, getBlogArticleBySlug } from "@/data/blogArticles";
+import { blogArticles, getBlogArticleBySlug, getBlogCategoryLabel } from "@/data/blogArticles";
 import { getArticleSlugsForCity } from "@/data/cityArticleLinks";
 import type { CityContentData } from "@/data/cityContent";
 
@@ -40,11 +40,11 @@ const cityMetaOverrides: Record<string, { title: string; description: string }> 
     description: "Hire White Rabbit LA for luxury close-up magic in Beverly Hills. Magic Castle member, trusted by Netflix, Disney & Morgan Stanley. Book your event today.",
   },
   "pasadena": {
-    title: "Pasadena Magician, Luxury Close-Up Magic | White Rabbit LA",
+    title: "Pasadena Magician, Close-Up Magic | White Rabbit LA",
     description: "Hire a luxury magician for your Pasadena wedding, corporate event, or private party. Magic Castle member trusted by Disney, Netflix, and Morgan Stanley.",
   },
   "denver": {
-    title: "Denver Magician · Magic Castle Pro for Luxury Events",
+    title: "Denver Magician · Magic Castle Member Scott Syme",
     description: "Book White Rabbit LA for close-up magic at your Denver wedding, corporate event, or private celebration. Magic Castle member, 5-star Google rated.",
   },
 };
@@ -354,7 +354,7 @@ const CityPage = ({ content, areaPhoto, areaTagline }: CityPageProps) => {
               {matchingArticles.map((article, i) => (
                 <AnimatedSection key={article.slug} delay={Math.min(i * 0.1, 0.3)}>
                   <Link to={`/blog/${article.slug}`} className="group block border border-border p-6 hover:border-accent/40 transition-colors h-full">
-                    <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{article.category} · {article.readTime}</p>
+                    <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{getBlogCategoryLabel(article.category)} · {article.readTime}</p>
                     <h3 className="font-serif text-xl text-foreground mb-3 group-hover:text-accent transition-colors">{article.title}</h3>
                     <p className="font-sans text-sm text-muted-foreground leading-relaxed line-clamp-3">{article.excerpt}</p>
                   </Link>
@@ -381,7 +381,7 @@ const CityPage = ({ content, areaPhoto, areaTagline }: CityPageProps) => {
                 {insightArticles.map((article, i) => (
                   <AnimatedSection key={article!.slug} delay={Math.min(i * 0.1, 0.3)}>
                     <div className="border border-border p-6 h-full flex flex-col">
-                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{article!.category}</p>
+                      <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">{getBlogCategoryLabel(article!.category)}</p>
                       <h3 className="font-serif text-lg text-foreground mb-2 leading-snug">{article!.title}</h3>
                       <p className="font-sans text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-4">{article!.excerpt}</p>
                       <Link to={`/blog/${article!.slug}`} className="mt-auto font-sans text-sm text-accent hover:text-accent/80 transition-colors inline-flex items-center gap-1">

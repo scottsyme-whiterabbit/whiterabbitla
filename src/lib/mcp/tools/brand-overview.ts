@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 
-const OVERVIEW = `White Rabbit LA, private magic and event entertainment by Los Angeles magician Scott Syme.
+const OVERVIEW = `White Rabbit LA is Los Angeles private magician Scott Syme, a Magic Castle member who performs close-up and parlor magic for private parties, corporate evenings, and weddings.
 Founder: Scott Syme. Based in Los Angeles, performs nationwide.
 Positioning: white-glove hospitality; magic performed WITH guests, never AT them.
 Signature offerings: Cocktail-hour close-up, Private Magic Show, Speakeasy sets, Magic Mondays residency.

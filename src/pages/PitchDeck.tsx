@@ -107,7 +107,7 @@ const PitchDeck = () => {
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
 
-  const seoTitle = "White Rabbit Lookbook | Luxury Magic Entertainment, Los Angeles";
+  const seoTitle = "White Rabbit Lookbook | Private Magician, Los Angeles";
   const seoDescription = "Explore White Rabbit's digital lookbook: credentials, photos, testimonials, and booking details for luxury magic entertainment by Scott Syme.";
 
   const handleCopyEmail = async () => {

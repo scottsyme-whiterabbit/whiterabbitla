@@ -199,7 +199,7 @@ ${signoffFull()}`),
 <p style="margin:0 0 18px;">Today I perform for Morgan Stanley, Rivian, and Rolls-Royce. I have performed at Soho House and the Jonathan Club, done walk-around magic for a wedding at Cipriani in New York, and headlined a larger private party in Boston. But the approach is the same: make every person feel like the most important one in the room.</p>
 <p style="margin:0 0 18px;">If that is the kind of energy your next event needs, let's talk.</p>
 ${cta}
-<p style="margin:18px 0 0;">${trackedLink(`${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event`, "How to Choose Entertainment for a Luxury Event", contactId, step, `nurture-${category}`)}</p>
+<p style="margin:18px 0 0;">${trackedLink(`${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event`, "How to Choose Entertainment for Galas and Private Parties", contactId, step, `nurture-${category}`)}</p>
 ${signoffFull()}`),
       },
     ],
@@ -404,7 +404,7 @@ ${signoffFull()}`),
 <p style="margin:0 0 18px;">What the nonprofit rate includes: a reduced performance fee, a complimentary pre-event consultation to design the ideal timeline, and a post-event debrief so you know exactly what worked.</p>
 <p style="margin:0 0 18px;">I would rather help you raise more at a lower rate than sit on the sideline.</p>
 ${cta}
-<p style="margin:18px 0 0;">${trackedLink(`${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event`, "How to Choose Entertainment for a Luxury Event", contactId, step, `nurture-${category}`)}</p>
+<p style="margin:18px 0 0;">${trackedLink(`${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event`, "How to Choose Entertainment for Galas and Private Parties", contactId, step, `nurture-${category}`)}</p>
 ${signoffFull()}`),
       },
     ],

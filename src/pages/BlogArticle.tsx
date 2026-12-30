@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import AnimatedSection from "@/components/AnimatedSection";
-import { getBlogArticleBySlug, blogArticles } from "@/data/blogArticles";
+import { getBlogArticleBySlug, blogArticles, getBlogCategoryLabel } from "@/data/blogArticles";
 import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 import SEOHead from "@/components/SEOHead";
 import { useArticleSchema, useFAQSchema } from "@/hooks/useSchemaOrg";
@@ -249,7 +249,7 @@ const BlogArticle = () => {
         <div className="max-w-3xl mx-auto px-6 text-center">
           <AnimatedSection>
             <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-6">
-              {article.category}
+              {getBlogCategoryLabel(article.category)}
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-cream mb-8 leading-[1.15]">
               {article.title}

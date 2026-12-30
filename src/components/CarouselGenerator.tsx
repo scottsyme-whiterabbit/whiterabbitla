@@ -5,7 +5,7 @@ import wrSecondaryLogo from "@/assets/wr-secondary-logo.png";
 import wrSymbol from "@/assets/wr-symbol.png";
 import damaskForest from "@/assets/damask-forest.jpg";
 import { DrivePhotoBank } from "@/components/DrivePhotoBank";
-import { blogArticles } from "@/data/blogArticles";
+import { blogArticles, getBlogCategoryLabel } from "@/data/blogArticles";
 
 const stripHtml = (s: string) => s.replace(/<[^>]+>/g, "").trim();
 const firstSentence = (s: string) => {
@@ -411,7 +411,7 @@ const CarouselGenerator = ({ brandPhotos, password }: Props) => {
     setBlindSpot(paras[0] ? firstSentence(paras[0]) : firstSentence(a.excerpt));
     setReframe(paras[1] ? firstSentence(paras[1]) : firstSentence(a.excerpt));
     setProof(paras[2] ? firstSentence(paras[2]) : (paras[0] ? firstSentence(paras[0]) : ""));
-    setProofCred(`${a.category}`);
+    setProofCred(getBlogCategoryLabel(a.category));
     setCtaQuestion(`Want the full read on ${a.title.toLowerCase().replace(/[.?!]+$/, "")}?`);
     setUrl(`whiterabbitla.com/blog/${a.slug}`);
   };
@@ -618,7 +618,7 @@ const CarouselGenerator = ({ brandPhotos, password }: Props) => {
               >
                 <option value="">Custom copy, </option>
                 {blogArticles.map((a) => (
-                  <option key={a.slug} value={a.slug}>{a.category} · {a.title}</option>
+                  <option key={a.slug} value={a.slug}>{getBlogCategoryLabel(a.category)} · {a.title}</option>
                 ))}
               </select>
               <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Auto-fills all 6 panels. You can still edit each below.</p>

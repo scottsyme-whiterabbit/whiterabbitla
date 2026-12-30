@@ -10,7 +10,7 @@ import { useWebPageSchema } from "@/hooks/useSchemaOrg";
 import ServicesFooterBlock from "@/components/ServicesFooterBlock";
 
 const ServiceAreas = () => {
-  const seoTitle = "Service Areas | White Rabbit Magic, Luxury Entertainment Nationwide";
+  const seoTitle = "Service Areas Nationwide | White Rabbit LA";
   const seoDescription = "Close-up magic and private shows for luxury events across Southern California and select destinations, from Aspen to the Hamptons.";
   useWebPageSchema({
     name: "Service Areas",

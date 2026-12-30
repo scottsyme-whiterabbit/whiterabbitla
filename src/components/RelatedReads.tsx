@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { blogArticles, BlogArticle } from "@/data/blogArticles";
+import { blogArticles, BlogArticle, getBlogCategoryLabel } from "@/data/blogArticles";
 import AnimatedSection from "@/components/AnimatedSection";
 
 interface RelatedReadsProps {
@@ -34,7 +34,7 @@ const RelatedReads = ({ currentSlug, category }: RelatedReadsProps) => {
                 className="group block border border-border p-5 hover:border-accent/40 transition-colors"
               >
                 <p className="font-sans text-[10px] tracking-[0.3em] uppercase text-accent mb-2">
-                  {article.category} · {article.readTime}
+                  {getBlogCategoryLabel(article.category)} · {article.readTime}
                 </p>
                 <h3 className="font-serif text-base text-foreground mb-2 group-hover:text-accent transition-colors leading-snug">
                   {article.title}

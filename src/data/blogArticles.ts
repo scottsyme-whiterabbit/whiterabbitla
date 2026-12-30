@@ -20,6 +20,9 @@ export interface ArticleHostCallout {
   body: CalloutSegment[];
 }
 
+export const getBlogCategoryLabel = (category: string): string =>
+  category === "Luxury Nightlife" ? "Cocktails & Casino Nights" : category;
+
 export const blogArticles: BlogArticle[] = [
   {
     slug: "corporate-holiday-party-magician",
@@ -166,7 +169,7 @@ export const blogArticles: BlogArticle[] = [
   {
     slug: "not-kids-birthday-party-modern-magic",
     title: "This Isn't Your Kid's Birthday Party: What Modern Magic Actually Looks Like",
-    metaTitle: "Modern Magic for Luxury Events | White Rabbit Magic",
+    metaTitle: "Modern Magic for Private Parties | White Rabbit Magic",
     metaDescription: "Forget everything you think you know about magicians. Modern professional magic is a sophisticated, high-end entertainment experience designed for discerning adults.",
     category: "For Planners",
     publishDate: "2026-02-05",
@@ -220,7 +223,7 @@ export const blogArticles: BlogArticle[] = [
   {
     slug: "how-to-vet-magician-high-end-event",
     title: "How to Vet a Magician for a High-End Event (And Why Most Won't Make the Cut)",
-    metaTitle: "How to Hire a Magician for Luxury Events | White Rabbit Magic",
+    metaTitle: "How to Hire a Magician for Private Events | White Rabbit",
     metaDescription: "A practical guide for event planners on what to look for when hiring a magician for a luxury event. Learn the criteria that separate true professionals from amateurs.",
     category: "For Planners",
     publishDate: "2026-01-15",
@@ -238,8 +241,8 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "how-to-choose-entertainment-for-luxury-event",
-    title: "How to Choose Entertainment for a Luxury Event",
-    metaTitle: "How to Choose Entertainment for a Luxury Event | White Rabbit",
+    title: "How to Choose Entertainment for Galas and Private Parties",
+    metaTitle: "How to Choose Entertainment for Galas | White Rabbit",
     metaDescription: "A guide to selecting the perfect entertainment for your high-end event. Learn what separates forgettable acts from unforgettable experiences.",
     category: "Event Planning",
     publishDate: "2025-12-15",
@@ -805,7 +808,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "beverly-hills-halloween-party-magician",
-    title: "Beverly Hills Halloween Party Magician: Luxury Haunts Deserve Extraordinary Entertainment",
+    title: "Beverly Hills Halloween Party Magician: Close-Up Magic for Estate Parties",
     metaTitle: "Beverly Hills Halloween Party Magician | White Rabbit LA",
     metaDescription: "Elevate your Beverly Hills Halloween party with an elite close-up magician. White Rabbit performs at The Beverly Hills Hotel, Waldorf Astoria & private estates. Book now.",
     category: "Private Events",
@@ -832,7 +835,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "miami-resident-event-magician",
-    title: "Miami Resident Event Magician: Luxury Residential Entertainment That Actually Gets RSVPs",
+    title: "Miami Resident Event Magician: Cocktail-Hour Magic That Gets RSVPs",
     metaTitle: "Miami Resident Event Magician | White Rabbit LA",
     metaDescription: "Hire an elite magician for Miami luxury residential events. White Rabbit has performed at Coral Gables Women's Club & Fisher Island. Elevate your next resident gathering.",
     category: "Resident Events",
@@ -887,7 +890,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "scottsdale-corporate-event-magician",
-    title: "Scottsdale Corporate Event Magician: Desert Luxury Meets World-Class Entertainment",
+    title: "Scottsdale Corporate Event Magician: Close-Up Magic for Resorts and Golf Outings",
     metaTitle: "Scottsdale Corporate Magician · Trusted by Netflix & Disney",
     metaDescription: "Book a luxury corporate event magician for your Scottsdale event. Magic Castle pro Scott Syme has performed for Netflix, Disney, and Morgan Stanley.",
     category: "Corporate Events",

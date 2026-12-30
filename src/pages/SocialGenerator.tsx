@@ -141,8 +141,8 @@ const AUDIENCE_PRESETS: Record<Exclude<AudienceKey, "">, { label: string; varian
   corporate: {
     label: "Corporate Event Planners",
     variants: [
-      { headline: "YOUR GUESTS WON'T PUT THEIR PHONES DOWN. GOOD.", subheadline: "Luxury close-up magic for corporate events", cta: "CHECK AVAILABILITY", metaPrimary: "The entertainment guests actually talk about the next day. Close-up magic for corporate dinners and galas.", metaHeadline: "Corporate Magic Entertainment", metaDescription: "Trusted by Fortune 500s", metaCta: "Learn More" },
-      { headline: "WHAT MORGAN STANLEY BOOKED FOR THEIR DINNER", subheadline: "The entertainment detail that changes everything", cta: "LEARN MORE", metaPrimary: "When Morgan Stanley needed unforgettable entertainment, they chose close-up magic. See why leading companies trust us.", metaHeadline: "Luxury Event Entertainment", metaDescription: "Fortune 500 approved", metaCta: "Learn More" },
+      { headline: "YOUR GUESTS WON'T PUT THEIR PHONES DOWN. GOOD.", subheadline: "Close-up magic for corporate cocktail hours", cta: "CHECK AVAILABILITY", metaPrimary: "The entertainment guests actually talk about the next day. Close-up magic for corporate dinners and galas.", metaHeadline: "Corporate Magic Entertainment", metaDescription: "Trusted by Fortune 500s", metaCta: "Learn More" },
+      { headline: "WHAT MORGAN STANLEY BOOKED FOR THEIR DINNER", subheadline: "The entertainment detail that changes everything", cta: "LEARN MORE", metaPrimary: "When Morgan Stanley needed unforgettable entertainment, they chose close-up magic. See why leading companies trust us.", metaHeadline: "Corporate Dinner and Gala Magic", metaDescription: "Fortune 500 approved", metaCta: "Learn More" },
       { headline: "THE ENTERTAINMENT GUESTS ACTUALLY REMEMBER", subheadline: "Close-up magic trusted by Fortune 500 companies", cta: "BOOK A CALL", metaPrimary: "Skip the generic entertainment. Close-up magic creates the kind of moments your guests will bring up for years.", metaHeadline: "Unforgettable Event Magic", metaDescription: "Book your corporate event", metaCta: "Contact Us" },
     ],
   },
@@ -159,7 +159,7 @@ const AUDIENCE_PRESETS: Record<Exclude<AudienceKey, "">, { label: string; varian
     variants: [
       { headline: "MAKE YOUR NEXT PARTY LEGENDARY", subheadline: "Intimate magic for private celebrations", cta: "BOOK NOW", metaPrimary: "Elevate your next dinner party or celebration with intimate close-up magic that makes every guest feel like the star.", metaHeadline: "Private Party Magic", metaDescription: "Make it legendary", metaCta: "Book Now" },
       { headline: "THE HOST'S SECRET WEAPON", subheadline: "Close-up magic that makes every guest feel special", cta: "GET THE GUIDE", metaPrimary: "The best hosts know: great entertainment is the secret to an unforgettable evening. Discover close-up magic.", metaHeadline: "Secret to Great Parties", metaDescription: "Get the host's guide", metaCta: "Learn More" },
-      { headline: "NOT YOUR AVERAGE ENTERTAINMENT", subheadline: "Luxury magic for discerning hosts", cta: "CHECK AVAILABILITY", metaPrimary: "Forget the photo booth. Luxury close-up magic creates genuine moments of wonder for your most important guests.", metaHeadline: "Luxury Private Entertainment", metaDescription: "Check availability now", metaCta: "Contact Us" },
+      { headline: "NOT YOUR AVERAGE ENTERTAINMENT", subheadline: "Private magic for hosts and their guests", cta: "CHECK AVAILABILITY", metaPrimary: "Forget the photo booth. Luxury close-up magic creates genuine moments of wonder for your most important guests.", metaHeadline: "Private Magic for Dinner Parties", metaDescription: "Check availability now", metaCta: "Contact Us" },
     ],
   },
   brand: {

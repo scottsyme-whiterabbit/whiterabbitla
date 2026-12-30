@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import AnimatedSection from "@/components/AnimatedSection";
 import QuizCTA from "@/components/QuizCTA";
 import { seoPages, seoCategories, seoLocations } from "@/data/seoPages";
-import { blogArticles } from "@/data/blogArticles";
+import { blogArticles, getBlogCategoryLabel } from "@/data/blogArticles";
 import SEOHead from "@/components/SEOHead";
 import { useWebPageSchema } from "@/hooks/useSchemaOrg";
 import {
@@ -118,7 +118,7 @@ const Blog = () => {
               <AnimatedSection key={article.slug} delay={Math.min(i * 0.1, 0.3)}>
                 <Link to={`/blog/${article.slug}`} className="group block border border-accent/20 bg-background p-8 hover:border-accent/50 transition-colors h-full">
                   <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">
-                    {article.category} · {article.readTime}
+                    {getBlogCategoryLabel(article.category)} · {article.readTime}
                   </p>
                   <h3 className="font-serif text-xl text-foreground mb-2 group-hover:text-accent transition-colors">
                     {article.title}
@@ -141,7 +141,7 @@ const Blog = () => {
         <div className="max-w-5xl mx-auto px-6">
           <AnimatedSection>
             <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-4">All Articles</p>
-            <h2 className="font-serif text-3xl text-foreground mb-6">Insights on Luxury Entertainment</h2>
+            <h2 className="font-serif text-3xl text-foreground mb-6">Planning Magic for Galas, Weddings and Private Parties</h2>
           </AnimatedSection>
           <div className="flex flex-wrap gap-2 mb-8">
             {[null, "For Planners", "For DMCs", "For Production Companies", "Resident Events", "Luxury Nightlife", "Event Planning", "Corporate", "Private Events", "Weddings", "Magic Destinations", "The Experience"].map((cat) => {
@@ -157,7 +157,7 @@ const Blog = () => {
                       : "border-border text-muted-foreground hover:text-foreground hover:border-foreground"
                   }`}
                 >
-                  {cat || "All"}
+                  {cat ? getBlogCategoryLabel(cat) : "All"}
                 </button>
               );
             })}
@@ -169,7 +169,7 @@ const Blog = () => {
               <AnimatedSection key={article.slug} delay={Math.min(i * 0.1, 0.3)}>
                 <Link to={`/blog/${article.slug}`} className="group block border border-border p-6 hover:border-accent/40 transition-colors h-full">
                   <p className="font-sans text-xs tracking-[0.3em] uppercase text-accent mb-3">
-                    {article.category} · {article.readTime}
+                    {getBlogCategoryLabel(article.category)} · {article.readTime}
                   </p>
                   <h3 className="font-serif text-xl text-foreground mb-2 group-hover:text-accent transition-colors">
                     {article.title}

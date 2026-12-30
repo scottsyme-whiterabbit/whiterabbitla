@@ -432,8 +432,8 @@ ${ps(`Save our lookbook for your files: <a href="${SITE_URL}/deck" style="color:
     preheader: "The best summer events get booked in spring.",
     body: (name, _company, _city, contactId, step) => {
       const articleLink = contactId
-        ? trackedLink(`${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event`, "How to choose entertainment for a luxury event →", contactId, step ?? 104)
-        : `<a href="${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event" style="color:#C9A3A8; text-decoration:none; border-bottom:1px solid rgba(201,163,168,0.3);">How to choose entertainment for a luxury event →</a>`;
+        ? trackedLink(`${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event`, "How to choose entertainment for galas and private parties →", contactId, step ?? 104)
+        : `<a href="${SITE_URL}/blog/how-to-choose-entertainment-for-luxury-event" style="color:#C9A3A8; text-decoration:none; border-bottom:1px solid rgba(201,163,168,0.3);">How to choose entertainment for galas and private parties →</a>`;
       return `<tr><td style="padding: 0 40px 28px; font-family:Georgia,serif; font-size:15px; line-height:1.8; color:rgba(245,240,232,0.75);" class="padding-mobile">
 <p style="margin:0 0 18px;">Hey ${name},</p>
 <p style="margin:0 0 18px;">May means summer events are being locked in. Whether you're producing a fundraiser in Dallas, a retreat in Park City, or a company party in Boston, here's the problem I keep solving:</p>

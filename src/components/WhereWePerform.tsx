@@ -4,7 +4,7 @@ import { retiredCityPaths } from "@/data/retiredCityRoutes";
 
 const expandedCities = [
   { slug: "chicago", name: "Chicago", tagline: "Corporate Galas & Convention Entertainment" },
-  { slug: "miami", name: "Miami", tagline: "Luxury Waterfront Events & Private Soirées" },
+  { slug: "miami", name: "Miami", tagline: "Miami Waterfront Events & Private Soirées" },
   { slug: "new-york", name: "New York", tagline: "Manhattan Events & Black-Tie Entertainment" },
   { slug: "las-vegas", name: "Las Vegas", tagline: "High-Roller Events & Casino Nights" },
   { slug: "san-francisco", name: "San Francisco", tagline: "Tech Events & Bay Area Private Parties" },
@@ -36,7 +36,7 @@ const WhereWePerform = ({ articleIndex }: WhereWePerformProps) => {
             Where We Perform
           </p>
           <h2 className="font-serif text-3xl text-foreground mb-8">
-            Luxury Event Entertainment Nationwide
+            Private Magic for Galas, Weddings and Parties Nationwide
           </h2>
         </AnimatedSection>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
