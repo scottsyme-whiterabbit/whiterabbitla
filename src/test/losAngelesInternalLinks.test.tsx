@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import ServiceAreaDetail from "../pages/ServiceAreaDetail";
 import BlogArticle from "../pages/BlogArticle";
 import SeoLanding from "../pages/SeoLanding";
+import { blogArticles } from "../data/blogArticles";
 
 beforeAll(() => {
   (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -72,7 +73,7 @@ describe("internal links to the Los Angeles hire page", () => {
     expect(callouts).toHaveLength(1);
     const callout = callouts[0] as HTMLElement;
     expect(callout.textContent).toContain("Hosting, not buying a ticket?");
-    expect(linksTo(callout, "/areas/los-angeles")).toEqual(["hire a magician in Los Angeles"]);
+    expect(linksTo(callout, "/")).toEqual(["hire a magician in Los Angeles"]);
     expect(linksTo(callout, "/services/private-magic-show")).toEqual(["the private magic show"]);
     expect(page.textContent).not.toContain(BASED_IN_LA);
   });
@@ -84,7 +85,7 @@ describe("internal links to the Los Angeles hire page", () => {
     const callout = callouts[0] as HTMLElement;
     expect(callout.textContent).toContain("Planning an event rather than a night out?");
     expect(linksTo(callout, "/areas/las-vegas")).toEqual(["Las Vegas magician"]);
-    expect(linksTo(callout, "/areas/los-angeles")).toEqual(["hire a magician in Los Angeles"]);
+    expect(linksTo(callout, "/")).toEqual(["hire a magician in Los Angeles"]);
     expect(page.textContent).not.toContain(BASED_IN_LA);
   });
 
@@ -92,18 +93,47 @@ describe("internal links to the Los Angeles hire page", () => {
     const page = render("/blog/why-cocktail-hour-entertainment-matters", "/blog/:slug", <BlogArticle />);
     expect(page.querySelector('[data-testid="article-host-callout"]')).toBeNull();
     expect(page.textContent).toContain(BASED_IN_LA);
-    expect(linksTo(page, "/areas/los-angeles")).toContain("hire a magician in Los Angeles");
+    expect(linksTo(page, "/")).toContain("hire a magician in Los Angeles");
+    expect(linksTo(page, "/areas/los-angeles")).toEqual([]);
   });
 
   it("city landing pages outside Los Angeles carry the based in Los Angeles line", () => {
     const page = render("/blog/miami-charity-gala-magician", "/blog/:slug", <SeoLanding />);
     expect(page.textContent).toContain(BASED_IN_LA);
-    expect(linksTo(page, "/areas/los-angeles")).toContain("hire a magician in Los Angeles");
+    expect(linksTo(page, "/")).toContain("hire a magician in Los Angeles");
+    expect(linksTo(page, "/areas/los-angeles")).toEqual([]);
   });
 
   it("Los Angeles city landing pages skip the based in Los Angeles line", () => {
     const page = render("/blog/los-angeles-close-up-magician", "/blog/:slug", <SeoLanding />);
     expect(page.querySelector("h1")).not.toBeNull();
     expect(page.textContent).not.toContain(BASED_IN_LA);
+  });
+
+  it("the Los Angeles guide links to the homepage from the private events section", () => {
+    const page = render("/blog/best-magic-experiences-los-angeles", "/blog/:slug", <BlogArticle />);
+    expect(linksTo(page, "/")).toEqual(["hire a magician in Los Angeles", "Scott Syme, Los Angeles private magician"]);
+    expect(linksTo(page, "/areas/los-angeles")).toEqual([]);
+  });
+
+  it("every article links its Los Angeles hiring anchor to the homepage", () => {
+    const failures: string[] = [];
+    for (const article of blogArticles) {
+      const page = render("/blog/" + article.slug, "/blog/:slug", <BlogArticle />);
+      const hiring = Array.from(page.querySelectorAll<HTMLAnchorElement>("a"))
+        .filter((a) => a.textContent?.trim() === "hire a magician in Los Angeles");
+      if (hiring.length !== 1 || hiring[0].getAttribute("href") !== "/" || linksTo(page, "/areas/los-angeles").length !== 0) failures.push(article.slug);
+      act(() => root?.unmount());
+      page.remove();
+      root = undefined;
+    }
+    expect(failures).toEqual([]);
+  }, 60000);
+
+  it("the Los Angeles area page links to the homepage once and remains indexable", () => {
+    const page = render("/areas/los-angeles", "/areas/:citySlug", <ServiceAreaDetail />);
+    expect(linksTo(page, "/")).toEqual(["Scott Syme, Los Angeles private magician"]);
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://whiterabbitla.com/areas/los-angeles");
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "").not.toContain("noindex");
   });
 });

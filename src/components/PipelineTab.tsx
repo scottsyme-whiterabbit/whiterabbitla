@@ -642,6 +642,9 @@ const PipelineTab = ({ adminPassword }: PipelineTabProps) => {
                         {deal.event_date && (
                           <p className="text-[10px] text-muted-foreground" onClick={() => openContext(deal)}>{new Date(deal.event_date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</p>
                         )}
+                        {!deal.event_date && /^Date Note: Date not chosen yet\s*$/m.test(deal.notes || "") && (
+                          <p className="text-[10px] text-muted-foreground" onClick={() => openContext(deal)}>Date not chosen yet</p>
+                        )}
                         <div className="flex items-center justify-between mt-1.5">
                           <span className="font-mono text-xs text-accent" onClick={() => openContext(deal)}>{formatCurrency(deal.deal_value)}</span>
                           <div className="flex items-center gap-2">

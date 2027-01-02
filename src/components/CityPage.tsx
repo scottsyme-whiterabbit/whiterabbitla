@@ -35,6 +35,10 @@ interface CityPageProps {
 
 // Per-city SEO meta overrides for pages ranking on Google
 const cityMetaOverrides: Record<string, { title: string; description: string }> = {
+  "west-hollywood": {
+    title: "West Hollywood Private Magician | Scott Syme",
+    description: "Scott Syme is a private magician for parties, dinners, and weddings in West Hollywood. He performs at the Magic Castle and brings close-up magic to you.",
+  },
   "beverly-hills": {
     title: "Beverly Hills Magician, Magic Castle Pro | White Rabbit LA",
     description: "Hire White Rabbit LA for luxury close-up magic in Beverly Hills. Magic Castle member, trusted by Netflix, Disney & Morgan Stanley. Book your event today.",
@@ -167,6 +171,14 @@ const CityPage = ({ content, areaPhoto, areaTagline }: CityPageProps) => {
                 Call (424) 394-1850
               </a>
             </div>
+            {citySlug === "los-angeles" && (
+              <p className="font-sans text-sm text-muted-foreground leading-relaxed mt-6">
+                <Link to="/" className="text-accent underline underline-offset-4 hover:text-accent/80 transition-colors">
+                  Scott Syme, Los Angeles private magician
+                </Link>
+                , performs at private homes, dinners and events across the city.
+              </p>
+            )}
             {!hirePage && (
               <p className="font-sans text-sm text-muted-foreground leading-relaxed mt-6">
                 Hosting closer to our home base? See the{" "}

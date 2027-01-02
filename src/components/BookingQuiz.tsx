@@ -54,6 +54,7 @@ interface QuizData {
   date: string;
   /** ISO date the visitor picked from the nearest open dates, or "" to keep `date`. */
   altDate: string;
+  dateNotChosen: boolean;
   name: string;
   email: string;
   phone: string;
@@ -61,7 +62,7 @@ interface QuizData {
 
 const EMPTY_DATA: QuizData = {
   eventType: "", eventLabel: "", clientType: "", clientTypeLabel: "", location: "", guestCount: "", guestLabel: "",
-  date: "", altDate: "", name: "", email: "", phone: "",
+  date: "", altDate: "", dateNotChosen: false, name: "", email: "", phone: "",
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -127,6 +128,7 @@ const buildQuizMessage = (input: {
   /** The date field's value, and the date picked from the nearest open dates ("" when kept). */
   requestedDate: string;
   chosenDate: string;
+  dateNotChosen?: boolean;
   clientTypeLabel: string;
   guestLabel: string;
   howFound: string;
@@ -134,10 +136,12 @@ const buildQuizMessage = (input: {
   queenCode: string;
 }) => {
   const lines: string[] = [];
-  if (input.availability === "open" && input.earlyShow) {
+  if (input.dateNotChosen) {
+    lines.push("Date Note: Date not chosen yet");
+  } else if (input.availability === "open" && input.earlyShow) {
     lines.push("Date Note: Earlier show that day ends by 5 PM; evening open.");
   }
-  if (input.availability === "booked") {
+  if (!input.dateNotChosen && input.availability === "booked") {
     lines.push(input.chosenDate
       ? `Date Note: Date requested ${input.requestedDate} has a reservation. Visitor chose ${input.chosenDate} from the nearest open dates.`
       : `Date Note: Date requested ${input.requestedDate} has a reservation. Visitor kept this date.`);
@@ -248,7 +252,13 @@ const BookingQuiz = () => {
     setAvailability(null);
     setAlternatives([]);
     setEarlyShow(false);
-    setData(prev => ({ ...prev, date: value, altDate: "" }));
+    setData(prev => ({ ...prev, date: value, altDate: "", dateNotChosen: false }));
+  };
+
+  const continueWithoutDate = () => {
+    changeDate(""); // also discards any availability answer still on its way
+    setData(prev => ({ ...prev, date: "", altDate: "", dateNotChosen: true }));
+    goTo("event_type");
   };
 
   const checkDate = async () => {
@@ -277,7 +287,9 @@ const BookingQuiz = () => {
   const dateLabel = dateLabelFromIso(data.date);
   // On the later screens: the date picked from the nearest open dates, or the requested one.
   const chosenLabel = dateLabelFromIso(data.altDate);
-  const dateLine = !dateLabel
+  const dateLine = data.dateNotChosen
+    ? "Date not chosen yet"
+    : !dateLabel
     ? ""
     : availability === "booked"
       ? chosenLabel
@@ -287,7 +299,7 @@ const BookingQuiz = () => {
 
   // From the reserved result: pick a nearby open date ("" keeps the requested one) and go on.
   const chooseAlternate = (iso: string) => {
-    setData(prev => ({ ...prev, altDate: iso }));
+    setData(prev => ({ ...prev, altDate: iso, dateNotChosen: false }));
     autoAdvance("check_date");
   };
 
@@ -305,13 +317,15 @@ const BookingQuiz = () => {
           phone: quizData.phone,
           eventType: quizData.eventLabel,
           eventTypeId: quizData.eventType,
-          date: quizData.altDate && availability === "booked" ? quizData.altDate : quizData.date,
+          date: quizData.dateNotChosen ? null : quizData.altDate && availability === "booked" ? quizData.altDate : quizData.date,
+          ...(quizData.dateNotChosen ? { dateNotChosen: true } : {}),
           location: quizData.location,
           message: buildQuizMessage({
             availability,
             earlyShow,
             requestedDate: quizData.date,
             chosenDate: quizData.altDate,
+            dateNotChosen: quizData.dateNotChosen,
             clientTypeLabel: quizData.clientTypeLabel,
             guestLabel: quizData.guestLabel,
             howFound: defaultSource,
@@ -413,6 +427,9 @@ const BookingQuiz = () => {
 
   // Footer action on step 1 depends on the answer.
   const dateFooter = () => {
+    if (data.dateNotChosen) {
+      return { label: "Continue", onClick: next, disabled: false };
+    }
     if (availability === "open" || availability === "unknown") {
       return { label: "Continue", onClick: next, disabled: false };
     }
@@ -515,6 +532,13 @@ const BookingQuiz = () => {
                         onChange={(e) => changeDate(e.target.value)}
                         className="bg-background border-border text-base"
                       />
+                      <button
+                        type="button"
+                        onClick={continueWithoutDate}
+                        className="mt-3 block py-2 font-sans text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        I haven't chosen a date yet
+                      </button>
                       {scarcityMonthName && (
                         <p className="font-sans text-xs text-muted-foreground mt-3" data-testid="quiz-scarcity-line">
                           Limited dates left in {scarcityMonthName}.

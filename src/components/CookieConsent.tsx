@@ -2,9 +2,11 @@ import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { optInPostHog, optOutPostHog } from "@/lib/posthog";
+import { useBookingQuiz } from "@/contexts/BookingQuizContext";
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
+  const { isOpen: isQuizOpen } = useBookingQuiz();
 
   useEffect(() => {
     const consent = localStorage.getItem("wr-cookie-consent");
@@ -34,6 +36,7 @@ const CookieConsent = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
+          style={isQuizOpen ? { display: "none" } : undefined}
           className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6"
         >
           <div className="max-w-3xl mx-auto bg-forest-dark border border-accent/20 p-6 md:p-8 shadow-2xl">

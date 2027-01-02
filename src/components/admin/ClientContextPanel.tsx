@@ -41,6 +41,8 @@ export interface ContextDeal {
   event_type: string | null;
   event_date: string | null;
   location: string | null;
+  notes?: string | null;
+  source_id?: string | null;
   arrival_time?: string | null;
   on_site_contact_name?: string | null;
   on_site_contact_phone?: string | null;
@@ -691,6 +693,9 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
   const pausedInvoices = invoices.filter((i) => i.client_emails_paused);
   const inquiry = file?.inquiries[0] || file?.consultations[0] || null;
   const displayName = deal?.contact_name || target?.name || file?.known.name || inquiry?.name || email;
+  const hasNoDateNote = (value?: string | null) => /^Date Note: Date not chosen yet\s*$/m.test(value || "");
+  const linkedInquiry = deal?.source_id ? file?.inquiries.find((i) => i.id === deal.source_id) : null;
+  const dateNotChosen = !!deal && !deal.event_date && (hasNoDateNote(deal.notes) || hasNoDateNote(linkedInquiry?.message));
   const phone = deal?.phone || file?.known.phone || inquiry?.phone || null;
 
   const TABS: { key: TabKey; label: string; icon: typeof Mail; count?: number }[] = [
@@ -745,11 +750,11 @@ const ClientContextPanel = ({ deal: dealProp, target, open, onOpenChange, onDeal
                       ["Name", deal.contact_name || "-"], ["Email", deal.contact_email], ["Phone", phone || "-"],
                       ...(deal.stage === "lost" ? [["Lost reason", deal.lost_reason || "No reason recorded"]] : []),
                       ["Company", deal.company || "-"], ["Stage", deal.stage], ["Event", deal.event_type || "-"],
-                      ["Date", fmtDate(deal.event_date) || "-"], ["Location", deal.location || "-"],
+                      ["Date", fmtDate(deal.event_date) || (dateNotChosen ? "Date not chosen yet" : "-")], ["Location", deal.location || "-"],
                     ]
                   : [
                       ["Name", displayName], ["Email", email], ["Phone", phone || "-"],
-                      ["Event", inquiry?.event_type || "-"], ["Date", inquiry?.date || fmtDate(inquiry?.event_date || null) || "-"],
+                      ["Event", inquiry?.event_type || "-"], ["Date", inquiry?.date || fmtDate(inquiry?.event_date || null) || (hasNoDateNote(inquiry?.message) ? "Date not chosen yet" : "-")],
                       ["Location", inquiry?.location || "-"],
                     ]
                 ).map(([label, value]) => (

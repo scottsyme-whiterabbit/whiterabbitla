@@ -168,7 +168,7 @@ beforeEach(() => {
 });
 
 describe("BookingQuiz date first flow", () => {
-  it("first screen shows only the heading, one date field and Check availability", () => {
+  it("first screen shows the heading, one date field, Check availability and the option to continue without a date", () => {
     const { container } = render(<BookingQuiz />);
     expect(getText("Check your date")).toBeInTheDocument();
     const inputs = container.querySelectorAll("input");
@@ -568,6 +568,82 @@ describe("BookingQuiz date first flow", () => {
     expect(queryText(/You're All Set/)).toBeNull();
     expect(queryText(/personalized plan/)).toBeNull();
     expect(queryText(/always within a day/)).toBeNull();
+  });
+
+  it("continues without a date and submits a null date with a clear note", async () => {
+    mockBackend({ data: { status: "open" }, error: null });
+    render(<BookingQuiz />);
+    const option = getButton("I haven't chosen a date yet");
+    expect(option).toHaveAttribute("type", "button");
+    expect(getLabel("Event date").nextElementSibling).toBe(option);
+    click(option);
+    expect(await waitFor(() => getText("What's the occasion?"))).toBeInTheDocument();
+    expect(getTestId("quiz-date-line")).toHaveTextContent("Date not chosen yet");
+    expect(invoke.mock.calls.some(([name, options]) => name === "check-date-availability" && options?.body?.date)).toBe(false);
+    await finishQuiz("Wedding", "75 to 150");
+    const body = sendInquiryBody();
+    expect(body.date).toBeNull();
+    expect(body.dateNotChosen).toBe(true);
+    expect((body.message as string).split("\n")[0]).toBe("Date Note: Date not chosen yet");
+    expect(body.message as string).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    expect(freeMessage(body.message as string)).not.toContain("Date not chosen yet");
+  });
+
+  it("clears a previously selected alternate date when the visitor chooses no date", async () => {
+    mockBackend({ data: { status: "booked", alternatives: ["2027-03-11"] }, error: null });
+    render(<BookingQuiz />);
+    await chooseDateAndCheck("2027-03-10");
+    click(await waitFor(() => getButton(startsWith("Thursday, March 11"))));
+    await waitFor(() => getText("What's the occasion?"));
+    click(getButton("Back"));
+    click(getButton("I haven't chosen a date yet"));
+    await waitFor(() => getText("What's the occasion?"));
+    expect(getTestId("quiz-date-line")).toHaveTextContent("Date not chosen yet");
+    await finishQuiz("Wedding", "75 to 150");
+    const body = sendInquiryBody();
+    expect(body.date).toBeNull();
+    expect(body.dateNotChosen).toBe(true);
+    expect(body.message as string).not.toContain("2027-03");
+  });
+
+  it("ignores a pending availability answer after the visitor continues without a date", async () => {
+    mockBackend({ data: { status: "open" }, error: null });
+    const base = invoke.getMockImplementation()!;
+    let resolveCheck: (value: unknown) => void = () => {};
+    invoke.mockImplementation((name: string, options?: { body?: Record<string, unknown> }) => {
+      if (name === "check-date-availability" && options?.body?.date) {
+        return new Promise((resolve) => { resolveCheck = resolve; });
+      }
+      return base(name, options);
+    });
+    render(<BookingQuiz />);
+    setValue(getLabel("Event date"), "2027-03-10");
+    click(getButton("Check availability"));
+    click(getButton("I haven't chosen a date yet"));
+    await act(async () => { resolveCheck({ data: { status: "open", earlyShow: true }, error: null }); });
+    click(getButton("Back"));
+    expect(getLabel("Event date")).toHaveValue("");
+    expect(queryText(/appears open/)).toBeNull();
+    click(getButton("Continue"));
+    expect(getTestId("quiz-date-line")).toHaveTextContent("Date not chosen yet");
+    await finishQuiz("Wedding", "75 to 150");
+    expect(sendInquiryBody().date).toBeNull();
+  });
+
+  it("lets the visitor go back and choose a date instead", async () => {
+    mockBackend({ data: { status: "open" }, error: null });
+    render(<BookingQuiz />);
+    click(getButton("I haven't chosen a date yet"));
+    await waitFor(() => getText("What's the occasion?"));
+    click(getButton("Back"));
+    await chooseDateAndCheck("2027-03-10");
+    click(await waitFor(() => getButton("Continue")));
+    expect(getTestId("quiz-date-line")).toHaveTextContent("March 10");
+    await finishQuiz("Wedding", "75 to 150");
+    const body = sendInquiryBody();
+    expect(body.date).toBe("2027-03-10");
+    expect(body).not.toHaveProperty("dateNotChosen");
+    expect(body.message as string).not.toContain("Date Note");
   });
 
 });

@@ -130,10 +130,19 @@ serve(async (req) => {
       });
     }
 
-    const { name, email, phone, eventType, eventTypeId, date, location, message, clientType, guestCount, budget, recommendation, source: formSource } = body;
+    const { name, email, phone, eventType, eventTypeId, date: submittedDate, location, message: submittedMessage, clientType, guestCount, budget, recommendation, source: formSource } = body;
+
+    // Only the booking quiz offers an explicit choice to continue without a date.
+    const dateNotChosen = formSource === "booking_quiz" && body.dateNotChosen === true;
+    const date = dateNotChosen ? null : submittedDate;
+    const message = dateNotChosen && typeof submittedMessage === "string" && submittedMessage
+      ? (messageField(submittedMessage, "Date Note") === "Date not chosen yet"
+          ? submittedMessage
+          : ["Date Note: Date not chosen yet", submittedMessage].join("\n"))
+      : submittedMessage;
 
     // Basic validation
-    if (!name || !email || !eventType || !date || !location || !message) {
+    if (!name || !email || !eventType || (!date && !dateNotChosen) || !location || !message) {
       return new Response(
         JSON.stringify({ error: "All fields are required" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -153,7 +162,7 @@ serve(async (req) => {
         <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Phone</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(phone || "N/A")}</td></tr>
         <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Client Type</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(clientType || "Not specified")}</td></tr>
         <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Event Type</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(eventType)}</td></tr>
-        <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(eventDateForAlert(date))}${parseEventDate(date) ? "" : ` (they wrote: ${escapeHtml(date)})`}</td></tr>
+        <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Date</td><td style="padding:8px;border-bottom:1px solid #eee;">${dateNotChosen ? "Date not chosen yet" : `${escapeHtml(eventDateForAlert(date))}${parseEventDate(date) ? "" : ` (they wrote: ${escapeHtml(date)})`}`}</td></tr>
         <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Guest Count</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(guestCount || "Not specified")}</td></tr>
         <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Budget</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(budget || "Not specified")}</td></tr>
         <tr><td style="padding:8px;font-weight:bold;border-bottom:1px solid #eee;">Location</td><td style="padding:8px;border-bottom:1px solid #eee;">${escapeHtml(location)}</td></tr>
@@ -295,7 +304,7 @@ serve(async (req) => {
           const d = parseEventDate(date);
           if (d) parsedEventDate = eventDateIso(d);
         }
-        const notesWithDate = parsedEventDate
+        const notesWithDate = parsedEventDate || dateNotChosen
           ? message
           : `Event Date (raw): ${date}\n\n${message || ""}`;
 
@@ -370,7 +379,7 @@ serve(async (req) => {
         telegramAlert = notifyInquiryTelegram({
           name, email, phone,
           clientType: messageField(message, "Client Type") || clientType,
-          eventType, date, guestCount, budget, location,
+          eventType, date, dateNotChosen, guestCount, budget, location,
           foundUs: (typeof body.referralSource === "string" && body.referralSource) || messageField(message, "How They Found Us"),
           message, dealId,
         }, { token: Deno.env.get("TELEGRAM_BOT_TOKEN"), chatId: Deno.env.get("TELEGRAM_CHAT_ID"), store });

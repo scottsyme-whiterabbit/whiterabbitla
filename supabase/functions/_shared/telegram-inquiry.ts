@@ -19,6 +19,7 @@ export interface InquiryAlertInput {
   clientType?: unknown;
   eventType?: unknown;
   date?: unknown;
+  dateNotChosen?: boolean;
   guestCount?: unknown;
   budget?: unknown;
   location?: unknown;
@@ -104,11 +105,12 @@ export function buildInquiryAlert(input: InquiryAlertInput): string {
   const email = field(input.email);
   const contact = [phone && `📞 ${e(phone)}`, email && `✉️ ${e(email)}`].filter(Boolean).join("  ");
   if (contact) lines.push(contact);
+  const dateNotChosen = input.dateNotChosen === true && !text(input.date);
   const labelled: [string, string][] = [
     ["Client type", field(input.clientType)],
     ["Event", field(input.eventType)],
-    ["Date", alertDate(input.date)],
-    ["Date note", field(messageField(input.message, "Date Note"))],
+    ["Date", dateNotChosen ? "Not chosen yet" : alertDate(input.date)],
+    ["Date note", dateNotChosen && messageField(input.message, "Date Note") === "Date not chosen yet" ? "" : field(messageField(input.message, "Date Note"))],
     ["Guests", field(input.guestCount)],
     ["Budget", field(input.budget)],
     ["Location", field(input.location)],

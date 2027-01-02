@@ -72,10 +72,10 @@ interface ServiceData {
 const servicePages: Record<string, ServiceData> = {
   "corporate-magician": {
     slug: "corporate-magician",
-    title: "Corporate Event Magician",
-    metaTitle: "Corporate Event Magician | White Rabbit Magic Entertainment",
-    metaDescription: "Corporate magician for galas, product launches, and offsites. Trusted by Netflix, Disney, Morgan Stanley in LA and 80+ Fortune 500 markets nationwide.",
-    heroHeadline: "Corporate Event Magic",
+    title: "Los Angeles Corporate Magician",
+    metaTitle: "Los Angeles Corporate Magician | Scott Syme, White Rabbit LA",
+    metaDescription: "Scott Syme is a Los Angeles corporate magician for galas, product launches, and offsites. He has performed close-up magic and mind reading for Netflix.",
+    heroHeadline: "Los Angeles Corporate Magician",
     heroSub: "The entertainment your guests will actually remember, and your competitors will wish they'd booked first.",
     image: corporateImg,
     intro: "White Rabbit delivers world-class close-up magic and mentalism for Fortune 500 galas, product launches, holiday parties, and executive retreats. The kind of entertainment that makes your event feel like a first-class experience.",
