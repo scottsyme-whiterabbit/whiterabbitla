@@ -389,8 +389,8 @@ export const blogArticles: BlogArticle[] = [
   {
     slug: "best-magic-shows-new-york",
     title: "The Best Magic Experiences in New York City",
-    metaTitle: "Best Magic Shows in New York City 2026 | White Rabbit Magic",
-    metaDescription: "From Steve Cohen's Chamber Magic to Speakeasy Magick, discover the best magic experiences in New York City. An insider's guide to NYC's thriving magic scene.",
+    metaTitle: "Best Magic Shows in NYC | White Rabbit LA",
+    metaDescription: "Find the best magic shows in NYC, from Steve Cohen's Chamber Magic and Speakeasy Magick in Manhattan to intimate close-up shows at 69 Atlantic in Brooklyn.",
     category: "Magic Destinations",
     publishDate: "2026-02-08",
     readTime: "7 min read",

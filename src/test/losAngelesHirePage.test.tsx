@@ -58,7 +58,7 @@ describe("dedicated Los Angeles hire page", () => {
     expect(faqQuestions()).toContain("How do I hire a magician in Los Angeles?");
     expect(faqQuestions()).toHaveLength(7);
     expect(document.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(
-      "Hire a Los Angeles magician for a corporate evening, wedding or private party. Close-up magic in the cocktail hour or a parlor show, from a Magic Castle member.",
+      "Scott Syme brings close-up magic to homes and event venues across Los Angeles, from small dinners in Silver Lake and Bel Air to larger evenings downtown.",
     );
   });
 

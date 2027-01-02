@@ -136,16 +136,29 @@ function getUrgencyText(): string {
   return `New year, new events. ${monthNames[month]} and ${monthNames[month + 1]} dates are now open for booking.`;
 }
 
+// Search metadata only; listing cards keep their existing descriptions.
+const searchMetadataOverrides: Record<string, { title: string; description: string }> = {
+  "west-hollywood-private-magic-show": {
+    title: "Private Magician for West Hollywood Parties",
+    description: "Invite Scott Syme to your West Hollywood party or dinner. This Magic Castle magician performs close-up magic during cocktails and a parlor show afterward.",
+  },
+  "san-francisco-private-magic-show": {
+    title: "San Francisco Private Magician | Scott Syme",
+    description: "Bring a magic show to your San Francisco party or dinner with Scott Syme, a private magician from the Magic Castle who performs close-up for your guests.",
+  },
+};
+
 const SeoLanding = () => {
   const { slug } = useParams<{ slug: string }>();
   const page = slug ? getSeoPageBySlug(slug) : undefined;
   const { openQuiz } = useBookingQuiz();
 
-  const seoTitle = page?.metaTitle || "White Rabbit LA";
-  const seoDescription = page?.metaDescription || "";
+  const searchMetadata = page ? searchMetadataOverrides[page.slug] : undefined;
+  const seoTitle = searchMetadata?.title || page?.metaTitle || "White Rabbit LA";
+  const seoDescription = searchMetadata?.description || page?.metaDescription || "";
   const seoPath = slug ? `/blog/${slug}` : "/blog";
 
-  useServiceSchema(page ? { title: page.title, metaDescription: page.metaDescription, slug: page.slug, intro: page.introParagraph } : { title: "", metaDescription: "", slug: "", intro: "" });
+  useServiceSchema(page ? { title: page.title, metaDescription: searchMetadata?.description || page.metaDescription, slug: page.slug, intro: page.introParagraph } : { title: "", metaDescription: "", slug: "", intro: "" });
 
   // Inject FAQ structured data (JSON-LD)
   useEffect(() => {

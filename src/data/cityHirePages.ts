@@ -32,7 +32,7 @@ export interface CityHirePage {
 
 export const losAngelesHirePage: CityHirePage = {
   metaDescription:
-    "Hire a Los Angeles magician for a corporate evening, wedding or private party. Close-up magic in the cocktail hour or a parlor show, from a Magic Castle member.",
+    "Scott Syme brings close-up magic to homes and event venues across Los Angeles, from small dinners in Silver Lake and Bel Air to larger evenings downtown.",
   h1: "Hire a Magician in Los Angeles",
   heroImageAlt: "Scott Syme, Los Angeles magician, performing close-up magic for guests",
   intro:

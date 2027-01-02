@@ -34,7 +34,18 @@ interface CityPageProps {
 }
 
 // Per-city SEO meta overrides for pages ranking on Google
-const cityMetaOverrides: Record<string, { title: string; description: string }> = {
+const cityMetaOverrides: Record<string, { title: string; description?: string }> = {
+  "san-diego": {
+    title: "San Diego Private Magician | Scott Syme",
+    description: "Scott Syme is a private magician for parties, corporate events, and weddings in San Diego. Invite this Magic Castle magician to perform for your guests.",
+  },
+  "los-angeles": {
+    title: "Private Magician Across Los Angeles Neighborhoods",
+  },
+  "miami": {
+    title: "Miami Private Magician | Scott Syme",
+    description: "Scott Syme is a private magician for corporate events, parties, and weddings in Miami. This Magic Castle magician brings close-up magic to your evening.",
+  },
   "west-hollywood": {
     title: "West Hollywood Private Magician | Scott Syme",
     description: "Scott Syme is a private magician for parties, dinners, and weddings in West Hollywood. He performs at the Magic Castle and brings close-up magic to you.",
