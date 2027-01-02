@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { decideEligibility, hasPersonalReply } from "./eligibility.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -29,26 +30,58 @@ const pacific = () => {
 async function findWaiting(supabase: any): Promise<Waiting[]> {
   const cutoff = new Date(Date.now() - 12 * 3600000).toISOString();
   const { data: deals, error } = await supabase.from("deals")
-    .select("id,contact_name,contact_email,phone,event_type,event_date,location,notes,created_at")
+    .select("id,contact_name,contact_email,phone,event_type,event_date,location,notes,created_at,source,source_id")
     .eq("stage", "new").lt("created_at", cutoff).is("reply_dismissed_at", null)
     // Find the Queen pop-up claims are not inquiries; they live in the CRM Find the Lady tab.
     .or("source.is.null,source.neq.find-the-queen-popup")
     .order("created_at", { ascending: true }).limit(1000);
   if (error) throw error;
+
+  const rows = deals || [];
+  const sourceIds = [...new Set(rows.map((d: { source_id: string | null }) => d.source_id).filter(Boolean))];
+  const inquiries = new Map<string, { id: string; source: string | null; sequence_stopped_reason: string | null }>();
+  if (sourceIds.length) {
+    const { data: linked, error: iErr } = await supabase.from("contact_inquiries")
+      .select("id,source,sequence_stopped_reason").in("id", sourceIds);
+    if (iErr) throw iErr;
+    for (const row of linked || []) inquiries.set(row.id, row);
+  }
+
+  const dealIds = rows.map((d: { id: string }) => d.id);
+  const inboundByDeal = new Map<string, { deal_id: string | null; sent_at: string | null; from_email: string | null }[]>();
+  if (dealIds.length) {
+    const { data: inbound, error: inErr } = await supabase.from("deal_email_messages")
+      .select("deal_id,sent_at,from_email").eq("direction", "inbound").in("deal_id", dealIds);
+    if (inErr) throw inErr;
+    for (const m of inbound || []) {
+      if (!m.deal_id) continue;
+      const list = inboundByDeal.get(m.deal_id) ?? [];
+      list.push(m);
+      inboundByDeal.set(m.deal_id, list);
+    }
+  }
+
   const out: Waiting[] = [];
-  for (const d of deals || []) {
+  for (const d of rows) {
     if (out.length >= 25) break;
+    const linked = d.source_id ? inquiries.get(d.source_id) ?? null : null;
+    const decision = decideEligibility(d, linked, inboundByDeal.get(d.id) ?? []);
+    if (!decision.include) {
+      if (decision.review) console.log("unanswered-inquiries review", d.id, d.source ?? "(null)");
+      continue;
+    }
     const email = (d.contact_email || "").trim();
     if (email) {
+      const since = decision.replyAfter ?? d.created_at;
       const { data: outbound, error: oErr } = await supabase.from("deal_email_messages")
-        .select("gmail_message_id").eq("direction", "outbound").ilike("to_email", `%${email}%`).gt("sent_at", d.created_at).limit(200);
+        .select("gmail_message_id,sent_at").eq("direction", "outbound").ilike("to_email", `%${email}%`).gt("sent_at", since).limit(200);
       if (oErr) throw oErr;
       const ids = (outbound || []).map((m: { gmail_message_id: string }) => m.gmail_message_id);
       if (ids.length) {
         const { data: auto, error: aErr } = await supabase.from("automated_gmail_sends").select("gmail_message_id").in("gmail_message_id", ids);
         if (aErr) throw aErr;
-        const autoSet = new Set((auto || []).map((a: { gmail_message_id: string }) => a.gmail_message_id));
-        if (ids.some((id: string) => !autoSet.has(id))) continue; // a human replied
+        const autoSet = new Set<string>((auto || []).map((a: { gmail_message_id: string }) => a.gmail_message_id));
+        if (hasPersonalReply(outbound || [], autoSet, since)) continue; // a human replied
       }
     }
     out.push({
