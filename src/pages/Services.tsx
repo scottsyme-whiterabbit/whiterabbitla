@@ -285,7 +285,7 @@ const ServicesHub = () => {
               An evening like this begins with a conversation.
             </h2>
             <p className="font-sans text-base text-muted-foreground mb-8">
-              Share your date and guest count. Scott replies personally, usually within a few hours.
+              Share your date and guest count. Scott replies personally.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <button

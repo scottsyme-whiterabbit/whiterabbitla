@@ -1492,7 +1492,7 @@ export const blogArticles: BlogArticle[] = [
       "San Diego events range from oceanfront celebrations in Del Mar to dinner parties in Rancho Santa Fe to rooftop gatherings in the Gaslamp Quarter. White Rabbit adapts seamlessly. The magic works for 8 guests or 200. It creates connections between guests that small talk never could.",
       "What makes close-up magic perfect for San Diego: no smoke machines, no stage, no assistant in sequins. Just world-class sleight of hand performed inches from your guests' eyes. Even the most well-traveled San Diego social circles find it genuinely surprising.",
       "Perfect for milestone birthdays, engagement parties, anniversary celebrations, and holiday gatherings. From Coronado Island to Solana Beach, White Rabbit brings the same world-class experience to every corner of San Diego.",
-      "San Diego's event calendar stays busy year-round. Most clients book 2-4 weeks in advance. Tell us about your event and we'll usually confirm availability within a few hours.",
+      "San Diego's event calendar stays busy year-round. Most clients book 2-4 weeks in advance. Tell us about your event and we'll be in touch soon to confirm availability.",
     ],
   },
   {
@@ -1530,7 +1530,7 @@ export const blogArticles: BlogArticle[] = [
       "What Palisades hosts love about close-up magic is what it isn't. It isn't a DJ. It isn't a photo booth. The magic comes to your guests, before the meal arrives, during cocktails, after plates are cleared, in the backyard. It creates genuine moments of connection.",
       "From intimate birthdays in Castellammare to holiday parties in the Highlands to celebrations along Sunset Boulevard, White Rabbit adapts to every Palisades setting. The magic works for groups of 8 to celebrations of 200+.",
       "The Palisades community is tight-knit and word travels fast. When one family books White Rabbit, the neighbors hear about it the next morning at Palisades Village. Repeat bookings and referrals account for the majority of our Palisades business.",
-      "Dates fill quickly, especially during the holiday season and summer months. Most clients book 2-4 weeks in advance. Tell us about your event and we'll usually confirm availability within a few hours.",
+      "Dates fill quickly, especially during the holiday season and summer months. Most clients book 2-4 weeks in advance. Tell us about your event and we'll be in touch soon to confirm availability.",
     ],
   },
   {

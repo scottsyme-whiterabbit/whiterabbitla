@@ -418,7 +418,7 @@ const BookingQuiz = () => {
 
   const confirmLine = (
     <p className="font-sans text-xs text-muted-foreground mt-2" data-testid="quiz-confirm-line">
-      Scott will confirm personally, usually within a few hours.
+      Scott will confirm personally.
     </p>
   );
 
@@ -512,7 +512,7 @@ const BookingQuiz = () => {
                       <img src={threeStars} alt="" role="presentation" aria-hidden="true" width={200} height={80} className="h-12 w-auto opacity-50 mx-auto mb-6" />
                       <h3 className="font-serif text-3xl text-foreground mb-4">Thank you.</h3>
                       <p className="font-sans text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
-                        Scott will be in touch within a few hours.
+                        Scott will be in touch soon. We've sent you an email with next steps.
                       </p>
                       <div className="flex flex-col gap-3 items-center">
                         <Button onClick={handleClose} className="font-sans text-sm tracking-[0.2em] uppercase px-8 py-5">

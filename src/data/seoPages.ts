@@ -807,7 +807,7 @@ function generateFaqs(location: string, serviceKey: string): FaqItem[] {
   const shared: FaqItem[] = [
     {
       question: `How far in advance should I book a magician in ${location}?`,
-      answer: `We recommend booking 2 to 4 weeks in advance, especially during peak event season (October to December and April to June). Popular dates fill quickly. Contact us as soon as you have a date in mind and we'll usually confirm availability within a few hours.`,
+      answer: `We recommend booking 2 to 4 weeks in advance, especially during peak event season (October to December and April to June). Popular dates fill quickly. Contact us as soon as you have a date in mind and we'll be in touch soon to confirm availability.`,
     },
     {
       question: `What makes White Rabbit different from other magicians in ${location}?`,

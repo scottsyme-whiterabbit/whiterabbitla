@@ -772,7 +772,7 @@ const ServicePage = () => {
               An evening like this begins with a conversation.
             </h2>
             <p className="font-sans text-base text-muted-foreground mb-8 max-w-xl mx-auto">
-              Share your date and guest count. Scott replies personally, usually within a few hours.
+              Share your date and guest count. Scott replies personally.
             </p>
             <button
               onClick={openQuiz}
@@ -926,7 +926,7 @@ const ServicePage = () => {
               White Rabbit, by Appointment
             </h2>
             <p className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mb-8">
-              Scott replies personally, usually within a few hours
+              Scott replies personally
             </p>
             <button
               onClick={openQuiz}

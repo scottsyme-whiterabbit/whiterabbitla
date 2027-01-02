@@ -89,7 +89,7 @@ function getTestId(id: string): HTMLElement {
   return el;
 }
 const queryTestId = (id: string) => document.body.querySelector<HTMLElement>(`[data-testid="${id}"]`);
-const CONFIRM_LINE = "Scott will confirm personally, usually within a few hours.";
+const CONFIRM_LINE = "Scott will confirm personally.";
 function setValue(input: HTMLInputElement, value: string) {
   const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!;
   act(() => {
@@ -156,7 +156,7 @@ async function finishQuiz(eventLabel: string, guestLabel: string, clientLabel = 
   setValue(getLabel("Email"), "ana@example.com");
   setValue(getLabel("Phone"), "310 555 0100");
   click(getButton("Send Inquiry"));
-  await waitFor(() => { getText("Thank you."); getText("Scott will be in touch within a few hours."); return getText("Thank you."); });
+  await waitFor(() => { getText("Thank you."); getText("Scott will be in touch soon. We've sent you an email with next steps."); return getText("Thank you."); });
 }
 
 beforeEach(() => {
@@ -557,14 +557,14 @@ describe("BookingQuiz date first flow", () => {
     expect(message).not.toMatch(/Wedding \(Wedding\)/);
   });
 
-  it("thank-you screen says Thank you. and that Scott will be in touch within a few hours", async () => {
+  it("thank-you screen says Thank you. and that Scott will be in touch soon", async () => {
     mockBackend({ data: { status: "open" }, error: null });
     render(<BookingQuiz />);
     await chooseDateAndCheck();
     click(await waitFor(() => getButton("Continue")));
     await finishQuiz("Wedding", "Under 30");
     expect(getText("Thank you.")).toBeInTheDocument();
-    expect(getText("Scott will be in touch within a few hours.")).toBeInTheDocument();
+    expect(getText("Scott will be in touch soon. We've sent you an email with next steps.")).toBeInTheDocument();
     expect(queryText(/You're All Set/)).toBeNull();
     expect(queryText(/personalized plan/)).toBeNull();
     expect(queryText(/always within a day/)).toBeNull();

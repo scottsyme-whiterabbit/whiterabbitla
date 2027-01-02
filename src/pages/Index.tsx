@@ -614,7 +614,7 @@ const Index = () => {
                 See whether your date is open.
               </h2>
               <p className="font-sans text-base text-muted-foreground mb-8 max-w-lg mx-auto">
-                Scott will confirm personally, usually within a few hours.
+                Scott will confirm personally.
               </p>
               <Button
                 type="button"

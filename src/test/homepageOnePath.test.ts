@@ -32,7 +32,7 @@ describe("homepage booking CTA one path", () => {
 
   it("uses the approved mid-page ask and the hero booking quiz", () => {
     expect(mid).toContain("See whether your date is open.");
-    expect(mid).toContain("Scott will confirm personally, usually within a few hours.");
+    expect(mid).toContain("Scott will confirm personally.");
     expectBookingControl(mid, "Check your date mid", "homepage_mid");
     expect(mid).not.toContain('to="/quiz"');
   });
